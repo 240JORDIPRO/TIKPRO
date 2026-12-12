@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TIK-PRO | NEON JUMP</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#080808;color:white;
+ font-family:Arial,sans-serif;text-align:center;
+}
+header{padding:22px}
+header h1{color:#ff5722;margin:0;font-size:34px}
+header p{color:#aaa}
+.game{
+ width:min(94%,900px);margin:10px auto;
+ border:2px solid #ff5722;border-radius:14px;
+ overflow:hidden;background:#101018;
+ box-shadow:0 0 25px #ff572244;
+}
+canvas{display:block;width:100%;height:auto;background:#101018}
+.info{
+ display:flex;justify-content:space-around;
+ padding:14px;background:#151515;font-weight:bold;
+}
+.info span{color:#ff5722}
+button{
+ background:#ff5722;color:white;border:0;
+ padding:13px 22px;border-radius:9px;
+ font-size:16px;font-weight:bold;cursor:pointer;
+ margin:7px;
+}
+button:hover{background:#ff784d}
+.controls{margin:12px}
+.help{color:#aaa;font-size:14px;padding:12px}
+</style>
+</head>
+<body>
+
+<header>
+ <h1>NEON JUMP</h1>
+ <p>Salta, esquiva y consigue la máxima puntuación.</p>
+</header>
+
+<div class="game">
+ <canvas id="game" width="900" height="420"></canvas>
+ <div class="info">
+  <div>PUNTOS: <span id="score">0</span></div>
+  <div>RÉCORD: <span id="record">0</span></div>
+  <div>VELOCIDAD: <span id="speed">1</span></div>
+ </div>
+</div>
+
+<div class="controls">
+ <button id="start">EMPEZAR</button>
+ <button id="jump">SALTAR</button>
+ <button id="restart">REINICIAR</button>
+</div>
+
+<p class="help">
+ Pulsa ESPACIO, ↑ o W para saltar. En móvil, utiliza SALTAR.
+</p>
+
+<script>
+const canvas=document.getElementById("game");
+const ctx=canvas.getContext("2d");
+
+const scoreText=document.getElementById("score");
+const recordText=document.getElementById("record");
+const speedText=document.getElementById("speed");
+
+let player, obstacles, stars, score, speed;
+let running=false, gameOver=false;
+let frame=0, record=Number(localStorage.getItem("neonRecord")||0);
+
+recordText.textContent=record;
+
+function reset(){
+ player={x:100,y:300,w:38,h:48,vy:0,grounded:true};
+ obstacles=[];
+ stars=[];
+ score=0;
+ speed=5;
+ frame=0;
+ running=false;
+ gameOver=false;
+ scoreText.textContent=0;
+ speedText.textContent=1;
+ draw();
+}
+
+function start(){
+ if(gameOver) reset();
+ running=true;
+}
+
+function jump(){
+ if(!running){
+   if(!gameOver) start();
+   else return;
+ }
+ if(player.grounded){
+  player.vy=-14;
+  player.grounded=false;
+ }
+}
+
+document.getElementById("start").onclick=start;
+document.getElementById("jump").onclick=jump;
+document.getElementById("restart").onclick=()=>{
+ reset();
+ start();
+};
+
+document.addEventListener("keydown",e=>{
+ if(["Space","ArrowUp","KeyW"].includes(e.code)){
+  e.preventDefault();
+  jump();
+ }
+});
+
+canvas.addEventListener("pointerdown",jump);
+
+function rectangle(x,y,w,h,color){
+ ctx.fillStyle=color;
+ ctx.fillRect(x,y,w,h);
+}
+
+function spawnObstacle(){
+ const h=35+Math.random()*35;
+ obstacles.push({x:920,y:348-h,w:25+Math.random()*20,h});
+}
+
+function spawnStar(){
+ stars.push({x:920,y:220+Math.random()*90,r:9});
+}
+
+function collision(a,b){
+ return a.x<b.x+b.w && a.x+a.w>b.x &&
+        a.y<b.y+b.h && a.y+a.h>b.y;
+}
+
+function endGame(){
+ running=false;
+ gameOver=true;
+ if(score>record){
+  record=score;
+  localStorage.setItem("neonRecord",record);
+  recordText.textContent=record;
+ }
+}
+
+function drawBackground(){
+ ctx.clearRect(0,0,900,420);
+
+ ctx.fillStyle="#15152a";
+ for(let i=0;i<30;i++){
+  const x=(i*97-frame*0.3)%900;
+  const y=(i*53)%260;
+  ctx.fillRect(x,y,3,3);
+ }
+
+ rectangle(0,350,900,70,"#20202d");
+ rectangle(0,350,900,3,"#ff5722");
+
+ ctx.strokeStyle="#292943";
+ ctx.lineWidth=1;
+ for(let x=0;x<900;x+=45){
+  ctx.beginPath();
+  ctx.moveTo(x,350);
+  ctx.lineTo(x-40,420);
+  ctx.stroke();
+ }
+}
+
+function drawPlayer(){
+ ctx.shadowBlur=20;
+ ctx.shadowColor="#00eaff";
+ rectangle(player.x,player.y,player.w,player.h,"#00d9ff");
+ ctx.shadowBlur=0;
+ rectangle(player.x+23,player.y+10,8,8,"white");
+}
+
+function draw(){
+ drawBackground();
+ drawPlayer();
+
+ obstacles.forEach(o=>{
+  ctx.shadowBlur=15;
+  ctx.shadowColor="#ff3030";
+  rectangle(o.x,o.y,o.w,o.h,"#ff3030");
+  ctx.shadowBlur=0;
+ });
+
+ stars.forEach(s=>{
+  ctx.fillStyle="#ffe600";
+  ctx.shadowBlur=15;
+  ctx.shadowColor="#ffe600";
+  ctx.beginPath();
+  ctx.arc(s.x,s.y,s.r,0,Math.PI*2);
+  ctx.fill();
+  ctx.shadowBlur=0;
+ });
+
+ if(!running){
+  ctx.fillStyle="white";
+  ctx.textAlign="center";
+  ctx.font="bold 38px Arial";
+  ctx.fillText(gameOver?"¡PARTIDA TERMINADA!":"NEON JUMP",450,155);
+  ctx.font="20px Arial";
+  ctx.fillStyle="#ff5722";
+  ctx.fillText(gameOver?"Pulsa REINICIAR para volver":"Pulsa EMPEZAR para jugar",450,195);
+ }
+}
+
+function update(){
+ if(!running)return;
+
+ frame++;
+ player.vy+=0.7;
+ player.y+=player.vy;
+
+ if(player.y+player.h>=350){
+  player.y=350-player.h;
+  player.vy=0;
+  player.grounded=true;
+ }
+
+ if(frame%85===0)spawnObstacle();
+ if(frame%115===0)spawnStar();
+
+ speed=5+Math.floor(score/100)*0.5;
+
+ obstacles.forEach(o=>o.x-=speed);
+ stars.forEach(s=>s.x-=speed);
+
+ obstacles=obstacles.filter(o=>o.x+o.w>0);
+ stars=stars.filter(s=>s.x+s.r>0);
+
+ for(const o of obstacles){
+  if(collision(player,o)){
+   endGame();
+   break;
+  }
+ }
+
+ stars=stars.filter(s=>{
+  const hit=collision(player,{x:s.x-s.r,y:s.y-s.r,w:s.r*2,h:s.r*2});
+  if(hit)score+=25;
+  return !hit;
+ });
+
+ if(frame%6===0)score++;
+ scoreText.textContent=score;
+ speedText.textContent=(speed/5).toFixed(1);
+
+ draw();
+}
+
+function loop(){
+ update();
+ requestAnimationFrame(loop);
+}
+
+reset();
+loop();
+</script>
+</body>
+</html>
