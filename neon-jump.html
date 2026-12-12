@@ -21,19 +21,33 @@ header p{color:#aaa}
 }
 canvas{display:block;width:100%;height:auto;background:#101018}
 .info{
- display:flex;justify-content:space-around;
- padding:14px;background:#151515;font-weight:bold;
+ display:flex;justify-content:space-around;flex-wrap:wrap;
+ gap:12px;padding:14px;background:#151515;font-weight:bold;
 }
 .info span{color:#ff5722}
 button{
  background:#ff5722;color:white;border:0;
- padding:13px 22px;border-radius:9px;
- font-size:16px;font-weight:bold;cursor:pointer;
- margin:7px;
+ padding:13px 18px;border-radius:9px;
+ font-size:15px;font-weight:bold;cursor:pointer;margin:6px;
 }
 button:hover{background:#ff784d}
-.controls{margin:12px}
+.demo{
+ width:min(94%,900px);margin:20px auto;
+ padding:18px;border:1px solid #ff5722;
+ border-radius:14px;background:#111;
+}
+.demo h2{color:#ff5722}
+.demo p{color:#aaa}
+.demo-buttons{display:flex;justify-content:center;flex-wrap:wrap}
+.stats{
+ display:flex;justify-content:space-around;flex-wrap:wrap;
+ gap:15px;padding:15px;
+}
+.stat{background:#202020;padding:12px 20px;border-radius:10px}
+.stat span{display:block;color:#ff5722;font-size:23px;margin-top:5px}
+#message{color:#ffe600;font-weight:bold;min-height:25px}
 .help{color:#aaa;font-size:14px;padding:12px}
+.demo-label{color:#ff5722;font-size:12px;font-weight:bold}
 </style>
 </head>
 <body>
@@ -52,14 +66,34 @@ button:hover{background:#ff784d}
  </div>
 </div>
 
-<div class="controls">
+<div>
  <button id="start">EMPEZAR</button>
  <button id="jump">SALTAR</button>
  <button id="restart">REINICIAR</button>
 </div>
 
+<section class="demo">
+ <div class="demo-label">MODO DE PRUEBA LOCAL</div>
+ <h2>CONTROL INTERACTIVO</h2>
+ <p>Simula las acciones de los espectadores y observa cómo reacciona el juego.</p>
+
+ <div class="stats">
+  <div class="stat">❤️ LIKES<span id="likes">0</span></div>
+  <div class="stat">👥 ESPECTADORES<span id="viewers">12</span></div>
+  <div class="stat">🎁 REGALOS<span id="gifts">0</span></div>
+ </div>
+
+ <div class="demo-buttons">
+  <button onclick="simulateLike()">❤️ SIMULAR LIKE</button>
+  <button onclick="simulateComment()">💬 SIMULAR COMENTARIO</button>
+  <button onclick="simulateGift()">🎁 SIMULAR REGALO</button>
+ </div>
+
+ <p id="message">¡Esperando interacciones!</p>
+</section>
+
 <p class="help">
- Pulsa ESPACIO, ↑ o W para saltar. En móvil, utiliza SALTAR.
+ Pulsa ESPACIO, ↑ o W para saltar. También puedes tocar el juego.
 </p>
 
 <script>
@@ -70,9 +104,12 @@ const scoreText=document.getElementById("score");
 const recordText=document.getElementById("record");
 const speedText=document.getElementById("speed");
 
-let player, obstacles, stars, score, speed;
-let running=false, gameOver=false;
-let frame=0, record=Number(localStorage.getItem("neonRecord")||0);
+let player,obstacles,stars,score,speed;
+let running=false,gameOver=false;
+let frame=0;
+let likes=0,gifts=0,viewers=12;
+let effectFrames=0;
+let record=Number(localStorage.getItem("neonRecord")||0);
 
 recordText.textContent=record;
 
@@ -91,14 +128,14 @@ function reset(){
 }
 
 function start(){
- if(gameOver) reset();
+ if(gameOver)reset();
  running=true;
 }
 
 function jump(){
  if(!running){
-   if(!gameOver) start();
-   else return;
+  if(!gameOver)start();
+  else return;
  }
  if(player.grounded){
   player.vy=-14;
@@ -138,7 +175,7 @@ function spawnStar(){
 
 function collision(a,b){
  return a.x<b.x+b.w && a.x+a.w>b.x &&
-        a.y<b.y+b.h && a.y+a.h>b.y;
+ a.y<b.y+b.h && a.y+a.h>b.y;
 }
 
 function endGame(){
@@ -153,8 +190,8 @@ function endGame(){
 
 function drawBackground(){
  ctx.clearRect(0,0,900,420);
-
  ctx.fillStyle="#15152a";
+
  for(let i=0;i<30;i++){
   const x=(i*97-frame*0.3)%900;
   const y=(i*53)%260;
@@ -165,7 +202,6 @@ function drawBackground(){
  rectangle(0,350,900,3,"#ff5722");
 
  ctx.strokeStyle="#292943";
- ctx.lineWidth=1;
  for(let x=0;x<900;x+=45){
   ctx.beginPath();
   ctx.moveTo(x,350);
@@ -203,6 +239,14 @@ function draw(){
   ctx.shadowBlur=0;
  });
 
+ if(effectFrames>0){
+  ctx.fillStyle="#ffe600";
+  ctx.textAlign="center";
+  ctx.font="bold 32px Arial";
+  ctx.fillText("¡INTERACCIÓN!",450,90);
+  effectFrames--;
+ }
+
  if(!running){
   ctx.fillStyle="white";
   ctx.textAlign="center";
@@ -215,7 +259,10 @@ function draw(){
 }
 
 function update(){
- if(!running)return;
+ if(!running){
+  if(effectFrames>0)draw();
+  return;
+ }
 
  frame++;
  player.vy+=0.7;
@@ -246,15 +293,17 @@ function update(){
  }
 
  stars=stars.filter(s=>{
-  const hit=collision(player,{x:s.x-s.r,y:s.y-s.r,w:s.r*2,h:s.r*2});
+  const hit=collision(player,{
+   x:s.x-s.r,y:s.y-s.r,w:s.r*2,h:s.r*2
+  });
   if(hit)score+=25;
   return !hit;
  });
 
  if(frame%6===0)score++;
+
  scoreText.textContent=score;
  speedText.textContent=(speed/5).toFixed(1);
-
  draw();
 }
 
@@ -263,8 +312,45 @@ function loop(){
  requestAnimationFrame(loop);
 }
 
+// INTERACCIONES DE DEMOSTRACIÓN
+
+function showMessage(text){
+ document.getElementById("message").textContent=text;
+ effectFrames=35;
+ if(!running)draw();
+}
+
+function simulateLike(){
+ likes++;
+ document.getElementById("likes").textContent=likes;
+ score+=5;
+ scoreText.textContent=score;
+ showMessage("❤️ ¡LIKE SIMULADO! +5 PUNTOS");
+}
+
+function simulateComment(){
+ if(gameOver)reset();
+ start();
+ jump();
+ showMessage("💬 ¡COMENTARIO SIMULADO! ¡A SALTAR!");
+}
+
+function simulateGift(){
+ gifts++;
+ document.getElementById("gifts").textContent=gifts;
+ score+=50;
+ scoreText.textContent=score;
+ showMessage("🎁 ¡REGALO SIMULADO! +50 PUNTOS");
+}
+
+setInterval(()=>{
+ viewers=10+Math.floor(Math.random()*25);
+ document.getElementById("viewers").textContent=viewers;
+},5000);
+
 reset();
 loop();
 </script>
+
 </body>
 </html>
