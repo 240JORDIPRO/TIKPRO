@@ -4,52 +4,130 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>TIK-PRO | NEON JUMP</title>
+
 <style>
 *{box-sizing:border-box}
+
 body{
- margin:0;background:#080808;color:white;
- font-family:Arial,sans-serif;text-align:center;
+ margin:0;
+ background:#080808;
+ color:white;
+ font-family:Arial,sans-serif;
+ text-align:center;
 }
+
 header{padding:22px}
 header h1{color:#ff5722;margin:0;font-size:34px}
 header p{color:#aaa}
+
 .game{
- width:min(94%,900px);margin:10px auto;
- border:2px solid #ff5722;border-radius:14px;
- overflow:hidden;background:#101018;
+ width:min(94%,900px);
+ margin:10px auto;
+ border:2px solid #ff5722;
+ border-radius:14px;
+ overflow:hidden;
+ background:#101018;
  box-shadow:0 0 25px #ff572244;
 }
-canvas{display:block;width:100%;height:auto;background:#101018}
+
+canvas{
+ display:block;
+ width:100%;
+ height:auto;
+ background:#101018;
+}
+
 .info{
- display:flex;justify-content:space-around;flex-wrap:wrap;
- gap:12px;padding:14px;background:#151515;font-weight:bold;
+ display:flex;
+ justify-content:space-around;
+ flex-wrap:wrap;
+ gap:12px;
+ padding:14px;
+ background:#151515;
+ font-weight:bold;
 }
+
 .info span{color:#ff5722}
+
 button{
- background:#ff5722;color:white;border:0;
- padding:13px 18px;border-radius:9px;
- font-size:15px;font-weight:bold;cursor:pointer;margin:6px;
+ background:#ff5722;
+ color:white;
+ border:0;
+ padding:13px 18px;
+ border-radius:9px;
+ font-size:15px;
+ font-weight:bold;
+ cursor:pointer;
+ margin:6px;
 }
+
 button:hover{background:#ff784d}
+
 .demo{
- width:min(94%,900px);margin:20px auto;
- padding:18px;border:1px solid #ff5722;
- border-radius:14px;background:#111;
+ width:min(94%,900px);
+ margin:20px auto;
+ padding:18px;
+ border:1px solid #ff5722;
+ border-radius:14px;
+ background:#111;
 }
+
 .demo h2{color:#ff5722}
 .demo p{color:#aaa}
-.demo-buttons{display:flex;justify-content:center;flex-wrap:wrap}
-.stats{
- display:flex;justify-content:space-around;flex-wrap:wrap;
- gap:15px;padding:15px;
+
+.demo-buttons{
+ display:flex;
+ justify-content:center;
+ flex-wrap:wrap;
 }
-.stat{background:#202020;padding:12px 20px;border-radius:10px}
-.stat span{display:block;color:#ff5722;font-size:23px;margin-top:5px}
-#message{color:#ffe600;font-weight:bold;min-height:25px}
-.help{color:#aaa;font-size:14px;padding:12px}
-.demo-label{color:#ff5722;font-size:12px;font-weight:bold}
+
+.stats{
+ display:flex;
+ justify-content:space-around;
+ flex-wrap:wrap;
+ gap:15px;
+ padding:15px;
+}
+
+.stat{
+ background:#202020;
+ padding:12px 20px;
+ border-radius:10px;
+}
+
+.stat span{
+ display:block;
+ color:#ff5722;
+ font-size:23px;
+ margin-top:5px;
+}
+
+#message{
+ color:#ffe600;
+ font-weight:bold;
+ min-height:25px;
+}
+
+.help{
+ color:#aaa;
+ font-size:14px;
+ padding:12px;
+}
+
+.demo-label{
+ color:#ff5722;
+ font-size:12px;
+ font-weight:bold;
+}
+
+@media(max-width:600px){
+ header h1{font-size:28px}
+ .stat{padding:10px}
+ button{font-size:13px}
+}
 </style>
 </head>
+
 <body>
 
 <header>
@@ -59,6 +137,7 @@ button:hover{background:#ff784d}
 
 <div class="game">
  <canvas id="game" width="900" height="420"></canvas>
+
  <div class="info">
   <div>PUNTOS: <span id="score">0</span></div>
   <div>RÉCORD: <span id="record">0</span></div>
@@ -73,20 +152,35 @@ button:hover{background:#ff784d}
 </div>
 
 <section class="demo">
- <div class="demo-label">MODO DE PRUEBA LOCAL</div>
+ <div class="demo-label">CONTROL DE PRUEBA LOCAL</div>
+
  <h2>CONTROL INTERACTIVO</h2>
- <p>Simula las acciones de los espectadores y observa cómo reacciona el juego.</p>
+
+ <p>
+  Prueba las interacciones desde el panel de control de TIK-PRO.
+ </p>
 
  <div class="stats">
-  <div class="stat">❤️ LIKES<span id="likes">0</span></div>
-  <div class="stat">👥 ESPECTADORES<span id="viewers">12</span></div>
-  <div class="stat">🎁 REGALOS<span id="gifts">0</span></div>
+  <div class="stat">
+   ❤️ ME GUSTA
+   <span id="likes">0</span>
+  </div>
+
+  <div class="stat">
+   👥 ESPECTADORES
+   <span id="viewers">12</span>
+  </div>
+
+  <div class="stat">
+   🎁 REGALOS
+   <span id="gifts">0</span>
+  </div>
  </div>
 
  <div class="demo-buttons">
-  <button onclick="simulateLike()">❤️ SIMULAR LIKE</button>
-  <button onclick="simulateComment()">💬 SIMULAR COMENTARIO</button>
-  <button onclick="simulateGift()">🎁 SIMULAR REGALO</button>
+  <button onclick="simulateLike()">❤️ ME GUSTA</button>
+  <button onclick="simulateComment()">💬 COMENTARIO</button>
+  <button onclick="simulateGift()">🎁 REGALO</button>
  </div>
 
  <p id="message">¡Esperando interacciones!</p>
@@ -97,111 +191,197 @@ button:hover{background:#ff784d}
 </p>
 
 <script>
-const canvas=document.getElementById("game");
-const ctx=canvas.getContext("2d");
+const canvas = document.getElementById("game");
+const ctx = canvas.getContext("2d");
 
-const scoreText=document.getElementById("score");
-const recordText=document.getElementById("record");
-const speedText=document.getElementById("speed");
+const scoreText = document.getElementById("score");
+const recordText = document.getElementById("record");
+const speedText = document.getElementById("speed");
 
-let player,obstacles,stars,score,speed;
-let running=false,gameOver=false;
-let frame=0;
-let likes=0,gifts=0,viewers=12;
-let effectFrames=0;
-let record=Number(localStorage.getItem("neonRecord")||0);
+let player, obstacles, stars, score, speed;
 
-recordText.textContent=record;
+let running = false;
+let gameOver = false;
+let frame = 0;
+
+let likes = 0;
+let gifts = 0;
+let viewers = 12;
+
+let effectFrames = 0;
+
+let record = Number(localStorage.getItem("neonRecord") || 0);
+
+recordText.textContent = record;
+
+// REINICIAR JUEGO
 
 function reset(){
- player={x:100,y:300,w:38,h:48,vy:0,grounded:true};
- obstacles=[];
- stars=[];
- score=0;
- speed=5;
- frame=0;
- running=false;
- gameOver=false;
- scoreText.textContent=0;
- speedText.textContent=1;
+ player = {
+  x:100,
+  y:300,
+  w:38,
+  h:48,
+  vy:0,
+  grounded:true
+ };
+
+ obstacles = [];
+ stars = [];
+
+ score = 0;
+ speed = 5;
+ frame = 0;
+
+ running = false;
+ gameOver = false;
+
+ scoreText.textContent = 0;
+ speedText.textContent = 1;
+
  draw();
 }
 
+// EMPEZAR
+
 function start(){
- if(gameOver)reset();
- running=true;
+ if(gameOver) reset();
+
+ running = true;
 }
+
+// SALTAR
 
 function jump(){
  if(!running){
-  if(!gameOver)start();
-  else return;
+  if(!gameOver){
+   start();
+  }else{
+   return;
+  }
  }
+
  if(player.grounded){
-  player.vy=-14;
-  player.grounded=false;
+  player.vy = -14;
+  player.grounded = false;
  }
 }
 
-document.getElementById("start").onclick=start;
-document.getElementById("jump").onclick=jump;
-document.getElementById("restart").onclick=()=>{
+// BOTONES
+
+document.getElementById("start").onclick = start;
+
+document.getElementById("jump").onclick = jump;
+
+document.getElementById("restart").onclick = () => {
  reset();
  start();
 };
 
-document.addEventListener("keydown",e=>{
+// TECLADO
+
+document.addEventListener("keydown", e => {
  if(["Space","ArrowUp","KeyW"].includes(e.code)){
   e.preventDefault();
   jump();
  }
 });
 
-canvas.addEventListener("pointerdown",jump);
+canvas.addEventListener("pointerdown", jump);
+
+// DIBUJAR RECTÁNGULOS
 
 function rectangle(x,y,w,h,color){
- ctx.fillStyle=color;
+ ctx.fillStyle = color;
  ctx.fillRect(x,y,w,h);
 }
 
+// OBSTÁCULOS
+
 function spawnObstacle(){
- const h=35+Math.random()*35;
- obstacles.push({x:920,y:348-h,w:25+Math.random()*20,h});
+ const h = 35 + Math.random() * 35;
+
+ obstacles.push({
+  x:920,
+  y:348-h,
+  w:25 + Math.random() * 20,
+  h:h
+ });
 }
+
+// ESTRELLAS
 
 function spawnStar(){
- stars.push({x:920,y:220+Math.random()*90,r:9});
+ stars.push({
+  x:920,
+  y:220 + Math.random() * 90,
+  r:9
+ });
 }
+
+// COLISIONES
 
 function collision(a,b){
- return a.x<b.x+b.w && a.x+a.w>b.x &&
- a.y<b.y+b.h && a.y+a.h>b.y;
+ return a.x < b.x+b.w &&
+        a.x+a.w > b.x &&
+        a.y < b.y+b.h &&
+        a.y+a.h > b.y;
 }
 
-function endGame(){
- running=false;
- gameOver=true;
- if(score>record){
-  record=score;
-  localStorage.setItem("neonRecord",record);
-  recordText.textContent=record;
+// ACTUALIZAR RÉCORD
+
+function updateRecord(){
+ if(score > record){
+  record = score;
+
+  localStorage.setItem("neonRecord", record);
+
+  recordText.textContent = record;
  }
 }
 
+// AÑADIR PUNTOS
+
+function addPoints(points){
+ score += points;
+
+ scoreText.textContent = score;
+
+ updateRecord();
+
+ if(!running){
+  draw();
+ }
+}
+
+// FIN DE PARTIDA
+
+function endGame(){
+ running = false;
+ gameOver = true;
+
+ updateRecord();
+}
+
+// FONDO
+
 function drawBackground(){
  ctx.clearRect(0,0,900,420);
- ctx.fillStyle="#15152a";
+
+ ctx.fillStyle = "#15152a";
 
  for(let i=0;i<30;i++){
-  const x=(i*97-frame*0.3)%900;
-  const y=(i*53)%260;
+  const x = (i*97-frame*0.3)%900;
+  const y = (i*53)%260;
+
   ctx.fillRect(x,y,3,3);
  }
 
  rectangle(0,350,900,70,"#20202d");
  rectangle(0,350,900,3,"#ff5722");
 
- ctx.strokeStyle="#292943";
+ ctx.strokeStyle = "#292943";
+
  for(let x=0;x<900;x+=45){
   ctx.beginPath();
   ctx.moveTo(x,350);
@@ -210,80 +390,123 @@ function drawBackground(){
  }
 }
 
+// JUGADOR
+
 function drawPlayer(){
- ctx.shadowBlur=20;
- ctx.shadowColor="#00eaff";
- rectangle(player.x,player.y,player.w,player.h,"#00d9ff");
- ctx.shadowBlur=0;
- rectangle(player.x+23,player.y+10,8,8,"white");
+ ctx.shadowBlur = 20;
+ ctx.shadowColor = "#00eaff";
+
+ rectangle(
+  player.x,
+  player.y,
+  player.w,
+  player.h,
+  "#00d9ff"
+ );
+
+ ctx.shadowBlur = 0;
+
+ rectangle(
+  player.x+23,
+  player.y+10,
+  8,
+  8,
+  "white"
+ );
 }
+
+// DIBUJAR TODO
 
 function draw(){
  drawBackground();
+
  drawPlayer();
 
- obstacles.forEach(o=>{
-  ctx.shadowBlur=15;
-  ctx.shadowColor="#ff3030";
+ obstacles.forEach(o => {
+  ctx.shadowBlur = 15;
+  ctx.shadowColor = "#ff3030";
+
   rectangle(o.x,o.y,o.w,o.h,"#ff3030");
-  ctx.shadowBlur=0;
+
+  ctx.shadowBlur = 0;
  });
 
- stars.forEach(s=>{
-  ctx.fillStyle="#ffe600";
-  ctx.shadowBlur=15;
-  ctx.shadowColor="#ffe600";
+ stars.forEach(s => {
+  ctx.fillStyle = "#ffe600";
+  ctx.shadowBlur = 15;
+  ctx.shadowColor = "#ffe600";
+
   ctx.beginPath();
   ctx.arc(s.x,s.y,s.r,0,Math.PI*2);
   ctx.fill();
-  ctx.shadowBlur=0;
+
+  ctx.shadowBlur = 0;
  });
 
- if(effectFrames>0){
-  ctx.fillStyle="#ffe600";
-  ctx.textAlign="center";
-  ctx.font="bold 32px Arial";
+ if(effectFrames > 0){
+  ctx.fillStyle = "#ffe600";
+  ctx.textAlign = "center";
+  ctx.font = "bold 32px Arial";
+
   ctx.fillText("¡INTERACCIÓN!",450,90);
+
   effectFrames--;
  }
 
  if(!running){
-  ctx.fillStyle="white";
-  ctx.textAlign="center";
-  ctx.font="bold 38px Arial";
-  ctx.fillText(gameOver?"¡PARTIDA TERMINADA!":"NEON JUMP",450,155);
-  ctx.font="20px Arial";
-  ctx.fillStyle="#ff5722";
-  ctx.fillText(gameOver?"Pulsa REINICIAR para volver":"Pulsa EMPEZAR para jugar",450,195);
+  ctx.fillStyle = "white";
+  ctx.textAlign = "center";
+  ctx.font = "bold 38px Arial";
+
+  ctx.fillText(
+   gameOver ? "¡PARTIDA TERMINADA!" : "NEON JUMP",
+   450,
+   155
+  );
+
+  ctx.font = "20px Arial";
+  ctx.fillStyle = "#ff5722";
+
+  ctx.fillText(
+   gameOver
+    ? "Pulsa REINICIAR para volver"
+    : "Pulsa EMPEZAR para jugar",
+   450,
+   195
+  );
  }
 }
 
+// ACTUALIZAR JUEGO
+
 function update(){
  if(!running){
-  if(effectFrames>0)draw();
+  if(effectFrames > 0) draw();
   return;
  }
 
  frame++;
- player.vy+=0.7;
- player.y+=player.vy;
 
- if(player.y+player.h>=350){
-  player.y=350-player.h;
-  player.vy=0;
-  player.grounded=true;
+ player.vy += 0.7;
+ player.y += player.vy;
+
+ if(player.y+player.h >= 350){
+  player.y = 350-player.h;
+  player.vy = 0;
+  player.grounded = true;
  }
 
- if(frame%85===0)spawnObstacle();
- if(frame%115===0)spawnStar();
+ if(frame%85 === 0) spawnObstacle();
 
- speed=5+Math.floor(score/100)*0.5;
+ if(frame%115 === 0) spawnStar();
 
- obstacles.forEach(o=>o.x-=speed);
- stars.forEach(s=>s.x-=speed);
+ speed = 5 + Math.floor(score/100)*0.5;
 
- obstacles=obstacles.filter(o=>o.x+o.w>0);
- stars=stars.filter(s=>s.x+s.r>0);
+ obstacles.forEach(o => o.x -= speed);
+ stars.forEach(s => s.x -= speed);
+
+ obstacles = obstacles.filter(o => o.x+o.w > 0);
+ stars = stars.filter(s => s.x+s.r > 0);
 
  for(const o of obstacles){
   if(collision(player,o)){
@@ -292,64 +515,127 @@ function update(){
   }
  }
 
- stars=stars.filter(s=>{
-  const hit=collision(player,{
-   x:s.x-s.r,y:s.y-s.r,w:s.r*2,h:s.r*2
+ stars = stars.filter(s => {
+  const hit = collision(player,{
+   x:s.x-s.r,
+   y:s.y-s.r,
+   w:s.r*2,
+   h:s.r*2
   });
-  if(hit)score+=25;
+
+  if(hit) score += 25;
+
   return !hit;
  });
 
- if(frame%6===0)score++;
+ if(frame%6 === 0) score++;
 
- scoreText.textContent=score;
- speedText.textContent=(speed/5).toFixed(1);
+ scoreText.textContent = score;
+ speedText.textContent = (speed/5).toFixed(1);
+
+ updateRecord();
+
  draw();
 }
 
+// BUCLE
+
 function loop(){
  update();
+
  requestAnimationFrame(loop);
 }
 
-// INTERACCIONES DE DEMOSTRACIÓN
+// MENSAJES
 
 function showMessage(text){
- document.getElementById("message").textContent=text;
- effectFrames=35;
- if(!running)draw();
+ document.getElementById("message").textContent = text;
+
+ effectFrames = 35;
+
+ if(!running) draw();
 }
+
+// INTERACCIONES LOCALES DEL PROPIO JUEGO
 
 function simulateLike(){
  likes++;
- document.getElementById("likes").textContent=likes;
- score+=5;
- scoreText.textContent=score;
- showMessage("❤️ ¡LIKE SIMULADO! +5 PUNTOS");
+
+ document.getElementById("likes").textContent = likes;
+
+ addPoints(5);
+
+ showMessage("❤️ ¡ME GUSTA! +5 PUNTOS");
 }
 
 function simulateComment(){
- if(gameOver)reset();
+ if(gameOver) reset();
+
  start();
  jump();
- showMessage("💬 ¡COMENTARIO SIMULADO! ¡A SALTAR!");
+
+ showMessage("💬 ¡COMENTARIO! ¡A SALTAR!");
 }
 
 function simulateGift(){
  gifts++;
- document.getElementById("gifts").textContent=gifts;
- score+=50;
- scoreText.textContent=score;
- showMessage("🎁 ¡REGALO SIMULADO! +50 PUNTOS");
+
+ document.getElementById("gifts").textContent = gifts;
+
+ addPoints(50);
+
+ showMessage("🎁 ¡REGALO! +50 PUNTOS");
 }
 
-setInterval(()=>{
- viewers=10+Math.floor(Math.random()*25);
- document.getElementById("viewers").textContent=viewers;
+// CONEXIÓN CON CONTROL.HTML
+// Recibe los eventos enviados desde otra pestaña
+// del mismo sitio web.
+
+function receiveControlEvent(event){
+ if(!event || !event.type) return;
+
+ if(event.type === "like"){
+  simulateLike();
+ }
+
+ if(event.type === "comment"){
+  simulateComment();
+ }
+
+ if(event.type === "gift"){
+  simulateGift();
+ }
+}
+
+// ESCUCHAR CAMBIOS DE CONTROL.HTML
+
+window.addEventListener("storage", function(event){
+ if(event.key !== "tikpro_game_event") return;
+
+ if(!event.newValue) return;
+
+ try{
+  const data = JSON.parse(event.newValue);
+
+  receiveControlEvent(data);
+ }catch(error){
+  console.error("No se pudo recibir la interacción:",error);
+ }
+});
+
+// ESPECTADORES DE PRUEBA
+
+setInterval(() => {
+ viewers = 10 + Math.floor(Math.random()*25);
+
+ document.getElementById("viewers").textContent = viewers;
 },5000);
+
+// INICIAR
 
 reset();
 loop();
+
 </script>
 
 </body>
