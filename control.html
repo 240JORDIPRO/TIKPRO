@@ -3,58 +3,60 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>TIK-PRO | Control en directo</title>
+
+<title>TIK-PRO | Control LIVE</title>
 
 <style>
 * {
-    box-sizing: border-box;
     margin: 0;
     padding: 0;
+    box-sizing: border-box;
 }
 
 body {
     background: #090909;
-    color: white;
-    font-family: Arial, sans-serif;
+    color: #fff;
+    font-family: Arial, Helvetica, sans-serif;
     min-height: 100vh;
 }
 
 header {
-    padding: 22px 6%;
+    min-height: 75px;
+    padding: 18px 6%;
     display: flex;
-    justify-content: space-between;
     align-items: center;
+    justify-content: space-between;
+    gap: 15px;
     border-bottom: 1px solid #252525;
     flex-wrap: wrap;
-    gap: 15px;
 }
 
 .logo {
-    font-size: 25px;
-    font-weight: 900;
     color: #ff5722;
+    font-size: 26px;
+    font-weight: 900;
 }
 
 .logo span {
     color: white;
 }
 
-header a {
+.back {
     color: white;
     text-decoration: none;
+    padding: 11px 16px;
     border: 1px solid #444;
-    padding: 10px 16px;
     border-radius: 8px;
 }
 
-header a:hover {
+.back:hover {
     border-color: #ff5722;
 }
 
 main {
+    width: 90%;
     max-width: 1150px;
-    margin: auto;
-    padding: 45px 20px;
+    margin: 45px auto;
 }
 
 .tag {
@@ -70,10 +72,14 @@ h1 {
     margin-bottom: 12px;
 }
 
-.subtitle {
+.orange {
+    color: #ff5722;
+}
+
+.description {
     color: #999;
     line-height: 1.6;
-    margin-bottom: 30px;
+    margin-bottom: 25px;
 }
 
 .status {
@@ -82,11 +88,11 @@ h1 {
     gap: 9px;
     background: #171717;
     border: 1px solid #333;
-    padding: 10px 15px;
+    padding: 11px 16px;
     border-radius: 30px;
-    margin-bottom: 30px;
     color: #ffb18e;
     font-size: 13px;
+    margin-bottom: 30px;
 }
 
 .dot {
@@ -100,7 +106,7 @@ h1 {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
     gap: 15px;
-    margin-bottom: 30px;
+    margin-bottom: 35px;
 }
 
 .card {
@@ -121,65 +127,59 @@ h1 {
     font-weight: 900;
 }
 
-.orange {
-    color: #ff5722;
-}
-
 .section-title {
-    font-size: 20px;
-    margin-bottom: 16px;
+    font-size: 21px;
+    margin-bottom: 18px;
 }
 
 .actions {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 15px;
-    margin-bottom: 30px;
+    margin-bottom: 35px;
 }
 
 .action {
     background: #141414;
     border: 1px solid #292929;
-    padding: 24px;
+    padding: 23px;
     border-radius: 14px;
 }
 
 .action h3 {
-    margin-bottom: 9px;
+    margin-bottom: 10px;
 }
 
 .action p {
     color: #999;
     font-size: 13px;
-    min-height: 38px;
     line-height: 1.5;
+    min-height: 40px;
     margin-bottom: 18px;
 }
 
 button {
+    width: 100%;
+    padding: 13px;
     border: none;
+    border-radius: 8px;
     background: #ff5722;
     color: white;
     font-weight: bold;
-    padding: 13px 15px;
-    border-radius: 8px;
     cursor: pointer;
-    width: 100%;
-    transition: 0.2s;
 }
 
 button:hover {
     background: #e84917;
-    transform: translateY(-2px);
 }
 
-.secondary {
-    background: #252525;
+.reset {
+    background: #292929;
     border: 1px solid #444;
 }
 
-.secondary:hover {
-    background: #333;
+.reset:hover {
+    background: #3a3a3a;
 }
 
 .activity {
@@ -187,32 +187,33 @@ button:hover {
     border: 1px solid #292929;
     border-radius: 14px;
     padding: 22px;
+    margin-bottom: 25px;
 }
 
 .activity-list {
-    margin-top: 15px;
     display: flex;
     flex-direction: column;
     gap: 10px;
+    margin-top: 15px;
 }
 
 .activity-item {
-    background: #1d1d1d;
-    padding: 13px;
+    background: #202020;
     border-radius: 8px;
+    padding: 13px;
     color: #ddd;
     font-size: 14px;
 }
 
 .notice {
-    margin-top: 25px;
-    padding: 16px;
     background: #20150f;
     border: 1px solid #63351f;
     border-radius: 10px;
+    padding: 16px;
     color: #ffc2a6;
     font-size: 13px;
     line-height: 1.6;
+    margin-bottom: 20px;
 }
 
 footer {
@@ -232,7 +233,7 @@ footer {
     }
 }
 
-@media (max-width: 380px) {
+@media (max-width: 400px) {
     .stats {
         grid-template-columns: 1fr;
     }
@@ -244,17 +245,18 @@ footer {
 
 <header>
     <div class="logo">TIK<span>-PRO</span></div>
-    <a href="index.html">← Volver al inicio</a>
+    <a class="back" href="index.html">← Volver al inicio</a>
 </header>
 
 <main>
 
     <div class="tag">PANEL DEL STREAMER</div>
+
     <h1>CONTROL EN <span class="orange">DIRECTO</span></h1>
 
-    <p class="subtitle">
-        Controla y prueba las interacciones de tus juegos
-        desde un solo panel.
+    <p class="description">
+        Gestiona y prueba las interacciones de tus juegos
+        desde un único panel.
     </p>
 
     <div class="status">
@@ -275,7 +277,7 @@ footer {
         </div>
 
         <div class="card">
-            <div class="stat-label">🎁 Regalos simulados</div>
+            <div class="stat-label">🎁 Regalos de prueba</div>
             <div class="stat-number" id="gifts">0</div>
         </div>
 
@@ -286,26 +288,32 @@ footer {
 
     </div>
 
-    <h2 class="section-title">PRUEBA TUS INTERACCIONES</h2>
+    <h2 class="section-title">INTERACCIONES</h2>
 
     <div class="actions">
 
         <div class="action">
             <h3>❤️ Me gusta</h3>
-            <p>Simula una interacción de me gusta.</p>
-            <button onclick="addLike()">SIMULAR LIKE</button>
+            <p>Prueba el contador de me gusta.</p>
+            <button type="button" onclick="addLike()">
+                SIMULAR LIKE
+            </button>
         </div>
 
         <div class="action">
             <h3>💬 Comentarios</h3>
-            <p>Prueba cómo aparecen los comentarios.</p>
-            <button onclick="addComment()">SIMULAR COMENTARIO</button>
+            <p>Prueba el sistema de comentarios.</p>
+            <button type="button" onclick="addComment()">
+                SIMULAR COMENTARIO
+            </button>
         </div>
 
         <div class="action">
             <h3>🎁 Regalos</h3>
-            <p>Prueba una interacción de regalo ficticia.</p>
-            <button onclick="addGift()">SIMULAR REGALO</button>
+            <p>Prueba el contador de regalos ficticios.</p>
+            <button type="button" onclick="addGift()">
+                SIMULAR REGALO
+            </button>
         </div>
 
     </div>
@@ -313,28 +321,22 @@ footer {
     <h2 class="section-title">ACTIVIDAD RECIENTE</h2>
 
     <div class="activity">
-        <p style="color:#999;font-size:13px;">
-            Aquí aparecerán las interacciones de esta demostración.
-        </p>
-
         <div class="activity-list" id="activityList">
             <div class="activity-item">
-                Sistema iniciado. ¡Listo para probar!
+                Sistema iniciado correctamente.
             </div>
         </div>
     </div>
 
     <div class="notice">
-        <strong>IMPORTANTE:</strong> Este panel funciona en modo
-        demostración. Los likes, comentarios, regalos y espectadores
-        son ficticios. Todavía no existe conexión con TikTok LIVE
-        ni sincronización automática con NEON JUMP.
+        <strong>MODO DEMOSTRACIÓN:</strong>
+        Las interacciones son ficticias y solamente sirven
+        para probar el panel. No hay conexión con TikTok LIVE
+        ni recepción de regalos reales.
     </div>
 
-    <br>
-
-    <button class="secondary" onclick="resetPanel()">
-        REINICIAR DEMOSTRACIÓN
+    <button class="reset" type="button" onclick="resetPanel()">
+        REINICIAR PANEL
     </button>
 
 </main>
@@ -344,6 +346,8 @@ footer {
 </footer>
 
 <script>
+"use strict";
+
 let likes = 0;
 let comments = 0;
 let gifts = 0;
@@ -364,14 +368,14 @@ function addActivity(message) {
     list.prepend(item);
 
     while (list.children.length > 8) {
-        list.removeChild(list.lastChild);
+        list.removeChild(list.lastElementChild);
     }
 }
 
 function addLike() {
     likes++;
     updateStats();
-    addActivity("❤️ Like de prueba recibido.");
+    addActivity("❤️ Me gusta de prueba recibido.");
 }
 
 function addComment() {
@@ -394,8 +398,10 @@ function resetPanel() {
     updateStats();
 
     document.getElementById("viewers").textContent = "1";
-    document.getElementById("activityList").innerHTML =
-        '<div class="activity-item">Demostración reiniciada.</div>';
+
+    document.getElementById("activityList").innerHTML = "";
+
+    addActivity("Panel reiniciado correctamente.");
 }
 </script>
 
