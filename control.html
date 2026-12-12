@@ -3,7 +3,6 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
 <title>TIK-PRO | Control LIVE</title>
 
 <style>
@@ -15,26 +14,25 @@
 
 body {
     background: #090909;
-    color: #fff;
+    color: white;
     font-family: Arial, Helvetica, sans-serif;
     min-height: 100vh;
 }
 
 header {
-    min-height: 75px;
-    padding: 18px 6%;
+    padding: 20px 6%;
     display: flex;
-    align-items: center;
     justify-content: space-between;
-    gap: 15px;
+    align-items: center;
     border-bottom: 1px solid #252525;
     flex-wrap: wrap;
+    gap: 15px;
 }
 
 .logo {
-    color: #ff5722;
-    font-size: 26px;
+    font-size: 27px;
     font-weight: 900;
+    color: #ff5722;
 }
 
 .logo span {
@@ -44,8 +42,8 @@ header {
 .back {
     color: white;
     text-decoration: none;
-    padding: 11px 16px;
     border: 1px solid #444;
+    padding: 11px 16px;
     border-radius: 8px;
 }
 
@@ -102,11 +100,9 @@ h1 {
     border-radius: 50%;
 }
 
-.stats {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 15px;
-    margin-bottom: 35px;
+.section-title {
+    font-size: 21px;
+    margin-bottom: 18px;
 }
 
 .card {
@@ -114,6 +110,69 @@ h1 {
     border: 1px solid #292929;
     border-radius: 14px;
     padding: 22px;
+    margin-bottom: 30px;
+}
+
+label {
+    display: block;
+    color: #aaa;
+    font-size: 13px;
+    margin-bottom: 10px;
+}
+
+input, select {
+    width: 100%;
+    padding: 14px;
+    background: #090909;
+    color: white;
+    border: 1px solid #444;
+    border-radius: 8px;
+    margin-bottom: 15px;
+    font-size: 15px;
+}
+
+input:focus, select:focus {
+    outline: none;
+    border-color: #ff5722;
+}
+
+button {
+    width: 100%;
+    padding: 13px;
+    border: none;
+    border-radius: 8px;
+    background: #ff5722;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+button:hover {
+    background: #e84917;
+}
+
+.secondary {
+    background: #292929;
+    border: 1px solid #444;
+}
+
+.secondary:hover {
+    background: #3a3a3a;
+}
+
+.message {
+    margin-top: 13px;
+    font-size: 13px;
+    color: #ff8b62;
+    line-height: 1.5;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+    margin-bottom: 35px;
 }
 
 .stat-label {
@@ -125,11 +184,6 @@ h1 {
 .stat-number {
     font-size: 30px;
     font-weight: 900;
-}
-
-.section-title {
-    font-size: 21px;
-    margin-bottom: 18px;
 }
 
 .actions {
@@ -156,30 +210,6 @@ h1 {
     line-height: 1.5;
     min-height: 40px;
     margin-bottom: 18px;
-}
-
-button {
-    width: 100%;
-    padding: 13px;
-    border: none;
-    border-radius: 8px;
-    background: #ff5722;
-    color: white;
-    font-weight: bold;
-    cursor: pointer;
-}
-
-button:hover {
-    background: #e84917;
-}
-
-.reset {
-    background: #292929;
-    border: 1px solid #444;
-}
-
-.reset:hover {
-    background: #3a3a3a;
 }
 
 .activity {
@@ -252,17 +282,56 @@ footer {
 
     <div class="tag">PANEL DEL STREAMER</div>
 
-    <h1>CONTROL EN <span class="orange">DIRECTO</span></h1>
+    <h1>CONTROL <span class="orange">LIVE</span></h1>
 
     <p class="description">
-        Gestiona y prueba las interacciones de tus juegos
-        desde un único panel.
+        Gestiona tu configuración y prueba las interacciones
+        de tus juegos desde un solo lugar.
     </p>
 
     <div class="status">
         <span class="dot"></span>
-        MODO DEMOSTRACIÓN ACTIVO
+        MODO DEMOSTRACIÓN
     </div>
+
+    <h2 class="section-title">👤 MI CUENTA DE STREAMER</h2>
+
+    <div class="card">
+        <label for="streamerUser">USUARIO DEL STREAMER</label>
+
+        <input
+            id="streamerUser"
+            type="text"
+            maxlength="30"
+            placeholder="Escribe tu usuario"
+        >
+
+        <button type="button" onclick="saveStreamer()">
+            GUARDAR USUARIO
+        </button>
+
+        <p class="message" id="userMessage"></p>
+    </div>
+
+    <h2 class="section-title">🎮 SELECCIONAR JUEGO</h2>
+
+    <div class="card">
+        <label for="gameSelect">JUEGO ACTIVO</label>
+
+        <select id="gameSelect" onchange="saveGame()">
+            <option value="NEON JUMP">NEON JUMP</option>
+            <option value="PARKOUR POWER">PARKOUR POWER</option>
+            <option value="TIKJORDI RACING">TIKJORDI RACING</option>
+            <option value="TIKJORDI HORROR">TIKJORDI HORROR</option>
+            <option value="TIKJORDI BALLS">TIKJORDI BALLS</option>
+        </select>
+
+        <p class="message" id="gameMessage">
+            Selecciona el juego que quieres probar.
+        </p>
+    </div>
+
+    <h2 class="section-title">📊 ESTADÍSTICAS DE PRUEBA</h2>
 
     <div class="stats">
 
@@ -277,18 +346,18 @@ footer {
         </div>
 
         <div class="card">
-            <div class="stat-label">🎁 Regalos de prueba</div>
+            <div class="stat-label">🎁 Regalos simulados</div>
             <div class="stat-number" id="gifts">0</div>
         </div>
 
         <div class="card">
-            <div class="stat-label">👀 Espectadores de prueba</div>
+            <div class="stat-label">👀 Espectadores</div>
             <div class="stat-number" id="viewers">1</div>
         </div>
 
     </div>
 
-    <h2 class="section-title">INTERACCIONES</h2>
+    <h2 class="section-title">⚡ SIMULAR INTERACCIONES</h2>
 
     <div class="actions">
 
@@ -318,7 +387,7 @@ footer {
 
     </div>
 
-    <h2 class="section-title">ACTIVIDAD RECIENTE</h2>
+    <h2 class="section-title">📋 ACTIVIDAD RECIENTE</h2>
 
     <div class="activity">
         <div class="activity-list" id="activityList">
@@ -330,19 +399,19 @@ footer {
 
     <div class="notice">
         <strong>MODO DEMOSTRACIÓN:</strong>
-        Las interacciones son ficticias y solamente sirven
-        para probar el panel. No hay conexión con TikTok LIVE
-        ni recepción de regalos reales.
+        Los datos son ficticios y se utilizan para probar
+        el funcionamiento del panel. No hay conexión real
+        con TikTok LIVE ni recepción automática de regalos.
     </div>
 
-    <button class="reset" type="button" onclick="resetPanel()">
-        REINICIAR PANEL
+    <button class="secondary" type="button" onclick="resetPanel()">
+        REINICIAR ESTADÍSTICAS
     </button>
 
 </main>
 
 <footer>
-    TIK-PRO © 2026 | CONTROL EN DIRECTO
+    TIK-PRO © 2026 | CONTROL LIVE
 </footer>
 
 <script>
@@ -372,10 +441,37 @@ function addActivity(message) {
     }
 }
 
+function saveStreamer() {
+    const input = document.getElementById("streamerUser");
+    const message = document.getElementById("userMessage");
+    const username = input.value.trim().replace(/^@/, "");
+
+    if (!username) {
+        message.textContent = "Escribe tu usuario primero.";
+        return;
+    }
+
+    localStorage.setItem("tikpro_streamer", username);
+
+    message.textContent = "Usuario guardado: @" + username;
+    addActivity("👤 Usuario configurado: @" + username);
+}
+
+function saveGame() {
+    const game = document.getElementById("gameSelect").value;
+
+    localStorage.setItem("tikpro_game", game);
+
+    document.getElementById("gameMessage").textContent =
+        "Juego seleccionado: " + game;
+
+    addActivity("🎮 Juego seleccionado: " + game);
+}
+
 function addLike() {
     likes++;
     updateStats();
-    addActivity("❤️ Me gusta de prueba recibido.");
+    addActivity("❤️ Like de prueba recibido.");
 }
 
 function addComment() {
@@ -398,11 +494,31 @@ function resetPanel() {
     updateStats();
 
     document.getElementById("viewers").textContent = "1";
-
     document.getElementById("activityList").innerHTML = "";
 
-    addActivity("Panel reiniciado correctamente.");
+    addActivity("Estadísticas reiniciadas.");
 }
+
+function loadSettings() {
+    const username = localStorage.getItem("tikpro_streamer");
+    const game = localStorage.getItem("tikpro_game");
+
+    if (username) {
+        document.getElementById("streamerUser").value = username;
+
+        document.getElementById("userMessage").textContent =
+            "Usuario guardado: @" + username;
+    }
+
+    if (game) {
+        document.getElementById("gameSelect").value = game;
+
+        document.getElementById("gameMessage").textContent =
+            "Juego seleccionado: " + game;
+    }
+}
+
+loadSettings();
 </script>
 
 </body>
