@@ -1,70 +1,575 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TIK-PRO | Control LIVE</title>
 
-<section class="section" id="giftActions">
-<h2>REGALOS DE TIKTOK → ACCIONES DE JUEGO</h2>
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
 
-<p class="help">
-Añade los regalos disponibles y configura qué acción ejecutará cada uno en cada juego.
-Cada juego puede tener sus propias acciones.
-</p>
+body {
+    background: #090909;
+    color: white;
+    font-family: Arial, sans-serif;
+    min-height: 100vh;
+}
 
-<label>Juego que quieres configurar</label>
-<select id="giftGame">
-<option>NEON JUMP</option>
-<option>BALLOON CHALLENGE</option>
-<option>PARKOUR POWER</option>
-<option>TIKJORDI RACING</option>
-<option>TIKJORDI HORROR</option>
-<option>TIKJORDI BALLS</option>
-<option>TURBO ARENA</option>
-</select>
+header {
+    background: #111;
+    padding: 22px 6%;
+    border-bottom: 1px solid #292929;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
 
-<div class="field-row">
-<div>
-<label>Nombre del regalo de TikTok</label>
-<input id="giftName" placeholder="Ej. Rosa, León, Galaxia...">
-</div>
-<div>
-<label>Valor en monedas</label>
-<input id="giftCoins" type="number" min="0" placeholder="Ej. 1">
-</div>
-</div>
+.logo {
+    color: #ff5722;
+    font-size: 27px;
+    font-weight: 900;
+}
 
-<button onclick="addGiftToCatalog()">AÑADIR REGALO AL CATÁLOGO</button>
+header a {
+    color: white;
+    text-decoration: none;
+    font-size: 14px;
+}
 
-<hr style="border-color:#292929;margin:22px 0">
+header a:hover {
+    color: #ff5722;
+}
 
-<label>Seleccionar regalo</label>
-<select id="giftSelector"></select>
+.container {
+    max-width: 1150px;
+    margin: 35px auto;
+    padding: 0 20px;
+}
 
-<label>Acción que realizará en este juego</label>
-<select id="giftAction">
-<option value="jump">🦘 Saltar</option>
-<option value="boost">⚡ Activar turbo</option>
-<option value="shield">🛡️ Activar escudo</option>
-<option value="obstacle">🚧 Crear obstáculo</option>
-<option value="missile">🚀 Lanzar misil</option>
-<option value="explosion">💥 Explosión</option>
-<option value="money">💰 Pistola de dinero</option>
-<option value="galaxy">🌌 Victoria automática</option>
-<option value="speed">🏎️ Aumentar velocidad</option>
-<option value="life">❤️ Vida extra</option>
-<option value="custom">🎮 Acción personalizada</option>
-</select>
+h1 {
+    font-size: 32px;
+    margin-bottom: 10px;
+}
 
-<label>Nombre de acción personalizada (opcional)</label>
-<input id="customGiftAction" placeholder="Ej. Activar lluvia de estrellas">
+.subtitle {
+    color: #999;
+    margin-bottom: 30px;
+}
 
-<button onclick="saveGiftAction()">GUARDAR ACCIÓN DEL REGALO</button>
+.section {
+    background: #141414;
+    border: 1px solid #292929;
+    border-radius: 14px;
+    padding: 24px;
+    margin-bottom: 22px;
+}
 
-<div style="margin-top:22px">
-<h2>REGALOS CONFIGURADOS</h2>
-<div id="giftMappings" class="activity">
-<p>Todavía no hay regalos configurados.</p>
-</div>
-</div>
+.section h2 {
+    color: #ff5722;
+    font-size: 19px;
+    margin-bottom: 18px;
+}
 
-<p class="help">
-Las asignaciones se guardan por separado para cada juego.
-</p>
-<p id="giftStatus" class="status"></p>
-</section>
+label {
+    display: block;
+    color: #ccc;
+    margin-bottom: 9px;
+    font-size: 14px;
+}
+
+input, select {
+    width: 100%;
+    padding: 14px;
+    background: #090909;
+    color: white;
+    border: 1px solid #383838;
+    border-radius: 8px;
+    outline: none;
+    font-size: 15px;
+    margin-bottom: 15px;
+}
+
+input:focus, select:focus {
+    border-color: #ff5722;
+}
+
+button {
+    border: none;
+    background: #ff5722;
+    color: white;
+    padding: 13px 18px;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+button:hover {
+    background: #e84917;
+    transform: translateY(-2px);
+}
+
+.secondary {
+    background: #292929;
+}
+
+.secondary:hover {
+    background: #3a3a3a;
+}
+
+.profile-info {
+    color: #aaa;
+    font-size: 14px;
+    margin-top: 12px;
+}
+
+.profile-info span {
+    color: #ff5722;
+    font-weight: bold;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+}
+
+.stat {
+    background: #090909;
+    border: 1px solid #292929;
+    border-radius: 12px;
+    padding: 20px;
+    text-align: center;
+}
+
+.stat .number {
+    color: #ff5722;
+    font-size: 30px;
+    font-weight: bold;
+    margin-bottom: 7px;
+}
+
+.stat .name {
+    color: #aaa;
+    font-size: 13px;
+}
+
+.actions {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+}
+
+.actions button {
+    min-height: 55px;
+}
+
+.activity {
+    background: #090909;
+    border: 1px solid #292929;
+    border-radius: 10px;
+    padding: 15px;
+    min-height: 100px;
+    max-height: 260px;
+    overflow-y: auto;
+}
+
+.activity p {
+    color: #ccc;
+    font-size: 14px;
+    padding: 9px 0;
+    border-bottom: 1px solid #222;
+}
+
+.activity p:last-child {
+    border-bottom: none;
+}
+
+.notice {
+    border: 1px solid #49301f;
+    background: #1b120e;
+    color: #d5b5a4;
+    padding: 15px;
+    border-radius: 9px;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.notice strong {
+    color: #ff8a55;
+}
+
+.status {
+    color: #ff5722;
+    font-size: 13px;
+    margin-top: 12px;
+}
+
+@media(max-width: 750px) {
+    .grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .actions {
+        grid-template-columns: 1fr;
+    }
+
+    h1 {
+        font-size: 26px;
+    }
+}
+
+@media(max-width: 400px) {
+    .stat {
+        padding: 13px 7px;
+    }
+
+    .stat .number {
+        font-size: 24px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">TIK-PRO</div>
+    <a href="index.html">← VOLVER AL INICIO</a>
+</header>
+
+<main class="container">
+
+    <h1>CONTROL LIVE</h1>
+    <p class="subtitle">
+        Gestiona tu panel y controla las interacciones de tus juegos.
+    </p>
+
+    <!-- CUENTA -->
+
+    <section class="section">
+        <h2>MI CUENTA LIVE</h2>
+
+        <label for="streamer">Nombre de usuario</label>
+
+        <input
+            type="text"
+            id="streamer"
+            placeholder="Escribe tu nombre de usuario"
+        >
+
+        <button onclick="saveStreamer()">GUARDAR USUARIO</button>
+
+        <p class="profile-info">
+            Usuario configurado:
+            <span id="savedStreamer">No configurado</span>
+        </p>
+    </section>
+
+    <!-- JUEGOS -->
+
+    <section class="section">
+        <h2>SELECCIONAR JUEGO</h2>
+
+        <label for="game">Elige el juego que quieres utilizar</label>
+
+        <select id="game">
+            <option value="NEON JUMP">⚡ NEON JUMP</option>
+            <option value="BALLOON CHALLENGE">🎈 BALLOON CHALLENGE</option>
+            <option value="PARKOUR POWER">🏃 PARKOUR POWER</option>
+            <option value="TIKJORDI RACING">🏎️ TIKJORDI RACING</option>
+            <option value="TIKJORDI HORROR">👻 TIKJORDI HORROR</option>
+            <option value="TIKJORDI BALLS">⚽ TIKJORDI BALLS</option>
+            <option value="TURBO ARENA">🏁 TURBO ARENA</option>
+        </select>
+
+        <button onclick="saveGame()">GUARDAR JUEGO</button>
+
+        <button class="secondary" onclick="openGame()">
+            ABRIR JUEGO
+        </button>
+
+        <p class="status" id="gameStatus"></p>
+    </section>
+
+    <!-- ESTADÍSTICAS -->
+
+    <section class="section">
+        <h2>ESTADÍSTICAS LIVE</h2>
+
+        <div class="grid">
+
+            <div class="stat">
+                <div class="number" id="likes">0</div>
+                <div class="name">ME GUSTA</div>
+            </div>
+
+            <div class="stat">
+                <div class="number" id="comments">0</div>
+                <div class="name">COMENTARIOS</div>
+            </div>
+
+            <div class="stat">
+                <div class="number" id="gifts">0</div>
+                <div class="name">REGALOS</div>
+            </div>
+
+            <div class="stat">
+                <div class="number" id="viewers">0</div>
+                <div class="name">ESPECTADORES</div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- INTERACCIONES -->
+
+    <section class="section">
+        <h2>INTERACCIONES LIVE</h2>
+
+        <div class="actions">
+            <button onclick="addLike()">❤️ ME GUSTA</button>
+            <button onclick="addComment()">💬 COMENTARIO</button>
+            <button onclick="addGift()">🎁 REGALO</button>
+        </div>
+    </section>
+
+    <!-- ACTIVIDAD -->
+
+    <section class="section">
+        <h2>ACTIVIDAD RECIENTE</h2>
+
+        <div class="activity" id="activity">
+            <p>Esperando actividad...</p>
+        </div>
+
+        <br>
+
+        <button class="secondary" onclick="resetPanel()">
+            REINICIAR ESTADÍSTICAS
+        </button>
+    </section>
+
+    <!-- INFORMACIÓN -->
+
+    <div class="notice">
+        <strong>ESTADO DEL SISTEMA:</strong>
+        Panel en modo de desarrollo. Los botones de interacciones
+        generan datos de demostración. Todavía no existe conexión
+        automática con TikTok LIVE.
+    </div>
+
+</main>
+
+<script>
+
+let likes = 0;
+let comments = 0;
+let gifts = 0;
+let viewers = 0;
+
+// GUARDAR USUARIO
+
+function saveStreamer() {
+
+    const username =
+        document.getElementById("streamer").value.trim();
+
+    if (!username) {
+        alert("Escribe tu nombre de usuario.");
+        return;
+    }
+
+    const cleanUsername = username.replace(/^@+/, "");
+
+    localStorage.setItem("tikpro_streamer", cleanUsername);
+
+    document.getElementById("savedStreamer").textContent =
+        "@" + cleanUsername;
+
+    document.getElementById("streamer").value = cleanUsername;
+
+    addActivity("Usuario guardado: @" + cleanUsername);
+}
+
+// GUARDAR JUEGO
+
+function saveGame() {
+
+    const game = document.getElementById("game").value;
+
+    localStorage.setItem("tikpro_game", game);
+
+    document.getElementById("gameStatus").textContent =
+        "Juego seleccionado: " + game;
+
+    addActivity("Juego seleccionado: " + game);
+}
+
+// ABRIR JUEGO
+
+function openGame() {
+
+    const game = document.getElementById("game").value;
+
+    const games = {
+        "NEON JUMP": "neon-jump.html",
+        "BALLOON CHALLENGE": "juego.html",
+        "TURBO ARENA": "turbo-arena.html"
+    };
+
+    const url = games[game];
+
+    if (url) {
+        window.open(url, "_blank");
+        addActivity("Abriendo " + game);
+    } else {
+        alert("Este juego todavía no tiene una página disponible.");
+    }
+}
+
+// ME GUSTA
+
+function addLike() {
+
+    likes++;
+
+    updateStats();
+    addActivity("❤️ Nuevo me gusta");
+
+    sendGameEvent("like");
+}
+
+// COMENTARIOS
+
+function addComment() {
+
+    comments++;
+
+    updateStats();
+    addActivity("💬 Nuevo comentario");
+
+    sendGameEvent("comment");
+}
+
+// REGALOS
+
+function addGift() {
+
+    gifts++;
+
+    updateStats();
+    addActivity("🎁 Nuevo regalo");
+
+    sendGameEvent("gift");
+}
+
+// ACTUALIZAR ESTADÍSTICAS
+
+function updateStats() {
+
+    document.getElementById("likes").textContent = likes;
+    document.getElementById("comments").textContent = comments;
+    document.getElementById("gifts").textContent = gifts;
+    document.getElementById("viewers").textContent = viewers;
+}
+
+// ACTIVIDAD
+
+function addActivity(message) {
+
+    const activity = document.getElementById("activity");
+
+    if (activity.textContent.includes("Esperando actividad")) {
+        activity.innerHTML = "";
+    }
+
+    const item = document.createElement("p");
+
+    const time = new Date().toLocaleTimeString("es-ES");
+
+    item.textContent = time + " — " + message;
+
+    activity.prepend(item);
+}
+
+// ENVIAR EVENTO DE DEMOSTRACIÓN
+
+function sendGameEvent(type) {
+
+    const event = {
+        type: type,
+        time: Date.now(),
+        game: localStorage.getItem("tikpro_game") || "NEON JUMP"
+    };
+
+    localStorage.setItem(
+        "tikpro_game_event",
+        JSON.stringify(event)
+    );
+}
+
+// REINICIAR PANEL
+
+function resetPanel() {
+
+    const confirmReset = confirm(
+        "¿Seguro que quieres reiniciar las estadísticas?"
+    );
+
+    if (!confirmReset) return;
+
+    likes = 0;
+    comments = 0;
+    gifts = 0;
+    viewers = 0;
+
+    updateStats();
+
+    document.getElementById("activity").innerHTML =
+        "<p>Esperando actividad...</p>";
+
+    addActivity("Estadísticas reiniciadas");
+}
+
+// CARGAR CONFIGURACIÓN
+
+function loadSettings() {
+
+    const username = localStorage.getItem("tikpro_streamer");
+    const game = localStorage.getItem("tikpro_game");
+
+    if (username) {
+
+        document.getElementById("streamer").value = username;
+
+        document.getElementById("savedStreamer").textContent =
+            "@" + username;
+    }
+
+    if (game) {
+
+        const selector = document.getElementById("game");
+
+        if ([...selector.options].some(option => option.value === game)) {
+            selector.value = game;
+        }
+
+        document.getElementById("gameStatus").textContent =
+            "Juego seleccionado: " + game;
+    }
+}
+
+loadSettings();
+updateStats();
+
+</script>
+
+</body>
+</html>
