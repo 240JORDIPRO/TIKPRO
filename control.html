@@ -224,6 +224,16 @@ button:hover {
         font-size: 26px;
     }
 }
+
+@media(max-width: 400px) {
+    .stat {
+        padding: 13px 7px;
+    }
+
+    .stat .number {
+        font-size: 24px;
+    }
+}
 </style>
 </head>
 
@@ -241,6 +251,8 @@ button:hover {
         Gestiona tu panel y controla las interacciones de tus juegos.
     </p>
 
+    <!-- CUENTA -->
+
     <section class="section">
         <h2>MI CUENTA LIVE</h2>
 
@@ -255,9 +267,12 @@ button:hover {
         <button onclick="saveStreamer()">GUARDAR USUARIO</button>
 
         <p class="profile-info">
-            Usuario configurado: <span id="savedStreamer">No configurado</span>
+            Usuario configurado:
+            <span id="savedStreamer">No configurado</span>
         </p>
     </section>
+
+    <!-- JUEGOS -->
 
     <section class="section">
         <h2>SELECCIONAR JUEGO</h2>
@@ -265,23 +280,31 @@ button:hover {
         <label for="game">Elige el juego que quieres utilizar</label>
 
         <select id="game">
-            <option value="NEON JUMP">NEON JUMP</option>
-            <option value="PARKOUR POWER">PARKOUR POWER</option>
-            <option value="TIKJORDI RACING">TIKJORDI RACING</option>
-            <option value="TIKJORDI HORROR">TIKJORDI HORROR</option>
-            <option value="TIKJORDI BALLS">TIKJORDI BALLS</option>
+            <option value="NEON JUMP">⚡ NEON JUMP</option>
+            <option value="BALLOON CHALLENGE">🎈 BALLOON CHALLENGE</option>
+            <option value="PARKOUR POWER">🏃 PARKOUR POWER</option>
+            <option value="TIKJORDI RACING">🏎️ TIKJORDI RACING</option>
+            <option value="TIKJORDI HORROR">👻 TIKJORDI HORROR</option>
+            <option value="TIKJORDI BALLS">⚽ TIKJORDI BALLS</option>
+            <option value="TURBO ARENA">🏁 TURBO ARENA</option>
         </select>
 
         <button onclick="saveGame()">GUARDAR JUEGO</button>
-        <button class="secondary" onclick="openGame()">ABRIR JUEGO</button>
+
+        <button class="secondary" onclick="openGame()">
+            ABRIR JUEGO
+        </button>
 
         <p class="status" id="gameStatus"></p>
     </section>
+
+    <!-- ESTADÍSTICAS -->
 
     <section class="section">
         <h2>ESTADÍSTICAS LIVE</h2>
 
         <div class="grid">
+
             <div class="stat">
                 <div class="number" id="likes">0</div>
                 <div class="name">ME GUSTA</div>
@@ -301,8 +324,11 @@ button:hover {
                 <div class="number" id="viewers">0</div>
                 <div class="name">ESPECTADORES</div>
             </div>
+
         </div>
     </section>
+
+    <!-- INTERACCIONES -->
 
     <section class="section">
         <h2>INTERACCIONES LIVE</h2>
@@ -313,6 +339,8 @@ button:hover {
             <button onclick="addGift()">🎁 REGALO</button>
         </div>
     </section>
+
+    <!-- ACTIVIDAD -->
 
     <section class="section">
         <h2>ACTIVIDAD RECIENTE</h2>
@@ -328,23 +356,30 @@ button:hover {
         </button>
     </section>
 
+    <!-- INFORMACIÓN -->
+
     <div class="notice">
         <strong>ESTADO DEL SISTEMA:</strong>
-        Panel en modo de desarrollo. Las interacciones y estadísticas
-        son de demostración y todavía no proceden de una conexión real
-        con TikTok LIVE.
+        Panel en modo de desarrollo. Los botones de interacciones
+        generan datos de demostración. Todavía no existe conexión
+        automática con TikTok LIVE.
     </div>
 
 </main>
 
 <script>
+
 let likes = 0;
 let comments = 0;
 let gifts = 0;
 let viewers = 0;
 
+// GUARDAR USUARIO
+
 function saveStreamer() {
-    const username = document.getElementById("streamer").value.trim();
+
+    const username =
+        document.getElementById("streamer").value.trim();
 
     if (!username) {
         alert("Escribe tu nombre de usuario.");
@@ -363,7 +398,10 @@ function saveStreamer() {
     addActivity("Usuario guardado: @" + cleanUsername);
 }
 
+// GUARDAR JUEGO
+
 function saveGame() {
+
     const game = document.getElementById("game").value;
 
     localStorage.setItem("tikpro_game", game);
@@ -374,51 +412,81 @@ function saveGame() {
     addActivity("Juego seleccionado: " + game);
 }
 
+// ABRIR JUEGO
+
 function openGame() {
+
     const game = document.getElementById("game").value;
 
-    if (game === "NEON JUMP") {
-        window.open("neon-jump.html", "_blank");
+    const games = {
+        "NEON JUMP": "neon-jump.html",
+        "BALLOON CHALLENGE": "juego.html",
+        "TURBO ARENA": "turbo-arena.html"
+    };
+
+    const url = games[game];
+
+    if (url) {
+        window.open(url, "_blank");
+        addActivity("Abriendo " + game);
     } else {
-        alert("Este juego todavía no está disponible.");
+        alert("Este juego todavía no tiene una página disponible.");
     }
 }
 
+// ME GUSTA
+
 function addLike() {
-    likes += 1;
+
+    likes++;
 
     updateStats();
     addActivity("❤️ Nuevo me gusta");
+
     sendGameEvent("like");
 }
 
+// COMENTARIOS
+
 function addComment() {
-    comments += 1;
+
+    comments++;
 
     updateStats();
     addActivity("💬 Nuevo comentario");
+
     sendGameEvent("comment");
 }
 
+// REGALOS
+
 function addGift() {
-    gifts += 1;
+
+    gifts++;
 
     updateStats();
     addActivity("🎁 Nuevo regalo");
+
     sendGameEvent("gift");
 }
 
+// ACTUALIZAR ESTADÍSTICAS
+
 function updateStats() {
+
     document.getElementById("likes").textContent = likes;
     document.getElementById("comments").textContent = comments;
     document.getElementById("gifts").textContent = gifts;
     document.getElementById("viewers").textContent = viewers;
 }
 
+// ACTIVIDAD
+
 function addActivity(message) {
+
     const activity = document.getElementById("activity");
 
-    if (activity.innerHTML.includes("Esperando actividad")) {
+    if (activity.textContent.includes("Esperando actividad")) {
         activity.innerHTML = "";
     }
 
@@ -431,10 +499,14 @@ function addActivity(message) {
     activity.prepend(item);
 }
 
+// ENVIAR EVENTO DE DEMOSTRACIÓN
+
 function sendGameEvent(type) {
+
     const event = {
         type: type,
-        time: Date.now()
+        time: Date.now(),
+        game: localStorage.getItem("tikpro_game") || "NEON JUMP"
     };
 
     localStorage.setItem(
@@ -443,7 +515,10 @@ function sendGameEvent(type) {
     );
 }
 
+// REINICIAR PANEL
+
 function resetPanel() {
+
     const confirmReset = confirm(
         "¿Seguro que quieres reiniciar las estadísticas?"
     );
@@ -463,11 +538,15 @@ function resetPanel() {
     addActivity("Estadísticas reiniciadas");
 }
 
+// CARGAR CONFIGURACIÓN
+
 function loadSettings() {
+
     const username = localStorage.getItem("tikpro_streamer");
     const game = localStorage.getItem("tikpro_game");
 
     if (username) {
+
         document.getElementById("streamer").value = username;
 
         document.getElementById("savedStreamer").textContent =
@@ -475,7 +554,12 @@ function loadSettings() {
     }
 
     if (game) {
-        document.getElementById("game").value = game;
+
+        const selector = document.getElementById("game");
+
+        if ([...selector.options].some(option => option.value === game)) {
+            selector.value = game;
+        }
 
         document.getElementById("gameStatus").textContent =
             "Juego seleccionado: " + game;
@@ -483,6 +567,8 @@ function loadSettings() {
 }
 
 loadSettings();
+updateStats();
+
 </script>
 
 </body>
