@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TIK-PRO | Overlays</title>
+
+<style>
+*{box-sizing:border-box}
+
+body{
+ margin:0;
+ background:#080808;
+ color:white;
+ font-family:Arial,sans-serif;
+}
+
+header{
+ text-align:center;
+ padding:30px 15px;
+}
+
+header h1{
+ color:#ff5722;
+ font-size:35px;
+ margin:0;
+}
+
+header p{color:#aaa}
+
+.container{
+ width:min(1100px,94%);
+ margin:auto;
+}
+
+.grid{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+ gap:20px;
+ padding:20px 0 40px;
+}
+
+.card{
+ background:#151515;
+ border:1px solid #333;
+ border-radius:15px;
+ padding:20px;
+ text-align:center;
+}
+
+.preview{
+ width:150px;
+ aspect-ratio:9/16;
+ margin:15px auto;
+ border:2px solid #ff5722;
+ border-radius:12px;
+ background:linear-gradient(160deg,#171717,#080808);
+ display:flex;
+ flex-direction:column;
+ justify-content:center;
+ align-items:center;
+ padding:12px;
+ box-shadow:0 0 18px #ff572233;
+}
+
+.preview h2{
+ color:#ff5722;
+ font-size:17px;
+}
+
+.preview strong{
+ font-size:24px;
+}
+
+.preview span{
+ color:#aaa;
+ font-size:12px;
+ margin-top:8px;
+}
+
+button{
+ background:#ff5722;
+ color:white;
+ border:0;
+ padding:12px 18px;
+ border-radius:8px;
+ font-weight:bold;
+ cursor:pointer;
+}
+
+button:hover{background:#ff784d}
+
+.notice{
+ color:#aaa;
+ text-align:center;
+ padding:20px;
+ font-size:13px;
+}
+
+#viewer{
+ display:none;
+ min-height:100vh;
+ align-items:center;
+ justify-content:center;
+ text-align:center;
+ padding:25px;
+}
+
+.overlay{
+ width:100%;
+ max-width:500px;
+ aspect-ratio:9/16;
+ max-height:95vh;
+ border:3px solid #ff5722;
+ border-radius:25px;
+ background:linear-gradient(160deg,#171717,#050505);
+ box-shadow:0 0 35px #ff572255;
+ display:flex;
+ flex-direction:column;
+ justify-content:center;
+ align-items:center;
+ padding:25px;
+}
+
+.overlay h1{
+ color:#ff5722;
+ font-size:clamp(25px,6vw,48px);
+}
+
+.overlay .symbol{font-size:75px}
+
+.overlay .main{
+ font-size:clamp(25px,7vw,55px);
+ font-weight:bold;
+ margin:20px 0;
+}
+
+.overlay .subtitle{
+ color:#aaa;
+ font-size:18px;
+}
+
+#back{
+ margin-top:20px;
+}
+
+@media(max-width:600px){
+ header h1{font-size:28px}
+}
+</style>
+</head>
+
+<body>
+
+<div id="menu">
+<header>
+ <h1>TIK-PRO OVERLAYS</h1>
+ <p>Tus pantallas para directos</p>
+</header>
+
+<main class="container">
+ <div class="grid">
+
+  <article class="card">
+   <h2>🏆 TOP 3 JUGADORES</h2>
+   <div class="preview">
+    <h2>TOP 3</h2>
+    <strong>🥇 🥈 🥉</strong>
+    <span>MEJORES JUGADORES</span>
+   </div>
+   <button onclick="openOverlay('top3')">ABRIR OVERLAY</button>
+  </article>
+
+  <article class="card">
+   <h2>❤️ TOP ME GUSTA</h2>
+   <div class="preview">
+    <h2>TOP LIKES</h2>
+    <strong>❤️</strong>
+    <span>ME GUSTA</span>
+   </div>
+   <button onclick="openOverlay('likes')">ABRIR OVERLAY</button>
+  </article>
+
+  <article class="card">
+   <h2>🎁 TOP REGALOS</h2>
+   <div class="preview">
+    <h2>TOP REGALOS</h2>
+    <strong>🎁</strong>
+    <span>REGALOS DE PRUEBA</span>
+   </div>
+   <button onclick="openOverlay('gifts')">ABRIR OVERLAY</button>
+  </article>
+
+  <article class="card">
+   <h2>👑 MVP DEL DIRECTO</h2>
+   <div class="preview">
+    <h2>MVP</h2>
+    <strong>👑</strong>
+    <span>JUGADOR DESTACADO</span>
+   </div>
+   <button onclick="openOverlay('mvp')">ABRIR OVERLAY</button>
+  </article>
+
+  <article class="card">
+   <h2>⚡ MEJOR RACHA</h2>
+   <div class="preview">
+    <h2>MEJOR RACHA</h2>
+    <strong>⚡</strong>
+    <span>RÉCORD DE PARTIDA</span>
+   </div>
+   <button onclick="openOverlay('streak')">ABRIR OVERLAY</button>
+  </article>
+
+ </div>
+</main>
+
+<p class="notice">
+ TIK-PRO · Panel de overlays en desarrollo.
+ Los datos son de prueba local y todavía no proceden de TikTok LIVE.
+</p>
+</div>
+
+<div id="viewer">
+ <div>
+  <div class="overlay">
+   <div class="symbol" id="symbol">🏆</div>
+   <h1 id="overlayTitle">TOP 3 JUGADORES</h1>
+   <div class="main" id="overlayMain">🥇 🥈 🥉</div>
+   <div class="subtitle" id="overlaySubtitle">CLASIFICACIÓN DE PRUEBA</div>
+  </div>
+  <button id="back" onclick="closeOverlay()">VOLVER</button>
+ </div>
+</div>
+
+<script>
+const designs={
+ top3:{
+  symbol:"🏆",
+  title:"TOP 3 JUGADORES",
+  main:"🥇 🥈 🥉",
+  subtitle:"CLASIFICACIÓN DE PRUEBA"
+ },
+ likes:{
+  symbol:"❤️",
+  title:"TOP ME GUSTA",
+  main:"❤️",
+  subtitle:"INTERACCIONES DE PRUEBA"
+ },
+ gifts:{
+  symbol:"🎁",
+  title:"TOP REGALOS",
+  main:"🎁",
+  subtitle:"REGALOS DE PRUEBA"
+ },
+ mvp:{
+  symbol:"👑",
+  title:"MVP DEL DIRECTO",
+  main:"MVP",
+  subtitle:"JUGADOR DESTACADO"
+ },
+ streak:{
+  symbol:"⚡",
+  title:"MEJOR RACHA",
+  main:"⚡",
+  subtitle:"RÉCORD DE PARTIDA"
+ }
+};
+
+function openOverlay(type){
+ const design=designs[type];
+ if(!design)return;
+
+ document.getElementById("menu").style.display="none";
+ document.getElementById("viewer").style.display="flex";
+
+ document.getElementById("symbol").textContent=design.symbol;
+ document.getElementById("overlayTitle").textContent=design.title;
+ document.getElementById("overlayMain").textContent=design.main;
+ document.getElementById("overlaySubtitle").textContent=design.subtitle;
+
+ history.replaceState(null,"","?tipo="+type);
+}
+
+function closeOverlay(){
+ document.getElementById("viewer").style.display="none";
+ document.getElementById("menu").style.display="block";
+ history.replaceState(null,"",location.pathname);
+}
+
+const type=new URLSearchParams(location.search).get("tipo");
+
+if(type && designs[type]){
+ openOverlay(type);
+}
+</script>
+
+</body>
+</html>
