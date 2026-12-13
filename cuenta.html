@@ -3,408 +3,925 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>MI CUENTA | TIK-PRO</title>
+<title>Mi cuenta | TIK-PRO</title>
+
 <style>
 :root{
  --bg:#080812;
  --panel:#121222;
- --card:#19192d;
+ --card:#19192c;
  --blue:#00D9FF;
  --purple:#A855F7;
  --white:#fff;
  --muted:#a3a3b5;
  --border:#292943;
 }
-*{box-sizing:border-box;margin:0;padding:0}
+
+*{
+ margin:0;
+ padding:0;
+ box-sizing:border-box;
+}
+
 body{
  background:var(--bg);
  color:var(--white);
  font-family:Arial,sans-serif;
  min-height:100vh;
 }
+
+a{
+ color:inherit;
+ text-decoration:none;
+}
+
 header{
- padding:18px 6%;
+ height:75px;
+ padding:0 6%;
  display:flex;
- justify-content:space-between;
  align-items:center;
+ justify-content:space-between;
  background:#0d0d19;
  border-bottom:1px solid var(--border);
 }
+
 .logo{
  font-size:27px;
  font-weight:900;
  color:var(--blue);
 }
-.logo span{color:white}
-header a{
- color:var(--blue);
- text-decoration:none;
- font-weight:bold;
+
+.logo span{
+ color:white;
+}
+
+.header-links{
+ display:flex;
+ gap:22px;
+ align-items:center;
+}
+
+.header-links a{
+ color:var(--muted);
  font-size:13px;
 }
-main{max-width:1250px;margin:auto;padding:35px 20px}
+
+.header-links a:hover{
+ color:var(--blue);
+}
+
+.container{
+ width:90%;
+ max-width:1200px;
+ margin:40px auto;
+}
+
 .welcome{
  margin-bottom:30px;
 }
+
 .welcome small{
  color:var(--blue);
- letter-spacing:3px;
  font-weight:bold;
+ letter-spacing:2px;
 }
+
 .welcome h1{
- font-size:clamp(28px,5vw,43px);
+ font-size:36px;
  margin:12px 0;
 }
-.welcome p{color:var(--muted)}
+
+.welcome p{
+ color:var(--muted);
+ line-height:1.6;
+}
+
 .layout{
  display:grid;
- grid-template-columns:270px 1fr;
+ grid-template-columns:280px 1fr;
  gap:22px;
 }
-.card{
+
+.panel{
  background:var(--panel);
  border:1px solid var(--border);
  border-radius:15px;
- padding:23px;
+ padding:24px;
 }
-.profile{text-align:center}
+
+.profile{
+ text-align:center;
+}
+
 .avatar{
- width:95px;height:95px;
+ width:110px;
+ height:110px;
  border-radius:50%;
+ border:3px solid var(--blue);
  margin:0 auto 15px;
- display:grid;
- place-items:center;
- background:linear-gradient(135deg,var(--blue),var(--purple));
- font-size:37px;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ background:linear-gradient(135deg,#063c53,#40116b);
+ font-size:42px;
  font-weight:bold;
+ overflow:hidden;
+ box-shadow:0 0 25px #00D9FF33;
 }
-.profile h2{font-size:23px}
+
+.avatar img{
+ width:100%;
+ height:100%;
+ object-fit:cover;
+}
+
+.profile h2{
+ font-size:21px;
+ margin-bottom:7px;
+}
+
 .email{
  color:var(--muted);
- font-size:13px;
- margin:8px 0 17px;
- word-break:break-word;
+ font-size:12px;
+ overflow-wrap:anywhere;
 }
+
 .member{
  display:inline-block;
- padding:8px 13px;
- background:#00d9ff18;
+ margin-top:15px;
+ padding:7px 13px;
+ border-radius:20px;
  color:var(--blue);
- border:1px solid #00d9ff55;
- border-radius:30px;
- font-size:12px;
+ background:#00D9FF15;
+ border:1px solid #00D9FF44;
+ font-size:11px;
+ font-weight:bold;
 }
-.side-menu{
- margin-top:23px;
- display:grid;
- gap:9px;
-}
-.side-menu a,.side-menu button{
- padding:13px;
- text-align:left;
- border:1px solid var(--border);
- background:#19192d;
- border-radius:8px;
+
+.upload{
+ display:inline-block;
+ margin-top:17px;
+ padding:10px 14px;
+ border-radius:7px;
+ background:#22223a;
  color:white;
- text-decoration:none;
- font-size:13px;
+ font-size:12px;
  cursor:pointer;
 }
-.side-menu a:hover,.side-menu button:hover{
- border-color:var(--blue);
+
+.upload input{
+ display:none;
 }
-.content{display:grid;gap:20px}
-.panel-title{
- font-size:19px;
- margin-bottom:17px;
+
+.profile-info{
+ border-top:1px solid var(--border);
+ margin-top:23px;
+ padding-top:20px;
+ text-align:left;
 }
-.stats{
- display:grid;
- grid-template-columns:repeat(3,1fr);
- gap:13px;
-}
-.stat{
- background:var(--card);
- border:1px solid var(--border);
- border-radius:11px;
- padding:18px;
-}
-.stat span{
- color:var(--muted);
- font-size:12px;
-}
-.stat strong{
- display:block;
- margin-top:9px;
- font-size:27px;
- color:var(--blue);
-}
-.progress-info{
+
+.info-line{
  display:flex;
  justify-content:space-between;
  gap:10px;
+ margin:14px 0;
+ font-size:13px;
+}
+
+.info-line span:first-child{
+ color:var(--muted);
+}
+
+.info-line span:last-child{
+ font-weight:bold;
+}
+
+.logout{
+ width:100%;
+ margin-top:20px;
+ padding:13px;
+ border:1px solid #ff4d6766;
+ background:#ff4d6715;
+ color:#ff7186;
+ border-radius:8px;
+ cursor:pointer;
+ font-weight:bold;
+}
+
+.logout:hover{
+ background:#ff4d6730;
+}
+
+.main{
+ display:flex;
+ flex-direction:column;
+ gap:22px;
+ min-width:0;
+}
+
+.section-title{
+ font-size:20px;
+ margin-bottom:20px;
+}
+
+.stats{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:14px;
+}
+
+.stat{
+ background:var(--card);
+ border:1px solid var(--border);
+ border-radius:12px;
+ padding:20px;
+}
+
+.stat-icon{
+ font-size:25px;
+ margin-bottom:12px;
+}
+
+.stat-number{
+ font-size:27px;
+ font-weight:900;
+ color:var(--blue);
+}
+
+.stat-label{
  color:var(--muted);
  font-size:12px;
- margin:16px 0 9px;
+ margin-top:6px;
 }
-.progress{
- height:12px;
- background:#292943;
+
+.level-top{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:10px;
+ margin-bottom:18px;
+}
+
+.level-number{
+ font-size:28px;
+ font-weight:900;
+ color:var(--purple);
+}
+
+.xp-text{
+ color:var(--muted);
+ font-size:12px;
+}
+
+.progress-bg{
+ height:13px;
  border-radius:20px;
+ background:#292943;
  overflow:hidden;
 }
-.progress-bar{
+
+.progress{
  width:0%;
  height:100%;
  background:linear-gradient(90deg,var(--blue),var(--purple));
  border-radius:20px;
+ transition:.4s;
 }
-.shortcuts{
- display:grid;
- grid-template-columns:repeat(2,1fr);
- gap:13px;
+
+.progress-label{
+ display:flex;
+ justify-content:space-between;
+ margin-top:10px;
+ color:var(--muted);
+ font-size:11px;
 }
-.shortcut{
- padding:20px;
+
+.history-empty{
+ padding:22px;
+ text-align:center;
  background:var(--card);
- border:1px solid var(--border);
- border-radius:11px;
- text-decoration:none;
- color:white;
- transition:.2s;
+ border:1px dashed var(--border);
+ border-radius:10px;
+ color:var(--muted);
+ font-size:13px;
+ line-height:1.7;
 }
-.shortcut:hover{
- transform:translateY(-3px);
- border-color:var(--purple);
+
+.history-item{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:12px;
+ padding:15px 0;
+ border-bottom:1px solid var(--border);
+ font-size:13px;
 }
-.shortcut .emoji{font-size:27px}
-.shortcut h3{margin:12px 0 7px;font-size:16px}
-.shortcut p{font-size:12px;color:var(--muted);line-height:1.5}
+
+.history-item:last-child{
+ border-bottom:0;
+}
+
+.history-item small{
+ display:block;
+ color:var(--muted);
+ margin-top:5px;
+}
+
+.history-item strong{
+ color:var(--blue);
+}
+
 .plans{
  display:grid;
  grid-template-columns:repeat(3,1fr);
- gap:12px;
+ gap:14px;
 }
+
 .plan{
  background:var(--card);
  border:1px solid var(--border);
- padding:17px;
- border-radius:11px;
+ border-radius:12px;
+ padding:20px;
+ display:flex;
+ flex-direction:column;
 }
-.plan h3{color:var(--blue);margin-bottom:10px}
-.plan p{font-size:13px;color:var(--muted);line-height:1.6}
-.plan strong{display:block;font-size:22px;margin:10px 0}
-.plan.featured{border-color:var(--purple)}
-.notice{
- margin-top:15px;
- font-size:12px;
+
+.plan.pro{
+ border-color:var(--blue);
+ box-shadow:0 0 20px #00D9FF15;
+}
+
+.plan.premium{
+ border-color:var(--purple);
+ box-shadow:0 0 20px #A855F715;
+}
+
+.plan h3{
+ font-size:18px;
+ margin-bottom:12px;
+}
+
+.price{
+ font-size:25px;
+ font-weight:900;
+ margin-bottom:15px;
+}
+
+.price small{
+ font-size:11px;
  color:var(--muted);
- line-height:1.6;
+ font-weight:normal;
 }
-.logout{
- width:100%;
- padding:13px;
- border:1px solid #a855f766;
- color:#e4c9ff;
- background:#a855f71a;
- border-radius:8px;
- cursor:pointer;
+
+.plan ul{
+ list-style:none;
+ color:var(--muted);
+ font-size:12px;
+ line-height:2;
+ flex:1;
+}
+
+.plan button{
+ margin-top:18px;
+ padding:11px 8px;
+ border:1px solid var(--border);
+ background:#25253a;
+ color:white;
+ border-radius:7px;
  font-weight:bold;
+ cursor:pointer;
 }
-#loginMessage{color:var(--blue);font-size:13px;margin-top:12px}
+
+.plan.pro button{
+ background:var(--blue);
+ color:#080812;
+ border:0;
+}
+
+.plan.premium button{
+ background:var(--purple);
+ color:white;
+ border:0;
+}
+
+.plan button:disabled{
+ opacity:.65;
+ cursor:default;
+}
+
+.notice{
+ color:var(--muted);
+ font-size:11px;
+ line-height:1.6;
+ margin-top:15px;
+}
+
 footer{
  text-align:center;
- padding:30px;
+ padding:30px 10px;
  color:#777;
  font-size:12px;
+ border-top:1px solid var(--border);
+ margin-top:50px;
 }
-@media(max-width:800px){
- .layout{grid-template-columns:1fr}
- .side-menu{grid-template-columns:repeat(2,1fr)}
+
+@media(max-width:850px){
+ .layout{
+  grid-template-columns:1fr;
+ }
+
+ .plans{
+  grid-template-columns:1fr;
+ }
+
+ .stats{
+  grid-template-columns:1fr;
+ }
 }
+
 @media(max-width:500px){
- .stats{grid-template-columns:1fr}
- .plans{grid-template-columns:1fr}
- .shortcuts{grid-template-columns:1fr}
+ header{
+  height:auto;
+  padding:18px 5%;
+  flex-wrap:wrap;
+  gap:15px;
+ }
+
+ .header-links{
+  width:100%;
+  justify-content:space-between;
+  gap:10px;
+ }
+
+ .header-links a{
+  font-size:11px;
+ }
+
+ .welcome h1{
+  font-size:29px;
+ }
+
+ .container{
+  width:92%;
+  margin:28px auto;
+ }
+
+ .panel{
+  padding:18px;
+ }
 }
 </style>
 </head>
+
 <body>
 
 <header>
- <div class="logo">TIK<span>-PRO</span></div>
- <a href="index.html">← VOLVER A INICIO</a>
+ <a href="index.html" class="logo">TIK<span>-PRO</span></a>
+
+ <nav class="header-links">
+  <a href="index.html">INICIO</a>
+  <a href="index.html#juegos">JUEGOS</a>
+  <a href="control.html">CONTROL LIVE</a>
+  <a href="overlays.html">OVERLAYS</a>
+ </nav>
 </header>
 
-<main>
+<div class="container">
+
  <div class="welcome">
-  <small>CENTRO DE JUGADOR</small>
-  <h1>MI ESPACIO PERSONAL</h1>
-  <p>Gestiona tu perfil, tus juegos y tu experiencia TIK-PRO.</p>
+  <small>MI ESPACIO PERSONAL</small>
+  <h1>¡BIENVENIDO A TIK-PRO!</h1>
+  <p>Gestiona tu perfil, consulta tu progreso y descubre tus herramientas.</p>
  </div>
 
  <div class="layout">
 
-  <aside class="card profile">
-   <div class="avatar" id="avatar">T</div>
-   <h2 id="username">Jugador</h2>
-   <p class="email" id="email">Tu correo</p>
-   <span class="member">MIEMBRO TIK-PRO</span>
+  <!-- PERFIL -->
 
-   <div class="side-menu">
-    <a href="#resumen">📊 Mi resumen</a>
-    <a href="#juegos">🎮 Mis juegos</a>
-    <a href="#overlays">🖥️ Mis overlays</a>
-    <a href="#planes">💎 Suscripciones</a>
-    <button id="logout">↪ Cerrar sesión</button>
+  <aside class="panel profile">
+
+   <div class="avatar" id="avatar">T</div>
+
+   <h2 id="username">Usuario</h2>
+   <div class="email" id="useremail">Cuenta de TIK-PRO</div>
+
+   <div class="member">MIEMBRO DE TIK-PRO</div>
+
+   <label class="upload">
+    CAMBIAR FOTO
+    <input type="file" id="avatarInput" accept="image/*">
+   </label>
+
+   <div class="profile-info">
+
+    <div class="info-line">
+     <span>Usuario</span>
+     <span id="profileName">Usuario</span>
+    </div>
+
+    <div class="info-line">
+     <span>Plan actual</span>
+     <span id="currentPlan">FREE</span>
+    </div>
+
+    <div class="info-line">
+     <span>Nivel</span>
+     <span id="profileLevel">1</span>
+    </div>
+
    </div>
+
+   <button class="logout" id="logoutButton">
+    CERRAR SESIÓN
+   </button>
+
   </aside>
 
-  <div class="content">
+  <!-- CONTENIDO -->
 
-   <section class="card" id="resumen">
-    <h2 class="panel-title">📊 RESUMEN DE MI CUENTA</h2>
+  <main class="main">
+
+   <!-- ESTADÍSTICAS -->
+
+   <section class="panel">
+
+    <h2 class="section-title">📊 MIS ESTADÍSTICAS</h2>
+
     <div class="stats">
+
      <div class="stat">
-      <span>NIVEL ACTUAL</span>
-      <strong id="level">1</strong>
+      <div class="stat-icon">🎮</div>
+      <div class="stat-number" id="gamesCount">0</div>
+      <div class="stat-label">JUEGOS ABIERTOS</div>
      </div>
+
      <div class="stat">
-      <span>EXPERIENCIA</span>
-      <strong id="xp">0 XP</strong>
+      <div class="stat-icon">⭐</div>
+      <div class="stat-number" id="xpCount">0</div>
+      <div class="stat-label">EXPERIENCIA XP</div>
      </div>
+
      <div class="stat">
-      <span>JUEGOS</span>
-      <strong id="games">0</strong>
+      <div class="stat-icon">🏆</div>
+      <div class="stat-number" id="levelCount">1</div>
+      <div class="stat-label">NIVEL ACTUAL</div>
      </div>
+
     </div>
 
-    <div class="progress-info">
+   </section>
+
+   <!-- NIVEL -->
+
+   <section class="panel">
+
+    <h2 class="section-title">⭐ MI PROGRESO</h2>
+
+    <div class="level-top">
+     <div>
+      <div class="level-number" id="levelBig">NIVEL 1</div>
+      <div class="xp-text">Sigue jugando para progresar</div>
+     </div>
+
+     <div class="xp-text" id="xpLabel">0 / 100 XP</div>
+    </div>
+
+    <div class="progress-bg">
+     <div class="progress" id="xpProgress"></div>
+    </div>
+
+    <div class="progress-label">
      <span>PROGRESO DEL NIVEL</span>
-     <span id="progressText">0 / 100 XP</span>
+     <span id="progressPercent">0%</span>
     </div>
-    <div class="progress">
-     <div class="progress-bar" id="progressBar"></div>
-    </div>
+
    </section>
 
-   <section class="card" id="juegos">
-    <h2 class="panel-title">🎮 MIS JUEGOS</h2>
-    <div class="shortcuts">
-     <a class="shortcut" href="neon-jump.html">
-      <div class="emoji">⚡</div>
-      <h3>NEON JUMP</h3>
-      <p>Accede a tu juego y supera tus récords.</p>
-     </a>
-     <a class="shortcut" href="index.html#juegos">
-      <div class="emoji">🎮</div>
-      <h3>EXPLORAR JUEGOS</h3>
-      <p>Descubre los juegos disponibles y próximos lanzamientos.</p>
-     </a>
-    </div>
+   <!-- HISTORIAL -->
+
+   <section class="panel">
+
+    <h2 class="section-title">🕹️ HISTORIAL DE JUEGOS</h2>
+
+    <div id="historyList"></div>
+
    </section>
 
-   <section class="card" id="overlays">
-    <h2 class="panel-title">🖥️ MIS OVERLAYS</h2>
-    <div class="shortcuts">
-     <a class="shortcut" href="overlays.html">
-      <div class="emoji">🏆</div>
-      <h3>VER MIS OVERLAYS</h3>
-      <p>Consulta los diseños disponibles para tus directos.</p>
-     </a>
-     <a class="shortcut" href="control.html">
-      <div class="emoji">⚙️</div>
-      <h3>CONTROL LIVE</h3>
-      <p>Abre las herramientas de control de TIK-PRO.</p>
-     </a>
+   <!-- ACCESOS -->
+
+   <section class="panel">
+
+    <h2 class="section-title">🚀 MIS HERRAMIENTAS</h2>
+
+    <div class="stats">
+
+     <div class="stat">
+      <div class="stat-icon">🎮</div>
+      <div class="stat-label">JUEGOS</div>
+      <a href="index.html#juegos" style="color:var(--blue);font-size:13px;display:inline-block;margin-top:12px">EXPLORAR →</a>
+     </div>
+
+     <div class="stat">
+      <div class="stat-icon">🎛️</div>
+      <div class="stat-label">CONTROL LIVE</div>
+      <a href="control.html" style="color:var(--blue);font-size:13px;display:inline-block;margin-top:12px">ABRIR →</a>
+     </div>
+
+     <div class="stat">
+      <div class="stat-icon">🖥️</div>
+      <div class="stat-label">OVERLAYS</div>
+      <a href="overlays.html" style="color:var(--blue);font-size:13px;display:inline-block;margin-top:12px">VER →</a>
+     </div>
+
     </div>
+
    </section>
 
-   <section class="card" id="planes">
-    <h2 class="panel-title">💎 PLANES TIK-PRO</h2>
+   <!-- PLANES -->
+
+   <section class="panel">
+
+    <h2 class="section-title">💎 MIS PLANES</h2>
+
     <div class="plans">
+
      <div class="plan">
       <h3>FREE</h3>
-      <strong>Gratis</strong>
-      <p>Acceso a las funciones básicas de la plataforma.</p>
+      <div class="price">0 €</div>
+      <ul>
+       <li>✓ Acceso básico</li>
+       <li>✓ Juegos disponibles</li>
+       <li>✓ Herramientas básicas</li>
+      </ul>
+      <button disabled id="freeButton">PLAN BASE</button>
      </div>
-     <div class="plan featured">
-      <h3>PRO</h3>
-      <strong>10,99 €</strong>
-      <p>Plan avanzado. Próximamente.</p>
+
+     <div class="plan pro">
+      <h3>⚡ PRO</h3>
+      <div class="price">10,99 € <small>/ mes</small></div>
+      <ul>
+       <li>✓ Funciones PRO</li>
+       <li>✓ Más personalización</li>
+       <li>✓ Herramientas avanzadas</li>
+      </ul>
+      <button disabled>PRÓXIMAMENTE</button>
      </div>
-     <div class="plan">
-      <h3>PREMIUM</h3>
-      <strong>14,99 €</strong>
-      <p>Experiencia completa. Próximamente.</p>
+
+     <div class="plan premium">
+      <h3>👑 PREMIUM</h3>
+      <div class="price">14,99 € <small>/ mes</small></div>
+      <ul>
+       <li>✓ Funciones PREMIUM</li>
+       <li>✓ Personalización extra</li>
+       <li>✓ Experiencia avanzada</li>
+      </ul>
+      <button disabled>PRÓXIMAMENTE</button>
      </div>
+
     </div>
+
     <p class="notice">
-     Los planes de pago son informativos y todavía no se pueden contratar.
-     No se realiza ningún cobro desde esta página.
+     Los precios y planes son informativos. Las suscripciones todavía
+     no están disponibles para compra. Esta página funciona como
+     demostración local.
     </p>
+
    </section>
 
-   <section class="card">
-    <h2 class="panel-title">⚙️ CONFIGURACIÓN</h2>
-    <p style="color:#a3a3b5;font-size:14px;line-height:1.7">
-     Tu perfil de prueba se guarda en el navegador donde creaste la cuenta.
-     Más adelante podremos añadir sincronización y configuración avanzada.
-    </p>
-    <p id="loginMessage"></p>
-   </section>
+  </main>
 
-  </div>
  </div>
-</main>
+</div>
 
-<footer>© 2026 TIK-PRO · NEXT LEVEL GAMING</footer>
+<footer>
+ © 2026 TIK-PRO · NEXT LEVEL GAMING
+</footer>
 
 <script>
-function getUsers(){
+const USERS_KEY = "tikpro_demo_users";
+const CURRENT_KEY = "tikpro_demo_current";
+
+function readStorage(key, fallback){
  try{
-  return JSON.parse(localStorage.getItem('tikpro_demo_users')||'{}');
- }catch(e){return {};}
+  const value = localStorage.getItem(key);
+  return value ? JSON.parse(value) : fallback;
+ }catch(error){
+  return fallback;
+ }
 }
 
-const email=localStorage.getItem('tikpro_demo_current');
-const users=getUsers();
-const user=email?users[email]:null;
+function getAccount(){
 
-if(!user){
- document.querySelector('main').innerHTML=`
- <div class="card" style="max-width:550px;margin:70px auto;text-align:center">
-  <h1 style="color:#00D9FF;margin-bottom:15px">INICIA SESIÓN</h1>
-  <p style="color:#a3a3b5;line-height:1.7">
-   Necesitas entrar en tu cuenta desde la página principal
-   para ver tu espacio personal.
-  </p>
-  <a href="index.html" style="display:inline-block;margin-top:22px;
-   background:linear-gradient(100deg,#00D9FF,#A855F7);
-   padding:14px 22px;border-radius:8px;color:white;
-   text-decoration:none;font-weight:bold">
-   IR A TIK-PRO
-  </a>
- </div>`;
-}else{
- const xp=Number(user.xp)||0;
- const level=Number(user.level)||1;
- const progress=xp%100;
+ const currentRaw = localStorage.getItem(CURRENT_KEY);
 
- document.getElementById('username').textContent=user.username||'Jugador';
- document.getElementById('email').textContent=email;
- document.getElementById('avatar').textContent=
-  (user.username||'T').charAt(0).toUpperCase();
- document.getElementById('level').textContent=level;
- document.getElementById('xp').textContent=xp+' XP';
- document.getElementById('games').textContent=Number(user.games)||0;
- document.getElementById('progressText').textContent=progress+' / 100 XP';
- document.getElementById('progressBar').style.width=progress+'%';
+ if(!currentRaw){
+  return null;
+ }
+
+ let current = currentRaw;
+
+ try{
+  current = JSON.parse(currentRaw);
+ }catch(error){}
+
+ const users = readStorage(USERS_KEY, []);
+
+ if(Array.isArray(users)){
+
+  if(typeof current === "object" && current !== null){
+
+   return users.find(user =>
+    user.id === current.id ||
+    user.email === current.email ||
+    user.username === current.username
+   ) || current;
+
+  }
+
+  return users.find(user =>
+   user.email === current ||
+   user.username === current ||
+   user.id === current
+  ) || null;
+ }
+
+ if(users && typeof users === "object"){
+
+  if(typeof current === "object" && current !== null){
+   return current;
+  }
+
+  return users[current] || null;
+ }
+
+ return null;
 }
 
-document.getElementById('logout').addEventListener('click',()=>{
- localStorage.removeItem('tikpro_demo_current');
- location.href='index.html';
+const account = getAccount();
+
+if(!account){
+ alert("No se encuentra una sesión iniciada. Inicia sesión de nuevo.");
+ window.location.href = "index.html";
+}
+
+if(account){
+
+ const username =
+  account.username ||
+  account.name ||
+  account.nombre ||
+  account.email ||
+  "Usuario";
+
+ const email =
+  account.email ||
+  account.correo ||
+  "Cuenta de TIK-PRO";
+
+ document.getElementById("username").textContent = username;
+ document.getElementById("profileName").textContent = username;
+ document.getElementById("useremail").textContent = email;
+
+ const accountId = String(
+  account.id || account.email || account.username || username
+ );
+
+ const safeId = accountId.replace(/[^a-zA-Z0-9_-]/g,"_");
+
+ const avatarKey = "tikpro_avatar_" + safeId;
+ const xpKey = "tikpro_xp_" + safeId;
+ const historyKey = "tikpro_history_" + safeId;
+
+ // FOTO DE PERFIL
+
+ const savedAvatar = localStorage.getItem(avatarKey);
+
+ if(savedAvatar){
+  showAvatar(savedAvatar);
+ }else{
+  document.getElementById("avatar").textContent =
+   username.charAt(0).toUpperCase();
+ }
+
+ function showAvatar(src){
+  const avatar = document.getElementById("avatar");
+  avatar.innerHTML = "";
+  const img = document.createElement("img");
+  img.src = src;
+  img.alt = "Foto de perfil";
+  avatar.appendChild(img);
+ }
+
+ document.getElementById("avatarInput").addEventListener("change",function(){
+
+  const file = this.files[0];
+
+  if(!file) return;
+
+  if(!file.type.startsWith("image/")){
+   alert("Selecciona una imagen válida.");
+   return;
+  }
+
+  if(file.size > 2 * 1024 * 1024){
+   alert("La imagen debe pesar menos de 2 MB.");
+   return;
+  }
+
+  const reader = new FileReader();
+
+  reader.onload = function(event){
+   try{
+    localStorage.setItem(avatarKey,event.target.result);
+    showAvatar(event.target.result);
+   }catch(error){
+    alert("No se ha podido guardar la foto. Prueba con otra imagen.");
+   }
+  };
+
+  reader.readAsDataURL(file);
+ });
+
+ // NIVEL Y EXPERIENCIA
+
+ const xp = Math.max(0,Number(localStorage.getItem(xpKey)) || 0);
+ const level = Math.floor(xp / 100) + 1;
+ const xpInLevel = xp % 100;
+ const percent = xpInLevel;
+
+ document.getElementById("xpCount").textContent = xp;
+ document.getElementById("levelCount").textContent = level;
+ document.getElementById("profileLevel").textContent = level;
+ document.getElementById("levelBig").textContent = "NIVEL " + level;
+ document.getElementById("xpLabel").textContent = xpInLevel + " / 100 XP";
+ document.getElementById("xpProgress").style.width = percent + "%";
+ document.getElementById("progressPercent").textContent = percent + "%";
+
+ // HISTORIAL
+
+ const history = readStorage(historyKey, []);
+
+ document.getElementById("gamesCount").textContent =
+  Array.isArray(history) ? history.length : 0;
+
+ const historyList = document.getElementById("historyList");
+
+ if(!Array.isArray(history) || history.length === 0){
+
+  historyList.innerHTML = `
+   <div class="history-empty">
+    Todavía no tienes juegos registrados.<br>
+    ¡Entra en un juego de TIK-PRO para empezar!
+   </div>
+  `;
+
+ }else{
+
+  historyList.innerHTML = "";
+
+  history.slice().reverse().slice(0,10).forEach(item => {
+
+   const row = document.createElement("div");
+   row.className = "history-item";
+
+   const left = document.createElement("div");
+   const title = document.createElement("strong");
+   const date = document.createElement("small");
+
+   title.textContent = item.game || "Juego";
+   date.textContent = item.date || "";
+
+   left.appendChild(title);
+   left.appendChild(date);
+
+   const right = document.createElement("span");
+   right.textContent = item.score ? item.score + " puntos" : "Abierto";
+
+   row.appendChild(left);
+   row.appendChild(right);
+
+   historyList.appendChild(row);
+  });
+ }
+
+ // PLAN ACTUAL
+
+ const plan = String(account.plan || account.subscription || "FREE").toUpperCase();
+
+ document.getElementById("currentPlan").textContent =
+  ["FREE","PRO","PREMIUM"].includes(plan) ? plan : "FREE";
+
+}
+
+// CERRAR SESIÓN
+
+document.getElementById("logoutButton").addEventListener("click",function(){
+
+ if(confirm("¿Seguro que quieres cerrar sesión?")){
+  localStorage.removeItem(CURRENT_KEY);
+  window.location.href = "index.html";
+ }
+
 });
 </script>
 
