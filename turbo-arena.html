@@ -3,18 +3,18 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>TIK-PRO | TURBO ARENA 3D</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TIK-PRO | TURBO ARENA F1 3D</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#070914;color:white;font-family:Arial;overflow:hidden}
-header{height:60px;background:#101426;display:flex;align-items:center;justify-content:space-between;padding:0 20px;border-bottom:1px solid #293451}
+body{margin:0;background:#070914;color:#fff;font-family:Arial,sans-serif;overflow:hidden}
+header{height:62px;background:#101426;border-bottom:1px solid #293451;display:flex;align-items:center;justify-content:space-between;padding:0 20px}
 .logo{font-size:21px;font-weight:900;color:#00d9ff}
 .logo span{color:#a855f7}
 .status{color:#42ff9b;font-size:12px}
-main{height:calc(100vh - 60px);display:grid;grid-template-columns:1fr 280px;gap:12px;padding:12px}
+main{height:calc(100vh - 62px);display:grid;grid-template-columns:1fr 290px;gap:12px;padding:12px}
 #game{position:relative;overflow:hidden;border-radius:13px;border:1px solid #293451;background:#17251f;min-height:300px}
-canvas{display:block}
+#game canvas{display:block;width:100%;height:100%}
 .hud{position:absolute;top:12px;left:12px;display:flex;gap:8px;pointer-events:none}
 .box{background:#080d1ddd;border:1px solid #39425d;border-radius:8px;padding:9px 12px}
 .box small{display:block;color:#9daac7;font-size:10px}
@@ -23,21 +23,23 @@ canvas{display:block}
 #notice.show{animation:pop 2.2s ease}
 @keyframes pop{0%{opacity:0;scale:.5}20%,75%{opacity:1;scale:1}100%{opacity:0;scale:1.2}}
 .watermark{position:absolute;bottom:12px;left:15px;color:#ffffff55;letter-spacing:3px;font-size:12px;font-weight:bold}
-.side{display:flex;flex-direction:column;gap:12px;min-height:0}
+.side{display:flex;flex-direction:column;gap:12px;min-height:0;overflow:auto}
 .card{background:#11182b;border:1px solid #293451;border-radius:12px;padding:14px}
 .card h3{margin:0 0 12px;color:#00d9ff;font-size:14px}
-#leaderboard{overflow:auto;max-height:42vh}
+#leaderboard{overflow:auto;max-height:34vh}
 .player{display:flex;justify-content:space-between;gap:5px;padding:9px;margin-bottom:6px;background:#1a2440;border-radius:7px;font-size:12px}
 .player b{color:#00d9ff}
 .rules{font-size:12px;color:#c5cce0;line-height:1.8}
-#feed{height:140px;overflow:auto}
+#feed{height:125px;overflow:auto}
 .event{padding:8px;background:#1a2440;border-radius:7px;margin:5px 0;font-size:12px}
+.gifts{font-size:12px;color:#d4d9e9;line-height:1.9}
+.gifts b{color:white}
 @media(max-width:750px){
  body{overflow:auto}
  main{height:auto;grid-template-columns:1fr;grid-template-rows:65vh auto}
  #game{min-height:430px}
  .side{display:grid;grid-template-columns:1fr 1fr}
- #leaderboard{max-height:230px}
+ #leaderboard{max-height:220px}
 }
 </style>
 </head>
@@ -50,7 +52,7 @@ canvas{display:block}
  <section id="game">
   <div class="hud">
    <div class="box"><small>PARTICIPANTES</small><strong id="players">0</strong></div>
-   <div class="box"><small>VUELTAS</small><strong id="laps">3</strong></div>
+   <div class="box"><small>VUELTAS</small><strong>3</strong></div>
    <div class="box"><small>ESTADO</small><strong id="raceStatus">ESPERANDO</strong></div>
   </div>
   <div id="notice"></div>
@@ -65,13 +67,23 @@ canvas{display:block}
    <h3>💬 ENTRA EN LA CARRERA</h3>
    <div class="rules">
     Escribe <b style="color:#00d9ff">!carrera</b> en el chat.<br>
-    🏎️ Consigue tu propio coche.<br>
+    🏎️ Recibirás tu propio coche.<br>
     ⚡ La carrera es automática.<br>
-    🏁 Completa 3 vueltas para ganar.
+    🏁 Completa 3 vueltas.
    </div>
   </div>
-  <div class="card" style="grid-column:1/-1">
-   <h3>📢 ACTIVIDAD</h3>
+  <div class="card">
+   <h3>🎁 PODERES DE REGALOS</h3>
+   <div class="gifts">
+    🌹 <b>Rosa:</b> Nitro.<br>
+    🍩 <b>Rosquilla:</b> Misil.<br>
+    💸 <b>Pistola 500:</b> Lluvia de dinero + impulso.<br>
+    🌌 <b>Galaxia:</b> Victoria automática.<br>
+    💗 <b>Corazón coreano:</b> Nitro x5.
+   </div>
+  </div>
+  <div class="card">
+   <h3>📢 ACTIVIDAD DEL DIRECTO</h3>
    <div id="feed"></div>
   </div>
  </aside>
@@ -109,6 +121,7 @@ ground.position.y=-.6;
 ground.receiveShadow=true;
 scene.add(ground);
 
+// CIRCUITO 3D INSPIRADO EN MONZA
 const points=[
  [-48,-34],[-20,-43],[25,-43],[47,-30],
  [43,-8],[26,4],[45,24],[30,43],
@@ -116,8 +129,8 @@ const points=[
 ].map(p=>new THREE.Vector3(p[0],0,p[1]));
 const curve=new THREE.CatmullRomCurve3(points,true,"catmullrom",.25);
 const roadWidth=13,samples=500;
-
 const positions=[],indices=[];
+
 for(let i=0;i<=samples;i++){
  const p=curve.getPointAt(i/samples);
  const tangent=curve.getTangentAt(i/samples);
@@ -131,8 +144,7 @@ const roadGeo=new THREE.BufferGeometry();
 roadGeo.setAttribute("position",new THREE.Float32BufferAttribute(positions,3));
 roadGeo.setIndex(indices);
 roadGeo.computeVertexNormals();
-const road=new THREE.Mesh(roadGeo,new THREE.MeshStandardMaterial({color:0x292d33,side:THREE.DoubleSide}));
-scene.add(road);
+scene.add(new THREE.Mesh(roadGeo,new THREE.MeshStandardMaterial({color:0x292d33,side:THREE.DoubleSide})));
 
 function makeLine(offset,color){
  const pts=[];
@@ -142,10 +154,7 @@ function makeLine(offset,color){
   const side=new THREE.Vector3(-tangent.z,0,tangent.x).normalize();
   pts.push(p.addScaledVector(side,offset));
  }
- const line=new THREE.Line(
-  new THREE.BufferGeometry().setFromPoints(pts),
-  new THREE.LineBasicMaterial({color})
- );
+ const line=new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts),new THREE.LineBasicMaterial({color}));
  line.position.y=.16;scene.add(line);
 }
 makeLine(roadWidth/2,0xffffff);
@@ -153,6 +162,7 @@ makeLine(-roadWidth/2,0xffffff);
 makeLine(roadWidth/2-1,0xe52e46);
 makeLine(-roadWidth/2+1,0xe52e46);
 
+// ÁRBOLES Y DECORACIÓN
 for(let i=0;i<60;i++){
  const p=curve.getPointAt(i/60);
  const tangent=curve.getTangentAt(i/60);
@@ -163,15 +173,14 @@ for(let i=0;i<60;i++){
  const leaves=new THREE.Mesh(new THREE.SphereGeometry(2.2,8,7),new THREE.MeshStandardMaterial({color:0x1d582e}));
  leaves.position.set(tree.x,4,tree.z);scene.add(leaves);
 }
-
 const start=curve.getPointAt(0);
 const finish=new THREE.Mesh(new THREE.BoxGeometry(roadWidth,.15,.8),new THREE.MeshStandardMaterial({color:0xffffff}));
-finish.position.set(start.x,.2,start.z);
-scene.add(finish);
+finish.position.set(start.x,.2,start.z);scene.add(finish);
 
+// COCHES
 const racers=[];
 const colors=[0x00d9ff,0xff3155,0xfacc15,0xa855f7,0x38e68b,0xff8a30,0xffffff,0xff62bd];
-let raceFinished=false;
+const maxRacers=30;
 
 function makeCar(color,name){
  const car=new THREE.Group();
@@ -208,7 +217,7 @@ function addRacer(username){
  if(racers.some(r=>r.name.toLowerCase()===username.toLowerCase())){
   log(username+" ya está en la carrera");return;
  }
- if(racers.length>=30){log("La carrera está llena");return}
+ if(racers.length>=maxRacers){log("La parrilla está llena");return}
  const car=makeCar(colors[racers.length%colors.length],username);
  racers.push({
   name:username,car,progress:0,
@@ -253,10 +262,7 @@ function updateCar(r,dt){
    r.finished=true;
    announce("🏆 "+r.name+" ¡CAMPEÓN!");
    log("🏆 "+r.name+" ha ganado la carrera");
-   if(racers.every(x=>x.finished)){
-    raceFinished=true;
-    document.getElementById("raceStatus").textContent="FINALIZADA";
-   }
+   if(racers.every(x=>x.finished))document.getElementById("raceStatus").textContent="FINALIZADA";
   }else log("🏁 "+r.name+" completa la vuelta "+r.laps);
  }
  const p=curve.getPointAt(r.progress%1);
@@ -265,6 +271,50 @@ function updateCar(r,dt){
  const pos=p.clone().addScaledVector(side,r.lane);
  r.car.position.set(pos.x,.15,pos.z);
  r.car.rotation.y=Math.atan2(dir.x,dir.z);
+}
+
+function missile(target){
+ target.progress=Math.max(0,target.progress-.035);
+ announce("🚀 ¡MISIL!");
+}
+function handleGift(d){
+ const gift=String(d.giftName||d.gift||"").toLowerCase();
+ const sender=String(d.username||d.nickname||"Usuario");
+ const racer=racers.find(r=>r.name.toLowerCase()===sender.toLowerCase());
+ if(!racer){log("🎁 Regalo de "+sender+" (entra con !carrera para participar)");return}
+ const count=Math.max(1,Math.min(100,Number(d.repeatCount)||1));
+
+ if(gift.includes("rose")||gift.includes("rosa")){
+  racer.boost=Math.min(8,racer.boost+.7*count);
+  announce("🌹 ¡NITRO PARA "+sender+"!");
+  log("🌹 "+sender+" activó Nitro");
+ }
+ else if(gift.includes("donut")||gift.includes("rosquilla")){
+  const rivals=racers.filter(r=>r!==racer&&!r.finished);
+  rivals.sort((a,b)=>b.progress-a.progress);
+  if(rivals.length)missile(rivals[0]);
+  log("🍩 "+sender+" lanzó un misil");
+ }
+ else if(gift.includes("money gun")||gift.includes("moneygun")||gift.includes("pistola")){
+  const value=Number(d.diamondCount??d.coins??500);
+  if(value===500){
+   racer.boost=Math.min(10,racer.boost+2);
+   announce("💸 ¡LLUVIA DE DINERO!");
+   log("💸 "+sender+" activó el impulso de 500 monedas");
+  }
+ }
+ else if(gift.includes("korean heart")||gift.includes("koreanheart")||gift.includes("corazón coreano")){
+  racer.boost=Math.min(10,racer.boost+2.5);
+  announce("💗 ¡NITRO X5 PARA "+sender+"!");
+  log("💗 "+sender+" activó Nitro x5");
+ }
+ else if(gift.includes("galaxy")||gift.includes("galaxia")){
+  racer.laps=3;racer.finished=true;
+  announce("🌌 ¡VICTORIA PARA "+sender+"!");
+  log("🌌 "+sender+" consigue la victoria automática");
+  if(racers.every(r=>r.finished))document.getElementById("raceStatus").textContent="FINALIZADA";
+ }
+ updateBoard();
 }
 
 function animate(now){
@@ -284,38 +334,18 @@ function resize(){
  camera.aspect=w/h;camera.updateProjectionMatrix();
  renderer.setSize(w,h,false);
 }
-window.addEventListener("resize",resize);resize();
+window.addEventListener("resize",resize);
+resize();
 
-// CONEXIÓN CON TIK-PRO
-// Tu web debe enviar los mensajes al iframe del juego.
+// MENSAJES DE TIK-PRO: CHAT Y REGALOS
 window.addEventListener("message",event=>{
  const d=event.data;
  if(!d||typeof d!=="object")return;
-
  if(d.type==="TIKPRO_CHAT"){
   const comment=String(d.comment||d.message||"").trim().toLowerCase();
   if(comment==="!carrera")addRacer(d.username||d.nickname||"Piloto");
  }
-
- if(d.type==="TIKPRO_GIFT"){
-  const gift=String(d.giftName||"").toLowerCase();
-  const sender=String(d.username||"Usuario");
-  const racer=racers.find(r=>r.name.toLowerCase()===sender.toLowerCase());
-  if(!racer)return;
-
-  if(gift.includes("rose")||gift.includes("rosa")){
-   racer.boost+=.7;announce("🌹 NITRO PARA "+sender);
-  }else if(gift.includes("donut")||gift.includes("rosquilla")){
-   racer.boost+=1.2;announce("🍩 MISIL");
-  }else if(gift.includes("korean heart")||gift.includes("corazón coreano")){
-   racer.boost+=2.5;announce("💗 NITRO X5");
-  }else if(gift.includes("galaxy")||gift.includes("galaxia")){
-   racer.laps=3;racer.finished=true;
-   announce("🌌 ¡VICTORIA PARA "+sender+"!");
-   log("🌌 "+sender+" gana con una galaxia");
-  }
-  log("🎁 "+sender+": "+gift);
- }
+ if(d.type==="TIKPRO_GIFT")handleGift(d);
 });
 </script>
 </body>
