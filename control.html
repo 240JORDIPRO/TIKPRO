@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -6,568 +7,988 @@
 <title>TIK-PRO | Control LIVE</title>
 
 <style>
-* {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
+*{box-sizing:border-box;margin:0;padding:0}
+
+:root{
+ --orange:#ff5722;
+ --bg:#090909;
+ --surface:#141414;
+ --border:#292929;
 }
 
-body {
-    background: #090909;
-    color: white;
-    font-family: Arial, sans-serif;
-    min-height: 100vh;
+body{
+ background:var(--bg);
+ color:white;
+ font-family:Arial,sans-serif;
+ min-height:100vh;
 }
 
-header {
-    background: #111;
-    padding: 22px 6%;
-    border-bottom: 1px solid #292929;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 15px;
+header{
+ background:#111;
+ padding:22px 6%;
+ border-bottom:1px solid var(--border);
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ flex-wrap:wrap;
+ gap:15px;
 }
 
-.logo {
-    color: #ff5722;
-    font-size: 27px;
-    font-weight: 900;
+.logo{
+ color:var(--orange);
+ font-size:27px;
+ font-weight:900;
 }
 
-header a {
-    color: white;
-    text-decoration: none;
-    font-size: 14px;
+header a{
+ color:white;
+ text-decoration:none;
+ font-size:14px;
 }
 
-header a:hover {
-    color: #ff5722;
+header a:hover{color:var(--orange)}
+
+.container{
+ max-width:1200px;
+ margin:35px auto;
+ padding:0 20px;
 }
 
-.container {
-    max-width: 1150px;
-    margin: 35px auto;
-    padding: 0 20px;
+h1{font-size:32px;margin-bottom:10px}
+
+.subtitle{
+ color:#999;
+ margin-bottom:30px;
 }
 
-h1 {
-    font-size: 32px;
-    margin-bottom: 10px;
+.section{
+ background:var(--surface);
+ border:1px solid var(--border);
+ border-radius:14px;
+ padding:24px;
+ margin-bottom:22px;
 }
 
-.subtitle {
-    color: #999;
-    margin-bottom: 30px;
+.section h2{
+ color:var(--orange);
+ font-size:19px;
+ margin-bottom:18px;
 }
 
-.section {
-    background: #141414;
-    border: 1px solid #292929;
-    border-radius: 14px;
-    padding: 24px;
-    margin-bottom: 22px;
+label{
+ display:block;
+ color:#ccc;
+ margin-bottom:9px;
+ font-size:14px;
 }
 
-.section h2 {
-    color: #ff5722;
-    font-size: 19px;
-    margin-bottom: 18px;
+input,select{
+ width:100%;
+ padding:14px;
+ background:#090909;
+ color:white;
+ border:1px solid #383838;
+ border-radius:8px;
+ outline:none;
+ font-size:15px;
+ margin-bottom:15px;
 }
 
-label {
-    display: block;
-    color: #ccc;
-    margin-bottom: 9px;
-    font-size: 14px;
+input:focus,select:focus{border-color:var(--orange)}
+
+button{
+ border:none;
+ background:var(--orange);
+ color:white;
+ padding:13px 18px;
+ border-radius:8px;
+ font-weight:bold;
+ cursor:pointer;
+ transition:.2s;
+ margin:3px;
 }
 
-input, select {
-    width: 100%;
-    padding: 14px;
-    background: #090909;
-    color: white;
-    border: 1px solid #383838;
-    border-radius: 8px;
-    outline: none;
-    font-size: 15px;
-    margin-bottom: 15px;
+button:hover{
+ background:#e84917;
+ transform:translateY(-2px);
 }
 
-input:focus, select:focus {
-    border-color: #ff5722;
+.secondary{background:#292929}
+.secondary:hover{background:#3a3a3a}
+
+.profile-info{
+ color:#aaa;
+ font-size:14px;
+ margin-top:12px;
 }
 
-button {
-    border: none;
-    background: #ff5722;
-    color: white;
-    padding: 13px 18px;
-    border-radius: 8px;
-    font-weight: bold;
-    cursor: pointer;
-    transition: 0.2s;
+.profile-info span{
+ color:var(--orange);
+ font-weight:bold;
 }
 
-button:hover {
-    background: #e84917;
-    transform: translateY(-2px);
+.grid{
+ display:grid;
+ grid-template-columns:repeat(4,1fr);
+ gap:15px;
 }
 
-.secondary {
-    background: #292929;
+.stat{
+ background:#090909;
+ border:1px solid var(--border);
+ border-radius:12px;
+ padding:20px;
+ text-align:center;
 }
 
-.secondary:hover {
-    background: #3a3a3a;
+.stat .number{
+ color:var(--orange);
+ font-size:30px;
+ font-weight:bold;
+ margin-bottom:7px;
 }
 
-.profile-info {
-    color: #aaa;
-    font-size: 14px;
-    margin-top: 12px;
+.stat .name{color:#aaa;font-size:13px}
+
+.actions{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:12px;
 }
 
-.profile-info span {
-    color: #ff5722;
-    font-weight: bold;
+.actions button{min-height:55px}
+
+.activity{
+ background:#090909;
+ border:1px solid var(--border);
+ border-radius:10px;
+ padding:15px;
+ min-height:100px;
+ max-height:260px;
+ overflow-y:auto;
 }
 
-.grid {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 15px;
+.activity p{
+ color:#ccc;
+ font-size:14px;
+ padding:9px 0;
+ border-bottom:1px solid #222;
 }
 
-.stat {
-    background: #090909;
-    border: 1px solid #292929;
-    border-radius: 12px;
-    padding: 20px;
-    text-align: center;
+.notice{
+ border:1px solid #49301f;
+ background:#1b120e;
+ color:#d5b5a4;
+ padding:15px;
+ border-radius:9px;
+ font-size:13px;
+ line-height:1.6;
 }
 
-.stat .number {
-    color: #ff5722;
-    font-size: 30px;
-    font-weight: bold;
-    margin-bottom: 7px;
+.notice strong{color:#ff8a55}
+
+.status{
+ color:var(--orange);
+ font-size:13px;
+ margin-top:12px;
 }
 
-.stat .name {
-    color: #aaa;
-    font-size: 13px;
+/* CREADOR DE OVERLAYS */
+
+.builder-grid{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:22px;
 }
 
-.actions {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 12px;
+.field-row{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:12px;
 }
 
-.actions button {
-    min-height: 55px;
+.color-input{
+ height:48px;
+ padding:5px;
 }
 
-.activity {
-    background: #090909;
-    border: 1px solid #292929;
-    border-radius: 10px;
-    padding: 15px;
-    min-height: 100px;
-    max-height: 260px;
-    overflow-y: auto;
+.toggle{
+ display:flex;
+ align-items:center;
+ gap:10px;
+ color:#ccc;
+ margin:12px 0;
 }
 
-.activity p {
-    color: #ccc;
-    font-size: 14px;
-    padding: 9px 0;
-    border-bottom: 1px solid #222;
+.toggle input{
+ width:auto;
+ margin:0;
+ accent-color:var(--orange);
 }
 
-.activity p:last-child {
-    border-bottom: none;
+.help{
+ color:#999;
+ font-size:13px;
+ line-height:1.6;
+ margin:10px 0 16px;
 }
 
-.notice {
-    border: 1px solid #49301f;
-    background: #1b120e;
-    color: #d5b5a4;
-    padding: 15px;
-    border-radius: 9px;
-    font-size: 13px;
-    line-height: 1.6;
+.preview{
+ width:100%;
+ height:360px;
+ background:#050505;
+ border:1px solid #383838;
+ border-radius:12px;
 }
 
-.notice strong {
-    color: #ff8a55;
+.url-row{
+ display:flex;
+ gap:10px;
 }
 
-.status {
-    color: #ff5722;
-    font-size: 13px;
-    margin-top: 12px;
+.url-row input{margin:0;min-width:0}
+
+#overlayStatus{
+ color:#70d69b;
+ font-size:13px;
+ margin-top:12px;
+ min-height:18px;
 }
 
-@media(max-width: 750px) {
-    .grid {
-        grid-template-columns: repeat(2, 1fr);
-    }
+/* PÁGINA DEL OVERLAY */
 
-    .actions {
-        grid-template-columns: 1fr;
-    }
-
-    h1 {
-        font-size: 26px;
-    }
+body.overlay-mode{
+ background:transparent!important;
+ min-height:100vh;
+ overflow:hidden;
+ padding:0;
 }
 
-@media(max-width: 400px) {
-    .stat {
-        padding: 13px 7px;
-    }
-
-    .stat .number {
-        font-size: 24px;
-    }
+.live-overlay{
+ position:absolute;
+ width:min(600px,95vw);
+ padding:12px;
+ font-family:Arial,sans-serif;
+ color:white;
 }
+
+.overlay-header{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:12px;
+ background:rgba(8,10,16,.92);
+ border:1px solid var(--accent);
+ border-radius:14px;
+ padding:15px;
+ box-shadow:0 5px 25px #0008;
+}
+
+.overlay-title{
+ font-size:22px;
+ font-weight:900;
+}
+
+.overlay-game{
+ color:#ccc;
+ font-size:12px;
+ margin-top:5px;
+}
+
+.live-badge{
+ background:#e53935;
+ border-radius:20px;
+ padding:7px 10px;
+ font-size:11px;
+ font-weight:bold;
+}
+
+.overlay-stats{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:8px;
+ margin-top:9px;
+}
+
+.overlay-stat{
+ background:rgba(8,10,16,.92);
+ border:1px solid #ffffff25;
+ border-radius:10px;
+ text-align:center;
+ padding:12px;
+}
+
+.overlay-stat strong{
+ display:block;
+ color:var(--accent);
+ font-size:24px;
+}
+
+.overlay-stat span{
+ font-size:10px;
+ color:#ddd;
+}
+
+.overlay-activity{
+ background:rgba(8,10,16,.92);
+ border-left:4px solid var(--accent);
+ border-radius:9px;
+ padding:12px;
+ margin-top:9px;
+ font-size:13px;
+}
+
+.watermark{
+ text-align:right;
+ color:#ffffff99;
+ font-size:10px;
+ letter-spacing:2px;
+ margin-top:7px;
+}
+
+@media(max-width:750px){
+ .grid{grid-template-columns:repeat(2,1fr)}
+ .actions{grid-template-columns:1fr}
+ .builder-grid{grid-template-columns:1fr}
+ .field-row{grid-template-columns:1fr}
+ .url-row{flex-direction:column}
+ h1{font-size:26px}
+}
+
 </style>
 </head>
 
 <body>
 
 <header>
-    <div class="logo">TIK-PRO</div>
-    <a href="index.html">← VOLVER AL INICIO</a>
+ <div class="logo">TIK-PRO</div>
+ <a href="index.html">← VOLVER AL INICIO</a>
 </header>
 
-<main class="container">
+<main class="container" id="mainPanel">
 
-    <h1>CONTROL LIVE</h1>
-    <p class="subtitle">
-        Gestiona tu panel y controla las interacciones de tus juegos.
-    </p>
+<h1>CONTROL LIVE</h1>
+<p class="subtitle">
+Gestiona tus juegos, estadísticas y overlays para tus directos.
+</p>
 
-    <!-- CUENTA -->
+<!-- CUENTA -->
 
-    <section class="section">
-        <h2>MI CUENTA LIVE</h2>
+<section class="section">
+<h2>MI CUENTA LIVE</h2>
 
-        <label for="streamer">Nombre de usuario</label>
+<label>Nombre de usuario</label>
+<input id="streamer" placeholder="Tu usuario de TikTok">
 
-        <input
-            type="text"
-            id="streamer"
-            placeholder="Escribe tu nombre de usuario"
-        >
+<button onclick="saveStreamer()">GUARDAR USUARIO</button>
 
-        <button onclick="saveStreamer()">GUARDAR USUARIO</button>
+<p class="profile-info">
+Usuario configurado:
+<span id="savedStreamer">No configurado</span>
+</p>
+</section>
 
-        <p class="profile-info">
-            Usuario configurado:
-            <span id="savedStreamer">No configurado</span>
-        </p>
-    </section>
+<!-- JUEGOS -->
 
-    <!-- JUEGOS -->
+<section class="section">
+<h2>SELECCIONAR JUEGO</h2>
 
-    <section class="section">
-        <h2>SELECCIONAR JUEGO</h2>
+<label>Elige tu juego</label>
 
-        <label for="game">Elige el juego que quieres utilizar</label>
+<select id="game">
+<option value="NEON JUMP">⚡ NEON JUMP</option>
+<option value="BALLOON CHALLENGE">🎈 BALLOON CHALLENGE</option>
+<option value="PARKOUR POWER">🏃 PARKOUR POWER</option>
+<option value="TIKJORDI RACING">🏎️ TIKJORDI RACING</option>
+<option value="TIKJORDI HORROR">👻 TIKJORDI HORROR</option>
+<option value="TIKJORDI BALLS">⚽ TIKJORDI BALLS</option>
+<option value="TURBO ARENA">🏁 TURBO ARENA</option>
+</select>
 
-        <select id="game">
-            <option value="NEON JUMP">⚡ NEON JUMP</option>
-            <option value="BALLOON CHALLENGE">🎈 BALLOON CHALLENGE</option>
-            <option value="PARKOUR POWER">🏃 PARKOUR POWER</option>
-            <option value="TIKJORDI RACING">🏎️ TIKJORDI RACING</option>
-            <option value="TIKJORDI HORROR">👻 TIKJORDI HORROR</option>
-            <option value="TIKJORDI BALLS">⚽ TIKJORDI BALLS</option>
-            <option value="TURBO ARENA">🏁 TURBO ARENA</option>
-        </select>
+<button onclick="saveGame()">GUARDAR JUEGO</button>
+<button class="secondary" onclick="openGame()">ABRIR JUEGO</button>
 
-        <button onclick="saveGame()">GUARDAR JUEGO</button>
+<p class="status" id="gameStatus"></p>
+</section>
 
-        <button class="secondary" onclick="openGame()">
-            ABRIR JUEGO
-        </button>
+<!-- CREADOR DE OVERLAYS -->
 
-        <p class="status" id="gameStatus"></p>
-    </section>
+<section class="section" id="overlayBuilder">
 
-    <!-- ESTADÍSTICAS -->
+<h2>CREADOR DE OVERLAYS</h2>
 
-    <section class="section">
-        <h2>ESTADÍSTICAS LIVE</h2>
+<p class="help">
+Crea una capa visual para cualquiera de los juegos de TIK-PRO.
+Personaliza su aspecto y genera una dirección independiente para OBS.
+</p>
 
-        <div class="grid">
+<div class="builder-grid">
 
-            <div class="stat">
-                <div class="number" id="likes">0</div>
-                <div class="name">ME GUSTA</div>
-            </div>
+<div>
 
-            <div class="stat">
-                <div class="number" id="comments">0</div>
-                <div class="name">COMENTARIOS</div>
-            </div>
+<label>Título del overlay</label>
+<input id="overlayTitle" value="TIK-PRO LIVE" maxlength="35">
 
-            <div class="stat">
-                <div class="number" id="gifts">0</div>
-                <div class="name">REGALOS</div>
-            </div>
+<label>Juego del overlay</label>
+<select id="overlayGame">
+<option value="auto">Usar juego seleccionado</option>
+<option value="NEON JUMP">⚡ NEON JUMP</option>
+<option value="BALLOON CHALLENGE">🎈 BALLOON CHALLENGE</option>
+<option value="PARKOUR POWER">🏃 PARKOUR POWER</option>
+<option value="TIKJORDI RACING">🏎️ TIKJORDI RACING</option>
+<option value="TIKJORDI HORROR">👻 TIKJORDI HORROR</option>
+<option value="TIKJORDI BALLS">⚽ TIKJORDI BALLS</option>
+<option value="TURBO ARENA">🏁 TURBO ARENA</option>
+</select>
 
-            <div class="stat">
-                <div class="number" id="viewers">0</div>
-                <div class="name">ESPECTADORES</div>
-            </div>
+<div class="field-row">
+<div>
+<label>Color principal</label>
+<input class="color-input" id="overlayColor" type="color" value="#ff5722">
+</div>
 
-        </div>
-    </section>
+<div>
+<label>Posición</label>
+<select id="overlayPosition">
+<option value="top-left">Arriba izquierda</option>
+<option value="top-right">Arriba derecha</option>
+<option value="bottom-left">Abajo izquierda</option>
+<option value="bottom-right">Abajo derecha</option>
+</select>
+</div>
+</div>
 
-    <!-- INTERACCIONES -->
+<label class="toggle">
+<input type="checkbox" id="showStats" checked>
+Mostrar estadísticas
+</label>
 
-    <section class="section">
-        <h2>INTERACCIONES LIVE</h2>
+<label class="toggle">
+<input type="checkbox" id="showActivity" checked>
+Mostrar actividad reciente
+</label>
 
-        <div class="actions">
-            <button onclick="addLike()">❤️ ME GUSTA</button>
-            <button onclick="addComment()">💬 COMENTARIO</button>
-            <button onclick="addGift()">🎁 REGALO</button>
-        </div>
-    </section>
+<label class="toggle">
+<input type="checkbox" id="showWatermark" checked>
+Mostrar marca TIK-PRO
+</label>
 
-    <!-- ACTIVIDAD -->
+<button onclick="generateOverlay()">GENERAR OVERLAY</button>
+<button class="secondary" onclick="refreshPreview()">ACTUALIZAR VISTA PREVIA</button>
 
-    <section class="section">
-        <h2>ACTIVIDAD RECIENTE</h2>
+<p id="overlayStatus"></p>
 
-        <div class="activity" id="activity">
-            <p>Esperando actividad...</p>
-        </div>
+</div>
 
-        <br>
+<div>
+<label>VISTA PREVIA</label>
 
-        <button class="secondary" onclick="resetPanel()">
-            REINICIAR ESTADÍSTICAS
-        </button>
-    </section>
+<iframe
+id="overlayPreview"
+class="preview"
+title="Vista previa del overlay">
+</iframe>
 
-    <!-- INFORMACIÓN -->
+<p class="help">
+Vista previa del diseño que aparecerá en tu directo.
+</p>
+</div>
 
-    <div class="notice">
-        <strong>ESTADO DEL SISTEMA:</strong>
-        Panel en modo de desarrollo. Los botones de interacciones
-        generan datos de demostración. Todavía no existe conexión
-        automática con TikTok LIVE.
-    </div>
+</div>
+
+<br>
+
+<label>URL DEL OVERLAY PARA OBS</label>
+
+<div class="url-row">
+<input id="overlayUrl" readonly placeholder="Genera primero tu overlay">
+<button onclick="copyOverlay()">COPIAR</button>
+<button class="secondary" onclick="openOverlay()">ABRIR</button>
+</div>
+
+<p class="help">
+En OBS añade una fuente de tipo Navegador y pega la URL generada.
+Puedes utilizar un tamaño de 1920 × 1080.
+</p>
+
+</section>
+
+<!-- ESTADÍSTICAS -->
+
+<section class="section">
+<h2>ESTADÍSTICAS LIVE</h2>
+
+<div class="grid">
+
+<div class="stat">
+<div class="number" id="likes">0</div>
+<div class="name">ME GUSTA</div>
+</div>
+
+<div class="stat">
+<div class="number" id="comments">0</div>
+<div class="name">COMENTARIOS</div>
+</div>
+
+<div class="stat">
+<div class="number" id="gifts">0</div>
+<div class="name">REGALOS</div>
+</div>
+
+<div class="stat">
+<div class="number" id="viewers">0</div>
+<div class="name">ESPECTADORES</div>
+</div>
+
+</div>
+</section>
+
+<!-- INTERACCIONES -->
+
+<section class="section">
+<h2>INTERACCIONES LIVE</h2>
+
+<div class="actions">
+<button onclick="addLike()">❤️ ME GUSTA</button>
+<button onclick="addComment()">💬 COMENTARIO</button>
+<button onclick="addGift()">🎁 REGALO</button>
+</div>
+</section>
+
+<!-- ACTIVIDAD -->
+
+<section class="section">
+<h2>ACTIVIDAD RECIENTE</h2>
+
+<div class="activity" id="activity">
+<p>Esperando actividad...</p>
+</div>
+
+<br>
+
+<button class="secondary" onclick="resetPanel()">
+REINICIAR ESTADÍSTICAS
+</button>
+</section>
+
+<div class="notice">
+<strong>ESTADO DEL SISTEMA:</strong>
+El panel permite crear overlays y generar sus URL.
+La recepción automática de regalos, comentarios y espectadores
+de TikTok LIVE necesita una conexión real con un servidor de eventos.
+</div>
 
 </main>
 
 <script>
 
-let likes = 0;
-let comments = 0;
-let gifts = 0;
-let viewers = 0;
+/* DATOS DEL PANEL */
 
-// GUARDAR USUARIO
+let likes=0;
+let comments=0;
+let gifts=0;
+let viewers=0;
 
-function saveStreamer() {
+const CONFIG_KEY="tikpro_overlay_config";
+const STATS_KEY="tikpro_overlay_stats";
 
-    const username =
-        document.getElementById("streamer").value.trim();
+/* CUENTA */
 
-    if (!username) {
-        alert("Escribe tu nombre de usuario.");
-        return;
-    }
+function saveStreamer(){
+ const username=document.getElementById("streamer").value.trim();
 
-    const cleanUsername = username.replace(/^@+/, "");
+ if(!username){
+  alert("Escribe tu nombre de usuario.");
+  return;
+ }
 
-    localStorage.setItem("tikpro_streamer", cleanUsername);
+ const clean=username.replace(/^@+/,"");
 
-    document.getElementById("savedStreamer").textContent =
-        "@" + cleanUsername;
+ localStorage.setItem("tikpro_streamer",clean);
 
-    document.getElementById("streamer").value = cleanUsername;
+ document.getElementById("savedStreamer").textContent="@"+clean;
+ document.getElementById("streamer").value=clean;
 
-    addActivity("Usuario guardado: @" + cleanUsername);
+ addActivity("Usuario guardado: @"+clean);
 }
 
-// GUARDAR JUEGO
+/* JUEGOS */
 
-function saveGame() {
+function saveGame(){
+ const game=document.getElementById("game").value;
 
-    const game = document.getElementById("game").value;
+ localStorage.setItem("tikpro_game",game);
 
-    localStorage.setItem("tikpro_game", game);
+ document.getElementById("gameStatus").textContent=
+ "Juego seleccionado: "+game;
 
-    document.getElementById("gameStatus").textContent =
-        "Juego seleccionado: " + game;
-
-    addActivity("Juego seleccionado: " + game);
+ addActivity("Juego seleccionado: "+game);
 }
 
-// ABRIR JUEGO
+function openGame(){
+ const game=document.getElementById("game").value;
 
-function openGame() {
+ const games={
+  "NEON JUMP":"neon-jump.html",
+  "BALLOON CHALLENGE":"juego.html",
+  "TURBO ARENA":"turbo-arena.html"
+ };
 
-    const game = document.getElementById("game").value;
-
-    const games = {
-        "NEON JUMP": "neon-jump.html",
-        "BALLOON CHALLENGE": "juego.html",
-        "TURBO ARENA": "turbo-arena.html"
-    };
-
-    const url = games[game];
-
-    if (url) {
-        window.open(url, "_blank");
-        addActivity("Abriendo " + game);
-    } else {
-        alert("Este juego todavía no tiene una página disponible.");
-    }
+ if(games[game]){
+  window.open(games[game],"_blank");
+  addActivity("Abriendo "+game);
+ }else{
+  alert("Este juego todavía no tiene una página configurada.");
+ }
 }
 
-// ME GUSTA
+/* EVENTOS DE DEMOSTRACIÓN */
 
-function addLike() {
-
-    likes++;
-
-    updateStats();
-    addActivity("❤️ Nuevo me gusta");
-
-    sendGameEvent("like");
+function addLike(){
+ likes++;
+ updateStats();
+ addActivity("❤️ Nuevo me gusta");
 }
 
-// COMENTARIOS
-
-function addComment() {
-
-    comments++;
-
-    updateStats();
-    addActivity("💬 Nuevo comentario");
-
-    sendGameEvent("comment");
+function addComment(){
+ comments++;
+ updateStats();
+ addActivity("💬 Nuevo comentario");
 }
 
-// REGALOS
-
-function addGift() {
-
-    gifts++;
-
-    updateStats();
-    addActivity("🎁 Nuevo regalo");
-
-    sendGameEvent("gift");
+function addGift(){
+ gifts++;
+ updateStats();
+ addActivity("🎁 Nuevo regalo");
 }
 
-// ACTUALIZAR ESTADÍSTICAS
-
-function updateStats() {
-
-    document.getElementById("likes").textContent = likes;
-    document.getElementById("comments").textContent = comments;
-    document.getElementById("gifts").textContent = gifts;
-    document.getElementById("viewers").textContent = viewers;
+function updateStats(){
+ document.getElementById("likes").textContent=likes;
+ document.getElementById("comments").textContent=comments;
+ document.getElementById("gifts").textContent=gifts;
+ document.getElementById("viewers").textContent=viewers;
+ publishStats();
 }
 
-// ACTIVIDAD
+function addActivity(message){
+ const box=document.getElementById("activity");
 
-function addActivity(message) {
+ if(box.textContent.includes("Esperando actividad")){
+  box.innerHTML="";
+ }
 
-    const activity = document.getElementById("activity");
+ const item=document.createElement("p");
+ item.textContent=new Date().toLocaleTimeString("es-ES")+" — "+message;
 
-    if (activity.textContent.includes("Esperando actividad")) {
-        activity.innerHTML = "";
-    }
-
-    const item = document.createElement("p");
-
-    const time = new Date().toLocaleTimeString("es-ES");
-
-    item.textContent = time + " — " + message;
-
-    activity.prepend(item);
+ box.prepend(item);
+ publishStats(message);
 }
 
-// ENVIAR EVENTO DE DEMOSTRACIÓN
+function resetPanel(){
+ if(!confirm("¿Seguro que quieres reiniciar las estadísticas?"))return;
 
-function sendGameEvent(type) {
+ likes=0;
+ comments=0;
+ gifts=0;
+ viewers=0;
 
-    const event = {
-        type: type,
-        time: Date.now(),
-        game: localStorage.getItem("tikpro_game") || "NEON JUMP"
-    };
+ updateStats();
 
-    localStorage.setItem(
-        "tikpro_game_event",
-        JSON.stringify(event)
-    );
+ document.getElementById("activity").innerHTML=
+ "<p>Esperando actividad...</p>";
+
+ addActivity("Estadísticas reiniciadas");
 }
 
-// REINICIAR PANEL
+/* CONFIGURACIÓN DEL OVERLAY */
 
-function resetPanel() {
+function getConfig(){
 
-    const confirmReset = confirm(
-        "¿Seguro que quieres reiniciar las estadísticas?"
-    );
+ const selected=document.getElementById("overlayGame").value;
 
-    if (!confirmReset) return;
-
-    likes = 0;
-    comments = 0;
-    gifts = 0;
-    viewers = 0;
-
-    updateStats();
-
-    document.getElementById("activity").innerHTML =
-        "<p>Esperando actividad...</p>";
-
-    addActivity("Estadísticas reiniciadas");
+ return {
+  title:document.getElementById("overlayTitle").value.trim()||"TIK-PRO LIVE",
+  game:selected==="auto"?
+   document.getElementById("game").value:selected,
+  color:document.getElementById("overlayColor").value,
+  position:document.getElementById("overlayPosition").value,
+  showStats:document.getElementById("showStats").checked,
+  showActivity:document.getElementById("showActivity").checked,
+  showWatermark:document.getElementById("showWatermark").checked
+ };
 }
 
-// CARGAR CONFIGURACIÓN
+function saveOverlayConfig(){
+ const config=getConfig();
 
-function loadSettings() {
+ localStorage.setItem(CONFIG_KEY,JSON.stringify(config));
 
-    const username = localStorage.getItem("tikpro_streamer");
-    const game = localStorage.getItem("tikpro_game");
-
-    if (username) {
-
-        document.getElementById("streamer").value = username;
-
-        document.getElementById("savedStreamer").textContent =
-            "@" + username;
-    }
-
-    if (game) {
-
-        const selector = document.getElementById("game");
-
-        if ([...selector.options].some(option => option.value === game)) {
-            selector.value = game;
-        }
-
-        document.getElementById("gameStatus").textContent =
-            "Juego seleccionado: " + game;
-    }
+ return config;
 }
 
-loadSettings();
-updateStats();
+/* GENERAR URL INDEPENDIENTE */
+
+function generateOverlay(){
+
+ const config=saveOverlayConfig();
+
+ const encoded=btoa(
+  unescape(encodeURIComponent(JSON.stringify(config)))
+ );
+
+ const url=new URL(window.location.href);
+
+ url.search="";
+ url.searchParams.set("overlay","1");
+ url.searchParams.set("config",encoded);
+ url.hash="";
+
+ document.getElementById("overlayUrl").value=url.toString();
+
+ document.getElementById("overlayStatus").textContent=
+ "Overlay generado correctamente.";
+
+ refreshPreview();
+ addActivity("Overlay creado para "+config.game);
+}
+
+function copyOverlay(){
+
+ const field=document.getElementById("overlayUrl");
+
+ if(!field.value){
+  generateOverlay();
+ }
+
+ field.select();
+ field.setSelectionRange(0,999999);
+
+ if(navigator.clipboard && window.isSecureContext){
+  navigator.clipboard.writeText(field.value).then(()=>{
+   document.getElementById("overlayStatus").textContent="URL copiada.";
+  }).catch(()=>{
+   document.execCommand("copy");
+   document.getElementById("overlayStatus").textContent="URL copiada.";
+  });
+ }else{
+  document.execCommand("copy");
+  document.getElementById("overlayStatus").textContent="URL copiada.";
+ }
+}
+
+function openOverlay(){
+
+ if(!document.getElementById("overlayUrl").value){
+  generateOverlay();
+ }
+
+ window.open(document.getElementById("overlayUrl").value,"_blank");
+}
+
+/* VISTA PREVIA */
+
+function refreshPreview(){
+
+ const config=saveOverlayConfig();
+
+ const encoded=btoa(
+  unescape(encodeURIComponent(JSON.stringify(config)))
+ );
+
+ const url=new URL(window.location.href);
+
+ url.search="";
+ url.searchParams.set("overlay","1");
+ url.searchParams.set("config",encoded);
+ url.searchParams.set("preview","1");
+
+ document.getElementById("overlayPreview").src=url.toString();
+}
+
+/* DATOS PARA EL OVERLAY */
+
+function publishStats(activity="Actividad LIVE actualizada"){
+
+ const data={
+  likes,
+  comments,
+  gifts,
+  viewers,
+  activity,
+  game:localStorage.getItem("tikpro_game")||"NEON JUMP"
+ };
+
+ localStorage.setItem(STATS_KEY,JSON.stringify(data));
+
+ if("BroadcastChannel" in window){
+  const channel=new BroadcastChannel("tikpro_live_overlay");
+  channel.postMessage({type:"stats",stats:data});
+  channel.close();
+ }
+}
+
+/* MODO OVERLAY */
+
+function renderOverlay(){
+
+ let config={};
+
+ try{
+  const encoded=new URLSearchParams(location.search).get("config");
+
+  if(encoded){
+   config=JSON.parse(
+    decodeURIComponent(escape(atob(encoded)))
+   );
+  }
+ }catch(error){
+  console.error("No se pudo cargar la configuración del overlay",error);
+ }
+
+ document.body.className="overlay-mode";
+
+ document.body.innerHTML=`
+ <main class="live-overlay" id="liveOverlay">
+  <div class="overlay-header">
+   <div>
+    <div class="overlay-title" id="ovTitle"></div>
+    <div class="overlay-game" id="ovGame"></div>
+   </div>
+   <div class="live-badge">● EN DIRECTO</div>
+  </div>
+
+  <div class="overlay-stats" id="ovStats">
+   <div class="overlay-stat">
+    <strong id="ovLikes">0</strong>
+    <span>ME GUSTA</span>
+   </div>
+   <div class="overlay-stat">
+    <strong id="ovComments">0</strong>
+    <span>COMENTARIOS</span>
+   </div>
+   <div class="overlay-stat">
+    <strong id="ovGifts">0</strong>
+    <span>REGALOS</span>
+   </div>
+  </div>
+
+  <div class="overlay-activity" id="ovActivity">
+   Esperando actividad LIVE...
+  </div>
+
+  <div class="watermark" id="ovWatermark">TIK-PRO</div>
+ </main>
+ `;
+
+ function applyConfig(c){
+
+  document.documentElement.style.setProperty(
+   "--accent",c.color||"#ff5722"
+  );
+
+  document.getElementById("ovTitle").textContent=
+   c.title||"TIK-PRO LIVE";
+
+  document.getElementById("ovGame").textContent=
+   c.game||"NEON JUMP";
+
+  document.getElementById("ovStats").style.display=
+   c.showStats===false?"none":"grid";
+
+  document.getElementById("ovActivity").style.display=
+   c.showActivity===false?"none":"block";
+
+  document.getElementById("ovWatermark").style.display=
+   c.showWatermark===false?"none":"block";
+
+  const p=c.position||"top-left";
+  const overlay=document.getElementById("liveOverlay");
+
+  overlay.style.top=p.includes("top")?"0":"auto";
+  overlay.style.bottom=p.includes("bottom")?"0":"auto";
+  overlay.style.left=p.includes("left")?"0":"auto";
+  overlay.style.right=p.includes("right")?"0":"auto";
+ }
+
+ function applyStats(data){
+
+  if(!data)return;
+
+  document.getElementById("ovLikes").textContent=data.likes??0;
+  document.getElementById("ovComments").textContent=data.comments??0;
+  document.getElementById("ovGifts").textContent=data.gifts??0;
+
+  document.getElementById("ovActivity").textContent=
+   data.activity||"Esperando actividad LIVE...";
+
+  if(data.game){
+   document.getElementById("ovGame").textContent=data.game;
+  }
+ }
+
+ applyConfig(config);
+
+ /* Estadísticas iniciales disponibles en el navegador */
+
+ try{
+  const saved=JSON.parse(localStorage.getItem(STATS_KEY)||"null");
+  applyStats(saved);
+ }catch(e){}
+
+ /* Comunicación entre pestañas compatibles */
+
+ if("BroadcastChannel" in window){
+
+  const channel=new BroadcastChannel("tikpro_live_overlay");
+
+  channel.onmessage=event=>{
+   if(event.data?.type==="stats"){
+    applyStats(event.data.stats);
+   }
+  };
+ }
+
+ window.addEventListener("storage",event=>{
+
+  if(event.key===STATS_KEY && event.newValue){
+   applyStats(JSON.parse(event.newValue));
+  }
+
+ });
+
+}
+
+/* CARGAR PANEL */
+
+function loadSettings(){
+
+ const username=localStorage.getItem("tikpro_streamer");
+ const game=localStorage.getItem("tikpro_game");
+
+ if(username){
+  document.getElementById("streamer").value=username;
+  document.getElementById("savedStreamer").textContent="@"+username;
+ }
+
+ if(game){
+  document.getElementById("game").value=game;
+  document.getElementById("gameStatus").textContent=
+   "Juego seleccionado: "+game;
+ }
+}
+
+/* ARRANQUE */
+
+if(new URLSearchParams(location.search).get("overlay")==="1"){
+
+ renderOverlay();
+
+}else{
+
+ loadSettings();
+ updateStats();
+
+}
 
 </script>
 
