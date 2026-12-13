@@ -3,734 +3,719 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>TIK-PRO | TURBO ARENA F1</title>
+
 <style>
 :root{
- --cyan:#00e5ff;--purple:#a855f7;--red:#ff3155;
- --bg:#05070d;--panel:#0c1320;--line:#243248;
+  --bg:#070914;
+  --panel:#101729;
+  --cyan:#00dcff;
+  --purple:#9b5cff;
+  --text:#f4f7ff;
+  --muted:#8d9ab4;
 }
 *{box-sizing:border-box}
 body{
- margin:0;background:var(--bg);color:#fff;
- font-family:Arial,Helvetica,sans-serif;overflow:hidden;
+  margin:0;
+  background:radial-gradient(circle at 50% 0%,#17254b 0%,#070914 55%);
+  color:var(--text);
+  font-family:Arial,Helvetica,sans-serif;
+  overflow-x:hidden;
 }
 header{
- height:66px;padding:0 25px;display:flex;
- align-items:center;justify-content:space-between;
- background:linear-gradient(90deg,#080d18,#11182a);
- border-bottom:1px solid #26354c;
+  height:76px;
+  padding:0 28px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  border-bottom:1px solid #263451;
+  background:#080d1bea;
 }
-.brand{font-size:22px;font-weight:1000;letter-spacing:1.5px;color:var(--cyan)}
-.brand span{color:var(--purple)}
-.live{font-size:10px;letter-spacing:2px;color:#52f5a1;font-weight:bold}
-main{
- height:calc(100vh - 66px);padding:12px;
- display:grid;grid-template-columns:minmax(0,1fr) 325px;gap:12px;
+.logo{font-size:23px;font-weight:1000;letter-spacing:2px}
+.logo span{color:var(--cyan)}
+.status{font-size:12px;color:#75ffb0;letter-spacing:1px}
+.status:before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:#39f58a;margin-right:8px;box-shadow:0 0 12px #39f58a}
+main{max-width:1500px;margin:auto;padding:22px}
+.topline{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:18px}
+h1{font-size:clamp(23px,3vw,38px);margin:0;font-weight:1000;letter-spacing:1px}
+h1 span{color:var(--cyan)}
+.subtitle{color:var(--muted);font-size:13px;margin-top:6px}
+.pill{background:#14213a;border:1px solid #294269;padding:9px 14px;border-radius:30px;font-size:12px;color:#a8c9ff}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:18px}
+.gamebox,.panel{
+  background:linear-gradient(145deg,#111b30,#0b1120);
+  border:1px solid #263957;
+  border-radius:17px;
+  overflow:hidden;
+  box-shadow:0 18px 55px #0007;
 }
-#stage{
- position:relative;min-width:0;min-height:300px;overflow:hidden;
- border:1px solid #293b53;border-radius:12px;
- background:#17251c;box-shadow:0 0 40px #00d9ff12;
+.gamehead{height:52px;padding:0 17px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #263957}
+.gamehead strong{font-size:13px;letter-spacing:1px}
+.live{color:#ff596b;font-weight:900;font-size:11px;letter-spacing:1px}
+#scene{width:100%;height:590px;display:block;background:#101b2c}
+.gamefoot{display:flex;justify-content:space-between;gap:12px;padding:13px 17px;color:var(--muted);font-size:11px}
+.panel{padding:17px}
+.panel h2{font-size:14px;letter-spacing:1px;margin:0 0 15px}
+.statgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:20px}
+.stat{background:#0a1222;border:1px solid #223653;border-radius:11px;padding:13px}
+.stat small{display:block;color:var(--muted);font-size:10px;margin-bottom:7px}
+.stat strong{font-size:23px}
+.stat strong.cyan{color:var(--cyan)}
+.racers{display:flex;flex-direction:column;gap:8px;max-height:300px;overflow:auto}
+.racer{display:flex;align-items:center;gap:10px;background:#0a1222;border:1px solid #1c2d48;padding:10px;border-radius:9px}
+.position{font-weight:900;color:var(--cyan);width:22px}
+.carcolor{width:10px;height:10px;border-radius:3px}
+.racername{flex:1;font-size:12px;font-weight:700;overflow:hidden;text-overflow:ellipsis}
+.racerlap{font-size:10px;color:var(--muted)}
+.activity{margin-top:20px}
+#feed{height:155px;overflow:auto;background:#080e1b;border:1px solid #1d2b43;border-radius:10px;padding:10px;font-size:11px;color:#aebbd2}
+.feedline{padding:5px 0;border-bottom:1px solid #172238}
+.feedline b{color:var(--cyan)}
+.actions{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+button{
+  border:0;border-radius:8px;padding:11px 13px;
+  color:#07101c;background:var(--cyan);font-weight:900;
+  cursor:pointer;font-size:11px;letter-spacing:.5px;
 }
-#stage canvas{display:block;width:100%;height:100%}
-.hud{
- position:absolute;z-index:3;top:15px;left:15px;right:15px;
- display:flex;justify-content:space-between;pointer-events:none;
+button.secondary{background:#202d48;color:#dce8ff;border:1px solid #354969}
+button:hover{filter:brightness(1.15)}
+.gifts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.gift{background:#0a1222;border:1px solid #223653;border-radius:9px;padding:10px;font-size:11px}
+.gift b{display:block;color:var(--cyan);margin-bottom:4px}
+.instructions{margin-top:18px;padding:15px;background:#101b30;border:1px solid #263957;border-radius:12px;color:#9eacc6;font-size:12px;line-height:1.7}
+.instructions strong{color:#fff}
+footer{text-align:center;color:#586783;font-size:10px;padding:25px}
+@media(max-width:950px){
+ .layout{grid-template-columns:1fr}
+ #scene{height:470px}
 }
-.hudgroup{display:flex;gap:8px}
-.hudbox{
- padding:10px 13px;min-width:78px;
- background:#070c16eF;border:1px solid #34445a;
- border-radius:7px;backdrop-filter:blur(8px);
-}
-.hudbox small{display:block;font-size:9px;color:#91a4bd;letter-spacing:1.5px;margin-bottom:5px}
-.hudbox strong{font-size:19px}
-#raceState{color:#52f5a1}
-#announcement{
- position:absolute;z-index:5;top:44%;left:50%;
- transform:translate(-50%,-50%);opacity:0;
- font-size:clamp(24px,4vw,58px);font-weight:1000;
- white-space:nowrap;text-align:center;
- text-shadow:0 0 25px var(--cyan),0 4px 10px #000;
- pointer-events:none;
-}
-#announcement.show{animation:announce 2.5s ease}
-@keyframes announce{
- 0%{opacity:0;transform:translate(-50%,-50%) scale(.5)}
- 20%,75%{opacity:1;transform:translate(-50%,-50%) scale(1)}
- 100%{opacity:0;transform:translate(-50%,-50%) scale(1.2)}
-}
-#giftEffect{
- position:absolute;z-index:4;inset:0;display:flex;
- align-items:center;justify-content:center;
- font-size:clamp(75px,13vw,150px);opacity:0;pointer-events:none;
-}
-#giftEffect.show{animation:gift 1.3s ease}
-@keyframes gift{
- 0%{opacity:0;transform:scale(.3)}
- 30%{opacity:1;transform:scale(1.2)}
- 100%{opacity:0;transform:scale(1.8)}
-}
-.trackname{
- position:absolute;bottom:15px;right:17px;z-index:2;
- color:#ffffff8a;font-size:10px;letter-spacing:2px;
-}
-.watermark{
- position:absolute;bottom:15px;left:17px;z-index:2;
- color:#ffffff65;font-size:11px;font-weight:900;letter-spacing:3px;
-}
-.side{display:flex;flex-direction:column;gap:11px;overflow:auto;min-height:0}
-.card{
- background:linear-gradient(145deg,#111c2c,#0a111d);
- border:1px solid var(--line);border-radius:10px;padding:14px;
- box-shadow:0 5px 20px #0003;
-}
-.card h3{margin:0 0 12px;color:var(--cyan);font-size:12px;letter-spacing:1.2px}
-#leaderboard{max-height:34vh;overflow:auto}
-.racer{
- display:flex;justify-content:space-between;align-items:center;
- gap:8px;padding:9px 10px;margin:5px 0;
- background:#172438;border:1px solid transparent;
- border-radius:6px;font-size:12px;
-}
-.racer.first{border-color:#e8c34a;background:#292519}
-.racer b{color:var(--cyan);white-space:nowrap}
-.pilot{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.rules,.gifts{font-size:12px;line-height:2;color:#cbd5e1}
-.rules b,.gifts strong{color:#fff}
-#activity{max-height:160px;overflow:auto}
-.event{padding:8px;margin:5px 0;background:#172438;border-radius:5px;font-size:11px;color:#dbeafe;overflow-wrap:anywhere}
-.empty{font-size:12px;color:#8090a8;padding:10px 0}
-.footer{font-size:9px;color:#63728b;margin-top:8px}
-@media(max-width:850px){
- body{overflow:auto}
- main{height:auto;min-height:calc(100vh - 66px);grid-template-columns:1fr;grid-template-rows:65vh auto}
- #stage{min-height:420px}
- .side{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));overflow:visible}
- #leaderboard{max-height:230px}
-}
-@media(max-width:520px){
- header{padding:0 12px}.brand{font-size:16px}.live{font-size:8px}
- main{padding:7px;gap:8px}.side{grid-template-columns:1fr}
- .hudbox{min-width:62px;padding:8px}.hudbox strong{font-size:15px}
- .hudbox small{font-size:8px}
+@media(max-width:600px){
+ main{padding:12px}
+ header{padding:0 14px}
+ #scene{height:360px}
+ .topline{align-items:flex-start;flex-direction:column}
+ .gamefoot{flex-direction:column}
 }
 </style>
 </head>
-<body>
 
+<body>
 <header>
- <div class="brand">TIK-PRO <span>/ TURBO ARENA</span></div>
- <div class="live">● LIVE RACING SYSTEM</div>
+  <div class="logo">TIK<span>-PRO</span></div>
+  <div class="status">SISTEMA EN DIRECTO</div>
 </header>
 
 <main>
-<section id="stage">
- <div class="hud">
-  <div class="hudgroup">
-   <div class="hudbox"><small>PILOTOS</small><strong id="playerCount">0</strong></div>
-   <div class="hudbox"><small>VUELTAS</small><strong>03</strong></div>
-   <div class="hudbox"><small>ESTADO</small><strong id="raceState">READY</strong></div>
+  <div class="topline">
+    <div>
+      <h1>TURBO <span>ARENA</span> F1</h1>
+      <div class="subtitle">LA CARRERA LA DECIDE EL CHAT · MONZA GRAND PRIX</div>
+    </div>
+    <div class="pill">🏁 TEMPORADA TIK-PRO</div>
   </div>
-  <div class="hudbox"><small>CIRCUITO</small><strong>MONZA</strong></div>
- </div>
- <div id="announcement"></div>
- <div id="giftEffect"></div>
- <div class="watermark">TIK-PRO GAMING</div>
- <div class="trackname">AUTODROMO NAZIONALE MONZA · ITALIA</div>
-</section>
 
-<aside class="side">
- <div class="card">
-  <h3>🏆 RACE CONTROL · CLASIFICACIÓN</h3>
-  <div id="leaderboard"><div class="empty">Esperando pilotos...</div></div>
- </div>
- <div class="card">
-  <h3>💬 ENTRA EN LA PARRILLA</h3>
-  <div class="rules">
-   Escribe <b>!carrera</b> en el chat.<br>
-   🏎️ Tu coche entra automáticamente.<br>
-   ⚡ No necesitas conducir.<br>
-   🏁 Carrera de 3 vueltas.<br>
-   👑 ¡Lucha por la victoria!
+  <div class="layout">
+    <section class="gamebox">
+      <div class="gamehead">
+        <strong>MONZA RACING CIRCUIT</strong>
+        <span class="live">● LIVE RACE</span>
+      </div>
+      <div id="scene"></div>
+      <div class="gamefoot">
+        <span>🏎️ COCHES AUTOMÁTICOS · 3 VUELTAS</span>
+        <span id="raceStatus">ESPERANDO PARTICIPANTES</span>
+      </div>
+    </section>
+
+    <aside class="panel">
+      <h2>📊 PANEL DE CARRERA</h2>
+      <div class="statgrid">
+        <div class="stat"><small>PILOTOS</small><strong class="cyan" id="total">0</strong></div>
+        <div class="stat"><small>VUELTA</small><strong id="lap">0/3</strong></div>
+        <div class="stat"><small>ESTADO</small><strong style="font-size:15px" id="state">LISTO</strong></div>
+        <div class="stat"><small>GANADOR</small><strong style="font-size:14px" id="winner">---</strong></div>
+      </div>
+
+      <h2>🏆 CLASIFICACIÓN</h2>
+      <div class="racers" id="racers">
+        <div style="color:#7e8ba5;font-size:12px">Esperando a que el chat se una...</div>
+      </div>
+
+      <div class="activity">
+        <h2>⚡ ACTIVIDAD EN DIRECTO</h2>
+        <div id="feed"></div>
+      </div>
+
+      <div class="actions">
+        <button onclick="startRace()">INICIAR CARRERA</button>
+        <button class="secondary" onclick="resetRace()">REINICIAR</button>
+      </div>
+    </aside>
   </div>
- </div>
- <div class="card">
-  <h3>🎁 SISTEMA DE REGALOS</h3>
-  <div class="gifts">
-   🌹 <strong>Rosa:</strong> Nitro.<br>
-   🍩 <strong>Rosquilla:</strong> Misil.<br>
-   💸 <strong>Pistola 500:</strong> Dinero + impulso.<br>
-   🌌 <strong>Galaxia:</strong> Victoria automática.<br>
-   💗 <strong>Corazón coreano:</strong> Nitro x5.
+
+  <div class="instructions">
+    <strong>¿CÓMO SE JUEGA?</strong><br>
+    Escribe <strong>!carrera</strong> en el chat para entrar en la competición.
+    Los coches corren automáticamente. Los regalos activan poderes durante la carrera.
+    <div class="gifts">
+      <div class="gift">🌹 <b>ROSA · NITRO</b>Aumenta la velocidad.</div>
+      <div class="gift">🍩 <b>ROSQUILLA · MISIL</b>Ralentiza a un rival.</div>
+      <div class="gift">💸 <b>PISTOLA 500 · TURBO</b>Impulso especial.</div>
+      <div class="gift">💗 <b>CORAZÓN COREANO · NITRO x5</b>Gran aceleración.</div>
+      <div class="gift">🌌 <b>GALAXIA · VICTORIA</b>Victoria automática.</div>
+    </div>
   </div>
- </div>
- <div class="card">
-  <h3>📡 ACTIVIDAD EN DIRECTO</h3>
-  <div id="activity"><div class="empty">Sistema preparado...</div></div>
-  <div class="footer">TIK-PRO · TURBO ARENA F1</div>
- </div>
-</aside>
 </main>
 
+<footer>TIK-PRO © 2026 · TURBO ARENA F1</footer>
+
 <script type="module">
-import * as THREE from
-"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js";
+import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js";
 
-/* CONFIGURACIÓN */
-const stage=document.getElementById("stage");
-const racers=[];
-const MAX_RACERS=30;
-const TOTAL_LAPS=3;
-const colors=[
- 0x00d9ff,0xff3155,0xfacc15,0xa855f7,
- 0x35df83,0xff8a30,0xffffff,0xff62bd,
- 0x2979ff,0xffd166
-];
-let finishOrder=0;
-let raceStarted=false;
-let lastBoard=0;
+/* -------------------------------------------------------
+   MOTOR 3D
+------------------------------------------------------- */
+const mount = document.getElementById("scene");
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x101b2c);
+scene.fog = new THREE.Fog(0x101b2c, 100, 230);
 
-/* ESCENA */
-const scene=new THREE.Scene();
-scene.background=new THREE.Color(0x9dbac8);
-scene.fog=new THREE.Fog(0x9dbac8,125,290);
+const camera = new THREE.PerspectiveCamera(43, mount.clientWidth/mount.clientHeight, .1, 500);
+camera.position.set(0,105,112);
+camera.lookAt(0,0,0);
 
-const camera=new THREE.PerspectiveCamera(42,1,.1,700);
-camera.position.set(0,105,120);
+const renderer = new THREE.WebGLRenderer({antialias:true, alpha:false});
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+renderer.setSize(mount.clientWidth,mount.clientHeight);
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+mount.appendChild(renderer.domElement);
 
-const renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:"high-performance"});
-renderer.setPixelRatio(Math.min(devicePixelRatio||1,2));
-renderer.shadowMap.enabled=true;
-renderer.shadowMap.type=THREE.PCFSoftShadowMap;
-renderer.outputColorSpace=THREE.SRGBColorSpace;
-renderer.toneMapping=THREE.ACESFilmicToneMapping;
-renderer.toneMappingExposure=1.15;
-stage.prepend(renderer.domElement);
+scene.add(new THREE.HemisphereLight(0xb9d8ff,0x26301f,2));
 
-scene.add(new THREE.HemisphereLight(0xffffff,0x40533c,2));
+const sun = new THREE.DirectionalLight(0xffffff,2.5);
+sun.position.set(-35,70,30);
+sun.castShadow = true;
+sun.shadow.mapSize.set(2048,2048);
+scene.add(sun);
 
-const sunlight=new THREE.DirectionalLight(0xffffff,3);
-sunlight.position.set(-50,100,35);
-sunlight.castShadow=true;
-sunlight.shadow.mapSize.set(2048,2048);
-sunlight.shadow.camera.left=-120;
-sunlight.shadow.camera.right=120;
-sunlight.shadow.camera.top=120;
-sunlight.shadow.camera.bottom=-120;
-scene.add(sunlight);
-
-/* TERRENO */
-const ground=new THREE.Mesh(
- new THREE.PlaneGeometry(550,550),
- new THREE.MeshStandardMaterial({color:0x416b43,roughness:1})
+const ground = new THREE.Mesh(
+  new THREE.PlaneGeometry(260,220),
+  new THREE.MeshStandardMaterial({color:0x183a2b,roughness:1})
 );
 ground.rotation.x=-Math.PI/2;
-ground.position.y=-.8;
+ground.position.y=-.5;
 ground.receiveShadow=true;
 scene.add(ground);
 
-/* CIRCUITO */
-const coords=[
- [-48,-34],[-30,-42],[0,-44],[30,-42],
- [47,-29],[43,-10],[28,2],[43,22],
- [32,42],[5,45],[-25,43],[-46,29],
- [-43,10],[-25,-2]
-];
-const curve=new THREE.CatmullRomCurve3(
- coords.map(p=>new THREE.Vector3(p[0],0,p[1])),
- true,"catmullrom",.25
-);
-const WIDTH=13;
-const SEGMENTS=1000;
+const trackX=49, trackZ=32, roadWidth=10, segments=220;
 
-function ribbon(width,y,material,offset=0){
- const vertices=[],indices=[];
- for(let i=0;i<=SEGMENTS;i++){
-  const t=i/SEGMENTS;
-  const p=curve.getPointAt(t);
-  const tangent=curve.getTangentAt(t);
-  const side=new THREE.Vector3(-tangent.z,0,tangent.x).normalize();
-  const a=p.clone().addScaledVector(side,offset+width/2);
-  const b=p.clone().addScaledVector(side,offset-width/2);
-  vertices.push(a.x,y,a.z,b.x,y,b.z);
-  if(i<SEGMENTS){
-   const n=i*2;
-   indices.push(n,n+1,n+2,n+1,n+3,n+2);
+/* Circuito ovalado 3D */
+function makeRoad(){
+  const vertices=[],indices=[];
+  for(let i=0;i<=segments;i++){
+    const a=i/segments*Math.PI*2;
+    const x=Math.cos(a)*trackX;
+    const z=Math.sin(a)*trackZ;
+    const nx=Math.cos(a)/trackX;
+    const nz=Math.sin(a)/trackZ;
+    const len=Math.hypot(nx,nz);
+    const ox=nx/len,oz=nz/len;
+    vertices.push(x+ox*roadWidth/2,.05,z+oz*roadWidth/2);
+    vertices.push(x-ox*roadWidth/2,.05,z-oz*roadWidth/2);
+    if(i<segments){
+      const k=i*2;
+      indices.push(k,k+1,k+2,k+1,k+3,k+2);
+    }
   }
- }
- const geo=new THREE.BufferGeometry();
- geo.setAttribute("position",new THREE.Float32BufferAttribute(vertices,3));
- geo.setIndex(indices);
- geo.computeVertexNormals();
- const mesh=new THREE.Mesh(geo,material);
- mesh.receiveShadow=true;
- scene.add(mesh);
- return mesh;
+  const geo=new THREE.BufferGeometry();
+  geo.setAttribute("position",new THREE.Float32BufferAttribute(vertices,3));
+  geo.setIndex(indices);
+  geo.computeVertexNormals();
+  const mesh=new THREE.Mesh(geo,new THREE.MeshStandardMaterial({
+    color:0x252a32,roughness:.92,side:THREE.DoubleSide
+  }));
+  mesh.receiveShadow=true;
+  scene.add(mesh);
 }
+makeRoad();
 
-ribbon(WIDTH+5,.01,new THREE.MeshStandardMaterial({
- color:0x777b79,roughness:1,side:THREE.DoubleSide
-}));
-ribbon(WIDTH,.07,new THREE.MeshStandardMaterial({
- color:0x242a30,roughness:.92,side:THREE.DoubleSide
-}));
-
-/* BORDES */
-function lineAt(offset,color){
- const pts=[];
- for(let i=0;i<=SEGMENTS;i++){
-  const p=curve.getPointAt(i/SEGMENTS);
-  const t=curve.getTangentAt(i/SEGMENTS);
-  const side=new THREE.Vector3(-t.z,0,t.x).normalize();
-  pts.push(p.clone().addScaledVector(side,offset));
- }
- const line=new THREE.Line(
-  new THREE.BufferGeometry().setFromPoints(pts),
-  new THREE.LineBasicMaterial({color})
- );
- line.position.y=.17;
- scene.add(line);
-}
-lineAt(WIDTH/2-.15,0xffffff);
-lineAt(-WIDTH/2+.15,0xffffff);
-
-/* PIANOS */
-for(let i=0;i<200;i++){
- const p=curve.getPointAt(i/200);
- const t=curve.getTangentAt(i/200);
- const side=new THREE.Vector3(-t.z,0,t.x).normalize();
- for(const sign of [-1,1]){
-  const pos=p.clone().addScaledVector(side,sign*(WIDTH/2+.9));
-  const curb=new THREE.Mesh(
-   new THREE.BoxGeometry(1.15,.18,1.05),
-   new THREE.MeshStandardMaterial({color:i%2?0xffffff:0xe32b45})
+/* Líneas de los bordes */
+function makeEdge(offset,color){
+  const pts=[];
+  for(let i=0;i<=segments;i++){
+    const a=i/segments*Math.PI*2;
+    const x=Math.cos(a)*trackX;
+    const z=Math.sin(a)*trackZ;
+    const nx=Math.cos(a)/trackX,nz=Math.sin(a)/trackZ;
+    const len=Math.hypot(nx,nz);
+    pts.push(new THREE.Vector3(x+nx/len*offset,.13,z+nz/len*offset));
+  }
+  const line=new THREE.Line(
+    new THREE.BufferGeometry().setFromPoints(pts),
+    new THREE.LineBasicMaterial({color})
   );
-  curb.position.set(pos.x,.12,pos.z);
-  curb.rotation.y=Math.atan2(t.x,t.z);
-  scene.add(curb);
- }
+  scene.add(line);
 }
+makeEdge(roadWidth/2,0xffffff);
+makeEdge(-roadWidth/2,0xffffff);
+makeEdge(roadWidth/2-.65,0xff304c);
+makeEdge(-roadWidth/2+.65,0xffffff);
 
-/* LÍNEA DE META */
-const start=curve.getPointAt(0);
-for(let x=0;x<16;x++){
- for(let z=0;z<2;z++){
-  const tile=new THREE.Mesh(
-   new THREE.BoxGeometry(WIDTH/16,.12,.42),
-   new THREE.MeshStandardMaterial({color:(x+z)%2?0x111111:0xffffff})
-  );
-  tile.position.set(start.x-WIDTH/2+(x+.5)*WIDTH/16,.17,start.z-.2+z*.42);
-  scene.add(tile);
- }
-}
-
-/* ELEMENTOS DE ESCENARIO */
-function block(x,y,z,w,h,d,color){
- const m=new THREE.Mesh(
-  new THREE.BoxGeometry(w,h,d),
-  new THREE.MeshStandardMaterial({color,roughness:.7,metalness:.1})
- );
- m.position.set(x,y,z);
- m.castShadow=true;
- m.receiveShadow=true;
- scene.add(m);
- return m;
-}
-
-function tree(x,z,s=1){
- const trunk=new THREE.Mesh(
-  new THREE.CylinderGeometry(.25*s,.4*s,3*s,8),
-  new THREE.MeshStandardMaterial({color:0x60432a})
- );
- trunk.position.set(x,1.5*s,z);
- trunk.castShadow=true;
- scene.add(trunk);
- const leaves=new THREE.Mesh(
-  new THREE.SphereGeometry(2.2*s,12,10),
-  new THREE.MeshStandardMaterial({color:0x205d31})
- );
- leaves.position.set(x,4*s,z);
- leaves.castShadow=true;
- scene.add(leaves);
-}
-
+/* Marcas discontinuas */
 for(let i=0;i<100;i++){
- const p=curve.getPointAt(i/100);
- const t=curve.getTangentAt(i/100);
- const side=new THREE.Vector3(-t.z,0,t.x).normalize();
- for(const sign of [-1,1]){
-  const pos=p.clone().addScaledVector(side,sign*(23+(i%4)*2));
-  tree(pos.x,pos.z,.8+Math.random()*.5);
- }
+  const a=i/100*Math.PI*2;
+  const x=Math.cos(a)*trackX,z=Math.sin(a)*trackZ;
+  const mark=new THREE.Mesh(
+    new THREE.BoxGeometry(.25,.035,1.1),
+    new THREE.MeshBasicMaterial({color:0xd9e1eb})
+  );
+  mark.position.set(x,.16,z);
+  mark.rotation.y=-a;
+  scene.add(mark);
 }
 
-/* BOXES Y GRADAS */
-block(-5,2.5,-59,40,5,10,0x202a3a);
-block(-5,5.2,-59,42,.5,11,0x00d9ff);
-for(let i=0;i<9;i++){
- block(-21+i*4,2.8,-53.8,2.8,2.5,.15,0x6da6bd);
-}
-block(66,3,-4,12,6,45,0x242c3a);
-for(let i=0;i<5;i++){
- block(59-i*2,6+i*.7,-4,2,1.2,45,0x465267);
-}
-
-/* PANELES PUBLICITARIOS */
-function billboard(text,x,y,z,color){
- const c=document.createElement("canvas");
- c.width=512;c.height=128;
- const ctx=c.getContext("2d");
- ctx.fillStyle="#07101b";ctx.fillRect(0,0,512,128);
- ctx.strokeStyle="#00dcff";ctx.lineWidth=7;ctx.strokeRect(5,5,502,118);
- ctx.fillStyle=color;ctx.font="bold 55px Arial";
- ctx.textAlign="center";ctx.textBaseline="middle";
- ctx.fillText(text,256,64);
- const mesh=new THREE.Mesh(
-  new THREE.PlaneGeometry(19,4.7),
-  new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(c),side:THREE.DoubleSide})
- );
- mesh.position.set(x,y,z);
- scene.add(mesh);
-}
-billboard("TIK-PRO",0,8,-53,"#00dcff");
-billboard("TURBO ARENA",0,8,52,"#a855f7");
-
-/* COCHES */
-function createCar(color,name){
- const car=new THREE.Group();
- const paint=new THREE.MeshPhysicalMaterial({
-  color,metalness:.45,roughness:.23,clearcoat:1
- });
- const carbon=new THREE.MeshStandardMaterial({color:0x10141b,roughness:.6});
- const glass=new THREE.MeshPhysicalMaterial({
-  color:0x8dd7ec,metalness:.25,roughness:.12,transparent:true,opacity:.85
- });
- const wheels=[];
-
- function part(geo,mat,x,y,z){
-  const m=new THREE.Mesh(geo,mat);
-  m.position.set(x,y,z);
-  m.castShadow=true;
-  m.receiveShadow=true;
-  car.add(m);
-  return m;
- }
-
- /* Chasis */
- part(new THREE.BoxGeometry(1.65,.42,4.1),paint,0,.68,0);
- part(new THREE.BoxGeometry(1.1,.25,2.5),paint,0,.88,.25);
-
- /* Morro y alerones */
- const nose=part(new THREE.ConeGeometry(.52,2.6,4),paint,0,.68,2.8);
- nose.rotation.x=-Math.PI/2;
- nose.rotation.z=Math.PI;
- part(new THREE.BoxGeometry(3,.13,.55),carbon,0,.55,2.25);
- part(new THREE.BoxGeometry(2.9,.18,.55),carbon,0,.98,-2.35);
- part(new THREE.BoxGeometry(.13,.75,.2),carbon,-.9,.65,-2.3);
- part(new THREE.BoxGeometry(.13,.75,.2),carbon,.9,.65,-2.3);
-
- /* Cockpit */
- const cockpit=part(new THREE.SphereGeometry(.7,18,14),glass,0,1.18,-.3);
- cockpit.scale.set(.8,.55,1.15);
-
- /* Neumáticos */
- for(const x of [-1,1]){
-  for(const z of [-1.35,1.35]){
-   const wheel=part(new THREE.CylinderGeometry(.47,.47,.4,24),carbon,x,.48,z);
-   wheel.rotation.z=Math.PI/2;
-   wheels.push(wheel);
-   const hub=part(
-    new THREE.CylinderGeometry(.17,.17,.42,16),
-    new THREE.MeshStandardMaterial({color:0xb9c5d4}),
-    x,.48,z
-   );
-   hub.rotation.z=Math.PI/2;
+/* Línea de meta */
+const finish=new THREE.Group();
+for(let x=-5;x<5;x+=1){
+  for(let z=-1;z<1;z++){
+    const tile=new THREE.Mesh(
+      new THREE.BoxGeometry(1,.12,1),
+      new THREE.MeshBasicMaterial({color:(x+z)%2===0?0xffffff:0x111111})
+    );
+    tile.position.set(x,.2,z);
+    finish.add(tile);
   }
- }
+}
+finish.position.set(trackX,.0,0);
+finish.rotation.y=Math.PI/2;
+scene.add(finish);
 
- /* Luz trasera */
- part(new THREE.BoxGeometry(.7,.12,.08),
-  new THREE.MeshBasicMaterial({color:0xff2020}),0,.85,-2.15);
-
- /* Identificador del piloto */
- const label=document.createElement("canvas");
- label.width=512;label.height=100;
- const ctx=label.getContext("2d");
- ctx.fillStyle="#07101b";ctx.fillRect(0,0,512,100);
- ctx.strokeStyle="#00dcff";ctx.lineWidth=5;ctx.strokeRect(4,4,504,92);
- ctx.fillStyle="#fff";ctx.font="bold 38px Arial";
- ctx.textAlign="center";ctx.textBaseline="middle";
- ctx.fillText(name.slice(0,22),256,50);
- const sprite=new THREE.Sprite(new THREE.SpriteMaterial({
-  map:new THREE.CanvasTexture(label),transparent:true
- }));
- sprite.scale.set(8,1.6,1);
- sprite.position.y=3.6;
- car.add(sprite);
-
- scene.add(car);
- return {car,wheels};
+/* Decoración del circuito */
+function addTree(x,z){
+  const trunk=new THREE.Mesh(
+    new THREE.CylinderGeometry(.25,.4,2,7),
+    new THREE.MeshStandardMaterial({color:0x60432b})
+  );
+  trunk.position.set(x,1,z);scene.add(trunk);
+  const crown=new THREE.Mesh(
+    new THREE.ConeGeometry(1.7,4,8),
+    new THREE.MeshStandardMaterial({color:0x17613c})
+  );
+  crown.position.set(x,3.8,z);scene.add(crown);
+}
+for(let i=0;i<65;i++){
+  const a=i/65*Math.PI*2;
+  addTree(Math.cos(a)*69,Math.sin(a)*48);
 }
 
-/* INCORPORAR PILOTOS */
-function addRacer(username){
- username=String(username||"Piloto").trim().slice(0,22);
- if(!username)return;
-
- if(racers.some(r=>r.name.toLowerCase()===username.toLowerCase())){
-  log(username+" ya participa");
-  return;
- }
- if(racers.length>=MAX_RACERS){
-  log("Parrilla completa");
-  return;
- }
-
- const model=createCar(colors[racers.length%colors.length],username);
- const racer={
-  name:username,car:model.car,wheels:model.wheels,
-  progress:0,laps:0,
-  speed:.000020+Math.random()*.000006,
-  boost:0,lane:(racers.length%7-3)*1.15,
-  finished:false,finishOrder:0
- };
- racers.push(racer);
-
- document.getElementById("raceState").textContent="LIVE";
- if(!raceStarted){
-  raceStarted=true;
-  announce("🏁 ¡COMIENZA LA CARRERA!");
- }else{
-  announce("🏎️ "+username+" SE UNE");
- }
- log("🏁 "+username+" entra en la parrilla");
- updateBoard();
-}
-
-/* INTERFAZ */
-function announce(message){
- const el=document.getElementById("announcement");
- el.textContent=message;
- el.classList.remove("show");
- void el.offsetWidth;
- el.classList.add("show");
-}
-function effect(icon){
- const el=document.getElementById("giftEffect");
- el.textContent=icon;
- el.classList.remove("show");
- void el.offsetWidth;
- el.classList.add("show");
-}
-function log(message){
- const feed=document.getElementById("activity");
- const empty=feed.querySelector(".empty");
- if(empty)empty.remove();
- const el=document.createElement("div");
- el.className="event";
- el.textContent=message;
- feed.prepend(el);
- while(feed.children.length>20)feed.lastElementChild.remove();
-}
-function updateBoard(){
- const sorted=[...racers].sort((a,b)=>{
-  if(a.finished&&b.finished)return a.finishOrder-b.finishOrder;
-  if(a.finished)return -1;
-  if(b.finished)return 1;
-  return (b.laps+b.progress)-(a.laps+a.progress);
- });
- document.getElementById("playerCount").textContent=racers.length;
- const board=document.getElementById("leaderboard");
- if(!sorted.length){
-  board.innerHTML='<div class="empty">Esperando pilotos...</div>';
-  return;
- }
- board.innerHTML=sorted.map((r,i)=>`
-  <div class="racer ${i===0?"first":""}">
-   <span class="pilot">${i+1}. ${escapeHTML(r.name)}</span>
-   <b>${r.finished?"🏆 FINISH":r.laps+"/3 VUELTAS"}</b>
-  </div>
- `).join("");
-}
-function escapeHTML(s){
- return String(s).replace(/[&<>"']/g,c=>({
-  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
- })[c]);
-}
-
-/* FÍSICA DE CARRERA */
-function updateCar(r,dt){
- if(r.finished)return;
-
- r.progress+=r.speed*dt*(1+Math.min(r.boost,5));
- r.boost=Math.max(0,r.boost-dt/1800);
-
- if(r.progress>=1){
-  r.progress-=1;
-  r.laps++;
-  if(r.laps>=TOTAL_LAPS){
-   r.laps=TOTAL_LAPS;
-   r.finished=true;
-   r.finishOrder=++finishOrder;
-   announce("🏆 "+r.name+" ¡CAMPEÓN!");
-   effect("🏆");
-   log("🏆 "+r.name+" termina la carrera");
-   if(racers.every(x=>x.finished)){
-    document.getElementById("raceState").textContent="FINISH";
-    announce("🏁 CARRERA FINALIZADA");
-   }
-   updateBoard();
-   return;
+/* Gradas */
+function grandstand(x,z,rotation=0){
+  const g=new THREE.Group();
+  for(let i=0;i<5;i++){
+    const step=new THREE.Mesh(
+      new THREE.BoxGeometry(17,.7,1.5),
+      new THREE.MeshStandardMaterial({color:i%2?0x344c6e:0x263a59})
+    );
+    step.position.set(0,i*.7,i*1.25);
+    g.add(step);
   }
-  log("🏁 "+r.name+" completa vuelta "+r.laps);
- }
+  g.position.set(x,0,z);g.rotation.y=rotation;scene.add(g);
+}
+grandstand(-5,49,0);
+grandstand(15,-49,Math.PI);
 
- const t=r.progress%1;
- const p=curve.getPointAt(t);
- const dir=curve.getTangentAt(t);
- const side=new THREE.Vector3(-dir.z,0,dir.x).normalize();
- const pos=p.clone().addScaledVector(side,r.lane);
+/* Cartel de meta */
+function sign(text,x,z){
+  const canvas=document.createElement("canvas");
+  canvas.width=512;canvas.height=128;
+  const ctx=canvas.getContext("2d");
+  ctx.fillStyle="#07101f";ctx.fillRect(0,0,512,128);
+  ctx.strokeStyle="#00dcff";ctx.lineWidth=7;ctx.strokeRect(5,5,502,118);
+  ctx.fillStyle="#ffffff";ctx.font="bold 48px Arial";
+  ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillText(text,256,64);
+  const tex=new THREE.CanvasTexture(canvas);
+  const m=new THREE.Mesh(
+    new THREE.PlaneGeometry(18,4.5),
+    new THREE.MeshBasicMaterial({map:tex,transparent:true,side:THREE.DoubleSide})
+  );
+  m.position.set(x,5,z);m.rotation.y=Math.PI/2;scene.add(m);
+}
+sign("TIK-PRO · TURBO ARENA",0,0);
 
- r.car.position.set(pos.x,.12,pos.z);
- r.car.rotation.y=Math.atan2(dir.x,dir.z);
- r.wheels.forEach(w=>w.rotation.x+=dt*.012);
+/* -------------------------------------------------------
+   COCHES Y PARTICIPANTES
+------------------------------------------------------- */
+const palette=[0xff304c,0x00d9ff,0xa855f7,0xffcf33,0x39e58c,0xff7b28,0xffffff,0xff4fd8];
+const racers=[];
+let raceRunning=false;
+let raceFinished=false;
+let finishOrder=[];
+let raceStartTime=0;
+const totalLaps=3;
+
+function material(color,metalness=.2){
+  return new THREE.MeshStandardMaterial({color,metalness,roughness:.38});
 }
 
-/* DONACIONES */
-function handleGift(d){
- const gift=String(d.giftName||d.gift||d.name||"").toLowerCase();
- const sender=String(d.username||d.nickname||d.uniqueId||"Usuario").trim();
- const racer=racers.find(r=>r.name.toLowerCase()===sender.toLowerCase());
+function createCar(name,index){
+  const group=new THREE.Group();
+  const color=palette[index%palette.length];
+  const paint=material(color,.55);
+  const dark=material(0x10141d,.3);
+  const carbon=material(0x252b34,.6);
+  const white=material(0xf2f5ff,.2);
 
- if(!racer){
-  log("🎁 "+sender+" · entra con !carrera para usar regalos");
-  return;
- }
-
- const count=Math.max(1,Math.min(100,Number(d.repeatCount)||1));
-
- /* ROSA */
- if(gift.includes("rose")||gift.includes("rosa")){
-  racer.boost=Math.min(8,racer.boost+.7*count);
-  announce("🌹 NITRO · "+sender);
-  effect("🌹");
-  log("🌹 "+sender+" activa nitro");
- }
-
- /* ROSQUILLA */
- else if(gift.includes("donut")||gift.includes("rosquilla")){
-  const rivals=racers.filter(r=>r!==racer&&!r.finished)
-   .sort((a,b)=>(b.laps+b.progress)-(a.laps+a.progress));
-  if(rivals.length){
-   rivals[0].progress=Math.max(0,rivals[0].progress-.035);
-   announce("🚀 MISIL · "+sender);
-   effect("🚀");
-   log("🍩 "+sender+" lanza un misil contra "+rivals[0].name);
-  }else{
-   log("🍩 "+sender+" lanza un misil");
+  function part(geo,mat,x,y,z){
+    const m=new THREE.Mesh(geo,mat);
+    m.position.set(x,y,z);
+    m.castShadow=true;
+    group.add(m);
+    return m;
   }
- }
 
- /* PISTOLA DE 500 MONEDAS */
- else if(gift.includes("money gun")||gift.includes("moneygun")||gift.includes("pistola")){
-  const raw=d.diamondCount??d.coins??d.value;
-  const value=raw===undefined?500:Number(raw);
-  if(value===500){
-   racer.boost=Math.min(10,racer.boost+2);
-   announce("💸 MONEY POWER · "+sender);
-   effect("💸");
-   log("💸 "+sender+" activa el impulso de 500 monedas");
+  /* Chasis */
+  part(new THREE.BoxGeometry(2.2,.48,4.4),paint,0,.72,0);
+  part(new THREE.BoxGeometry(1.45,.38,2.4),paint,0,1.02,-.25);
+  part(new THREE.ConeGeometry(.85,2.2,4),paint,0,.76,2.65).rotation.x=Math.PI/2;
+  part(new THREE.BoxGeometry(2.8,.18,.55),carbon,0,.58,3.2);
+  part(new THREE.BoxGeometry(3.1,.2,.65),paint,0,1.02,-2.1);
+  part(new THREE.BoxGeometry(2.8,.15,.55),carbon,0,.6,-2.4);
+
+  /* Cockpit */
+  part(new THREE.SphereGeometry(.68,16,10),dark,0,1.27,-.45).scale.set(.8,.55,1.25);
+  part(new THREE.BoxGeometry(.15,.55,.15),white,0,1.15,-.35);
+
+  /* Ruedas */
+  for(const x of [-1.25,1.25]){
+    for(const z of [-1.55,1.65]){
+      const wheel=part(new THREE.CylinderGeometry(.48,.48,.38,20),dark,x,.52,z);
+      wheel.rotation.z=Math.PI/2;
+      const hub=part(new THREE.CylinderGeometry(.2,.2,.4,16),material(0x8795a8,.8),x,.52,z);
+      hub.rotation.z=Math.PI/2;
+    }
   }
- }
 
- /* CORAZÓN COREANO */
- else if(gift.includes("korean heart")||gift.includes("koreanheart")||
-         gift.includes("corazón coreano")||gift.includes("corazon coreano")){
-  racer.boost=Math.min(10,racer.boost+2.5);
-  announce("💗 NITRO X5 · "+sender);
-  effect("💗");
-  log("💗 "+sender+" activa Nitro x5");
- }
+  /* Detalles */
+  part(new THREE.BoxGeometry(.2,.15,.65),white,-.65,.99,-1.7);
+  part(new THREE.BoxGeometry(.2,.15,.65),white,.65,.99,-1.7);
+  const light=part(new THREE.BoxGeometry(.5,.12,.1),material(0xff183c),0,.8,-2.65);
 
- /* GALAXIA */
- else if(gift.includes("galaxy")||gift.includes("galaxia")){
-  if(!racer.finished){
-   racer.finished=true;
-   racer.laps=TOTAL_LAPS;
-   racer.finishOrder=++finishOrder;
-  }
-  announce("🌌 VICTORIA AUTOMÁTICA · "+sender);
-  effect("🌌");
-  log("🌌 "+sender+" consigue la victoria automática");
-  if(racers.every(r=>r.finished)){
-   document.getElementById("raceState").textContent="FINISH";
-  }
- }
+  /* Nombre del piloto */
+  const labelCanvas=document.createElement("canvas");
+  labelCanvas.width=512;labelCanvas.height=128;
+  const ctx=labelCanvas.getContext("2d");
+  ctx.fillStyle="#07101ee8";ctx.fillRect(0,0,512,128);
+  ctx.strokeStyle="#00dcff";ctx.lineWidth=6;ctx.strokeRect(4,4,504,120);
+  ctx.fillStyle="#ffffff";ctx.font="bold 43px Arial";
+  ctx.textAlign="center";ctx.textBaseline="middle";
+  ctx.fillText(name.slice(0,18),256,64);
+  const labelTex=new THREE.CanvasTexture(labelCanvas);
+  const label=new THREE.Sprite(new THREE.SpriteMaterial({map:labelTex,transparent:true}));
+  label.scale.set(8,2,1);label.position.set(0,4.3,0);
+  group.add(label);
 
- updateBoard();
+  scene.add(group);
+
+  return {
+    name,group,color,index,
+    progress:0,
+    speed:.00016+Math.random()*.000025,
+    boost:0,
+    slow:0,
+    finished:false,
+    finishTime:null,
+    lap:0
+  };
 }
 
-/* CÁMARA Y RENDER */
-const clock=new THREE.Clock();
-function animate(){
- requestAnimationFrame(animate);
- const dt=Math.min(clock.getDelta()*1000,50);
- const elapsed=clock.elapsedTime;
-
- racers.forEach(r=>updateCar(r,dt));
-
- if(elapsed-lastBoard>.4){
-  updateBoard();
-  lastBoard=elapsed;
- }
-
- camera.position.x+=(Math.sin(elapsed*.08)*3-camera.position.x)*.012;
- camera.position.z+=(120+Math.cos(elapsed*.08)*3-camera.position.z)*.012;
- camera.position.y+=(105-camera.position.y)*.012;
- camera.lookAt(0,0,0);
-
- renderer.render(scene,camera);
+function addRacer(name){
+  name=String(name||"Piloto").trim().replace(/^@/,"").slice(0,22);
+  if(!name)return;
+  if(racers.some(r=>r.name.toLowerCase()===name.toLowerCase())){
+    log(name+" ya está en la carrera.");return;
+  }
+  if(raceRunning){
+    log("La carrera ya ha comenzado. "+name+" tendrá que esperar.");
+    return;
+  }
+  const racer=createCar(name,racers.length);
+  racers.push(racer);
+  log("🏎️ <b>"+escapeHtml(name)+"</b> se ha unido a la carrera.");
+  updateUI();
 }
 
-/* ADAPTACIÓN DE PANTALLA */
-function resize(){
- const w=Math.max(1,stage.clientWidth);
- const h=Math.max(1,stage.clientHeight);
- camera.aspect=w/h;
- camera.updateProjectionMatrix();
- renderer.setSize(w,h,false);
+/* -------------------------------------------------------
+   SISTEMA DE CARRERA
+------------------------------------------------------- */
+function startRace(){
+  if(raceRunning)return;
+  if(racers.length===0){
+    log("Todavía no hay pilotos. Escribe !carrera para entrar.");
+    return;
+  }
+  raceRunning=true;
+  raceFinished=false;
+  finishOrder=[];
+  raceStartTime=performance.now();
+  racers.forEach((r,i)=>{
+    r.progress=i*.0008;
+    r.finished=false;
+    r.finishTime=null;
+    r.lap=0;
+  });
+  document.getElementById("state").textContent="EN CURSO";
+  document.getElementById("raceStatus").textContent="¡LUZ VERDE!";
+  log("🟢 ¡COMIENZA EL GRAN PREMIO!");
+  updateUI();
 }
-new ResizeObserver(resize).observe(stage);
-window.addEventListener("resize",resize);
-resize();
 
-/* CONEXIÓN TIK-PRO */
+function resetRace(){
+  raceRunning=false;
+  raceFinished=false;
+  finishOrder=[];
+  racers.forEach(r=>scene.remove(r.group));
+  racers.length=0;
+  document.getElementById("winner").textContent="---";
+  document.getElementById("state").textContent="LISTO";
+  document.getElementById("raceStatus").textContent="ESPERANDO PARTICIPANTES";
+  document.getElementById("lap").textContent="0/3";
+  log("Carrera reiniciada. ¡Que se una el chat!");
+  updateUI();
+}
+
+function useNitro(racer,multiplier=1){
+  racer.boost=Math.max(racer.boost,3.2*multiplier);
+  log("⚡ <b>"+escapeHtml(racer.name)+"</b> activa nitro"+(multiplier>1?" x"+multiplier:"")+"!");
+}
+
+function fireMissile(sender){
+  const targets=racers.filter(r=>r!==sender&&!r.finished);
+  if(!targets.length){log("No hay rivales disponibles para el misil.");return;}
+  targets.sort((a,b)=>b.progress-a.progress);
+  const target=targets[0];
+  target.slow=3.5;
+  log("🚀 <b>"+escapeHtml(sender.name)+"</b> lanza un misil contra <b>"+escapeHtml(target.name)+"</b>.");
+}
+
+function galaxyWin(racer){
+  if(racer.finished)return;
+  racer.finished=true;
+  racer.progress=totalLaps;
+  racer.finishTime=performance.now()-raceStartTime;
+  finishOrder.push(racer);
+  log("🌌 ¡"+escapeHtml(racer.name)+" consigue la victoria automática!");
+  checkWinner();
+}
+
+function checkWinner(){
+  if(finishOrder.length>0){
+    raceFinished=true;
+    raceRunning=false;
+    const winner=finishOrder[0];
+    document.getElementById("winner").textContent=winner.name;
+    document.getElementById("state").textContent="FINALIZADA";
+    document.getElementById("raceStatus").textContent="CARRERA FINALIZADA";
+    log("🏆 ¡VICTORIA PARA <b>"+escapeHtml(winner.name)+"</b>!");
+    updateUI();
+  }
+}
+
+function updateRace(delta){
+  if(!raceRunning)return;
+  for(const r of racers){
+    if(r.finished)continue;
+
+    let speed=r.speed;
+    if(r.boost>0){speed*=2.6;r.boost-=delta;}
+    if(r.slow>0){speed*=.48;r.slow-=delta;}
+
+    r.progress+=speed*delta*60;
+    r.lap=Math.min(totalLaps,Math.floor(r.progress)+1);
+    if(r.progress>=totalLaps){
+      r.progress=totalLaps;
+      r.finished=true;
+      r.finishTime=performance.now()-raceStartTime;
+      finishOrder.push(r);
+      log("🏁 "+escapeHtml(r.name)+" cruza la meta.");
+    }
+  }
+
+  const active=racers.filter(r=>!r.finished);
+  if(!active.length){checkWinner();return;}
+
+  const leader=Math.max(...racers.map(r=>r.progress));
+  document.getElementById("lap").textContent=Math.min(totalLaps,Math.floor(leader)+1)+"/3";
+  updateUI();
+}
+
+/* -------------------------------------------------------
+   EVENTOS DE TIK-PRO
+   El HTML recibe los eventos que envía tu propia web.
+------------------------------------------------------- */
+function findRacer(username){
+  const clean=String(username||"").replace(/^@/,"").trim().toLowerCase();
+  return racers.find(r=>r.name.toLowerCase()===clean);
+}
+
+function handleChat(data){
+  const username=data.username||data.nickname||data.uniqueId||"Piloto";
+  const comment=data.comment||data.message||"";
+  if(String(comment).trim().toLowerCase()==="!carrera"){
+    addRacer(username);
+  }
+}
+
+function handleGift(data){
+  const username=data.username||data.nickname||data.uniqueId||"";
+  const giftName=String(data.giftName||data.gift||data.name||"").toLowerCase();
+  const repeat=Number(data.repeatCount||1);
+  const coins=Number(data.diamondCount||data.coins||data.diamondCountTotal||0);
+  const racer=findRacer(username);
+
+  if(!racer){
+    log("🎁 "+escapeHtml(username)+" envió un regalo, pero debe entrar con !carrera.");
+    return;
+  }
+
+  if(giftName.includes("rose")||giftName.includes("rosa")){
+    useNitro(racer);
+  }
+  else if(giftName.includes("donut")||giftName.includes("rosquilla")||giftName.includes("doughnut")){
+    fireMissile(racer);
+  }
+  else if(giftName.includes("money gun")||giftName.includes("pistola de dinero")||giftName.includes("moneygun")){
+    if(coins>=500 || giftName.includes("money gun") || giftName.includes("pistola")){
+      useNitro(racer,2);
+      log("💸 ¡Pistola de dinero! Impulso especial para "+escapeHtml(racer.name)+".");
+    }
+  }
+  else if(giftName.includes("korean heart")||giftName.includes("corazón coreano")||giftName.includes("corazon coreano")){
+    useNitro(racer,5);
+  }
+  else if(giftName.includes("galaxy")||giftName.includes("galaxia")){
+    galaxyWin(racer);
+  }
+}
+
+/* Recibe los mensajes enviados por la web TIK-PRO */
 window.addEventListener("message",event=>{
- const d=event.data;
- if(!d||typeof d!=="object")return;
+  const data=event.data;
+  if(!data||typeof data!=="object")return;
+  if(data.type==="TIKPRO_CHAT")handleChat(data);
+  if(data.type==="TIKPRO_GIFT")handleGift(data);
+});
 
- if(d.type==="TIKPRO_CHAT"){
-  const comment=String(d.comment||d.message||"").trim().toLowerCase();
-  if(comment==="!carrera"){
-   addRacer(d.username||d.nickname||d.uniqueId||"Piloto");
+/* También permite conectar la web mediante eventos personalizados */
+window.addEventListener("TIKPRO_CHAT",e=>handleChat(e.detail||{}));
+window.addEventListener("TIKPRO_GIFT",e=>handleGift(e.detail||{}));
+
+/* -------------------------------------------------------
+   INTERFAZ
+------------------------------------------------------- */
+function escapeHtml(text){
+  return String(text).replace(/[&<>"']/g,c=>({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+  }[c]));
+}
+
+function log(message){
+  const feed=document.getElementById("feed");
+  const line=document.createElement("div");
+  line.className="feedline";
+  line.innerHTML=message;
+  feed.prepend(line);
+  while(feed.children.length>35)feed.lastChild.remove();
+}
+
+function updateUI(){
+  document.getElementById("total").textContent=racers.length;
+  const box=document.getElementById("racers");
+  box.innerHTML="";
+  if(!racers.length){
+    box.innerHTML='<div style="color:#7e8ba5;font-size:12px">Esperando a que el chat se una...</div>';
+    return;
   }
- }
 
- if(d.type==="TIKPRO_GIFT"){
-  handleGift(d);
- }
-});
+  const sorted=[...racers].sort((a,b)=>{
+    if(a.finished&&!b.finished)return -1;
+    if(!a.finished&&b.finished)return 1;
+    return b.progress-a.progress;
+  });
 
-window.addEventListener("error",e=>{
- console.error("TURBO ARENA:",e.message);
- log("⚠️ Error: "+e.message);
-});
+  sorted.forEach((r,i)=>{
+    const el=document.createElement("div");
+    el.className="racer";
+    el.innerHTML=`
+      <span class="position">${i+1}</span>
+      <span class="carcolor" style="background:#${r.color.toString(16).padStart(6,"0")}"></span>
+      <span class="racername">${escapeHtml(r.name)}</span>
+      <span class="racerlap">${r.finished?"META":Math.min(3,Math.floor(r.progress)+1)+"/3"}</span>
+    `;
+    box.appendChild(el);
+  });
+}
 
-log("Sistema gráfico iniciado");
-log("Esperando participantes de TikTok LIVE");
-animate();
+/* -------------------------------------------------------
+   ANIMACIÓN 3D
+------------------------------------------------------- */
+let last=performance.now();
+
+function animate(now){
+  requestAnimationFrame(animate);
+  const delta=Math.min((now-last)/1000,.05);
+  last=now;
+
+  updateRace(delta);
+
+  racers.forEach((r,index)=>{
+    const p=(r.progress%1)*Math.PI*2;
+    const x=Math.cos(p)*trackX;
+    const z=Math.sin(p)*trackZ;
+    const tangentX=-Math.sin(p)*trackX;
+    const tangentZ=Math.cos(p)*trackZ;
+
+    /* Separación entre coches */
+    const lane=(index%5-2)*1.15;
+    const nx=Math.cos(p)/trackX,nz=Math.sin(p)/trackZ;
+    const len=Math.hypot(nx,nz);
+    const offset=lane;
+    r.group.position.set(x+nx/len*offset,.15,z+nz/len*offset);
+    r.group.rotation.y=Math.atan2(tangentX,tangentZ);
+
+    if(r.boost>0){
+      r.group.scale.setScalar(1.04+Math.sin(now*.04)*.025);
+    }else{
+      r.group.scale.setScalar(1);
+    }
+  });
+
+  renderer.render(scene,camera);
+}
+requestAnimationFrame(animate);
+
+function resize(){
+  const w=mount.clientWidth,h=mount.clientHeight;
+  camera.aspect=w/h;
+  camera.updateProjectionMatrix();
+  renderer.setSize(w,h);
+}
+new ResizeObserver(resize).observe(mount);
+
+log("Sistema TURBO ARENA F1 iniciado.");
+log("El chat puede entrar escribiendo <b>!carrera</b>.");
+updateUI();
+
+/* Funciones disponibles para pruebas desde la consola */
+window.TIKPRO_GAME={
+  addRacer,
+  startRace,
+  resetRace,
+  handleChat,
+  handleGift
+};
 </script>
 </body>
 </html>
