@@ -63,7 +63,7 @@ button{
 
 button:hover{background:#ff784d}
 
-.demo{
+.panel{
  width:min(94%,900px);
  margin:20px auto;
  padding:18px;
@@ -72,14 +72,8 @@ button:hover{background:#ff784d}
  background:#111;
 }
 
-.demo h2{color:#ff5722}
-.demo p{color:#aaa}
-
-.demo-buttons{
- display:flex;
- justify-content:center;
- flex-wrap:wrap;
-}
+.panel h2{color:#ff5722}
+.panel p{color:#aaa}
 
 .stats{
  display:flex;
@@ -102,6 +96,12 @@ button:hover{background:#ff784d}
  margin-top:5px;
 }
 
+.demo-buttons{
+ display:flex;
+ justify-content:center;
+ flex-wrap:wrap;
+}
+
 #message{
  color:#ffe600;
  font-weight:bold;
@@ -118,6 +118,52 @@ button:hover{background:#ff784d}
  color:#ff5722;
  font-size:12px;
  font-weight:bold;
+}
+
+.leaderboard{
+ width:min(94%,900px);
+ margin:20px auto;
+ padding:20px;
+ background:#141414;
+ border:1px solid #292929;
+ border-radius:14px;
+}
+
+.leaderboard h2{
+ color:#ff5722;
+ margin-top:0;
+}
+
+.player-row{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:10px;
+ padding:14px;
+ margin:9px 0;
+ background:#202020;
+ border-radius:9px;
+}
+
+.player-position{
+ font-weight:bold;
+ color:#ffb13b;
+}
+
+.player-score{
+ color:#ff5722;
+ font-weight:bold;
+}
+
+.empty{
+ color:#888;
+ padding:18px;
+}
+
+.shield-status{
+ color:#ffe600;
+ font-weight:bold;
+ min-height:22px;
 }
 
 @media(max-width:600px){
@@ -151,13 +197,18 @@ button:hover{background:#ff784d}
  <button id="restart">REINICIAR</button>
 </div>
 
-<section class="demo">
- <div class="demo-label">CONTROL DE PRUEBA LOCAL</div>
+<section class="leaderboard">
+ <h2>🏆 TOP 3 JUGADORES</h2>
+ <p>Las tres mejores puntuaciones de NEON JUMP.</p>
+ <div id="leaderboardList"></div>
+</section>
 
+<section class="panel">
+ <div class="demo-label">CONTROL DE PRUEBA LOCAL</div>
  <h2>CONTROL INTERACTIVO</h2>
 
  <p>
-  Prueba las interacciones desde el panel de control de TIK-PRO.
+  Prueba las interacciones desde el panel de TIK-PRO.
  </p>
 
  <div class="stats">
@@ -178,12 +229,13 @@ button:hover{background:#ff784d}
  </div>
 
  <div class="demo-buttons">
-  <button onclick="simulateLike()">❤️ ME GUSTA</button>
-  <button onclick="simulateComment()">💬 COMENTARIO</button>
-  <button onclick="simulateGift()">🎁 REGALO</button>
+  <button onclick="processLike()">❤️ ME GUSTA</button>
+  <button onclick="processComment()">💬 COMENTARIO</button>
+  <button onclick="processGift()">🎁 REGALO ESPECIAL</button>
  </div>
 
  <p id="message">¡Esperando interacciones!</p>
+ <p class="shield-status" id="shieldStatus"></p>
 </section>
 
 <p class="help">
@@ -209,12 +261,93 @@ let gifts = 0;
 let viewers = 12;
 
 let effectFrames = 0;
+let shieldFrames = 0;
 
 let record = Number(localStorage.getItem("neonRecord") || 0);
 
+const LEADERBOARD_KEY = "tikpro_neon_top3";
+
 recordText.textContent = record;
 
-// REINICIAR JUEGO
+// TOP 3
+
+function getLeaderboard(){
+ try{
+  return JSON.parse(localStorage.getItem(LEADERBOARD_KEY) || "[]");
+ }catch(error){
+  return [];
+ }
+}
+
+function renderLeaderboard(){
+ const list = document.getElementById("leaderboardList");
+ const players = getLeaderboard();
+
+ list.innerHTML = "";
+
+ if(players.length === 0){
+  list.innerHTML = '<div class="empty">Todavía no hay puntuaciones. ¡Sé el primero!</div>';
+  return;
+ }
+
+ players.forEach((player,index)=>{
+  const row = document.createElement("div");
+  row.className = "player-row";
+
+  const name = document.createElement("span");
+  name.className = "player-position";
+  name.textContent = ["🥇","🥈","🥉"][index] + " " + player.name;
+
+  const points = document.createElement("span");
+  points.className = "player-score";
+  points.textContent = player.score + " puntos";
+
+  row.appendChild(name);
+  row.appendChild(points);
+  list.appendChild(row);
+ });
+}
+
+function saveLeaderboard(){
+ if(score <= 0) return;
+
+ const username = localStorage.getItem("tikpro_streamer") || "Jugador";
+
+ let players = getLeaderboard();
+
+ const existing = players.find(p => p.name === username);
+
+ if(existing){
+  if(score > existing.score){
+   existing.score = score;
+  }
+ }else{
+  players.push({
+   name: username,
+   score: score
+  });
+ }
+
+ players.sort((a,b)=>b.score-a.score);
+
+ players = players.slice(0,3);
+
+ localStorage.setItem(LEADERBOARD_KEY,JSON.stringify(players));
+
+ renderLeaderboard();
+}
+
+// RÉCORD
+
+function updateRecord(){
+ if(score > record){
+  record = score;
+  localStorage.setItem("neonRecord",record);
+  recordText.textContent = record;
+ }
+}
+
+// REINICIAR
 
 function reset(){
  player = {
@@ -232,12 +365,15 @@ function reset(){
  score = 0;
  speed = 5;
  frame = 0;
+ shieldFrames = 0;
 
  running = false;
  gameOver = false;
 
  scoreText.textContent = 0;
  speedText.textContent = 1;
+
+ document.getElementById("shieldStatus").textContent = "";
 
  draw();
 }
@@ -246,7 +382,6 @@ function reset(){
 
 function start(){
  if(gameOver) reset();
-
  running = true;
 }
 
@@ -262,7 +397,7 @@ function jump(){
  }
 
  if(player.grounded){
-  player.vy = -14;
+  player.vy = shieldFrames > 0 ? -17 : -14;
   player.grounded = false;
  }
 }
@@ -270,24 +405,23 @@ function jump(){
 // BOTONES
 
 document.getElementById("start").onclick = start;
-
 document.getElementById("jump").onclick = jump;
 
-document.getElementById("restart").onclick = () => {
+document.getElementById("restart").onclick = ()=>{
  reset();
  start();
 };
 
 // TECLADO
 
-document.addEventListener("keydown", e => {
+document.addEventListener("keydown",e=>{
  if(["Space","ArrowUp","KeyW"].includes(e.code)){
   e.preventDefault();
   jump();
  }
 });
 
-canvas.addEventListener("pointerdown", jump);
+canvas.addEventListener("pointerdown",jump);
 
 // DIBUJAR RECTÁNGULOS
 
@@ -299,12 +433,12 @@ function rectangle(x,y,w,h,color){
 // OBSTÁCULOS
 
 function spawnObstacle(){
- const h = 35 + Math.random() * 35;
+ const h = 35 + Math.random()*35;
 
  obstacles.push({
   x:920,
   y:348-h,
-  w:25 + Math.random() * 20,
+  w:25+Math.random()*20,
   h:h
  });
 }
@@ -314,7 +448,7 @@ function spawnObstacle(){
 function spawnStar(){
  stars.push({
   x:920,
-  y:220 + Math.random() * 90,
+  y:220+Math.random()*90,
   r:9
  });
 }
@@ -328,32 +462,6 @@ function collision(a,b){
         a.y+a.h > b.y;
 }
 
-// ACTUALIZAR RÉCORD
-
-function updateRecord(){
- if(score > record){
-  record = score;
-
-  localStorage.setItem("neonRecord", record);
-
-  recordText.textContent = record;
- }
-}
-
-// AÑADIR PUNTOS
-
-function addPoints(points){
- score += points;
-
- scoreText.textContent = score;
-
- updateRecord();
-
- if(!running){
-  draw();
- }
-}
-
 // FIN DE PARTIDA
 
 function endGame(){
@@ -361,6 +469,9 @@ function endGame(){
  gameOver = true;
 
  updateRecord();
+ saveLeaderboard();
+
+ showMessage("¡PARTIDA TERMINADA!");
 }
 
 // FONDO
@@ -373,7 +484,6 @@ function drawBackground(){
  for(let i=0;i<30;i++){
   const x = (i*97-frame*0.3)%900;
   const y = (i*53)%260;
-
   ctx.fillRect(x,y,3,3);
  }
 
@@ -393,36 +503,41 @@ function drawBackground(){
 // JUGADOR
 
 function drawPlayer(){
- ctx.shadowBlur = 20;
- ctx.shadowColor = "#00eaff";
+ if(shieldFrames > 0){
+  ctx.shadowBlur = 30;
+  ctx.shadowColor = "#ffe600";
 
- rectangle(
-  player.x,
-  player.y,
-  player.w,
-  player.h,
-  "#00d9ff"
- );
+  ctx.strokeStyle = "#ffe600";
+  ctx.lineWidth = 5;
+
+  ctx.beginPath();
+  ctx.arc(
+   player.x+player.w/2,
+   player.y+player.h/2,
+   38,
+   0,
+   Math.PI*2
+  );
+  ctx.stroke();
+ }
+
+ ctx.shadowBlur = shieldFrames > 0 ? 25 : 20;
+ ctx.shadowColor = shieldFrames > 0 ? "#ffe600" : "#00eaff";
+
+ rectangle(player.x,player.y,player.w,player.h,"#00d9ff");
 
  ctx.shadowBlur = 0;
 
- rectangle(
-  player.x+23,
-  player.y+10,
-  8,
-  8,
-  "white"
- );
+ rectangle(player.x+23,player.y+10,8,8,"white");
 }
 
 // DIBUJAR TODO
 
 function draw(){
  drawBackground();
-
  drawPlayer();
 
- obstacles.forEach(o => {
+ obstacles.forEach(o=>{
   ctx.shadowBlur = 15;
   ctx.shadowColor = "#ff3030";
 
@@ -431,7 +546,7 @@ function draw(){
   ctx.shadowBlur = 0;
  });
 
- stars.forEach(s => {
+ stars.forEach(s=>{
   ctx.fillStyle = "#ffe600";
   ctx.shadowBlur = 15;
   ctx.shadowColor = "#ffe600";
@@ -468,16 +583,14 @@ function draw(){
   ctx.fillStyle = "#ff5722";
 
   ctx.fillText(
-   gameOver
-    ? "Pulsa REINICIAR para volver"
-    : "Pulsa EMPEZAR para jugar",
+   gameOver ? "Pulsa REINICIAR para volver" : "Pulsa EMPEZAR para jugar",
    450,
    195
   );
  }
 }
 
-// ACTUALIZAR JUEGO
+// ACTUALIZAR
 
 function update(){
  if(!running){
@@ -497,25 +610,26 @@ function update(){
  }
 
  if(frame%85 === 0) spawnObstacle();
-
  if(frame%115 === 0) spawnStar();
 
  speed = 5 + Math.floor(score/100)*0.5;
 
- obstacles.forEach(o => o.x -= speed);
- stars.forEach(s => s.x -= speed);
+ obstacles.forEach(o=>o.x-=speed);
+ stars.forEach(s=>s.x-=speed);
 
- obstacles = obstacles.filter(o => o.x+o.w > 0);
- stars = stars.filter(s => s.x+s.r > 0);
+ obstacles = obstacles.filter(o=>o.x+o.w>0);
+ stars = stars.filter(s=>s.x+s.r>0);
 
- for(const o of obstacles){
-  if(collision(player,o)){
-   endGame();
-   break;
+ if(shieldFrames <= 0){
+  for(const o of obstacles){
+   if(collision(player,o)){
+    endGame();
+    break;
+   }
   }
  }
 
- stars = stars.filter(s => {
+ stars = stars.filter(s=>{
   const hit = collision(player,{
    x:s.x-s.r,
    y:s.y-s.r,
@@ -530,11 +644,19 @@ function update(){
 
  if(frame%6 === 0) score++;
 
+ if(shieldFrames > 0){
+  shieldFrames--;
+
+  document.getElementById("shieldStatus").textContent =
+   "🛡️ ESCUDO ACTIVO: " + Math.ceil(shieldFrames/60) + " segundos";
+ }else{
+  document.getElementById("shieldStatus").textContent = "";
+ }
+
  scoreText.textContent = score;
  speedText.textContent = (speed/5).toFixed(1);
 
  updateRecord();
-
  draw();
 }
 
@@ -542,33 +664,36 @@ function update(){
 
 function loop(){
  update();
-
  requestAnimationFrame(loop);
 }
 
 // MENSAJES
 
-function showMessage(text){
- document.getElementById("message").textContent = text;
-
+function showMessage(message){
+ document.getElementById("message").textContent = message;
  effectFrames = 35;
 
  if(!running) draw();
 }
 
-// INTERACCIONES LOCALES DEL PROPIO JUEGO
+// ME GUSTA
 
-function simulateLike(){
+function processLike(){
  likes++;
 
  document.getElementById("likes").textContent = likes;
 
- addPoints(5);
+ score += 5;
+ scoreText.textContent = score;
+
+ updateRecord();
 
  showMessage("❤️ ¡ME GUSTA! +5 PUNTOS");
 }
 
-function simulateComment(){
+// COMENTARIO
+
+function processComment(){
  if(gameOver) reset();
 
  start();
@@ -577,62 +702,72 @@ function simulateComment(){
  showMessage("💬 ¡COMENTARIO! ¡A SALTAR!");
 }
 
-function simulateGift(){
+// REGALO ESPECIAL
+
+function processGift(){
  gifts++;
 
  document.getElementById("gifts").textContent = gifts;
 
- addPoints(50);
+ score += 50;
+ scoreText.textContent = score;
 
- showMessage("🎁 ¡REGALO! +50 PUNTOS");
+ shieldFrames = 300;
+
+ updateRecord();
+
+ showMessage("🎁 ¡REGALO ESPECIAL! +50 PUNTOS Y ESCUDO");
 }
 
-// CONEXIÓN CON CONTROL.HTML
-// Recibe los eventos enviados desde otra pestaña
-// del mismo sitio web.
+// RECIBIR EVENTOS DEL CONTROL LIVE
 
 function receiveControlEvent(event){
  if(!event || !event.type) return;
 
  if(event.type === "like"){
-  simulateLike();
+  processLike();
  }
 
  if(event.type === "comment"){
-  simulateComment();
+  processComment();
  }
 
  if(event.type === "gift"){
-  simulateGift();
+  processGift();
  }
 }
 
-// ESCUCHAR CAMBIOS DE CONTROL.HTML
-
-window.addEventListener("storage", function(event){
+window.addEventListener("storage",event=>{
  if(event.key !== "tikpro_game_event") return;
-
  if(!event.newValue) return;
 
  try{
   const data = JSON.parse(event.newValue);
-
   receiveControlEvent(data);
  }catch(error){
-  console.error("No se pudo recibir la interacción:",error);
+  console.error("Error al recibir interacción:",error);
  }
 });
 
 // ESPECTADORES DE PRUEBA
 
-setInterval(() => {
+setInterval(()=>{
  viewers = 10 + Math.floor(Math.random()*25);
 
  document.getElementById("viewers").textContent = viewers;
 },5000);
 
+// ACTUALIZAR TOP 3 SI CAMBIA EN OTRA PESTAÑA
+
+window.addEventListener("storage",event=>{
+ if(event.key === LEADERBOARD_KEY){
+  renderLeaderboard();
+ }
+});
+
 // INICIAR
 
+renderLeaderboard();
 reset();
 loop();
 
