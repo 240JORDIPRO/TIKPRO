@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -19,15 +20,9 @@
  --border:#292943;
 }
 
-*{
- margin:0;
- padding:0;
- box-sizing:border-box;
-}
+*{margin:0;padding:0;box-sizing:border-box}
 
-html{
- scroll-behavior:smooth;
-}
+html{scroll-behavior:smooth}
 
 body{
  background:var(--bg);
@@ -35,8 +30,6 @@ body{
  font-family:Arial,sans-serif;
  overflow-x:hidden;
 }
-
-/* CABECERA */
 
 header{
  min-height:76px;
@@ -61,14 +54,9 @@ header{
  text-shadow:0 0 15px #00D9FF66;
 }
 
-.logo span{
- color:white;
-}
+.logo span{color:white}
 
-nav{
- display:flex;
- gap:24px;
-}
+nav{display:flex;gap:20px}
 
 nav a{
  color:#ccc;
@@ -77,14 +65,9 @@ nav a{
  transition:.2s;
 }
 
-nav a:hover{
- color:var(--blue);
-}
+nav a:hover{color:var(--blue)}
 
-/* BOTONES */
-
-.account,
-.main-button{
+.account,.main-button{
  display:inline-block;
  background:linear-gradient(100deg,var(--blue),var(--purple));
  color:white;
@@ -104,13 +87,10 @@ nav a:hover{
  padding:16px 27px;
 }
 
-.account:hover,
-.main-button:hover{
+.account:hover,.main-button:hover{
  transform:translateY(-4px);
  box-shadow:0 0 28px #A855F766;
 }
-
-/* PORTADA */
 
 .hero{
  min-height:570px;
@@ -123,9 +103,7 @@ nav a:hover{
  #080812;
 }
 
-.hero-content{
- max-width:760px;
-}
+.hero-content{max-width:760px}
 
 .tag{
  color:var(--blue);
@@ -141,13 +119,8 @@ nav a:hover{
  font-weight:900;
 }
 
-.hero h1 .blue{
- color:var(--blue);
-}
-
-.hero h1 .purple{
- color:var(--purple);
-}
+.hero h1 .blue{color:var(--blue)}
+.hero h1 .purple{color:var(--purple)}
 
 .hero p{
  color:var(--muted);
@@ -156,15 +129,9 @@ nav a:hover{
  font-size:16px;
 }
 
-/* SECCIONES */
+section{padding:80px 8%}
 
-section{
- padding:80px 8%;
-}
-
-.section-title{
- margin-bottom:35px;
-}
+.section-title{margin-bottom:35px}
 
 .section-title h2{
  font-size:32px;
@@ -175,8 +142,6 @@ section{
  color:var(--muted);
  line-height:1.7;
 }
-
-/* JUEGOS */
 
 .games{
  display:grid;
@@ -198,15 +163,9 @@ section{
  box-shadow:0 0 25px #00D9FF22;
 }
 
-.game-icon{
- font-size:48px;
- margin-bottom:22px;
-}
+.game-icon{font-size:48px;margin-bottom:22px}
 
-.game-card h3{
- font-size:21px;
- margin-bottom:13px;
-}
+.game-card h3{font-size:21px;margin-bottom:13px}
 
 .category{
  display:inline-block;
@@ -233,15 +192,9 @@ section{
  font-weight:bold;
 }
 
-.game-card a:hover{
- color:var(--purple);
-}
+.game-card a:hover{color:var(--purple)}
 
-/* CARACTERÍSTICAS */
-
-.features{
- background:#0D0D19;
-}
+.features{background:#0D0D19}
 
 .feature-grid{
  display:grid;
@@ -262,10 +215,7 @@ section{
  box-shadow:0 0 20px #A855F722;
 }
 
-.feature h3{
- color:var(--blue);
- margin-bottom:13px;
-}
+.feature h3{color:var(--blue);margin-bottom:13px}
 
 .feature p{
  color:var(--muted);
@@ -273,7 +223,135 @@ section{
  line-height:1.7;
 }
 
-/* MI ESPACIO */
+/* PRECIOS */
+
+.pricing-section{
+ background:
+ radial-gradient(ellipse at 50% 20%,#24104466,transparent 65%),
+ #080812;
+}
+
+.pricing-grid{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+ gap:24px;
+ align-items:stretch;
+}
+
+.price-card{
+ background:linear-gradient(145deg,#17172B,#10101C);
+ border:1px solid var(--border);
+ border-radius:17px;
+ padding:32px 25px;
+ display:flex;
+ flex-direction:column;
+ transition:.25s;
+ position:relative;
+}
+
+.price-card:hover{
+ transform:translateY(-7px);
+ border-color:var(--blue);
+ box-shadow:0 0 25px #00D9FF22;
+}
+
+.price-card.pro{
+ border-color:var(--blue);
+ box-shadow:0 0 22px #00D9FF18;
+}
+
+.price-card.premium{
+ border-color:var(--purple);
+ box-shadow:0 0 22px #A855F722;
+}
+
+.plan-label{
+ font-size:12px;
+ font-weight:bold;
+ letter-spacing:2px;
+ color:var(--blue);
+ margin-bottom:18px;
+}
+
+.premium .plan-label{color:var(--purple)}
+
+.price{
+ font-size:39px;
+ font-weight:900;
+ margin-bottom:5px;
+}
+
+.price small{
+ font-size:14px;
+ color:var(--muted);
+ font-weight:normal;
+}
+
+.price-description{
+ color:var(--muted);
+ font-size:14px;
+ line-height:1.6;
+ min-height:48px;
+ margin:12px 0 22px;
+}
+
+.price-features{
+ list-style:none;
+ margin-bottom:28px;
+ flex:1;
+}
+
+.price-features li{
+ color:#ddd;
+ font-size:14px;
+ margin:15px 0;
+}
+
+.price-features li::before{
+ content:"✓";
+ color:var(--blue);
+ font-weight:bold;
+ margin-right:10px;
+}
+
+.premium .price-features li::before{color:var(--purple)}
+
+.price-button{
+ display:block;
+ text-align:center;
+ padding:14px;
+ border-radius:8px;
+ text-decoration:none;
+ font-size:13px;
+ font-weight:bold;
+ color:white;
+ background:#25253A;
+ border:1px solid var(--border);
+ transition:.2s;
+}
+
+.pro .price-button{
+ background:linear-gradient(100deg,#00AFCF,#5365E8);
+ border:0;
+}
+
+.premium .price-button{
+ background:linear-gradient(100deg,#7836D9,#A855F7);
+ border:0;
+}
+
+.price-button:hover{
+ transform:translateY(-3px);
+ filter:brightness(1.15);
+}
+
+.price-note{
+ text-align:center;
+ color:var(--muted);
+ font-size:12px;
+ line-height:1.7;
+ margin-top:28px;
+}
 
 .account-section{
  background:
@@ -288,8 +366,6 @@ section{
  line-height:1.8;
 }
 
-/* PIE */
-
 footer{
  padding:30px 8%;
  text-align:center;
@@ -298,48 +374,28 @@ footer{
  font-size:13px;
 }
 
-/* MÓVIL */
-
 @media(max-width:750px){
- header{
-  flex-wrap:wrap;
-  gap:18px;
- }
-
+ header{flex-wrap:wrap;gap:18px}
  nav{
   order:3;
   width:100%;
   overflow-x:auto;
   padding:8px 0;
  }
-
- nav a{
-  white-space:nowrap;
- }
-
- .hero{
-  padding:75px 7%;
- }
-
- section{
-  padding:55px 7%;
- }
+ nav a{white-space:nowrap}
+ .hero{padding:75px 7%}
+ section{padding:55px 7%}
 }
 
 @media(max-width:400px){
- .hero h1{
-  font-size:43px;
- }
+ .hero h1{font-size:43px}
 }
 </style>
 </head>
 
 <body>
 
-<!-- CABECERA -->
-
 <header>
-
  <div class="logo">TIK<span>-PRO</span></div>
 
  <nav>
@@ -347,20 +403,16 @@ footer{
   <a href="#juegos">Juegos</a>
   <a href="control.html">Control en directo</a>
   <a href="overlays.html">Overlays</a>
+  <a href="#precios">Precios</a>
  </nav>
 
  <a class="account" href="cuenta.html">MI CUENTA</a>
-
 </header>
 
 <main>
 
-<!-- PORTADA -->
-
 <section class="hero" id="inicio">
-
  <div class="hero-content">
-
   <div class="tag">NEXT LEVEL GAMING</div>
 
   <h1>
@@ -375,23 +427,14 @@ footer{
    exclusivas y transforma tus retransmisiones.
   </p>
 
-  <a class="main-button" href="#juegos">
-   DESCUBRIR JUEGOS →
-  </a>
-
+  <a class="main-button" href="#juegos">DESCUBRIR JUEGOS →</a>
  </div>
-
 </section>
 
-<!-- JUEGOS -->
-
 <section id="juegos">
-
  <div class="section-title">
   <h2>EXPLORA LOS JUEGOS</h2>
-  <p>
-   Experiencias creadas para jugar e interactuar con tu comunidad.
-  </p>
+  <p>Experiencias creadas para jugar e interactuar con tu comunidad.</p>
  </div>
 
  <div class="games">
@@ -400,9 +443,7 @@ footer{
    <div class="game-icon">⚡</div>
    <span class="category">PLATAFORMAS</span>
    <h3>NEON JUMP</h3>
-   <p>
-    Salta, esquiva obstáculos, recoge estrellas y supera tu récord.
-   </p>
+   <p>Salta, esquiva obstáculos, recoge estrellas y supera tu récord.</p>
    <a href="neon-jump.html">JUGAR AHORA →</a>
   </article>
 
@@ -410,9 +451,7 @@ footer{
    <div class="game-icon">🏁</div>
    <span class="category">VELOCIDAD</span>
    <h3>TURBO ARENA</h3>
-   <p>
-    Compite, supera desafíos y demuestra tus habilidades.
-   </p>
+   <p>Compite, supera desafíos y demuestra tus habilidades.</p>
    <a href="turbo-arena.html">JUGAR AHORA →</a>
   </article>
 
@@ -420,9 +459,7 @@ footer{
    <div class="game-icon">🎈</div>
    <span class="category">ARCADE</span>
    <h3>BALLOON CHALLENGE</h3>
-   <p>
-    Lanza tu bola, revienta todos los globos y supera los niveles.
-   </p>
+   <p>Lanza tu bola, revienta todos los globos y supera los niveles.</p>
    <a href="juego.html">JUGAR AHORA →</a>
   </article>
 
@@ -430,9 +467,7 @@ footer{
    <div class="game-icon">🌑</div>
    <span class="category">MISTERIO</span>
    <h3>DARK MYSTERY</h3>
-   <p>
-    Explora escenarios misteriosos y descubre sus secretos.
-   </p>
+   <p>Explora escenarios misteriosos y descubre sus secretos.</p>
    <a href="#proximamente">PRÓXIMAMENTE →</a>
   </article>
 
@@ -440,131 +475,145 @@ footer{
    <div class="game-icon">🔮</div>
    <span class="category">ARCADE</span>
    <h3>PROBALLS</h3>
-   <p>
-    Diviértete con desafíos y partidas llenas de acción.
-   </p>
+   <p>Diviértete con desafíos y partidas llenas de acción.</p>
    <a href="#proximamente">PRÓXIMAMENTE →</a>
   </article>
 
  </div>
-
 </section>
-
-<!-- CONTROL LIVE -->
 
 <section class="features" id="control">
-
  <div class="section-title">
   <h2>CONTROL EN DIRECTO</h2>
-  <p>
-   Herramientas para gestionar las interacciones de tu comunidad.
-  </p>
-
-  <a class="main-button" href="control.html">
-   ABRIR CONTROL LIVE →
-  </a>
+  <p>Herramientas para gestionar las interacciones de tu comunidad.</p>
+  <a class="main-button" href="control.html">ABRIR CONTROL LIVE →</a>
  </div>
 
  <div class="feature-grid">
-
   <div class="feature">
    <h3>🎁 Regalos</h3>
-   <p>
-    Prepara efectos e interacciones especiales para tus partidas.
-   </p>
+   <p>Prepara efectos e interacciones especiales para tus partidas.</p>
   </div>
-
   <div class="feature">
    <h3>❤️ Me gusta</h3>
-   <p>
-    Consulta la participación de los espectadores.
-   </p>
+   <p>Consulta la participación de los espectadores.</p>
   </div>
-
   <div class="feature">
    <h3>💬 Comentarios</h3>
-   <p>
-    Transforma los mensajes del chat en experiencias de juego.
-   </p>
+   <p>Transforma los mensajes del chat en experiencias de juego.</p>
   </div>
-
  </div>
-
 </section>
 
-<!-- OVERLAYS -->
-
 <section id="overlays">
-
  <div class="section-title">
   <h2>OVERLAYS</h2>
-  <p>
-   Personaliza tus retransmisiones con diseños especiales.
-  </p>
-
-  <a class="main-button" href="overlays.html">
-   VER OVERLAYS →
-  </a>
+  <p>Personaliza tus retransmisiones con diseños especiales.</p>
+  <a class="main-button" href="overlays.html">VER OVERLAYS →</a>
  </div>
 
  <div class="feature-grid">
-
   <div class="feature">
    <h3>🏆 TOP 3 JUGADORES</h3>
-   <p>
-    Destaca las tres mejores puntuaciones.
-   </p>
+   <p>Destaca las tres mejores puntuaciones.</p>
   </div>
-
   <div class="feature">
    <h3>❤️ TOP ME GUSTA</h3>
-   <p>
-    Muestra la actividad de tu comunidad.
-   </p>
+   <p>Muestra la actividad de tu comunidad.</p>
   </div>
-
   <div class="feature">
    <h3>👑 TOP MVP</h3>
-   <p>
-    Reconoce a los protagonistas de la partida.
-   </p>
+   <p>Reconoce a los protagonistas de la partida.</p>
   </div>
-
   <div class="feature">
    <h3>🎁 TOP REGALOS</h3>
-   <p>
-    Destaca las interacciones de prueba de tu comunidad.
-   </p>
+   <p>Destaca las interacciones de tu comunidad.</p>
   </div>
+ </div>
+</section>
+
+<!-- PRECIOS -->
+
+<section class="pricing-section" id="precios">
+
+ <div class="section-title">
+  <h2>ELIGE TU PLAN TIK-PRO</h2>
+  <p>
+   Empieza gratis o desbloquea nuevas posibilidades
+   con nuestros planes.
+  </p>
+ </div>
+
+ <div class="pricing-grid">
+
+  <article class="price-card">
+   <div class="plan-label">PLAN BÁSICO</div>
+   <h3>FREE</h3>
+   <div class="price">0 € <small>/ siempre</small></div>
+   <p class="price-description">
+    Descubre TIK-PRO y empieza a disfrutar de sus herramientas.
+   </p>
+   <ul class="price-features">
+    <li>Acceso a tu cuenta</li>
+    <li>Juegos disponibles gratuitos</li>
+    <li>Herramientas básicas</li>
+   </ul>
+   <a class="price-button" href="cuenta.html">EMPEZAR GRATIS →</a>
+  </article>
+
+  <article class="price-card pro">
+   <div class="plan-label">⚡ PLAN PRO</div>
+   <h3>PRO</h3>
+   <div class="price">10,99 € <small>/ mes</small></div>
+   <p class="price-description">
+    Para creadores que quieren llevar sus directos al siguiente nivel.
+   </p>
+   <ul class="price-features">
+    <li>Ventajas del plan FREE</li>
+    <li>Herramientas PRO</li>
+    <li>Overlays especiales</li>
+    <li>Experiencias adicionales</li>
+   </ul>
+   <a class="price-button" href="cuenta.html">ELEGIR PRO →</a>
+  </article>
+
+  <article class="price-card premium">
+   <div class="plan-label">👑 PLAN PREMIUM</div>
+   <h3>PREMIUM</h3>
+   <div class="price">14,99 € <small>/ mes</small></div>
+   <p class="price-description">
+    La experiencia más completa de TIK-PRO.
+   </p>
+   <ul class="price-features">
+    <li>Ventajas del plan PRO</li>
+    <li>Funciones PREMIUM</li>
+    <li>Overlays exclusivos</li>
+    <li>Más opciones de personalización</li>
+   </ul>
+   <a class="price-button" href="cuenta.html">ELEGIR PREMIUM →</a>
+  </article>
 
  </div>
 
+ <p class="price-note">
+  Los planes PRO y PREMIUM muestran sus precios mensuales.
+  La contratación y los pagos reales todavía no están disponibles.
+ </p>
+
 </section>
 
-<!-- MI ESPACIO -->
-
 <section class="account-section" id="cuenta">
-
  <div class="section-title">
-
   <h2>BIENVENIDO A TIK-PRO</h2>
-
   <p>
    Tu espacio para gestionar juegos, herramientas
    y experiencias interactivas.
   </p>
-
-  <a class="main-button" href="cuenta.html">
-   MI ESPACIO →
-  </a>
-
+  <a class="main-button" href="cuenta.html">MI ESPACIO →</a>
  </div>
-
 </section>
 
 </main>
-
-<!-- PIE -->
 
 <footer>
  © 2026 TIK-PRO · NEXT LEVEL GAMING
