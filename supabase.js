@@ -1,7 +1,7 @@
 
 const SUPABASE_URL = "https://etyruszkrrdsqadenuxp.supabase.co";
 
-const SUPABASE_PUBLIC_KEY = "TU_CLAVE_SB_PUBLISHABLE";
+const SUPABASE_PUBLIC_KEY = "sb_publishable_lOnZ7Zy8vJKjSzsAqUIkKw_q4hnUzRR";
 
 const supabaseClient = window.supabase.createClient(
     SUPABASE_URL,
