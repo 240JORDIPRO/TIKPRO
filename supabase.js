@@ -1,12 +1,11 @@
 
 const SUPABASE_URL = "https://etyruszkrrdsqadenuxp.supabase.co";
 
-// Pega aquí tu clave pública sb_publishable_
 const SUPABASE_PUBLIC_KEY = "sb_publishable_lOnZ7Zy8vJKjSzsAqUIkKw_q4hnUzRR";
 
 const supabaseClient = window.supabase.createClient(
-    https://etyruszkrrdsqadenuxp.supabase.co/rest/v1/,
-    sb_publishable_lOnZ7Zy8vJKjSzsAqUIkKw_q4hnUzRR
+    SUPABASE_URL,
+    SUPABASE_PUBLIC_KEY
 );
 
 async function getSubscriptionPlans() {
