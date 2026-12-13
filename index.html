@@ -3,562 +3,397 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>TIK-PRO | Next Level Gaming</title>
-<meta name="description" content="TIK-PRO: juegos interactivos y herramientas para directos.">
-
+<title>TIK-PRO | Plataforma de juegos interactivos</title>
+<meta name="description" content="TIK-PRO: juegos y herramientas interactivas para retransmisiones en directo.">
 <style>
-:root{
- --bg:#080812;
- --surface:#111120;
- --card:#151526;
- --blue:#00D9FF;
- --purple:#A855F7;
- --white:#FFFFFF;
- --muted:#A3A3B5;
- --border:#292943;
-}
-
-*{
- margin:0;
- padding:0;
- box-sizing:border-box;
-}
-
-html{
- scroll-behavior:smooth;
-}
-
-body{
- background:var(--bg);
- color:var(--white);
- font-family:Arial,sans-serif;
- overflow-x:hidden;
-}
-
-/* CABECERA */
-
-header{
- min-height:76px;
- padding:15px 7%;
- display:flex;
- align-items:center;
- justify-content:space-between;
- gap:20px;
- background:#0D0D19;
- border-bottom:1px solid var(--border);
- position:sticky;
- top:0;
- z-index:100;
- box-shadow:0 4px 25px #0008;
-}
-
-.logo{
- font-size:29px;
- font-weight:900;
- color:var(--blue);
- letter-spacing:1px;
- text-shadow:0 0 15px #00D9FF66;
-}
-
-.logo span{
- color:white;
-}
-
-nav{
- display:flex;
- gap:24px;
-}
-
-nav a{
- color:#ccc;
- text-decoration:none;
- font-size:14px;
- transition:.2s;
-}
-
-nav a:hover{
- color:var(--blue);
-}
-
-/* BOTONES */
-
-.account,
-.main-button{
- display:inline-block;
- background:linear-gradient(100deg,var(--blue),var(--purple));
- color:white;
- padding:13px 20px;
- border-radius:8px;
- text-decoration:none;
- font-weight:bold;
- font-size:13px;
- border:0;
- cursor:pointer;
- box-shadow:0 0 15px #00D9FF33;
- transition:.25s;
-}
-
-.main-button{
- margin-top:28px;
- padding:16px 27px;
-}
-
-.account:hover,
-.main-button:hover{
- transform:translateY(-4px);
- box-shadow:0 0 28px #A855F766;
-}
-
-/* PORTADA */
-
-.hero{
- min-height:570px;
- padding:100px 8%;
- display:flex;
- align-items:center;
- background:
- radial-gradient(ellipse at 80% 45%,#38136c88 0%,transparent 42%),
- radial-gradient(ellipse at 15% 50%,#003b5880 0%,transparent 45%),
- #080812;
-}
-
-.hero-content{
- max-width:760px;
-}
-
-.tag{
- color:var(--blue);
- font-size:13px;
- font-weight:bold;
- letter-spacing:3px;
-}
-
-.hero h1{
- font-size:clamp(45px,7vw,85px);
- line-height:1.05;
- margin:22px 0;
- font-weight:900;
-}
-
-.hero h1 .blue{
- color:var(--blue);
-}
-
-.hero h1 .purple{
- color:var(--purple);
-}
-
-.hero p{
- color:var(--muted);
- max-width:550px;
- line-height:1.8;
- font-size:16px;
-}
-
-/* SECCIONES */
-
-section{
- padding:80px 8%;
-}
-
-.section-title{
- margin-bottom:35px;
-}
-
-.section-title h2{
- font-size:32px;
- margin-bottom:12px;
-}
-
-.section-title p{
- color:var(--muted);
- line-height:1.7;
-}
-
-/* JUEGOS */
-
-.games{
- display:grid;
- grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
- gap:22px;
-}
-
-.game-card{
- background:linear-gradient(145deg,#17172B,#10101C);
- border:1px solid var(--border);
- border-radius:15px;
- padding:28px;
- transition:.25s;
-}
-
-.game-card:hover{
- transform:translateY(-7px);
- border-color:var(--blue);
- box-shadow:0 0 25px #00D9FF22;
-}
-
-.game-icon{
- font-size:48px;
- margin-bottom:22px;
-}
-
-.game-card h3{
- font-size:21px;
- margin-bottom:13px;
-}
-
-.category{
- display:inline-block;
- color:var(--blue);
- font-size:11px;
- font-weight:bold;
- letter-spacing:1px;
- margin-bottom:13px;
-}
-
-.game-card p{
- color:var(--muted);
- font-size:14px;
- line-height:1.7;
- min-height:70px;
-}
-
-.game-card a{
- display:inline-block;
- margin-top:20px;
- color:var(--blue);
- text-decoration:none;
- font-size:13px;
- font-weight:bold;
-}
-
-.game-card a:hover{
- color:var(--purple);
-}
-
-/* CARACTERÍSTICAS */
-
-.features{
- background:#0D0D19;
-}
-
-.feature-grid{
- display:grid;
- grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
- gap:20px;
-}
-
-.feature{
- background:linear-gradient(145deg,#19192D,#111120);
- border:1px solid var(--border);
- border-radius:13px;
- padding:27px;
- transition:.2s;
-}
-
-.feature:hover{
- border-color:var(--purple);
- box-shadow:0 0 20px #A855F722;
-}
-
-.feature h3{
- color:var(--blue);
- margin-bottom:13px;
-}
-
-.feature p{
- color:var(--muted);
- font-size:14px;
- line-height:1.7;
-}
-
-/* MI ESPACIO */
-
-.account-section{
- background:
- radial-gradient(ellipse at center,#24104466,transparent 65%),
- #0B0B16;
- text-align:center;
-}
-
-.account-section p{
- max-width:600px;
- margin:auto;
- line-height:1.8;
-}
-
-/* PIE */
-
-footer{
- padding:30px 8%;
- text-align:center;
- color:#777;
- border-top:1px solid var(--border);
- font-size:13px;
-}
-
-/* MÓVIL */
-
-@media(max-width:750px){
- header{
-  flex-wrap:wrap;
-  gap:18px;
- }
-
- nav{
-  order:3;
-  width:100%;
-  overflow-x:auto;
-  padding:8px 0;
- }
-
- nav a{
-  white-space:nowrap;
- }
-
- .hero{
-  padding:75px 7%;
- }
-
- section{
-  padding:55px 7%;
- }
-}
-
-@media(max-width:400px){
- .hero h1{
-  font-size:43px;
- }
-}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:#080808;color:white;font-family:Arial,sans-serif}
+header{min-height:76px;padding:15px 7%;display:flex;align-items:center;justify-content:space-between;background:#101010;border-bottom:1px solid #252525;position:sticky;top:0;z-index:100}
+.logo{font-size:28px;font-weight:900;color:#ff5722}.logo span{color:white}
+nav{display:flex;gap:25px}nav a{color:#ccc;text-decoration:none;font-size:14px;transition:.2s}nav a:hover{color:#ff5722}
+.account{background:#ff5722;color:white;padding:12px 19px;border-radius:7px;text-decoration:none;font-weight:bold;font-size:13px;border:0;cursor:pointer}
+.hero{min-height:540px;padding:100px 8%;display:flex;align-items:center;background:radial-gradient(ellipse at 80% 45%,#54200f 0%,transparent 45%),#080808}
+.hero-content{max-width:720px}.tag{color:#ff5722;font-size:13px;font-weight:bold;letter-spacing:3px}
+.hero h1{font-size:clamp(45px,7vw,82px);line-height:1.05;margin:22px 0;font-weight:900}.hero h1 span{color:#ff5722}
+.hero p{color:#aaa;max-width:550px;line-height:1.8;font-size:16px}
+.main-button{display:inline-block;margin-top:30px;padding:16px 27px;background:#ff5722;color:white;text-decoration:none;border-radius:7px;font-weight:bold;transition:.2s;border:0;cursor:pointer}
+.main-button:hover{background:#e34412;transform:translateY(-3px)}
+section{padding:80px 8%}.section-title{margin-bottom:35px}.section-title h2{font-size:32px;margin-bottom:12px}.section-title p{color:#999}
+.games{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:22px}
+.game-card{background:#151515;border:1px solid #292929;border-radius:13px;padding:28px;transition:.25s}.game-card:hover{transform:translateY(-7px);border-color:#ff5722}
+.game-icon{font-size:48px;margin-bottom:22px}.game-card h3{font-size:21px;margin-bottom:13px}
+.category{display:inline-block;color:#ff5722;font-size:11px;font-weight:bold;letter-spacing:1px;margin-bottom:13px}
+.game-card p{color:#999;font-size:14px;line-height:1.7;min-height:70px}.game-card a{display:inline-block;margin-top:20px;color:#ff5722;text-decoration:none;font-size:13px;font-weight:bold}
+.features{background:#111}.feature-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
+.feature{background:#191919;border:1px solid #292929;border-radius:12px;padding:27px}.feature h3{color:#ff5722;margin-bottom:13px}.feature p{color:#aaa;font-size:14px;line-height:1.7}
+.account-section{background:#0c0c0c;text-align:center}.account-section p{max-width:600px;margin:auto;line-height:1.8}
+footer{padding:30px 8%;text-align:center;color:#777;border-top:1px solid #252525;font-size:13px}
+.account-panel{display:none;position:fixed;inset:0;background:#000c;z-index:500;align-items:center;justify-content:center;padding:18px}
+.account-panel.open{display:flex}
+.account-box{width:min(440px,100%);background:#141414;border:1px solid #333;border-radius:16px;padding:28px;position:relative;box-shadow:0 20px 70px #000}
+.account-box h2{margin-bottom:8px;font-size:27px}.account-box .sub{color:#999;font-size:14px;margin-bottom:22px;line-height:1.5}
+.close-panel{position:absolute;right:15px;top:12px;background:none;border:0;color:#aaa;font-size:26px;cursor:pointer}
+.account-box label{display:block;color:#ddd;font-size:13px;margin:14px 0 7px}
+.account-box input{width:100%;padding:12px;background:#080808;border:1px solid #333;border-radius:7px;color:white;font-size:15px;outline:none}
+.account-box input:focus{border-color:#ff5722}
+.account-box button.action{width:100%;margin-top:18px;padding:13px;border:0;border-radius:7px;background:#ff5722;color:white;font-weight:bold;font-size:14px;cursor:pointer}
+.switch-auth{margin-top:18px;text-align:center;color:#aaa;font-size:13px}.switch-auth button{background:none;border:0;color:#ff5722;cursor:pointer;font-weight:bold}
+.account-message{font-size:13px;color:#ffb199;margin-top:12px;line-height:1.5}
+.profile-avatar{width:75px;height:75px;background:#ff5722;border-radius:50%;display:grid;place-items:center;font-size:30px;font-weight:bold;margin:0 auto 15px}
+.profile-info{text-align:center}.profile-info p{color:#aaa;margin:8px 0}.profile-stats{display:flex;gap:10px;margin-top:20px}.profile-stat{flex:1;background:#202020;border-radius:8px;padding:13px}.profile-stat strong{display:block;color:#ff5722;font-size:22px}.profile-stat span{font-size:12px;color:#aaa}
+.logout{background:#292929!important}
+@media(max-width:750px){header{flex-wrap:wrap;gap:18px}nav{order:3;width:100%;overflow-x:auto;padding:8px 0}nav a{white-space:nowrap}.hero{padding:75px 7%}section{padding:55px 7%}}
 </style>
 </head>
-
 <body>
-
-<!-- CABECERA -->
-
 <header>
-
  <div class="logo">TIK<span>-PRO</span></div>
-
  <nav>
   <a href="#inicio">Inicio</a>
   <a href="#juegos">Juegos</a>
   <a href="control.html">Control en directo</a>
-  <a href="overlays.html">OVERLAYS</a>
+  <a href="#overlays">Pantallas y marcadores</a>
  </nav>
-
- <a class="account" href="cuenta.html">MI CUENTA</a>
-
+ <button class="account" id="accountOpen">MI CUENTA</button>
 </header>
 
 <main>
-
-<!-- PORTADA -->
-
 <section class="hero" id="inicio">
-
- <div class="hero-content">
-
-  <div class="tag">NEXT LEVEL GAMING</div>
-
-  <h1>
-   TU DIRECTO.<br>
-   <span class="blue">TU JUEGO.</span><br>
-   <span class="purple">TUS REGLAS.</span>
-  </h1>
-
-  <p>
-   Descubre una nueva forma de jugar en directo.
-   Interactúa con tu comunidad, utiliza herramientas
-   exclusivas y transforma tus retransmisiones.
-  </p>
-
-  <a class="main-button" href="#juegos">
-   DESCUBRIR JUEGOS →
-  </a>
-
- </div>
-
+<div class="hero-content">
+ <div class="tag">LA PLATAFORMA DE JUEGOS EN DIRECTO</div>
+ <h1>TU DIRECTO.<br>TU JUEGO.<br><span>TUS REGLAS.</span></h1>
+ <p>Descubre una nueva forma de jugar en directo. Interactúa con tu comunidad, utiliza herramientas exclusivas y transforma tus retransmisiones.</p>
+ <a class="main-button" href="#juegos">DESCUBRIR JUEGOS →</a>
+</div>
 </section>
-
-<!-- JUEGOS -->
 
 <section id="juegos">
+<div class="section-title">
+ <h2>EXPLORA LOS JUEGOS</h2>
+ <p>Experiencias creadas para jugar e interactuar con tu comunidad.</p>
+</div>
+<div class="games">
+ <article class="game-card">
+  <div class="game-icon">⚡</div>
+  <span class="category">PLATAFORMAS</span>
+  <h3>NEON JUMP</h3>
+  <p>Salta, esquiva obstáculos, recoge estrellas y supera tu récord.</p>
+  <a href="neon-jump.html">JUGAR AHORA →</a>
+ </article>
 
- <div class="section-title">
-  <h2>EXPLORA LOS JUEGOS</h2>
-  <p>
-   Experiencias creadas para jugar e interactuar con tu comunidad.
-  </p>
- </div>
+ <article class="game-card">
+  <div class="game-icon">🏁</div>
+  <span class="category">VELOCIDAD</span>
+  <h3>TURBO ARENA</h3>
+  <p>Compite con el chat de TikTok. ¡Los regalos pueden dar turbo a los coches!</p>
+  <a href="turbo-arena.html">JUGAR AHORA →</a>
+ </article>
 
- <div class="games">
+ <article class="game-card">
+  <div class="game-icon">🌑</div>
+  <span class="category">MISTERIO</span>
+  <h3>DARK MYSTERY</h3>
+  <p>Explora escenarios misteriosos y descubre sus secretos.</p>
+  <a href="#proximamente">PRÓXIMAMENTE →</a>
+ </article>
 
-  <article class="game-card">
-   <div class="game-icon">⚡</div>
-   <span class="category">PLATAFORMAS</span>
-   <h3>NEON JUMP</h3>
-   <p>
-    Salta, esquiva obstáculos, recoge estrellas y supera tu récord.
-   </p>
-   <a href="neon-jump.html">JUGAR AHORA →</a>
-  </article>
-
-  <article class="game-card">
-   <div class="game-icon">🏁</div>
-   <span class="category">VELOCIDAD</span>
-   <h3>TURBO ARENA</h3>
-   <p>
-    Compite, supera desafíos y demuestra tus habilidades.
-   </p>
-   <a href="#proximamente">PRÓXIMAMENTE →</a>
-  </article>
-
-  <article class="game-card">
-   <div class="game-icon">🌑</div>
-   <span class="category">MISTERIO</span>
-   <h3>DARK MYSTERY</h3>
-   <p>
-    Explora escenarios misteriosos y descubre sus secretos.
-   </p>
-   <a href="#proximamente">PRÓXIMAMENTE →</a>
-  </article>
-
-  <article class="game-card">
-   <div class="game-icon">🔮</div>
-   <span class="category">ARCADE</span>
-   <h3>PROBALLS</h3>
-   <p>
-    Diviértete con desafíos y partidas llenas de acción.
-   </p>
-   <a href="#proximamente">PRÓXIMAMENTE →</a>
-  </article>
-
- </div>
-
+ <article class="game-card">
+  <div class="game-icon">🔮</div>
+  <span class="category">ARCADE</span>
+  <h3>PROBALLS</h3>
+  <p>Diviértete con desafíos y partidas llenas de acción.</p>
+  <a href="#proximamente">PRÓXIMAMENTE →</a>
+ </article>
+</div>
 </section>
-
-<!-- CONTROL LIVE -->
-
 <section class="features" id="control">
-
- <div class="section-title">
-  <h2>CONTROL EN DIRECTO</h2>
-  <p>
-   Herramientas para gestionar las interacciones de tu comunidad.
-  </p>
-
-  <a class="main-button" href="control.html">
-   ABRIR CONTROL LIVE →
-  </a>
+<div class="section-title">
+ <h2>CONTROL EN DIRECTO</h2>
+ <p>Herramientas para gestionar las interacciones de tu comunidad.</p>
+</div>
+<div class="feature-grid">
+ <div class="feature">
+  <h3>🎁 Regalos</h3>
+  <p>Prepara efectos e interacciones especiales para tus partidas.</p>
  </div>
-
- <div class="feature-grid">
-
-  <div class="feature">
-   <h3>🎁 Regalos</h3>
-   <p>
-    Prepara efectos e interacciones especiales para tus partidas.
-   </p>
-  </div>
-
-  <div class="feature">
-   <h3>❤️ Me gusta</h3>
-   <p>
-    Consulta la participación de los espectadores.
-   </p>
-  </div>
-
-  <div class="feature">
-   <h3>💬 Comentarios</h3>
-   <p>
-    Transforma los mensajes del chat en experiencias de juego.
-   </p>
-  </div>
-
+ <div class="feature">
+  <h3>❤️ Me gusta</h3>
+  <p>Consulta la participación de los espectadores.</p>
  </div>
-
+ <div class="feature">
+  <h3>💬 Comentarios</h3>
+  <p>Transforma los mensajes del chat en experiencias de juego.</p>
+ </div>
+</div>
 </section>
-
-<!-- OVERLAYS -->
 
 <section id="overlays">
-
- <div class="section-title">
-  <h2>OVERLAYS</h2>
-  <p>
-   Personaliza tus retransmisiones con diseños especiales.
-  </p>
-
-  <a class="main-button" href="overlays.html">
-   VER OVERLAYS →
-  </a>
+<div class="section-title">
+ <h2>OVERLAYS</h2>
+ <p>Personaliza tus retransmisiones con diseños especiales.</p>
+</div>
+<div class="feature-grid">
+ <div class="feature">
+  <h3>🏆 TOP DONADORES</h3>
+  <p>Destaca a los principales colaboradores.</p>
  </div>
-
- <div class="feature-grid">
-
-  <div class="feature">
-   <h3>🏆 TOP 3 JUGADORES</h3>
-   <p>
-    Destaca las tres mejores puntuaciones.
-   </p>
-  </div>
-
-  <div class="feature">
-   <h3>❤️ TOP ME GUSTA</h3>
-   <p>
-    Muestra la actividad de tu comunidad.
-   </p>
-  </div>
-
-  <div class="feature">
-   <h3>👑 TOP MVP</h3>
-   <p>
-    Reconoce a los protagonistas de la partida.
-   </p>
-  </div>
-
-  <div class="feature">
-   <h3>🎁 TOP REGALOS</h3>
-   <p>
-    Destaca las interacciones de prueba de tu comunidad.
-   </p>
-  </div>
-
+ <div class="feature">
+  <h3>❤️ TOP ME GUSTA</h3>
+  <p>Muestra la actividad de tu comunidad.</p>
  </div>
-
+ <div class="feature">
+  <h3>👑 TOP MVP</h3>
+  <p>Reconoce a los protagonistas de la partida.</p>
+ </div>
+ <div class="feature">
+  <h3>🎁 TOP REGALOS</h3>
+  <p>Destaca las interacciones de tu comunidad.</p>
+ </div>
+</div>
 </section>
-
-<!-- MI ESPACIO -->
 
 <section class="account-section" id="cuenta">
-
- <div class="section-title">
-
-  <h2>BIENVENIDO A TIK-PRO</h2>
-
-  <p>
-   Tu espacio para gestionar juegos, herramientas
-   y experiencias interactivas.
-  </p>
-
-  <a class="main-button" href="cuenta.html">
-   MI ESPACIO →
-  </a>
-
- </div>
-
+<div class="section-title">
+ <h2>BIENVENIDO A TIK-PRO</h2>
+ <p>Tu espacio para gestionar juegos, herramientas y experiencias interactivas.</p>
+ <button class="main-button" id="accountOpenBottom">MI ESPACIO →</button>
+</div>
 </section>
-
 </main>
 
-<!-- PIE -->
+<footer>© 2026 TIK-PRO · Todos los derechos reservados.</footer>
 
-<footer>
- © 2026 TIK-PRO · NEXT LEVEL GAMING
-</footer>
+<!-- VENTANA DE MI CUENTA -->
+<div class="account-panel" id="accountPanel" aria-hidden="true">
+ <div class="account-box">
+  <button class="close-panel" id="accountClose" aria-label="Cerrar">×</button>
+
+  <div id="authView">
+   <h2 id="authTitle">MI CUENTA</h2>
+   <p class="sub" id="authSub">Entra en tu espacio TIK-PRO o crea una cuenta.</p>
+
+   <form id="authForm">
+    <label for="username">Nombre de usuario</label>
+    <input id="username" autocomplete="username" placeholder="Tu nombre" required maxlength="20">
+
+    <div id="emailWrap">
+     <label for="email">Correo electrónico</label>
+     <input id="email" type="email" autocomplete="email" placeholder="nombre@correo.com" required>
+    </div>
+
+    <label for="password">Contraseña</label>
+    <input id="password" type="password" autocomplete="current-password" placeholder="Mínimo 6 caracteres" minlength="6" required>
+
+    <button class="action" id="authSubmit" type="submit">INICIAR SESIÓN</button>
+    <div class="account-message" id="authMessage"></div>
+   </form>
+
+   <div class="switch-auth">
+    <span id="switchText">¿No tienes cuenta?</span>
+    <button id="switchMode" type="button">Crear cuenta</button>
+   </div>
+  </div>
+
+  <div id="profileView" style="display:none">
+   <div class="profile-info">
+    <div class="profile-avatar" id="avatar">T</div>
+    <h2 id="profileName">Jugador</h2>
+    <p id="profileEmail"></p>
+    <p>¡Bienvenido a tu espacio de jugador!</p>
+   </div>
+
+   <div class="profile-stats">
+    <div class="profile-stat">
+     <strong id="profileLevel">1</strong>
+     <span>NIVEL</span>
+    </div>
+    <div class="profile-stat">
+     <strong id="profileXP">0</strong>
+     <span>EXPERIENCIA XP</span>
+    </div>
+    <div class="profile-stat">
+     <strong id="profileGames">0</strong>
+     <span>JUEGOS</span>
+    </div>
+   </div>
+
+   <button class="action logout" id="logout" type="button">CERRAR SESIÓN</button>
+   <p class="account-message">Tu perfil de prueba se guarda en este navegador.</p>
+  </div>
+ </div>
+</div>
+<script>
+const panel=document.getElementById('accountPanel');
+const authView=document.getElementById('authView');
+const profileView=document.getElementById('profileView');
+const authForm=document.getElementById('authForm');
+const authMessage=document.getElementById('authMessage');
+
+let mode='login';
+
+const getUsers=()=>{
+ try{
+  return JSON.parse(localStorage.getItem('tikpro_demo_users')||'{}');
+ }catch(e){
+  return {};
+ }
+};
+
+const setUsers=users=>localStorage.setItem('tikpro_demo_users',JSON.stringify(users));
+const current=()=>localStorage.getItem('tikpro_demo_current');
+
+function openPanel(){
+ panel.classList.add('open');
+ panel.setAttribute('aria-hidden','false');
+ renderAccount();
+}
+
+function closePanel(){
+ panel.classList.remove('open');
+ panel.setAttribute('aria-hidden','true');
+ authMessage.textContent='';
+}
+
+document.getElementById('accountOpen').addEventListener('click',openPanel);
+document.getElementById('accountOpenBottom').addEventListener('click',openPanel);
+document.getElementById('accountClose').addEventListener('click',closePanel);
+
+panel.addEventListener('click',e=>{
+ if(e.target===panel)closePanel();
+});
+
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape')closePanel();
+});
+
+function setMode(next){
+ mode=next;
+ authMessage.textContent='';
+
+ document.getElementById('authTitle').textContent=
+  mode==='login'?'MI CUENTA':'CREAR CUENTA';
+
+ document.getElementById('authSub').textContent=
+  mode==='login'
+  ?'Entra en tu espacio TIK-PRO.'
+  :'Regístrate para crear tu perfil de jugador.';
+
+ document.getElementById('authSubmit').textContent=
+  mode==='login'?'INICIAR SESIÓN':'REGISTRARME';
+
+ document.getElementById('switchText').textContent=
+  mode==='login'?'¿No tienes cuenta?':'¿Ya tienes cuenta?';
+
+ document.getElementById('switchMode').textContent=
+  mode==='login'?'Crear cuenta':'Iniciar sesión';
+
+ document.getElementById('emailWrap').style.display=
+  mode==='login'?'none':'block';
+
+ document.getElementById('email').required=mode==='register';
+ document.getElementById('username').required=mode==='register';
+
+ document.getElementById('username').style.display=
+  mode==='login'?'none':'block';
+
+ document.querySelector('label[for="username"]').style.display=
+  mode==='login'?'none':'block';
+
+ document.getElementById('password').autocomplete=
+  mode==='login'?'current-password':'new-password';
+}
+
+document.getElementById('switchMode').addEventListener('click',()=>{
+ setMode(mode==='login'?'register':'login');
+});
+
+authForm.addEventListener('submit',e=>{
+ e.preventDefault();
+
+ const users=getUsers();
+ const email=document.getElementById('email').value.trim().toLowerCase();
+ const username=document.getElementById('username').value.trim();
+ const password=document.getElementById('password').value;
+
+ if(mode==='register'){
+
+  if(!username||!email){
+   authMessage.textContent='Completa tu nombre y correo.';
+   return;
+  }
+
+  if(users[email]){
+   authMessage.textContent='Ese correo ya tiene una cuenta en este navegador.';
+   return;
+  }
+
+  users[email]={
+   username,
+   password,
+   level:1,
+   xp:0,
+   games:0
+  };
+
+  setUsers(users);
+  localStorage.setItem('tikpro_demo_current',email);
+  renderAccount();
+
+ }else{
+
+  const found=Object.entries(users).find(([key,u])=>
+   u.username.toLowerCase()===document.getElementById('username').value.trim().toLowerCase()
+   &&u.password===password
+  );
+
+  if(!found){
+   authMessage.textContent='Datos incorrectos o cuenta no creada en este navegador.';
+   return;
+  }
+
+  localStorage.setItem('tikpro_demo_current',found[0]);
+  renderAccount();
+ }
+});
+
+function renderAccount(){
+
+ const email=current();
+ const users=getUsers();
+ const user=email&&users[email];
+
+ if(user){
+
+  authView.style.display='none';
+  profileView.style.display='block';
+
+  document.getElementById('profileName').textContent=user.username;
+  document.getElementById('profileEmail').textContent=email;
+
+  document.getElementById('avatar').textContent=
+   (user.username[0]||'T').toUpperCase();
+
+  document.getElementById('profileLevel').textContent=user.level||1;
+  document.getElementById('profileXP').textContent=user.xp||0;
+  document.getElementById('profileGames').textContent=user.games||0;
+
+ }else{
+
+  authView.style.display='block';
+  profileView.style.display='none';
+  setMode(mode);
+ }
+}
+
+document.getElementById('logout').addEventListener('click',()=>{
+ localStorage.removeItem('tikpro_demo_current');
+ setMode('login');
+ renderAccount();
+});
+
+setMode('login');
+</script>
 
 </body>
 </html>
