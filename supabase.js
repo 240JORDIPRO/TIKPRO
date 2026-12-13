@@ -1,7 +1,8 @@
 
 const SUPABASE_URL = "https://etyruszkrrdsqadenuxp.supabase.co";
 
-const SUPABASE_PUBLIC_KEY = "sb_publishable_lOnZ7Zy8vJKjSzsAqUIkKw_q4hnUzRR";
+// Pega aquí tu clave pública sb_publishable_
+const SUPABASE_PUBLIC_KEY = "PEGA_TU_CLAVE_ACTUAL";
 
 const supabaseClient = window.supabase.createClient(
     SUPABASE_URL,
@@ -10,21 +11,17 @@ const supabaseClient = window.supabase.createClient(
 
 async function getSubscriptionPlans() {
     const { data, error } = await supabaseClient
-        .from("planes de suscripción")
-        .select("*")
-        .eq("activo", true)
-        .order("precio");
+        .from("subscription_plans")
+        .select("plan_key, name, price, description, active")
+        .eq("active", true)
+        .order("price");
 
     if (error) {
-        console.error("Error cargando los planes:", error);
+        console.error("ERROR SUPABASE:", error);
         throw error;
     }
 
-    return data.map(plan => ({
-        plan_key: plan.plan_key,
-        name: plan.nombre,
-        price: plan.precio,
-        description: plan.descripcion,
-        active: plan.activo
-    }));
+    console.log("PLANES RECIBIDOS:", data);
+
+    return data;
 }
