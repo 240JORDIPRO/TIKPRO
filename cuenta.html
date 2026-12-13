@@ -198,6 +198,8 @@ header {
 
 .info-line span:last-child {
  font-weight:bold;
+ text-align:right;
+ overflow-wrap:anywhere;
 }
 
 .logout {
@@ -394,6 +396,12 @@ header {
  border-radius:7px;
  font-weight:bold;
  cursor:pointer;
+ transition:.2s;
+}
+
+.plan button:hover:not(:disabled) {
+ transform:translateY(-2px);
+ filter:brightness(1.12);
 }
 
 .plan.pro button {
@@ -411,6 +419,7 @@ header {
 .plan button:disabled {
  opacity:.65;
  cursor:default;
+ transform:none;
 }
 
 .notice {
@@ -650,7 +659,7 @@ footer {
        <li>✓ Más personalización</li>
        <li>✓ Herramientas avanzadas</li>
       </ul>
-      <button disabled>PRÓXIMAMENTE</button>
+      <button id="proButton" type="button">ELEGIR PRO</button>
      </div>
 
      <div class="plan premium">
@@ -661,7 +670,7 @@ footer {
        <li>✓ Personalización extra</li>
        <li>✓ Experiencia avanzada</li>
       </ul>
-      <button disabled>PRÓXIMAMENTE</button>
+      <button id="premiumButton" type="button">ELEGIR PREMIUM</button>
      </div>
 
     </div>
@@ -680,7 +689,6 @@ footer {
  © 2026 TIK-PRO · NEXT LEVEL GAMING
 </footer>
 
-<!-- LIBRERÍA Y CONEXIÓN SUPABASE -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="supabase.js"></script>
 
@@ -890,6 +898,106 @@ if(account) {
   ["FREE","PRO","PREMIUM"].includes(plan) ? plan : "FREE";
 }
 
+// GUARDAR SOLICITUD DE PLAN
+
+function savePlanRequest(selectedPlan) {
+ if(!account) return;
+
+ const confirmed = confirm(
+  "¿Quieres solicitar el plan " + selectedPlan +
+  "?\n\nLa solicitud quedará pendiente de activación. No se realizará ningún cobro."
+ );
+
+ if(!confirmed) return;
+
+ try {
+  const users = readStorage(USERS_KEY, []);
+  const accountId = String(
+   account.id || account.email || account.username
+  );
+
+  account.requestedPlan = selectedPlan;
+  account.planStatus = "PENDING";
+
+  if(Array.isArray(users)) {
+   const index = users.findIndex(user =>
+    String(user.id || user.email || user.username) === accountId
+   );
+
+   if(index !== -1) {
+    users[index].requestedPlan = selectedPlan;
+    users[index].planStatus = "PENDING";
+    localStorage.setItem(USERS_KEY, JSON.stringify(users));
+   }
+  }
+
+  // Si la sesión se guarda como objeto, actualizarla también.
+  const currentRaw = localStorage.getItem(CURRENT_KEY);
+
+  try {
+   const current = JSON.parse(currentRaw);
+
+   if(current && typeof current === "object") {
+    current.requestedPlan = selectedPlan;
+    current.planStatus = "PENDING";
+    localStorage.setItem(CURRENT_KEY, JSON.stringify(current));
+   }
+  } catch(error) {
+   // La sesión puede estar guardada como texto.
+  }
+
+  showPendingPlan(selectedPlan);
+
+  alert(
+   "¡Solicitud guardada!\n\nTu solicitud de " +
+   selectedPlan + " está pendiente de activación."
+  );
+
+ } catch(error) {
+  console.error("Error guardando la solicitud:", error);
+  alert("No se pudo guardar la solicitud. Comprueba el almacenamiento del navegador.");
+ }
+}
+
+// MOSTRAR SOLICITUD PENDIENTE
+
+function showPendingPlan(selectedPlan) {
+ document.getElementById("currentPlan").textContent =
+  "FREE · " + selectedPlan + " PENDIENTE";
+
+ document.getElementById("proButton").textContent =
+  selectedPlan === "PRO" ? "SOLICITUD PENDIENTE" : "ELEGIR PRO";
+
+ document.getElementById("premiumButton").textContent =
+  selectedPlan === "PREMIUM" ? "SOLICITUD PENDIENTE" : "ELEGIR PREMIUM";
+
+ document.getElementById("proButton").disabled =
+  selectedPlan === "PRO";
+
+ document.getElementById("premiumButton").disabled =
+  selectedPlan === "PREMIUM";
+
+ document.getElementById("plansNotice").textContent =
+  "Solicitud de " + selectedPlan +
+  " pendiente de activación. Tu plan actual sigue siendo FREE.";
+}
+
+// BOTONES PRO Y PREMIUM
+
+document.getElementById("proButton").addEventListener("click",function() {
+ savePlanRequest("PRO");
+});
+
+document.getElementById("premiumButton").addEventListener("click",function() {
+ savePlanRequest("PREMIUM");
+});
+
+// RECUPERAR SOLICITUD GUARDADA
+
+if(account && account.requestedPlan && account.planStatus === "PENDING") {
+ showPendingPlan(account.requestedPlan);
+}
+
 // CARGAR PRECIOS DESDE SUPABASE
 
 async function loadPlans() {
@@ -916,7 +1024,10 @@ async function loadPlans() {
 
    if(plan.plan_key === "pro") {
     proPrice.textContent = "";
-    proPrice.append(document.createTextNode(price + " "));
+
+    proPrice.appendChild(
+     document.createTextNode(price + " ")
+    );
 
     const small = document.createElement("small");
     small.textContent = "/ mes";
@@ -927,7 +1038,10 @@ async function loadPlans() {
 
    if(plan.plan_key === "premium") {
     premiumPrice.textContent = "";
-    premiumPrice.append(document.createTextNode(price + " "));
+
+    premiumPrice.appendChild(
+     document.createTextNode(price + " ")
+    );
 
     const small = document.createElement("small");
     small.textContent = "/ mes";
@@ -940,7 +1054,10 @@ async function loadPlans() {
   if(!foundPro) proPrice.textContent = "No disponible";
   if(!foundPremium) premiumPrice.textContent = "No disponible";
 
-  notice.textContent = "Precios consultados desde la base de datos de TIK-PRO.";
+  if(!account || account.planStatus !== "PENDING") {
+   notice.textContent =
+    "Precios consultados desde la base de datos de TIK-PRO.";
+  }
 
  } catch(error) {
   console.error("Error cargando los planes:",error);
@@ -948,7 +1065,10 @@ async function loadPlans() {
   proPrice.textContent = "No disponible";
   premiumPrice.textContent = "No disponible";
 
-  notice.textContent = "No se pudieron cargar los precios. Comprueba la conexión.";
+  if(!account || account.planStatus !== "PENDING") {
+   notice.textContent =
+    "No se pudieron cargar los precios. Comprueba la conexión.";
+  }
  }
 }
 
@@ -966,4 +1086,3 @@ document.getElementById("logoutButton").addEventListener("click",function() {
 
 </body>
 </html>
- 
