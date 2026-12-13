@@ -1,7 +1,7 @@
 
 const SUPABASE_URL = "https://etyruszkrrdsqadenuxp.supabase.co";
 
-const SUPABASE_PUBLIC_KEY = "Psb_publishable_lOnZ7Zy8vJKjSzsAqUIkKw_q4hnUzRR";
+const SUPABASE_PUBLIC_KEY = "sb_publishable_lOnZ7Zy8vJKjSzsAqUIkKw_q4hnUzRR";
 
 const supabaseClient = window.supabase.createClient(
     SUPABASE_URL,
@@ -16,8 +16,8 @@ async function getSubscriptionPlans() {
         .order("price");
 
     if (error) {
-        console.error("Error cargando los planes:", error.message);
-        return [];
+        console.error("Error cargando los planes:", error);
+        throw error;
     }
 
     return data;
