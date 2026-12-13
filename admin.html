@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TIK-PRO | Administración</title>
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+
+  <header class="topbar">
+    <h1>TIK-PRO <span>ADMIN</span></h1>
+    <a href="index.html">Volver a la web</a>
+  </header>
+
+  <main class="container">
+    <section class="welcome">
+      <h2>Panel de administración</h2>
+      <p>Gestiona el contenido de tu plataforma TIK-PRO.</p>
+    </section>
+
+    <section class="admin-grid">
+
+      <article class="admin-card">
+        <h3>🎮 Juegos</h3>
+        <p>Gestiona los juegos de la plataforma.</p>
+        <button onclick="showSection('games')">Gestionar juegos</button>
+      </article>
+
+      <article class="admin-card">
+        <h3>👥 Usuarios</h3>
+        <p>Consulta y administra las cuentas.</p>
+        <button onclick="showSection('users')">Gestionar usuarios</button>
+      </article>
+
+      <article class="admin-card">
+        <h3>💎 Suscripciones</h3>
+        <p>Gestiona los planes PRO y PREMIUM.</p>
+        <button onclick="showSection('plans')">Gestionar planes</button>
+      </article>
+
+      <article class="admin-card">
+        <h3>📰 Noticias</h3>
+        <p>Prepara novedades para la página.</p>
+        <button onclick="showSection('news')">Gestionar noticias</button>
+      </article>
+
+      <article class="admin-card">
+        <h3>📅 Actividad</h3>
+        <p>Configura días y horarios.</p>
+        <button onclick="showSection('activity')">Gestionar horarios</button>
+      </article>
+
+      <article class="admin-card">
+        <h3>🖼️ Imágenes</h3>
+        <p>Organiza las imágenes de los juegos.</p>
+        <button onclick="showSection('images')">Gestionar imágenes</button>
+      </article>
+
+    </section>
+
+    <section id="workspace" class="workspace">
+      <h2>Bienvenido a TIK-PRO ADMIN</h2>
+      <p>Selecciona una sección para comenzar.</p>
+    </section>
+  </main>
+
+  <script src="admin.js"></script>
+</body>
+</html>
