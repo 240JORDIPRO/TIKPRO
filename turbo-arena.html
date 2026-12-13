@@ -5,696 +5,241 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>TURBO ARENA F1 | TIK-PRO</title>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <style>
-:root{
- --cyan:#00d9ff;--purple:#a855f7;--bg:#070914;
- --panel:rgba(9,15,32,.92);
-}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:white;font-family:Arial,sans-serif;overflow:hidden}
-#game{position:fixed;inset:0}
-canvas{display:block}
-.hud{position:fixed;inset:0;padding:20px;pointer-events:none;display:flex;flex-direction:column;justify-content:space-between}
-.top{display:flex;justify-content:space-between;align-items:flex-start}
-.logo{font-size:clamp(23px,3vw,38px);font-weight:1000;letter-spacing:2px;text-shadow:0 0 20px var(--cyan)}
-.logo span{color:var(--cyan)}
-.sub{font-size:10px;letter-spacing:4px;color:#aab5d0;margin-top:5px}
-.status,.panel{background:var(--panel);border:1px solid #293754;border-radius:13px;padding:13px;backdrop-filter:blur(10px)}
-.status{text-align:right;font-size:12px}
-.status strong{color:var(--cyan)}
-.panels{display:flex;justify-content:space-between;align-items:flex-end;gap:12px}
-.panel{width:min(310px,43vw)}
-.panel-title{font-size:12px;letter-spacing:2px;font-weight:bold;color:var(--cyan);margin-bottom:10px}
-.rank{display:flex;gap:8px;padding:7px 0;border-bottom:1px solid #ffffff15;font-size:12px}
-.rank:last-child{border:0}
-.rank .name{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.rank .position{color:#8e9bb8;width:18px}
-.rank .lap{color:#aab5d0}
-.feed-line{font-size:11px;padding:6px 0;border-bottom:1px solid #ffffff12;color:#dce5fa}
-.feed-line b{color:var(--cyan)}
-.feed{max-height:180px;overflow:hidden}
-.gifts{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
-.gift{font-size:10px;padding:7px;background:#131d35;border:1px solid #334466;border-radius:8px}
-.gift b{color:var(--cyan)}
-.bottom{position:absolute;bottom:20px;left:50%;transform:translateX(-50%);text-align:center;width:90%}
-.live{color:#ff4569;font-weight:bold;font-size:11px;letter-spacing:2px}
-#message{font-size:clamp(17px,3vw,30px);font-weight:1000;text-shadow:0 2px 15px #000;margin-top:7px}
-#connection{position:fixed;top:95px;left:20px;background:#10182b;padding:9px 12px;border-radius:8px;border:1px solid #ffffff22;font-size:11px;color:#ffc45b}
-#connection.ok{color:#55ff9b}
-.admin{position:fixed;top:95px;right:20px;pointer-events:auto}
-button{background:#121c33;color:white;border:1px solid #344565;border-radius:8px;padding:9px 13px;cursor:pointer}
-button:hover{border-color:var(--cyan)}
-#champion{display:none;position:fixed;inset:0;z-index:5;align-items:center;justify-content:center;text-align:center;background:#050713dd;pointer-events:none}
-#champion.show{display:flex}
-.champ{padding:35px 45px;border:2px solid #ffd45b;border-radius:25px;background:linear-gradient(145deg,#281744,#080d20);box-shadow:0 0 80px #ffbd3c55;animation:pop .5s ease}
-.champ .cup{font-size:75px}
-.champ h1{font-size:clamp(35px,7vw,75px);color:#ffd45b;margin:10px}
-.champ p{font-size:22px}
-@keyframes pop{from{transform:scale(.5);opacity:0}to{transform:scale(1);opacity:1}}
-@media(max-width:650px){
- .hud{padding:10px}.panel{padding:9px}.panels{gap:7px}
- .panel{width:49%}.feed{max-height:145px}
- #connection{top:72px;left:10px}.admin{top:72px;right:10px}
- .gift{font-size:9px;padding:5px}
-}
+body{margin:0;background:#070914;color:white;font-family:Arial,sans-serif;overflow:hidden}
+header{height:65px;background:#101426;border-bottom:1px solid #252c48;display:flex;align-items:center;justify-content:space-between;padding:0 22px}
+.logo{font-size:23px;font-weight:900;color:#00d9ff}
+.logo span{color:#a855f7}
+.status{color:#42ff9b;font-size:12px}
+main{height:calc(100vh - 65px);display:grid;grid-template-columns:1fr 280px;gap:12px;padding:12px}
+.game{position:relative;background:#111827;border-radius:15px;overflow:hidden;border:1px solid #303953}
+canvas{width:100%;height:100%;display:block}
+.hud{position:absolute;top:15px;left:15px;display:flex;gap:10px}
+.panel{background:#080d1ddd;border:1px solid #39425d;border-radius:9px;padding:10px 15px}
+.panel small{display:block;color:#9daac7;font-size:10px}
+.panel strong{font-size:21px}
+#lap{color:#00d9ff}
+.side{display:flex;flex-direction:column;gap:12px}
+.card{background:#11182b;border:1px solid #293451;border-radius:13px;padding:15px}
+.card h3{margin:0 0 12px;color:#00d9ff;font-size:15px}
+#leaderboard{display:flex;flex-direction:column;gap:8px}
+.player{display:flex;justify-content:space-between;padding:9px;background:#1a2440;border-radius:7px;font-size:13px}
+.player:first-child{border:1px solid #facc15}
+.gift{padding:9px;background:#1a2440;border-radius:7px;margin:6px 0;font-size:12px}
+#feed{height:210px;overflow:auto}
+.notice{position:absolute;left:50%;top:43%;transform:translate(-50%,-50%);font-size:clamp(25px,5vw,55px);font-weight:1000;text-align:center;text-shadow:0 0 25px #00d9ff;opacity:0;pointer-events:none}
+.notice.show{animation:announce 2.2s ease}
+@keyframes announce{0%{opacity:0;transform:translate(-50%,-30%) scale(.6)}20%,75%{opacity:1;transform:translate(-50%,-50%) scale(1)}100%{opacity:0}}
+.watermark{position:absolute;bottom:12px;left:15px;color:#ffffff55;font-weight:bold;letter-spacing:3px;font-size:12px}
+@media(max-width:750px){main{grid-template-columns:1fr;grid-template-rows:65vh 1fr;overflow:auto;height:auto}.side{display:grid;grid-template-columns:1fr 1fr}.game{min-height:450px}body{overflow:auto}}
 </style>
 </head>
 <body>
-<div id="game"></div>
-
-<div class="hud">
- <div class="top">
-  <div>
-   <div class="logo">TIK<span>-PRO</span> / TURBO ARENA</div>
-   <div class="sub">MONZA GRAND PRIX · LIVE RACING</div>
-  </div>
-  <div class="status">
-   ESTADO: <strong id="raceStatus">ESPERANDO REGALOS</strong><br><br>
-   VUELTAS: <strong id="lapInfo">0 / 3</strong>
-  </div>
+<header>
+ <div class="logo">TIK-PRO <span>| TURBO ARENA F1</span></div>
+ <div class="status">● CARRERA AUTOMÁTICA</div>
+</header>
+<main>
+<section class="game">
+ <canvas id="track"></canvas>
+ <div class="hud">
+  <div class="panel"><small>VUELTA</small><strong id="lap">01 / 10</strong></div>
+  <div class="panel"><small>VELOCIDAD</small><strong id="speed">280 KM/H</strong></div>
+  <div class="panel"><small>POSICIÓN</small><strong id="position">1º</strong></div>
  </div>
-
- <div class="panels">
-  <div class="panel">
-   <div class="panel-title">🏆 CLASIFICACIÓN</div>
-   <div id="ranking" style="font-size:11px;color:#8e9bb8">Esperando pilotos...</div>
-  </div>
-  <div class="panel">
-   <div class="panel-title">⚡ EVENTOS LIVE</div>
-   <div class="feed" id="feed">
-    <div class="feed-line">TURBO ARENA preparada.</div>
-   </div>
-   <div class="gifts">
-    <div class="gift">🌹 <b>NITRO</b></div>
-    <div class="gift">🍩 <b>MISIL</b></div>
-    <div class="gift">🔫 <b>DINERO 500</b></div>
-    <div class="gift">🌌 <b>WIN</b></div>
-    <div class="gift">💗 <b>NITRO X5</b></div>
-   </div>
-  </div>
+ <div class="notice" id="notice"></div>
+ <div class="watermark">TIK-PRO GAMING</div>
+</section>
+<aside class="side">
+ <div class="card">
+  <h3>🏆 CLASIFICACIÓN</h3>
+  <div id="leaderboard"></div>
  </div>
-
- <div class="bottom">
-  <div class="live">● TIKTOK LIVE · TURBO ARENA</div>
-  <div id="message">LOS REGALOS ACTIVAN LA CARRERA</div>
+ <div class="card">
+  <h3>🎁 REGALOS DEL DIRECTO</h3>
+  <div class="gift">🌹 Rosa = Nitro</div>
+  <div class="gift">🍩 Rosquilla = Misil</div>
+  <div class="gift">💸 Pistola = Impulso</div>
+  <div class="gift">🌌 Galaxia = Victoria</div>
+  <div class="gift">💗 Corazón coreano = Nitro x5</div>
  </div>
-</div>
-
-<div id="connection">● TIK-PRO: conectando...</div>
-<div class="admin"><button onclick="resetRace()">REINICIAR CARRERA</button></div>
-
-<div id="champion">
- <div class="champ">
-  <div class="cup">🏆</div>
-  <h1>¡VICTORIA!</h1>
-  <p id="championName">CAMPEÓN</p>
-  <small style="color:#ffd45b;letter-spacing:3px">TURBO ARENA F1 · TIK-PRO</small>
+ <div class="card" style="grid-column:1/-1">
+  <h3>⚡ ACTIVIDAD DEL DIRECTO</h3>
+  <div id="feed"></div>
  </div>
-</div>
-
+</aside>
+</main>
 <script>
-/*
- TIK-PRO TURBO ARENA
- Conexión esperada: WebSocket del servidor TIK-PRO en /live-events
-
- Evento de regalo esperado:
- {
-   "type":"gift",
-   "username":"usuario",
-   "giftName":"Rose",
-   "diamondCount":1,
-   "repeatCount":1
- }
-
- Los comentarios y mensajes de chat se ignoran.
- El servidor de TIK-PRO debe enviar los eventos reales de LIVE.
-*/
-
-const CONFIG={
- laps:3,
- maxDrivers:24,
- socketPath:"/live-events",
- baseSpeed:0.00065,
- roseSeconds:3,
- heartSeconds:8,
- moneySeconds:9,
- moneyGiftCoins:500
-};
-
-let scene,camera,renderer,clock,track;
-let drivers=[],missiles=[],effects=[];
-let socket=null,retryTimer=null;
-let raceWinner=false,driverCounter=0;
-let rankingClock=0;
-
-const colors=[0xff263f,0x00cfff,0xffd21f,0xa855f7,0xffffff,
-0x00df8b,0xff812e,0x3175ff,0xf03cbd,0x9dff00];
-
-const el=id=>document.getElementById(id);
-
-function escapeHTML(s){
- return String(s).replace(/[&<>"']/g,c=>({
- "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
- }[c]));
+const canvas=document.getElementById("track");
+const ctx=canvas.getContext("2d");
+let W=0,H=0,t=0,last=0;
+let raceOver=false;
+let cars=[
+ {name:"TIK-PRO",color:"#00d9ff",lane:-1,progress:0,speed:0.000035,boost:0},
+ {name:"RIVAL 01",color:"#ff3155",lane:1,progress:0.12,speed:0.000034,boost:0},
+ {name:"RIVAL 02",color:"#facc15",lane:0,progress:0.24,speed:0.000033,boost:0},
+ {name:"RIVAL 03",color:"#a855f7",lane:2,progress:0.37,speed:0.000032,boost:0}
+];
+const $=id=>document.getElementById(id);
+function resize(){
+ const r=canvas.getBoundingClientRect();
+ const d=Math.min(devicePixelRatio||1,2);
+ W=r.width;H=r.height;
+ canvas.width=W*d;canvas.height=H*d;
+ ctx.setTransform(d,0,0,d,0,0);
 }
+window.addEventListener("resize",resize);
+resize();
 
-/* ESCENA */
-
-function init(){
- scene=new THREE.Scene();
- scene.background=new THREE.Color(0x080d18);
- scene.fog=new THREE.Fog(0x080d18,100,240);
-
- camera=new THREE.PerspectiveCamera(48,innerWidth/innerHeight,.1,1000);
- camera.position.set(0,55,78);
- camera.lookAt(0,0,0);
-
- renderer=new THREE.WebGLRenderer({antialias:true});
- renderer.setSize(innerWidth,innerHeight);
- renderer.setPixelRatio(Math.min(devicePixelRatio,2));
- renderer.shadowMap.enabled=true;
- document.getElementById("game").appendChild(renderer.domElement);
-
- clock=new THREE.Clock();
- scene.add(new THREE.HemisphereLight(0xc5ddff,0x26301f,1.5));
-
- const sun=new THREE.DirectionalLight(0xffffff,2);
- sun.position.set(-35,70,30);
- sun.castShadow=true;
- scene.add(sun);
-
- const ground=new THREE.Mesh(
-  new THREE.PlaneGeometry(500,500),
-  new THREE.MeshStandardMaterial({color:0x183321})
- );
- ground.rotation.x=-Math.PI/2;
- ground.position.y=-.3;
- scene.add(ground);
-}
-
-function createTrack(){
- const points=[
-  [-37,-24],[-18,-29],[12,-29],[34,-23],[39,-10],
-  [29,1],[35,13],[23,28],[0,31],[-22,28],
-  [-38,17],[-42,3],[-32,-8],[-39,-16]
- ].map(p=>new THREE.Vector3(p[0],0,p[1]));
-
- track=new THREE.CatmullRomCurve3(points,true,"centripetal");
-
- const segments=500,width=10,vertices=[],indices=[];
- for(let i=0;i<=segments;i++){
-  const p=track.getPointAt(i/segments);
-  const t=track.getTangentAt(i/segments);
-  const n=new THREE.Vector3(-t.z,0,t.x).normalize();
-  const a=p.clone().addScaledVector(n,width/2);
-  const b=p.clone().addScaledVector(n,-width/2);
-  vertices.push(a.x,.03,a.z,b.x,.03,b.z);
-  if(i<segments){
-   const k=i*2;
-   indices.push(k,k+1,k+2,k+1,k+3,k+2);
-  }
- }
- const geo=new THREE.BufferGeometry();
- geo.setAttribute("position",new THREE.Float32BufferAttribute(vertices,3));
- geo.setIndex(indices);
- geo.computeVertexNormals();
- scene.add(new THREE.Mesh(geo,new THREE.MeshStandardMaterial({
-  color:0x282d36,roughness:.9,side:THREE.DoubleSide
- })));
-
- for(let side of [-1,1]){
-  for(let i=0;i<segments;i+=8){
-   const p=track.getPointAt(i/segments);
-   const t=track.getTangentAt(i/segments);
-   const n=new THREE.Vector3(-t.z,0,t.x).normalize();
-   const curb=new THREE.Mesh(
-    new THREE.BoxGeometry(1.3,.12,1.1),
-    new THREE.MeshStandardMaterial({color:(i/8)%2?0xffffff:0xe52336})
-   );
-   curb.position.copy(p).addScaledVector(n,side*5.5);
-   curb.position.y=.1;
-   curb.rotation.y=Math.atan2(t.x,t.z);
-   scene.add(curb);
-  }
- }
- const start=track.getPointAt(0);
- const line=new THREE.Mesh(
-  new THREE.BoxGeometry(10,.08,1),
-  new THREE.MeshBasicMaterial({color:0xffffff})
- );
- line.position.copy(start);
- line.position.y=.12;
- line.rotation.y=Math.atan2(track.getTangentAt(0).x,track.getTangentAt(0).z);
- scene.add(line);
-
- // Gradas y vegetación
- for(let i=0;i<4;i++){
-  const stand=new THREE.Mesh(
-   new THREE.BoxGeometry(24,5,7),
-   new THREE.MeshStandardMaterial({color:0x293449})
-  );
-  stand.position.set(-15,2.2,-43-i*1.5);
-  scene.add(stand);
- }
- for(let i=0;i<75;i++){
-  const a=Math.random()*Math.PI*2,r=48+Math.random()*32;
-  const x=Math.cos(a)*r,z=Math.sin(a)*r;
-  const tree=new THREE.Mesh(
-   new THREE.ConeGeometry(2,5,7),
-   new THREE.MeshStandardMaterial({color:0x174c2c})
-  );
-  tree.position.set(x,3,z);
-  scene.add(tree);
- }
-}
-
-/* COCHE F1 */
-
-function createCar(color){
- const car=new THREE.Group();
- const paint=new THREE.MeshStandardMaterial({color,metalness:.5,roughness:.3});
- const black=new THREE.MeshStandardMaterial({color:0x080a10});
- const carbon=new THREE.MeshStandardMaterial({color:0x171b23});
- const glass=new THREE.MeshStandardMaterial({color:0x15283d,metalness:.8});
-
- function part(geometry,material,x,y,z){
-  const m=new THREE.Mesh(geometry,material);
-  m.position.set(x,y,z);
-  m.castShadow=true;
-  car.add(m);
-  return m;
- }
-
- part(new THREE.BoxGeometry(1.3,.35,3.8),paint,0,.42,0);
- part(new THREE.BoxGeometry(1.05,.25,2.1),carbon,0,.57,-.25);
- const nose=part(new THREE.ConeGeometry(.45,2.6,4),paint,0,.48,2.5);
- nose.rotation.x=Math.PI/2;
- part(new THREE.SphereGeometry(.48,16,10),glass,0,.82,.2);
- part(new THREE.BoxGeometry(2.5,.12,.55),carbon,0,.28,3.1);
- part(new THREE.BoxGeometry(2.1,.12,.5),carbon,0,.95,-1.8);
- part(new THREE.BoxGeometry(.15,.9,.18),paint,0,.55,-1.8);
-
- for(const x of [-.82,.82]){
-  for(const z of [-1.25,1.75]){
-   const wheel=part(new THREE.CylinderGeometry(.48,.48,.35,20),black,x,.38,z);
-   wheel.rotation.z=Math.PI/2;
-  }
- }
- part(new THREE.BoxGeometry(.35,.16,.12),
-  new THREE.MeshBasicMaterial({color:0xff152e}),0,.5,-2);
- return car;
-}
-
-/* PILOTOS */
-
-function findDriver(name){
- return drivers.find(d=>d.name.toLowerCase()===name.toLowerCase());
-}
-
-function createDriver(name){
- if(raceWinner)return null;
- if(drivers.length>=CONFIG.maxDrivers){
-  addFeed("La parrilla está completa.");
-  return null;
- }
-
- const car=createCar(colors[drivers.length%colors.length]);
- scene.add(car);
-
- const d={
-  id:++driverCounter,name,car,
-  progress:0,speed:CONFIG.baseSpeed,
-  nitro:0,nitroX5:0,moneyBoost:0,
-  lane:((drivers.length%5)-2)*1.1,
-  finished:false,winner:false,lastLap:0
+function point(p,offset=0){
+ const a=p*Math.PI*2-Math.PI/2;
+ const rx=Math.min(W*.34,270);
+ const ry=Math.min(H*.34,220);
+ return {
+ x:W/2+Math.cos(a)*(rx+offset),
+ y:H/2+Math.sin(a)*(ry+offset)*.82
  };
- drivers.push(d);
- el("raceStatus").textContent="EN CARRERA";
- el("message").textContent=name.toUpperCase()+" SE UNE A LA PISTA";
- addFeed("🏎️ <b>"+escapeHTML(name)+"</b> entra en carrera.");
- updateRanking();
- return d;
 }
-
-/* REGALOS */
-
-function normalize(s){
- return String(s||"").toLowerCase().normalize("NFD")
-  .replace(/[\u0300-\u036f]/g,"").trim();
+function drawTrack(){
+ ctx.fillStyle="#17251f";ctx.fillRect(0,0,W,H);
+ // Fondo de circuito
+ ctx.fillStyle="#26372e";
+ ctx.beginPath();ctx.ellipse(W/2,H/2,Math.min(W*.39,320),Math.min(H*.39,250),0,0,Math.PI*2);ctx.fill();
+ ctx.fillStyle="#41464b";
+ ctx.beginPath();ctx.ellipse(W/2,H/2,Math.min(W*.34,270),Math.min(H*.34,220),0,0,Math.PI*2);ctx.fill();
+ ctx.fillStyle="#17251f";
+ ctx.beginPath();ctx.ellipse(W/2,H/2,Math.min(W*.24,190),Math.min(H*.24,155),0,0,Math.PI*2);ctx.fill();
+ // Líneas de pista
+ ctx.strokeStyle="#ffffff55";ctx.lineWidth=2;ctx.setLineDash([12,10]);
+ ctx.beginPath();ctx.ellipse(W/2,H/2,Math.min(W*.29,230),Math.min(H*.29,185),0,0,Math.PI*2);ctx.stroke();
+ ctx.setLineDash([]);
+ // Pianos
+ ctx.lineWidth=10;ctx.strokeStyle="#eeeeee";
+ ctx.beginPath();ctx.ellipse(W/2,H/2,Math.min(W*.34,270),Math.min(H*.34,220),0,0,Math.PI*2);ctx.stroke();
+ ctx.lineWidth=5;ctx.strokeStyle="#ed334d";
+ ctx.setLineDash([12,12]);
+ ctx.beginPath();ctx.ellipse(W/2,H/2,Math.min(W*.34,270),Math.min(H*.34,220),0,0,Math.PI*2);ctx.stroke();
+ ctx.setLineDash([]);
+ // Meta
+ const p=point(0);
+ ctx.fillStyle="white";
+ ctx.fillRect(p.x-5,p.y-17,10,34);
+ for(let i=0;i<5;i++){
+ ctx.fillStyle=i%2?"#111":"white";
+ ctx.fillRect(p.x-5,p.y-17+i*7,10,7);
+ }
+ ctx.fillStyle="white";ctx.font="bold 14px Arial";
+ ctx.fillText("MONZA",W/2-28,H/2+7);
 }
-
-function giftType(name){
- const n=normalize(name);
- if(["rose","rosa","roses"].includes(n)||n.includes("rose"))return "rose";
- if(n.includes("donut")||n.includes("doughnut")||n.includes("rosquilla"))return "missile";
- if(n.includes("money gun")||n.includes("moneygun")||n.includes("pistola de dinero"))return "money";
- if(n.includes("galaxy")||n.includes("galaxia"))return "galaxy";
- if(n.includes("korean heart")||n.includes("corazon coreano"))return "heart";
- return null;
+function drawCar(car){
+ const p=point(car.progress,car.lane*13);
+ const next=point(car.progress+.002,car.lane*13);
+ const angle=Math.atan2(next.y-p.y,next.x-p.x);
+ ctx.save();ctx.translate(p.x,p.y);ctx.rotate(angle);
+ if(car.boost>0){
+  ctx.fillStyle="#00d9ff";
+  ctx.shadowBlur=22;ctx.shadowColor="#00d9ff";
+  ctx.fillRect(-28,-4,15,8);
+  ctx.shadowBlur=0;
+ }
+ ctx.fillStyle="#090b11";ctx.fillRect(-13,-12,28,24);
+ ctx.fillStyle=car.color;ctx.fillRect(-16,-7,31,14);
+ ctx.fillStyle="#dbeafe";ctx.fillRect(4,-5,9,10);
+ ctx.fillStyle="#050505";ctx.fillRect(-12,-15,8,5);ctx.fillRect(8,-15,8,5);
+ ctx.fillRect(-12,10,8,5);ctx.fillRect(8,10,8,5);
+ ctx.fillStyle="white";ctx.font="bold 9px Arial";
+ ctx.fillText(car.name,-18,-20);
+ ctx.restore();
 }
-
-function receiveGift(event){
- if(!event||normalize(event.type)!=="gift")return;
-
- const username=event.username||event.uniqueId||event.nickname||"Piloto";
- const giftName=event.giftName||event.name||"";
- const type=giftType(giftName);
- const count=Math.max(1,Math.min(20,Number(event.repeatCount||event.amount||1)));
-
- // Ignorar todos los regalos que no estén configurados.
- if(!type)return;
-
- // Pistola de dinero: comprobar el valor si el servidor lo proporciona.
- if(type==="money"){
-  const coins=Number(event.diamondCount||event.coins||0);
-  if(coins && coins!==CONFIG.moneyGiftCoins)return;
- }
-
- let d=findDriver(username);
- if(!d)d=createDriver(username);
- if(!d)return;
-
- if(type==="rose"){
-  d.nitro=Math.min(20,d.nitro+CONFIG.roseSeconds*count);
-  addFeed("🌹 <b>"+escapeHTML(username)+"</b> activa NITRO.");
-  el("message").textContent="🌹 ¡NITRO ACTIVADO!";
-  burst(d.car.position,0x00d9ff);
- }
-
- if(type==="missile"){
-  for(let i=0;i<count;i++)fireMissile(d);
-  addFeed("🍩 <b>"+escapeHTML(username)+"</b> lanza un MISIL.");
-  el("message").textContent="🚀 ¡MISIL LANZADO!";
- }
-
- if(type==="money"){
-  d.moneyBoost=Math.min(25,d.moneyBoost+CONFIG.moneySeconds*count);
-  addFeed("🔫 <b>"+escapeHTML(username)+"</b> activa PISTOLA DE DINERO.");
-  el("message").textContent="💸 ¡LLUVIA DE BILLETES!";
-  moneyRain(d.car.position);
- }
-
- if(type==="heart"){
-  d.nitroX5=Math.min(25,d.nitroX5+CONFIG.heartSeconds*count);
-  addFeed("💗 <b>"+escapeHTML(username)+"</b> activa NITRO X5.");
-  el("message").textContent="💗 ¡NITRO X5!";
-  burst(d.car.position,0xff42b5);
- }
-
- if(type==="galaxy"){
-  addFeed("🌌 <b>"+escapeHTML(username)+"</b> consigue VICTORIA AUTOMÁTICA.");
-  automaticWin(d);
- }
- updateRanking();
+function updateBoard(){
+ const sorted=[...cars].sort((a,b)=>b.progress-a.progress);
+ $("leaderboard").innerHTML=sorted.map((c,i)=>
+ `<div class="player"><span>${i+1}. ${c.name}</span><b>${(c.progress*100).toFixed(1)}%</b></div>`
+ ).join("");
+ $("position").textContent=(sorted.indexOf(cars[0])+1)+"º";
+ $("lap").textContent=String(Math.floor(cars[0].progress*10)%10+1).padStart(2,"0")+" / 10";
+ $("speed").textContent=Math.round(280+cars[0].boost*150)+" KM/H";
 }
-
-/* VICTORIA */
-
-function automaticWin(d){
- if(raceWinner)return;
- raceWinner=true;
- d.winner=true;
- d.finished=true;
- d.progress=CONFIG.laps;
- drivers.forEach(other=>{if(other!==d)other.speed=0});
- finishScreen(d);
+function announce(message){
+ const n=$("notice");
+ n.textContent=message;
+ n.classList.remove("show");
+ void n.offsetWidth;
+ n.classList.add("show");
 }
-
-function finishScreen(d){
- el("raceStatus").textContent="CARRERA FINALIZADA";
- el("championName").textContent=d.name.toUpperCase();
- el("champion").classList.add("show");
- el("message").textContent="🏆 ¡"+d.name.toUpperCase()+" GANA!";
- burst(d.car.position,0xffd45b);
- burst(d.car.position,0xa855f7);
- updateRanking();
+function log(message){
+ const f=$("feed");
+ const item=document.createElement("div");
+ item.className="gift";
+ item.textContent=message;
+ f.prepend(item);
+ while(f.children.length>15)f.lastChild.remove();
 }
-
-/* MISIL */
-
-function fireMissile(attacker){
- const targets=drivers.filter(d=>d!==attacker&&!d.finished);
- if(!targets.length){
-  addFeed("🚀 No hay rivales disponibles.");
-  return;
- }
- targets.sort((a,b)=>b.progress-a.progress);
- const target=targets[0];
-
- const mesh=new THREE.Mesh(
-  new THREE.SphereGeometry(.25,12,12),
-  new THREE.MeshBasicMaterial({color:0xff302b})
- );
- mesh.position.copy(attacker.car.position);
- mesh.position.y+=1.2;
- scene.add(mesh);
- missiles.push({mesh,target,life:0});
+function finishRace(winner){
+ raceOver=true;
+ announce("🏆 "+winner+" ¡CAMPEÓN!");
+ log("🏆 Victoria para "+winner);
 }
-
-function updateMissiles(delta){
- for(let i=missiles.length-1;i>=0;i--){
-  const m=missiles[i];
-  m.life+=delta;
-  if(!m.target||m.target.finished||m.life>4){
-   scene.remove(m.mesh);missiles.splice(i,1);continue;
-  }
-  const destination=m.target.car.position.clone();
-  destination.y+=.7;
-  const direction=destination.sub(m.mesh.position).normalize();
-  m.mesh.position.addScaledVector(direction,delta*25);
-
-  if(m.mesh.position.distanceTo(m.target.car.position)<1.5){
-   m.target.nitro=0;
-   m.target.nitroX5=0;
-   m.target.moneyBoost=0;
-   m.target.speed*=.45;
-   addFeed("💥 MISIL alcanza a <b>"+escapeHTML(m.target.name)+"</b>.");
-   burst(m.target.car.position,0xff302b);
-   scene.remove(m.mesh);missiles.splice(i,1);
-  }
- }
-}
-
-/* EFECTOS */
-
-function burst(position,color){
- const group=new THREE.Group();
- group.position.copy(position);
- scene.add(group);
- for(let i=0;i<18;i++){
-  const p=new THREE.Mesh(
-   new THREE.SphereGeometry(.14,7,7),
-   new THREE.MeshBasicMaterial({color})
-  );
-  p.position.set((Math.random()-.5)*2,Math.random()*2,(Math.random()-.5)*2);
-  group.add(p);
- }
- effects.push({group,life:0,type:"burst"});
-}
-
-function moneyRain(position){
- const group=new THREE.Group();
- group.position.copy(position);
- scene.add(group);
- for(let i=0;i<35;i++){
-  const bill=new THREE.Mesh(
-   new THREE.BoxGeometry(.55,.04,.3),
-   new THREE.MeshBasicMaterial({color:i%2?0x48ff8b:0x9cffb2})
-  );
-  bill.position.set((Math.random()-.5)*8,Math.random()*8+2,(Math.random()-.5)*8);
-  group.add(bill);
- }
- effects.push({group,life:0,type:"money"});
-}
-
-function updateEffects(delta){
- for(let i=effects.length-1;i>=0;i--){
-  const e=effects[i];
-  e.life+=delta;
-  e.group.children.forEach(p=>{
-   if(e.type==="money"){
-    p.position.y-=delta*5;
-    p.rotation.x+=delta*2;
-    p.rotation.z+=delta*3;
-   }else{
-    p.position.y+=delta*2;
-    p.scale.multiplyScalar(1+delta);
-   }
+function frame(now){
+ const dt=Math.min(now-last,50)||16;
+ last=now;t+=dt;
+ ctx.clearRect(0,0,W,H);
+ drawTrack();
+ if(!raceOver){
+  cars.forEach((car,i)=>{
+   car.progress+=car.speed*dt*(1+car.boost);
+   if(car.boost>0)car.boost=Math.max(0,car.boost-dt/1600);
+   if(car.progress>=1)car.progress=1;
   });
-  if(e.life>2.5){
-   scene.remove(e.group);
-   effects.splice(i,1);
+  const winner=cars.find(c=>c.progress>=1);
+  if(winner)finishRace(winner.name);
+ }
+ cars.forEach(drawCar);
+ updateBoard();
+ requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+
+// Recibe acciones desde TIK-PRO.
+// El sistema de tu web debe enviar mensajes con type:"TIKPRO_GIFT".
+window.addEventListener("message",event=>{
+ const d=event.data;
+ if(!d||typeof d!=="object"||d.type!=="TIKPRO_GIFT")return;
+ const gift=String(d.giftName||d.gift||"").toLowerCase();
+ const sender=String(d.username||d.nickname||"Usuario");
+ const count=Math.max(1,Math.min(100,Number(d.repeatCount)||1));
+ if(gift.includes("rose")||gift.includes("rosa")){
+  cars[0].boost=Math.min(5,cars[0].boost+0.8*count);
+  announce("🌹 ¡NITRO!");
+  log("🌹 "+sender+" envió una rosa");
+ }
+ else if(gift.includes("donut")||gift.includes("rosquilla")){
+  cars[0].boost=Math.min(5,cars[0].boost+1.5);
+  cars[1].progress=Math.max(0,cars[1].progress-.025);
+  announce("🍩 ¡MISIL!");
+  log("🍩 "+sender+" lanzó un misil");
+ }
+ else if(gift.includes("money gun")||gift.includes("moneygun")||gift.includes("pistola")){
+  if(Number(d.diamondCount||d.coins||500)===500){
+   cars[0].boost=Math.min(6,cars[0].boost+2);
+   announce("💸 ¡LLUVIA DE DINERO!");
+   log("💸 "+sender+" activó el impulso");
   }
  }
-}
-
-/* CARRERA AUTOMÁTICA */
-
-function updateDrivers(delta){
- drivers.forEach(d=>{
-  if(d.finished)return;
-  let multiplier=1;
-  if(d.nitro>0){multiplier+=1.5;d.nitro-=delta}
-  if(d.nitroX5>0){multiplier+=3.5;d.nitroX5-=delta}
-  if(d.moneyBoost>0){multiplier+=2.6;d.moneyBoost-=delta}
-
-  d.speed=CONFIG.baseSpeed*multiplier;
-  d.progress+=d.speed*delta*60;
-
-  const lap=Math.floor(d.progress);
-  if(lap>d.lastLap&&lap<CONFIG.laps){
-   d.lastLap=lap;
-   addFeed("🏁 <b>"+escapeHTML(d.name)+"</b> completa vuelta "+lap+".");
-  }
-
-  if(d.progress>=CONFIG.laps){
-   d.progress=CONFIG.laps;
-   d.finished=true;
-   d.speed=0;
-   if(!raceWinner){
-    raceWinner=true;
-    d.winner=true;
-    addFeed("🏆 <b>"+escapeHTML(d.name)+"</b> gana la carrera.");
-    finishScreen(d);
-   }
-  }
-
-  const t=d.progress%1;
-  const point=track.getPointAt(t);
-  const tangent=track.getTangentAt(t);
-  const normal=new THREE.Vector3(-tangent.z,0,tangent.x).normalize();
-  d.car.position.copy(point).addScaledVector(normal,d.lane);
-  d.car.position.y=.18;
-  d.car.rotation.y=Math.atan2(tangent.x,tangent.z);
- });
-}
-
-/* CLASIFICACIÓN Y EVENTOS */
-
-function updateRanking(){
- const sorted=[...drivers].sort((a,b)=>{
-  if(a.winner!==b.winner)return a.winner?-1:1;
-  return b.progress-a.progress;
- });
- el("ranking").innerHTML=sorted.slice(0,10).map((d,i)=>`
-  <div class="rank">
-   <span class="position">${i+1}</span>
-   <span class="name">${escapeHTML(d.name)} ${d.winner?"🏆":""}</span>
-   <span class="lap">${d.finished?"FINAL":"V"+(Math.floor(d.progress)+1)}</span>
-  </div>
- `).join("")||"Esperando pilotos...";
-}
-
-function addFeed(html){
- const line=document.createElement("div");
- line.className="feed-line";
- line.innerHTML=html;
- el("feed").prepend(line);
- while(el("feed").children.length>8)el("feed").lastChild.remove();
-}
-
-/* CONEXIÓN PROPIA TIK-PRO */
-
-function connectTikPro(){
- if(socket&&(socket.readyState===WebSocket.OPEN||socket.readyState===WebSocket.CONNECTING))return;
-
- const scheme=location.protocol==="https:"?"wss://":"ws://";
- const url=scheme+location.host+CONFIG.socketPath;
-
- try{socket=new WebSocket(url)}
- catch(e){connectionState(false);scheduleReconnect();return}
-
- socket.onopen=()=>{
-  connectionState(true);
-  addFeed("🟢 Conectado al servidor de eventos TIK-PRO.");
- };
-
- socket.onmessage=message=>{
-  try{
-   const data=JSON.parse(message.data);
-   // Acepta un regalo individual o una lista de eventos.
-   if(Array.isArray(data)){
-    data.forEach(receiveGift);
-   }else{
-    receiveGift(data);
-   }
-  }catch(e){
-   console.warn("Evento TIK-PRO no válido",e);
-  }
- };
-
- socket.onclose=()=>{
-  connectionState(false);
-  scheduleReconnect();
- };
- socket.onerror=()=>connectionState(false);
-}
-
-function connectionState(connected){
- el("connection").textContent=connected?
-  "● TIK-PRO: conectado":"● TIK-PRO: esperando servidor";
- el("connection").classList.toggle("ok",connected);
-}
-
-function scheduleReconnect(){
- clearTimeout(retryTimer);
- retryTimer=setTimeout(connectTikPro,4000);
-}
-
-/* REINICIO */
-
-function resetRace(){
- drivers.forEach(d=>scene.remove(d.car));
- missiles.forEach(m=>scene.remove(m.mesh));
- effects.forEach(e=>scene.remove(e.group));
- drivers=[];missiles=[];effects=[];
- driverCounter=0;raceWinner=false;
-
- el("champion").classList.remove("show");
- el("raceStatus").textContent="ESPERANDO REGALOS";
- el("lapInfo").textContent="0 / 3";
- el("message").textContent="LOS REGALOS ACTIVAN LA CARRERA";
- el("ranking").textContent="Esperando pilotos...";
- el("feed").innerHTML='<div class="feed-line">Carrera reiniciada.</div>';
-}
-
-/* BUCLE */
-
-function animate(){
- requestAnimationFrame(animate);
- const delta=Math.min(clock.getDelta(),.05);
- updateDrivers(delta);
- updateMissiles(delta);
- updateEffects(delta);
-
- rankingClock+=delta;
- if(rankingClock>.5){
-  updateRanking();
-  rankingClock=0;
+ else if(gift.includes("galaxy")||gift.includes("galaxia")){
+  log("🌌 "+sender+" ha conseguido la victoria");
+  finishRace(sender);
  }
-
- const completed=drivers.length?
-  Math.max(...drivers.map(d=>Math.floor(d.progress))):0;
- el("lapInfo").textContent=Math.min(CONFIG.laps,completed)+" / "+CONFIG.laps;
-
- camera.position.x+=(0-camera.position.x)*delta*.25;
- camera.position.z+=(78-camera.position.z)*delta*.25;
- camera.position.y+=(55-camera.position.y)*delta*.25;
- camera.lookAt(0,0,0);
- renderer.render(scene,camera);
-}
-
-window.addEventListener("resize",()=>{
- camera.aspect=innerWidth/innerHeight;
- camera.updateProjectionMatrix();
- renderer.setSize(innerWidth,innerHeight);
+ else if(gift.includes("korean heart")||gift.includes("corazón coreano")||gift.includes("koreanheart")){
+  cars[0].boost=Math.min(8,cars[0].boost+3);
+  announce("💗 ¡NITRO X5!");
+  log("💗 "+sender+" activó Nitro x5");
+ }
 });
 
-init();
-createTrack();
-connectTikPro();
-animate();
+// Mensaje de prueba visual desactivado: no se simulan regalos reales.
+// No se escuchan comentarios ni órdenes de chat.
 </script>
 </body>
 </html>
