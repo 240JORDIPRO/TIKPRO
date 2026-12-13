@@ -1,70 +1,509 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>TIK-PRO | Administración</title>
-  <link rel="stylesheet" href="admin.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TIK-PRO | ADMIN</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: #080d18;
+  color: white;
+  font-family: Arial, sans-serif;
+}
+
+header {
+  background: #101a2d;
+  border-bottom: 1px solid #263653;
+  padding: 22px 5%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+header h1 span {
+  color: #00d9ff;
+}
+
+header a {
+  color: #00d9ff;
+  text-decoration: none;
+}
+
+.container {
+  width: 90%;
+  max-width: 1200px;
+  margin: 35px auto;
+}
+
+.welcome {
+  margin-bottom: 25px;
+}
+
+.welcome h2 {
+  font-size: 30px;
+  margin-bottom: 10px;
+}
+
+.welcome p, .card p {
+  color: #aab8ce;
+  line-height: 1.5;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 18px;
+}
+
+.card, .workspace {
+  background: #111d32;
+  border: 1px solid #263b5b;
+  border-radius: 14px;
+  padding: 23px;
+}
+
+.card h3 {
+  margin-bottom: 12px;
+}
+
+.card p {
+  margin-bottom: 18px;
+}
+
+button {
+  background: linear-gradient(90deg, #00bde9, #785cff);
+  border: 0;
+  border-radius: 8px;
+  color: white;
+  padding: 12px 17px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+button:hover {
+  opacity: .85;
+}
+
+.workspace {
+  margin-top: 25px;
+  min-height: 200px;
+}
+
+.workspace h2 {
+  margin-bottom: 15px;
+}
+
+.workspace p {
+  color: #aab8ce;
+  margin-bottom: 15px;
+}
+
+input, textarea, select {
+  display: block;
+  width: 100%;
+  margin: 10px 0 16px;
+  padding: 12px;
+  border: 1px solid #344967;
+  border-radius: 8px;
+  background: #080d18;
+  color: white;
+}
+
+textarea {
+  min-height: 90px;
+  resize: vertical;
+}
+
+.item {
+  background: #192944;
+  padding: 15px;
+  border-radius: 9px;
+  margin: 12px 0;
+}
+
+.item button {
+  margin-top: 10px;
+  margin-right: 7px;
+}
+
+.secondary {
+  background: #344967;
+}
+
+.notice {
+  color: #00d9ff;
+  margin-top: 12px;
+}
+
+@media(max-width:600px) {
+  .welcome h2 {
+    font-size: 24px;
+  }
+}
+</style>
 </head>
+
 <body>
 
-  <header class="topbar">
-    <h1>TIK-PRO <span>ADMIN</span></h1>
-    <a href="index.html">Volver a la web</a>
-  </header>
+<header>
+  <h1>TIK-PRO <span>ADMIN</span></h1>
+  <a href="index.html">← Volver a TIK-PRO</a>
+</header>
 
-  <main class="container">
-    <section class="welcome">
-      <h2>Panel de administración</h2>
-      <p>Gestiona el contenido de tu plataforma TIK-PRO.</p>
-    </section>
+<main class="container">
 
-    <section class="admin-grid">
+  <section class="welcome">
+    <h2>Panel de administración</h2>
+    <p>Centro de gestión de tu plataforma.</p>
+  </section>
 
-      <article class="admin-card">
-        <h3>🎮 Juegos</h3>
-        <p>Gestiona los juegos de la plataforma.</p>
-        <button onclick="showSection('games')">Gestionar juegos</button>
-      </article>
+  <section class="grid">
 
-      <article class="admin-card">
-        <h3>👥 Usuarios</h3>
-        <p>Consulta y administra las cuentas.</p>
-        <button onclick="showSection('users')">Gestionar usuarios</button>
-      </article>
+    <article class="card">
+      <h3>🎮 Juegos</h3>
+      <p>Gestiona los juegos de TIK-PRO.</p>
+      <button onclick="showSection('games')">Gestionar juegos</button>
+    </article>
 
-      <article class="admin-card">
-        <h3>💎 Suscripciones</h3>
-        <p>Gestiona los planes PRO y PREMIUM.</p>
-        <button onclick="showSection('plans')">Gestionar planes</button>
-      </article>
+    <article class="card">
+      <h3>👥 Usuarios</h3>
+      <p>Consulta la información de las cuentas.</p>
+      <button onclick="showSection('users')">Gestionar usuarios</button>
+    </article>
 
-      <article class="admin-card">
-        <h3>📰 Noticias</h3>
-        <p>Prepara novedades para la página.</p>
-        <button onclick="showSection('news')">Gestionar noticias</button>
-      </article>
+    <article class="card">
+      <h3>💎 Suscripciones</h3>
+      <p>Configura los planes de la plataforma.</p>
+      <button onclick="showSection('plans')">Gestionar planes</button>
+    </article>
 
-      <article class="admin-card">
-        <h3>📅 Actividad</h3>
-        <p>Configura días y horarios.</p>
-        <button onclick="showSection('activity')">Gestionar horarios</button>
-      </article>
+    <article class="card">
+      <h3>📰 Noticias</h3>
+      <p>Publica novedades y anuncios.</p>
+      <button onclick="showSection('news')">Gestionar noticias</button>
+    </article>
 
-      <article class="admin-card">
-        <h3>🖼️ Imágenes</h3>
-        <p>Organiza las imágenes de los juegos.</p>
-        <button onclick="showSection('images')">Gestionar imágenes</button>
-      </article>
+    <article class="card">
+      <h3>📅 Actividad</h3>
+      <p>Organiza los horarios y días.</p>
+      <button onclick="showSection('activity')">Gestionar horarios</button>
+    </article>
 
-    </section>
+    <article class="card">
+      <h3>🖼️ Imágenes</h3>
+      <p>Administra las imágenes de los juegos.</p>
+      <button onclick="showSection('images')">Gestionar imágenes</button>
+    </article>
 
-    <section id="workspace" class="workspace">
-      <h2>Bienvenido a TIK-PRO ADMIN</h2>
-      <p>Selecciona una sección para comenzar.</p>
-    </section>
-  </main>
+  </section>
 
-  <script src="admin.js"></script>
+  <section class="workspace" id="workspace">
+    <h2>Bienvenido a TIK-PRO ADMIN</h2>
+    <p>Selecciona una de las secciones para comenzar.</p>
+  </section>
+
+</main>
+
+<script>
+const defaultGames = [
+  {name:"NEON JUMP", description:"Supera todos los obstáculos.", status:"Activo"},
+  {name:"TURBO ARENA", description:"Compite en carreras.", status:"Activo"},
+  {name:"BALLOON CHALLENGE", description:"Un desafío de globos.", status:"Activo"},
+  {name:"DARK MYSTERY", description:"Próximamente.", status:"Próximamente"},
+  {name:"PROBALLS", description:"Próximamente.", status:"Próximamente"}
+];
+
+function getData(key, fallback) {
+  try {
+    const saved = localStorage.getItem("tikpro_admin_" + key);
+    return saved ? JSON.parse(saved) : fallback;
+  } catch {
+    return fallback;
+  }
+}
+
+function saveData(key, data) {
+  localStorage.setItem("tikpro_admin_" + key, JSON.stringify(data));
+}
+
+function showSection(section) {
+  const workspace = document.getElementById("workspace");
+
+  if (section === "games") {
+    renderGames();
+  }
+
+  if (section === "users") {
+    workspace.innerHTML = `
+      <h2>👥 Usuarios</h2>
+      <p>La gestión de usuarios todavía no está conectada a una base de datos.</p>
+      <p>No se pueden consultar todas las cuentas desde este panel todavía.</p>
+    `;
+  }
+
+  if (section === "plans") {
+    workspace.innerHTML = `
+      <h2>💎 Suscripciones</h2>
+      <label>Precio PRO mensual (€)</label>
+      <input id="proPrice" type="number" step="0.01" value="${getData("pro", "10.99")}">
+      <label>Precio PREMIUM mensual (€)</label>
+      <input id="premiumPrice" type="number" step="0.01" value="${getData("premium", "14.99")}">
+      <button onclick="savePlans()">Guardar precios</button>
+      <p id="planMessage" class="notice"></p>
+      <p>Estos precios se guardan en este navegador; todavía no cambian la página pública.</p>
+    `;
+  }
+
+  if (section === "news") {
+    renderNews();
+  }
+
+  if (section === "activity") {
+    workspace.innerHTML = `
+      <h2>📅 Actividad y horarios</h2>
+      <label>Días de actividad</label>
+      <input id="activityDays" placeholder="Ej. Lunes, miércoles y viernes"
+        value="${getData("days", "")}">
+      <label>Horario</label>
+      <input id="activityHours" placeholder="Ej. 18:00 - 22:00"
+        value="${getData("hours", "")}">
+      <button onclick="saveActivity()">Guardar horarios</button>
+      <p id="activityMessage" class="notice"></p>
+    `;
+  }
+
+  if (section === "images") {
+    workspace.innerHTML = `
+      <h2>🖼️ Imágenes</h2>
+      <label>Nombre del juego</label>
+      <input id="imageGame" placeholder="Ej. NEON JUMP">
+      <label>Dirección web de la imagen</label>
+      <input id="imageUrl" placeholder="https://...">
+      <button onclick="saveImage()">Guardar imagen</button>
+      <p id="imageMessage" class="notice"></p>
+      <div id="imageList"></div>
+    `;
+    renderImages();
+  }
+}
+
+function renderGames() {
+  const games = getData("games", defaultGames);
+  const workspace = document.getElementById("workspace");
+
+  workspace.innerHTML = `
+    <h2>🎮 Gestión de juegos</h2>
+    <p>Añade juegos o modifica sus descripciones.</p>
+    <label>Nombre del nuevo juego</label>
+    <input id="newGameName" placeholder="Nombre del juego">
+    <label>Descripción</label>
+    <textarea id="newGameDescription" placeholder="Descripción del juego"></textarea>
+    <button onclick="addGame()">Añadir juego</button>
+    <div id="gameList"></div>
+  `;
+
+  const list = document.getElementById("gameList");
+
+  games.forEach((game, index) => {
+    const item = document.createElement("div");
+    item.className = "item";
+
+    const title = document.createElement("h3");
+    title.textContent = game.name;
+
+    const description = document.createElement("p");
+    description.textContent = game.description;
+
+    const status = document.createElement("p");
+    status.textContent = "Estado: " + game.status;
+
+    const edit = document.createElement("button");
+    edit.textContent = "Editar";
+    edit.onclick = () => editGame(index);
+
+    const remove = document.createElement("button");
+    remove.textContent = "Eliminar";
+    remove.className = "secondary";
+    remove.onclick = () => deleteGame(index);
+
+    item.append(title, description, status, edit, remove);
+    list.appendChild(item);
+  });
+}
+
+function addGame() {
+  const name = document.getElementById("newGameName").value.trim();
+  const description = document.getElementById("newGameDescription").value.trim();
+
+  if (!name) {
+    alert("Escribe el nombre del juego.");
+    return;
+  }
+
+  const games = getData("games", defaultGames);
+  games.push({name, description, status:"Activo"});
+  saveData("games", games);
+  renderGames();
+}
+
+function editGame(index) {
+  const games = getData("games", defaultGames);
+  const name = prompt("Nombre del juego:", games[index].name);
+  if (name === null) return;
+
+  const description = prompt("Descripción:", games[index].description);
+  if (description === null) return;
+
+  const status = prompt("Estado:", games[index].status);
+  if (status === null) return;
+
+  games[index] = {
+    name: name.trim() || games[index].name,
+    description,
+    status
+  };
+
+  saveData("games", games);
+  renderGames();
+}
+
+function deleteGame(index) {
+  if (!confirm("¿Quieres eliminar este juego de la lista de administración?")) return;
+
+  const games = getData("games", defaultGames);
+  games.splice(index, 1);
+  saveData("games", games);
+  renderGames();
+}
+
+function savePlans() {
+  saveData("pro", document.getElementById("proPrice").value);
+  saveData("premium", document.getElementById("premiumPrice").value);
+  document.getElementById("planMessage").textContent =
+    "Precios guardados en este navegador.";
+}
+
+function renderNews() {
+  const workspace = document.getElementById("workspace");
+
+  workspace.innerHTML = `
+    <h2>📰 Noticias</h2>
+    <label>Título</label>
+    <input id="newsTitle" placeholder="Título de la noticia">
+    <label>Contenido</label>
+    <textarea id="newsContent" placeholder="Escribe la noticia"></textarea>
+    <button onclick="addNews()">Publicar en la lista de prueba</button>
+    <div id="newsList"></div>
+  `;
+
+  const news = getData("news", []);
+  const list = document.getElementById("newsList");
+
+  news.forEach((item, index) => {
+    const card = document.createElement("div");
+    card.className = "item";
+
+    const title = document.createElement("h3");
+    title.textContent = item.title;
+
+    const content = document.createElement("p");
+    content.textContent = item.content;
+
+    const remove = document.createElement("button");
+    remove.className = "secondary";
+    remove.textContent = "Eliminar";
+    remove.onclick = () => {
+      const updated = getData("news", []);
+      updated.splice(index, 1);
+      saveData("news", updated);
+      renderNews();
+    };
+
+    card.append(title, content, remove);
+    list.appendChild(card);
+  });
+}
+
+function addNews() {
+  const title = document.getElementById("newsTitle").value.trim();
+  const content = document.getElementById("newsContent").value.trim();
+
+  if (!title || !content) {
+    alert("Completa el título y el contenido.");
+    return;
+  }
+
+  const news = getData("news", []);
+  news.push({title, content});
+  saveData("news", news);
+  renderNews();
+}
+
+function saveActivity() {
+  saveData("days", document.getElementById("activityDays").value);
+  saveData("hours", document.getElementById("activityHours").value);
+  document.getElementById("activityMessage").textContent =
+    "Horarios guardados en este navegador.";
+}
+
+function saveImage() {
+  const game = document.getElementById("imageGame").value.trim();
+  const url = document.getElementById("imageUrl").value.trim();
+
+  if (!game || !url || !/^https?:\/\//i.test(url)) {
+    alert("Escribe el juego y una dirección de imagen válida que empiece por http:// o https://.");
+    return;
+  }
+
+  const images = getData("images", []);
+  images.push({game, url});
+  saveData("images", images);
+
+  document.getElementById("imageGame").value = "";
+  document.getElementById("imageUrl").value = "";
+  renderImages();
+  document.getElementById("imageMessage").textContent =
+    "Imagen guardada en este navegador.";
+}
+
+function renderImages() {
+  const list = document.getElementById("imageList");
+  const images = getData("images", []);
+
+  images.forEach((item, index) => {
+    const card = document.createElement("div");
+    card.className = "item";
+
+    const title = document.createElement("h3");
+    title.textContent = item.game;
+
+    const link = document.createElement("p");
+    link.textContent = item.url;
+
+    const remove = document.createElement("button");
+    remove.textContent = "Eliminar";
+    remove.className = "secondary";
+    remove.onclick = () => {
+      const updated = getData("images", []);
+      updated.splice(index, 1);
+      saveData("images", updated);
+      renderImages();
+    };
+
+    card.append(title, link, remove);
+    list.appendChild(card);
+  });
+}
+</script>
+
 </body>
 </html>
