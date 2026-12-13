@@ -1,146 +1,564 @@
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#07130b">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>TIKPRO CÉSPED</title>
+<title>TIK-PRO | Next Level Gaming</title>
+<meta name="description" content="TIK-PRO: juegos interactivos y herramientas para directos.">
 
-    <link rel="stylesheet" href="style.css">
-    <script src="game.js" defer></script>
+<style>
+:root{
+ --bg:#080812;
+ --surface:#111120;
+ --card:#151526;
+ --blue:#00D9FF;
+ --purple:#A855F7;
+ --white:#FFFFFF;
+ --muted:#A3A3B5;
+ --border:#292943;
+}
+
+*{
+ margin:0;
+ padding:0;
+ box-sizing:border-box;
+}
+
+html{
+ scroll-behavior:smooth;
+}
+
+body{
+ background:var(--bg);
+ color:var(--white);
+ font-family:Arial,sans-serif;
+ overflow-x:hidden;
+}
+
+/* CABECERA */
+
+header{
+ min-height:76px;
+ padding:15px 7%;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:20px;
+ background:#0D0D19;
+ border-bottom:1px solid var(--border);
+ position:sticky;
+ top:0;
+ z-index:100;
+ box-shadow:0 4px 25px #0008;
+}
+
+.logo{
+ font-size:29px;
+ font-weight:900;
+ color:var(--blue);
+ letter-spacing:1px;
+ text-shadow:0 0 15px #00D9FF66;
+}
+
+.logo span{
+ color:white;
+}
+
+nav{
+ display:flex;
+ gap:24px;
+}
+
+nav a{
+ color:#ccc;
+ text-decoration:none;
+ font-size:14px;
+ transition:.2s;
+}
+
+nav a:hover{
+ color:var(--blue);
+}
+
+/* BOTONES */
+
+.account,
+.main-button{
+ display:inline-block;
+ background:linear-gradient(100deg,var(--blue),var(--purple));
+ color:white;
+ padding:13px 20px;
+ border-radius:8px;
+ text-decoration:none;
+ font-weight:bold;
+ font-size:13px;
+ border:0;
+ cursor:pointer;
+ box-shadow:0 0 15px #00D9FF33;
+ transition:.25s;
+}
+
+.main-button{
+ margin-top:28px;
+ padding:16px 27px;
+}
+
+.account:hover,
+.main-button:hover{
+ transform:translateY(-4px);
+ box-shadow:0 0 28px #A855F766;
+}
+
+/* PORTADA */
+
+.hero{
+ min-height:570px;
+ padding:100px 8%;
+ display:flex;
+ align-items:center;
+ background:
+ radial-gradient(ellipse at 80% 45%,#38136c88 0%,transparent 42%),
+ radial-gradient(ellipse at 15% 50%,#003b5880 0%,transparent 45%),
+ #080812;
+}
+
+.hero-content{
+ max-width:760px;
+}
+
+.tag{
+ color:var(--blue);
+ font-size:13px;
+ font-weight:bold;
+ letter-spacing:3px;
+}
+
+.hero h1{
+ font-size:clamp(45px,7vw,85px);
+ line-height:1.05;
+ margin:22px 0;
+ font-weight:900;
+}
+
+.hero h1 .blue{
+ color:var(--blue);
+}
+
+.hero h1 .purple{
+ color:var(--purple);
+}
+
+.hero p{
+ color:var(--muted);
+ max-width:550px;
+ line-height:1.8;
+ font-size:16px;
+}
+
+/* SECCIONES */
+
+section{
+ padding:80px 8%;
+}
+
+.section-title{
+ margin-bottom:35px;
+}
+
+.section-title h2{
+ font-size:32px;
+ margin-bottom:12px;
+}
+
+.section-title p{
+ color:var(--muted);
+ line-height:1.7;
+}
+
+/* JUEGOS */
+
+.games{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+ gap:22px;
+}
+
+.game-card{
+ background:linear-gradient(145deg,#17172B,#10101C);
+ border:1px solid var(--border);
+ border-radius:15px;
+ padding:28px;
+ transition:.25s;
+}
+
+.game-card:hover{
+ transform:translateY(-7px);
+ border-color:var(--blue);
+ box-shadow:0 0 25px #00D9FF22;
+}
+
+.game-icon{
+ font-size:48px;
+ margin-bottom:22px;
+}
+
+.game-card h3{
+ font-size:21px;
+ margin-bottom:13px;
+}
+
+.category{
+ display:inline-block;
+ color:var(--blue);
+ font-size:11px;
+ font-weight:bold;
+ letter-spacing:1px;
+ margin-bottom:13px;
+}
+
+.game-card p{
+ color:var(--muted);
+ font-size:14px;
+ line-height:1.7;
+ min-height:70px;
+}
+
+.game-card a{
+ display:inline-block;
+ margin-top:20px;
+ color:var(--blue);
+ text-decoration:none;
+ font-size:13px;
+ font-weight:bold;
+}
+
+.game-card a:hover{
+ color:var(--purple);
+}
+
+/* CARACTERÍSTICAS */
+
+.features{
+ background:#0D0D19;
+}
+
+.feature-grid{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+ gap:20px;
+}
+
+.feature{
+ background:linear-gradient(145deg,#19192D,#111120);
+ border:1px solid var(--border);
+ border-radius:13px;
+ padding:27px;
+ transition:.2s;
+}
+
+.feature:hover{
+ border-color:var(--purple);
+ box-shadow:0 0 20px #A855F722;
+}
+
+.feature h3{
+ color:var(--blue);
+ margin-bottom:13px;
+}
+
+.feature p{
+ color:var(--muted);
+ font-size:14px;
+ line-height:1.7;
+}
+
+/* MI ESPACIO */
+
+.account-section{
+ background:
+ radial-gradient(ellipse at center,#24104466,transparent 65%),
+ #0B0B16;
+ text-align:center;
+}
+
+.account-section p{
+ max-width:600px;
+ margin:auto;
+ line-height:1.8;
+}
+
+/* PIE */
+
+footer{
+ padding:30px 8%;
+ text-align:center;
+ color:#777;
+ border-top:1px solid var(--border);
+ font-size:13px;
+}
+
+/* MÓVIL */
+
+@media(max-width:750px){
+ header{
+  flex-wrap:wrap;
+  gap:18px;
+ }
+
+ nav{
+  order:3;
+  width:100%;
+  overflow-x:auto;
+  padding:8px 0;
+ }
+
+ nav a{
+  white-space:nowrap;
+ }
+
+ .hero{
+  padding:75px 7%;
+ }
+
+ section{
+  padding:55px 7%;
+ }
+}
+
+@media(max-width:400px){
+ .hero h1{
+  font-size:43px;
+ }
+}
+</style>
 </head>
 
 <body>
 
-    <main class="app">
+<!-- CABECERA -->
 
-        <!-- CABECERA -->
-        <header class="topbar">
+<header>
 
-            <div class="brand">
-                <span class="brand-icon">🚜</span>
-                <div>
-                    <h1>TIKPRO CÉSPED</h1>
-                    <p>SIMULADOR DE CORTACÉSPED</p>
-                </div>
-            </div>
+ <div class="logo">TIK<span>-PRO</span></div>
 
-            <div class="level">
-                <span>NIVEL</span>
-                <strong id="level">1</strong>
-            </div>
+ <nav>
+  <a href="#inicio">Inicio</a>
+  <a href="#juegos">Juegos</a>
+  <a href="control.html">Control en directo</a>
+  <a href="overlays.html">OVERLAYS</a>
+ </nav>
 
-        </header>
+ <a class="account" href="cuenta.html">MI CUENTA</a>
 
-        <!-- ESTADÍSTICAS -->
-        <section class="stats">
+</header>
 
-            <div class="stat">
-                <span>🪙 MONEDAS</span>
-                <strong id="coins">0</strong>
-            </div>
+<main>
 
-            <div class="stat">
-                <span>🌱 CÉSPED CORTADO</span>
-                <strong id="mowed">0%</strong>
-            </div>
+<!-- PORTADA -->
 
-            <div class="stat">
-                <span>🏆 RÉCORD</span>
-                <strong id="best">0%</strong>
-            </div>
+<section class="hero" id="inicio">
 
-        </section>
+ <div class="hero-content">
 
-        <!-- JUEGO -->
-        <section class="game-panel">
+  <div class="tag">NEXT LEVEL GAMING</div>
 
-            <div class="game-heading">
-                <div>
-                    <h2>MI JARDÍN</h2>
-                    <p>¡Corta todo el césped y consigue monedas!</p>
-                </div>
+  <h1>
+   TU DIRECTO.<br>
+   <span class="blue">TU JUEGO.</span><br>
+   <span class="purple">TUS REGLAS.</span>
+  </h1>
 
-                <span class="game-status">● EN JUEGO</span>
-            </div>
+  <p>
+   Descubre una nueva forma de jugar en directo.
+   Interactúa con tu comunidad, utiliza herramientas
+   exclusivas y transforma tus retransmisiones.
+  </p>
 
-            <div class="canvas-wrap">
+  <a class="main-button" href="#juegos">
+   DESCUBRIR JUEGOS →
+  </a>
 
-                <canvas
-                    id="game"
-                    width="900"
-                    height="560"
-                    aria-label="Zona de juego de TIKPRO CÉSPED">
-                </canvas>
+ </div>
 
-                <!-- PANTALLA DE INICIO -->
-                <div id="message" class="message">
+</section>
 
-                    <div class="message-content">
-                        <div class="start-icon">🚜</div>
+<!-- JUEGOS -->
 
-                        <h2>TIKPRO CÉSPED</h2>
+<section id="juegos">
 
-                        <p>
-                            ¡Prepárate para trabajar en tu jardín!
-                        </p>
+ <div class="section-title">
+  <h2>EXPLORA LOS JUEGOS</h2>
+  <p>
+   Experiencias creadas para jugar e interactuar con tu comunidad.
+  </p>
+ </div>
 
-                        <button id="startBtn" type="button">
-                            COMENZAR PARTIDA
-                        </button>
-                    </div>
+ <div class="games">
 
-                </div>
+  <article class="game-card">
+   <div class="game-icon">⚡</div>
+   <span class="category">PLATAFORMAS</span>
+   <h3>NEON JUMP</h3>
+   <p>
+    Salta, esquiva obstáculos, recoge estrellas y supera tu récord.
+   </p>
+   <a href="neon-jump.html">JUGAR AHORA →</a>
+  </article>
 
-            </div>
+  <article class="game-card">
+   <div class="game-icon">🏁</div>
+   <span class="category">VELOCIDAD</span>
+   <h3>TURBO ARENA</h3>
+   <p>
+    Compite, supera desafíos y demuestra tus habilidades.
+   </p>
+   <a href="#proximamente">PRÓXIMAMENTE →</a>
+  </article>
 
-            <!-- CONTROLES -->
-            <div class="controls">
+  <article class="game-card">
+   <div class="game-icon">🌑</div>
+   <span class="category">MISTERIO</span>
+   <h3>DARK MYSTERY</h3>
+   <p>
+    Explora escenarios misteriosos y descubre sus secretos.
+   </p>
+   <a href="#proximamente">PRÓXIMAMENTE →</a>
+  </article>
 
-                <div class="controls-info">
-                    <h3>CONTROLES</h3>
-                    <p>Utiliza las flechas o WASD para conducir.</p>
-                </div>
+  <article class="game-card">
+   <div class="game-icon">🔮</div>
+   <span class="category">ARCADE</span>
+   <h3>PROBALLS</h3>
+   <p>
+    Diviértete con desafíos y partidas llenas de acción.
+   </p>
+   <a href="#proximamente">PRÓXIMAMENTE →</a>
+  </article>
 
-                <div class="pad">
+ </div>
 
-                    <button type="button" data-dir="up"
-                        aria-label="Avanzar">
-                        ▲
-                    </button>
+</section>
 
-                    <div class="pad-middle">
-                        <button type="button" data-dir="left"
-                            aria-label="Girar a la izquierda">
-                            ◀
-                        </button>
+<!-- CONTROL LIVE -->
 
-                        <button type="button" data-dir="down"
-                            aria-label="Retroceder">
-                            ▼
-                        </button>
+<section class="features" id="control">
 
-                        <button type="button" data-dir="right"
-                            aria-label="Girar a la derecha">
-                            ▶
-                        </button>
-                    </div>
+ <div class="section-title">
+  <h2>CONTROL EN DIRECTO</h2>
+  <p>
+   Herramientas para gestionar las interacciones de tu comunidad.
+  </p>
 
-                </div>
+  <a class="main-button" href="control.html">
+   ABRIR CONTROL LIVE →
+  </a>
+ </div>
 
-            </div>
+ <div class="feature-grid">
 
-        </section>
+  <div class="feature">
+   <h3>🎁 Regalos</h3>
+   <p>
+    Prepara efectos e interacciones especiales para tus partidas.
+   </p>
+  </div>
 
-        <!-- PIE -->
-        <footer>
-            <span>🚜 TIKPRO CÉSPED</span>
-            <span>SIMULADOR DE JARDINERÍA</span>
-        </footer>
+  <div class="feature">
+   <h3>❤️ Me gusta</h3>
+   <p>
+    Consulta la participación de los espectadores.
+   </p>
+  </div>
 
-    </main>
+  <div class="feature">
+   <h3>💬 Comentarios</h3>
+   <p>
+    Transforma los mensajes del chat en experiencias de juego.
+   </p>
+  </div>
+
+ </div>
+
+</section>
+
+<!-- OVERLAYS -->
+
+<section id="overlays">
+
+ <div class="section-title">
+  <h2>OVERLAYS</h2>
+  <p>
+   Personaliza tus retransmisiones con diseños especiales.
+  </p>
+
+  <a class="main-button" href="overlays.html">
+   VER OVERLAYS →
+  </a>
+ </div>
+
+ <div class="feature-grid">
+
+  <div class="feature">
+   <h3>🏆 TOP 3 JUGADORES</h3>
+   <p>
+    Destaca las tres mejores puntuaciones.
+   </p>
+  </div>
+
+  <div class="feature">
+   <h3>❤️ TOP ME GUSTA</h3>
+   <p>
+    Muestra la actividad de tu comunidad.
+   </p>
+  </div>
+
+  <div class="feature">
+   <h3>👑 TOP MVP</h3>
+   <p>
+    Reconoce a los protagonistas de la partida.
+   </p>
+  </div>
+
+  <div class="feature">
+   <h3>🎁 TOP REGALOS</h3>
+   <p>
+    Destaca las interacciones de prueba de tu comunidad.
+   </p>
+  </div>
+
+ </div>
+
+</section>
+
+<!-- MI ESPACIO -->
+
+<section class="account-section" id="cuenta">
+
+ <div class="section-title">
+
+  <h2>BIENVENIDO A TIK-PRO</h2>
+
+  <p>
+   Tu espacio para gestionar juegos, herramientas
+   y experiencias interactivas.
+  </p>
+
+  <a class="main-button" href="cuenta.html">
+   MI ESPACIO →
+  </a>
+
+ </div>
+
+</section>
+
+</main>
+
+<!-- PIE -->
+
+<footer>
+ © 2026 TIK-PRO · NEXT LEVEL GAMING
+</footer>
 
 </body>
 </html>
