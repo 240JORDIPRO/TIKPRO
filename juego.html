@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TIKPRO - Balloon Challenge</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background: #080808;
+    color: white;
+    font-family: Arial, sans-serif;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 15px;
+}
+
+.game {
+    width: 100%;
+    max-width: 1000px;
+    background: #111;
+    border: 1px solid #ff5722;
+    border-radius: 18px;
+    padding: 18px;
+    box-shadow: 0 0 25px #ff572233;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.logo {
+    color: #ff5722;
+    font-size: 25px;
+    font-weight: 900;
+}
+
+.stats {
+    display: flex;
+    gap: 12px;
+    font-size: 13px;
+}
+
+.stats span {
+    background: #222;
+    padding: 10px;
+    border-radius: 8px;
+}
+
+canvas {
+    width: 100%;
+    display: block;
+    background: #171d2b;
+    border-radius: 12px;
+    touch-action: none;
+    cursor: crosshair;
+}
+
+.info {
+    text-align: center;
+    color: #bbb;
+    margin: 14px 0;
+    font-size: 14px;
+}
+
+.buttons {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+button {
+    background: #ff5722;
+    color: white;
+    border: none;
+    padding: 13px 22px;
+    border-radius: 9px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #ff784e;
+}
+
+#message {
+    text-align: center;
+    color: #ff784e;
+    font-weight: bold;
+    margin: 15px 0;
+    min-height: 22px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="game">
+
+<header>
+    <div class="logo">🎈 TIKPRO</div>
+    <div class="stats">
+        <span>NIVEL <b id="level">1</b></span>
+        <span>GLOBOS <b id="remaining">5</b></span>
+        <span>PUNTOS <b id="score">0</b></span>
+    </div>
+</header>
+
+<canvas id="canvas" width="900" height="580"></canvas>
+
+<div class="info">
+    Mantén pulsado, arrastra hacia atrás y suelta para lanzar.
+</div>
+
+<div id="message">¡Revienta todos los globos!</div>
+
+<div class="buttons">
+    <button onclick="restart()">↻ REINICIAR</button>
+    <button onclick="nextLevel()">SIGUIENTE NIVEL →</button>
+</div>
+
+</div>
+
+<script>
+const canvas = document.getElementById("canvas");
+const ctx = canvas.getContext("2d");
+
+const W = 900;
+const H = 580;
+
+let level = 1;
+let score = 0;
+let balloons = [];
+let particles = [];
+let ball = {};
+let launched = false;
+let dragging = false;
+let pointer = {x: 0, y: 0};
+let shots = 0;
+let gameOver = false;
+
+const layouts = [
+    [[570,170],[680,170],[790,170],[620,290],[750,290]],
+    [[550,120],[690,120],[820,120],[550,280],[690,280],[820,280]],
+    [[530,150],[630,100],[730,150],[830,100],[580,300],[780,300]],
+    [[550,100],[680,100],[810,100],[550,230],[680,230],[810,230],[680,360]],
+    [[520,120],[620,200],[720,120],[820,200],[520,320],[720,320],[820,400]]
+];
+
+function createBalloon(x,y) {
+    return {
+        x,y,
+        r: 23,
+        alive: true,
+        color: ["#ff5252","#ffca28","#40c4ff",
+                "#ab65ff","#69f0ae"][Math.floor(Math.random()*5)]
+    };
+}
+
+function restart() {
+    shots = 0;
+    launched = false;
+    dragging = false;
+    gameOver = false;
+    particles = [];
+
+    let layout = layouts[(level-1)%layouts.length];
+
+    balloons = layout.map(p => createBalloon(p[0],p[1]));
+
+    ball = {
+        x: 100,
+        y: 480,
+        vx: 0,
+        vy: 0,
+        r: 17,
+        active: true
+    };
+
+    updateStats();
+    document.getElementById("message").textContent =
+        "¡Revienta todos los globos!";
+}
+
+function updateStats() {
+    document.getElementById("level").textContent = level;
+    document.getElementById("remaining").textContent =
+        balloons.filter(b=>b.alive).length;
+    document.getElementById("score").textContent = score;
+}
+
+function getPosition(e) {
+    const rect = canvas.getBoundingClientRect();
+    return {
+        x: (e.clientX-rect.left)*W/rect.width,
+        y: (e.clientY-rect.top)*H/rect.height
+    };
+}
+
+canvas.addEventListener("pointerdown", e => {
+    if (!ball.active || launched || gameOver) return;
+
+    const p = getPosition(e);
+
+    if (Math.hypot(p.x-ball.x,p.y-ball.y) < 70) {
+        dragging = true;
+        pointer = p;
+        canvas.setPointerCapture(e.pointerId);
+    }
+});
+
+canvas.addEventListener("pointermove", e => {
+    if (!dragging) return;
+    pointer = getPosition(e);
+});
+
+canvas.addEventListener("pointerup", e => {
+    if (!dragging) return;
+
+    dragging = false;
+
+    let p = getPosition(e);
+    let dx = ball.x-p.x;
+    let dy = ball.y-p.y;
+
+    let power = Math.min(Math.hypot(dx,dy),150);
+
+    if(power < 10) return;
+
+    let angle = Math.atan2(dy,dx);
+    let force = power/150;
+
+    ball.vx = Math.cos(angle)*force*17;
+    ball.vy = Math.sin(angle)*force*17;
+
+    launched = true;
+    shots++;
+});
+
+function popBalloon(b) {
+    b.alive = false;
+    score += 100;
+
+    for(let i=0;i<18;i++) {
+        particles.push({
+            x:b.x,
+            y:b.y,
+            vx:(Math.random()-.5)*8,
+            vy:(Math.random()-.5)*8,
+            life:35,
+            color:b.color
+        });
+    }
+
+    updateStats();
+
+    if(!balloons.some(b=>b.alive)) {
+        gameOver = true;
+        document.getElementById("message").textContent =
+            "🎉 ¡NIVEL COMPLETADO!";
+    }
+}
+
+function update() {
+    if(launched && ball.active && !gameOver) {
+        ball.vy += 0.19;
+
+        ball.x += ball.vx;
+        ball.y += ball.vy;
+
+        // Rebote en las paredes
+        if(ball.x < ball.r) {
+            ball.x = ball.r;
+            ball.vx = Math.abs(ball.vx)*0.82;
+        }
+
+        if(ball.x > W-ball.r) {
+            ball.x = W-ball.r;
+            ball.vx = -Math.abs(ball.vx)*0.82;
+        }
+
+        if(ball.y < ball.r) {
+            ball.y = ball.r;
+            ball.vy = Math.abs(ball.vy)*0.82;
+        }
+
+        if(ball.y > H-35-ball.r) {
+            ball.y = H-35-ball.r;
+            ball.vy = -Math.abs(ball.vy)*0.78;
+            ball.vx *= 0.88;
+        }
+
+        // Colisión con globos
+        balloons.forEach(b => {
+            if(!b.alive) return;
+
+            let dx = ball.x-b.x;
+            let dy = ball.y-b.y;
+            let distance = Math.hypot(dx,dy);
+
+            if(distance < ball.r+b.r) {
+                popBalloon(b);
+
+                let angle = Math.atan2(dy,dx);
+                ball.vx = Math.cos(angle)*Math.max(7,Math.abs(ball.vx));
+                ball.vy = Math.sin(angle)*Math.max(7,Math.abs(ball.vy));
+            }
+        });
+
+        // Frenado natural
+        ball.vx *= 0.998;
+
+        if(ball.y >= H-35-ball.r &&
+           Math.abs(ball.vx)<0.12 &&
+           Math.abs(ball.vy)<1.2) {
+            ball.vx = 0;
+            ball.vy = 0;
+            ball.active = false;
+            launched = false;
+
+            if(!gameOver) {
+                document.getElementById("message").textContent =
+                    "¡Puedes volver a lanzar! Pulsa REINICIAR para repetir.";
+            }
+        }
+    }
+
+    particles.forEach(p => {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += .12;
+        p.life--;
+    });
+
+    particles = particles.filter(p=>p.life>0);
+}
+
+function drawBalloon(b) {
+    ctx.save();
+
+    ctx.fillStyle = b.color;
+    ctx.beginPath();
+    ctx.ellipse(b.x,b.y,b.r*.83,b.r,0,0,Math.PI*2);
+    ctx.fill();
+
+    ctx.fillStyle = "rgba(255,255,255,.55)";
+    ctx.beginPath();
+    ctx.arc(b.x-7,b.y-8,5,0,Math.PI*2);
+    ctx.fill();
+
+    ctx.strokeStyle = b.color;
+    ctx.beginPath();
+    ctx.moveTo(b.x,b.y+b.r);
+    ctx.lineTo(b.x+3,b.y+b.r+13);
+    ctx.stroke();
+
+    ctx.restore();
+}
+
+function drawBall() {
+    ctx.save();
+    ctx.translate(ball.x,ball.y);
+
+    ctx.fillStyle = "#ff5722";
+    ctx.beginPath();
+    ctx.arc(0,0,ball.r,0,Math.PI*2);
+    ctx.fill();
+
+    // Espinas decorativas
+    ctx.fillStyle = "#fff";
+    for(let i=0;i<12;i++) {
+        let a=i*Math.PI/6;
+        ctx.beginPath();
+        ctx.moveTo(Math.cos(a)*13,Math.sin(a)*13);
+        ctx.lineTo(Math.cos(a)*27,Math.sin(a)*27);
+        ctx.lineTo(Math.cos(a+.18)*13,Math.sin(a+.18)*13);
+        ctx.fill();
+    }
+
+    ctx.restore();
+}
+
+function draw() {
+    ctx.clearRect(0,0,W,H);
+
+    // Fondo
+    let gradient = ctx.createLinearGradient(0,0,0,H);
+    gradient.addColorStop(0,"#202d49");
+    gradient.addColorStop(1,"#111725");
+
+    ctx.fillStyle = gradient;
+    ctx.fillRect(0,0,W,H);
+
+    // Estrellas
+    ctx.fillStyle = "rgba(255,255,255,.35)";
+    for(let i=0;i<35;i++) {
+        let x=(i*173)%W;
+        let y=(i*97)%H;
+        ctx.fillRect(x,y,2,2);
+    }
+
+    // Suelo
+    ctx.fillStyle = "#ff5722";
+    ctx.fillRect(0,H-30,W,30);
+
+    ctx.fillStyle = "#fff";
+    ctx.font = "bold 15px Arial";
+    ctx.fillText("TIKPRO",20,H-9);
+
+    // Línea de lanzamiento
+    if(dragging) {
+        ctx.strokeStyle = "#fff";
+        ctx.lineWidth = 3;
+        ctx.setLineDash([8,6]);
+
+        ctx.beginPath();
+        ctx.moveTo(ball.x,ball.y);
+        ctx.lineTo(pointer.x,pointer.y);
+        ctx.stroke();
+
+        ctx.setLineDash([]);
+    }
+
+    balloons.forEach(b=>{
+        if(b.alive) drawBalloon(b);
+    });
+
+    drawBall();
+
+    particles.forEach(p=>{
+        ctx.globalAlpha=p.life/35;
+        ctx.fillStyle=p.color;
+        ctx.beginPath();
+        ctx.arc(p.x,p.y,5,0,Math.PI*2);
+        ctx.fill();
+        ctx.globalAlpha=1;
+    });
+
+    if(gameOver) {
+        ctx.fillStyle="rgba(0,0,0,.65)";
+        ctx.fillRect(0,0,W,H);
+
+        ctx.fillStyle="#fff";
+        ctx.textAlign="center";
+        ctx.font="bold 42px Arial";
+        ctx.fillText("¡NIVEL SUPERADO!",W/2,H/2);
+
+        ctx.font="22px Arial";
+        ctx.fillText("Pulsa SIGUIENTE NIVEL",W/2,H/2+45);
+        ctx.textAlign="left";
+    }
+}
+
+function nextLevel() {
+    if(!gameOver) {
+        document.getElementById("message").textContent =
+            "¡Primero completa el nivel!";
+        return;
+    }
+
+    level++;
+    restart();
+}
+
+function loop() {
+    update();
+    draw();
+    requestAnimationFrame(loop);
+}
+
+restart();
+loop();
+</script>
+
+</body>
+</html>
