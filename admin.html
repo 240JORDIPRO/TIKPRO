@@ -3,73 +3,1000 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080812">
 <title>TIK-PRO | ADMIN</title>
 <link rel="stylesheet" href="admin.css">
+
+<style>
+:root{
+ --bg:#080812;
+ --panel:#111120;
+ --card:#151526;
+ --blue:#00D9FF;
+ --purple:#A855F7;
+ --white:#fff;
+ --muted:#A3A3B5;
+ --border:#292943;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+
+body{
+ background:var(--bg);
+ color:var(--white);
+ font-family:Arial,sans-serif;
+ min-height:100vh;
+}
+
+header{
+ height:75px;
+ padding:0 5%;
+ background:#0D0D19;
+ border-bottom:1px solid var(--border);
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:15px;
+}
+
+header h1{
+ color:var(--blue);
+ font-size:25px;
+ font-weight:900;
+}
+
+header h1 span{
+ color:var(--purple);
+}
+
+header a{
+ color:var(--muted);
+ text-decoration:none;
+ font-size:13px;
+}
+
+header a:hover{color:var(--blue)}
+
+.layout{
+ display:grid;
+ grid-template-columns:245px 1fr;
+ min-height:calc(100vh - 75px);
+}
+
+.sidebar{
+ background:#0D0D19;
+ border-right:1px solid var(--border);
+ padding:25px 15px;
+}
+
+.sidebar-title{
+ color:#77778D;
+ font-size:11px;
+ font-weight:bold;
+ letter-spacing:2px;
+ padding:10px 12px 18px;
+}
+
+.menu{
+ display:flex;
+ flex-direction:column;
+ gap:7px;
+}
+
+.menu button{
+ background:transparent;
+ border:1px solid transparent;
+ color:#B8B8C9;
+ text-align:left;
+ padding:14px;
+ border-radius:9px;
+ cursor:pointer;
+ font-size:14px;
+ transition:.2s;
+}
+
+.menu button:hover,
+.menu button.active{
+ color:var(--blue);
+ background:#101D2C;
+ border-color:#17435A;
+}
+
+.menu button span{
+ display:inline-block;
+ width:28px;
+}
+
+.main{
+ padding:32px;
+ min-width:0;
+}
+
+.welcome{
+ margin-bottom:28px;
+}
+
+.welcome h2{
+ font-size:29px;
+ margin-bottom:9px;
+}
+
+.welcome p{
+ color:var(--muted);
+ font-size:14px;
+ line-height:1.6;
+}
+
+.section{
+ display:none;
+}
+
+.section.active{
+ display:block;
+}
+
+.stats{
+ display:grid;
+ grid-template-columns:repeat(4,1fr);
+ gap:16px;
+ margin-bottom:25px;
+}
+
+.stat-card{
+ background:linear-gradient(145deg,#17172B,#10101C);
+ border:1px solid var(--border);
+ border-radius:13px;
+ padding:21px;
+}
+
+.stat-card .icon{
+ font-size:23px;
+ margin-bottom:15px;
+}
+
+.stat-card .value{
+ font-size:29px;
+ font-weight:900;
+ color:var(--blue);
+ margin-bottom:7px;
+}
+
+.stat-card .label{
+ color:var(--muted);
+ font-size:12px;
+}
+
+.panel{
+ background:var(--panel);
+ border:1px solid var(--border);
+ border-radius:13px;
+ padding:23px;
+ margin-bottom:20px;
+}
+
+.panel h3{
+ color:var(--blue);
+ font-size:18px;
+ margin-bottom:18px;
+}
+
+.panel p{
+ color:var(--muted);
+ font-size:14px;
+ line-height:1.7;
+}
+
+.cards{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+ gap:16px;
+}
+
+.module-card{
+ background:var(--card);
+ border:1px solid var(--border);
+ border-radius:12px;
+ padding:20px;
+}
+
+.module-card h3{
+ color:var(--blue);
+ margin-bottom:10px;
+ font-size:16px;
+}
+
+.module-card p{
+ color:var(--muted);
+ font-size:13px;
+ line-height:1.6;
+}
+
+button.primary{
+ background:linear-gradient(100deg,#00AFCF,#5365E8);
+ color:white;
+ border:0;
+ padding:12px 17px;
+ border-radius:8px;
+ font-weight:bold;
+ cursor:pointer;
+}
+
+button.secondary{
+ background:#25253A;
+ color:white;
+ border:1px solid var(--border);
+ padding:12px 17px;
+ border-radius:8px;
+ cursor:pointer;
+}
+
+button.primary:hover,
+button.secondary:hover{
+ filter:brightness(1.15);
+ transform:translateY(-2px);
+}
+
+input,select,textarea{
+ width:100%;
+ padding:13px;
+ background:#090914;
+ color:white;
+ border:1px solid #383850;
+ border-radius:8px;
+ outline:none;
+ margin:8px 0 15px;
+ font:inherit;
+}
+
+input:focus,select:focus,textarea:focus{
+ border-color:var(--blue);
+}
+
+label{
+ color:#ccc;
+ font-size:13px;
+}
+
+textarea{
+ min-height:100px;
+ resize:vertical;
+}
+
+.form-grid{
+ display:grid;
+ grid-template-columns:repeat(2,1fr);
+ gap:12px;
+}
+
+.table-wrap{
+ overflow-x:auto;
+}
+
+table{
+ width:100%;
+ border-collapse:collapse;
+ min-width:500px;
+}
+
+th,td{
+ text-align:left;
+ padding:14px 12px;
+ border-bottom:1px solid var(--border);
+ font-size:13px;
+}
+
+th{color:var(--blue)}
+td{color:#ccc}
+
+.status{
+ display:inline-block;
+ padding:6px 9px;
+ border-radius:20px;
+ background:#132D27;
+ color:#62E5B0;
+ font-size:11px;
+}
+
+.notice{
+ padding:15px;
+ border:1px solid #34436B;
+ background:#111C32;
+ border-radius:9px;
+ color:#B8C6E5;
+ font-size:13px;
+ line-height:1.7;
+ margin-bottom:20px;
+}
+
+.notice strong{color:var(--blue)}
+
+.result{
+ margin-top:15px;
+ color:var(--blue);
+ font-size:13px;
+ line-height:1.7;
+}
+
+.empty{
+ color:var(--muted);
+ padding:15px 0;
+ font-size:14px;
+}
+
+.danger{
+ color:#FF7777;
+}
+
+@media(max-width:950px){
+ .stats{grid-template-columns:repeat(2,1fr)}
+ .layout{grid-template-columns:190px 1fr}
+}
+
+@media(max-width:650px){
+ header{height:auto;padding:20px;flex-wrap:wrap}
+ .layout{grid-template-columns:1fr}
+ .sidebar{border-right:0;border-bottom:1px solid var(--border);padding:12px}
+ .menu{display:grid;grid-template-columns:repeat(2,1fr)}
+ .sidebar-title{padding-bottom:10px}
+ .main{padding:20px}
+ .stats{grid-template-columns:repeat(2,1fr)}
+ .form-grid{grid-template-columns:1fr}
+}
+
+@media(max-width:380px){
+ .stats{grid-template-columns:1fr}
+}
+</style>
 </head>
 
 <body>
 
 <header>
-  <h1>TIK-PRO <span>ADMIN</span></h1>
-  <a href="index.html">← Volver a TIK-PRO</a>
+ <h1>TIK-PRO <span>ADMIN</span></h1>
+ <a href="index.html">← VOLVER A TIK-PRO</a>
 </header>
 
-<main class="container">
+<div class="layout">
+
+ <aside class="sidebar">
+  <div class="sidebar-title">ADMINISTRACIÓN</div>
+
+  <nav class="menu">
+   <button class="active" data-section="dashboard"><span>📊</span> Dashboard</button>
+   <button data-section="users"><span>👥</span> Usuarios</button>
+   <button data-section="plans"><span>💎</span> Suscripciones</button>
+   <button data-section="payments"><span>💳</span> Pagos</button>
+   <button data-section="games"><span>🎮</span> Juegos</button>
+   <button data-section="overlays"><span>🖼️</span> Overlays</button>
+   <button data-section="news"><span>📰</span> Noticias</button>
+   <button data-section="activity"><span>📅</span> Actividad</button>
+   <button data-section="images"><span>🎨</span> Imágenes</button>
+   <button data-section="settings"><span>⚙️</span> Configuración</button>
+  </nav>
+ </aside>
+
+ <main class="main">
 
   <section class="welcome">
-    <h2>Panel de administración</h2>
-    <p>Centro de gestión de tu plataforma.</p>
+   <h2>Centro de administración</h2>
+   <p>Gestiona los módulos de TIK-PRO desde un solo lugar.</p>
   </section>
 
-  <section class="grid">
+  <!-- DASHBOARD -->
 
-    <article class="card">
-      <h3>🎮 Juegos</h3>
-      <p>Gestiona los juegos de TIK-PRO.</p>
-      <button type="button" data-section="games">Gestionar juegos</button>
-    </article>
+  <section class="section active" id="dashboard">
 
-    <article class="card">
+   <div class="stats">
+    <div class="stat-card">
+     <div class="icon">👥</div>
+     <div class="value" id="totalUsers">—</div>
+     <div class="label">USUARIOS REGISTRADOS</div>
+    </div>
+
+    <div class="stat-card">
+     <div class="icon">💎</div>
+     <div class="value" id="totalPlans">3</div>
+     <div class="label">PLANES DISPONIBLES</div>
+    </div>
+
+    <div class="stat-card">
+     <div class="icon">🎮</div>
+     <div class="value" id="totalGames">7</div>
+     <div class="label">JUEGOS CONFIGURADOS</div>
+    </div>
+
+    <div class="stat-card">
+     <div class="icon">📰</div>
+     <div class="value" id="totalNews">0</div>
+     <div class="label">NOTICIAS PUBLICADAS</div>
+    </div>
+   </div>
+
+   <div class="panel">
+    <h3>Bienvenido a TIK-PRO ADMIN</h3>
+    <p>
+     Este es el centro de gestión de tu plataforma. Selecciona
+     una sección del menú para administrar sus contenidos.
+    </p>
+   </div>
+
+   <div class="panel">
+    <h3>Accesos rápidos</h3>
+    <div class="cards">
+     <div class="module-card">
       <h3>👥 Usuarios</h3>
-      <p>Consulta la información de las cuentas.</p>
-      <button type="button" data-section="users">Gestionar usuarios</button>
-    </article>
+      <p>Consulta y gestiona las cuentas.</p>
+      <br>
+      <button class="primary" data-go="users">ABRIR</button>
+     </div>
 
-    <article class="card">
-      <h3>💎 Suscripciones</h3>
-      <p>Configura los planes de la plataforma.</p>
-      <button type="button" data-section="plans">Gestionar planes</button>
-    </article>
+     <div class="module-card">
+      <h3>💎 Planes</h3>
+      <p>Configura los precios y características.</p>
+      <br>
+      <button class="primary" data-go="plans">ABRIR</button>
+     </div>
 
-    <article class="card">
-      <h3>📰 Noticias</h3>
-      <p>Publica novedades y anuncios.</p>
-      <button type="button" data-section="news">Gestionar noticias</button>
-    </article>
-
-    <article class="card">
-      <h3>📅 Actividad</h3>
-      <p>Organiza los horarios y días.</p>
-      <button type="button" data-section="activity">Gestionar horarios</button>
-    </article>
-
-    <article class="card">
-      <h3>🖼️ Imágenes</h3>
-      <p>Administra las imágenes de los juegos.</p>
-      <button type="button" data-section="images">Gestionar imágenes</button>
-    </article>
+     <div class="module-card">
+      <h3>🎮 Juegos</h3>
+      <p>Administra los juegos disponibles.</p>
+      <br>
+      <button class="primary" data-go="games">ABRIR</button>
+     </div>
+    </div>
+   </div>
 
   </section>
 
-  <section class="workspace" id="workspace" aria-live="polite">
-    <h2>Bienvenido a TIK-PRO ADMIN</h2>
-    <p>Selecciona una de las secciones para comenzar.</p>
+  <!-- USUARIOS -->
+
+  <section class="section" id="users">
+   <div class="panel">
+    <h3>👥 Gestión de usuarios</h3>
+    <div class="notice">
+     La lista real de usuarios requiere conectar esta sección
+     a Supabase Auth y proteger el acceso administrativo.
+     No se mostrarán cuentas inventadas.
+    </div>
+    <label for="userSearch">Buscar usuario</label>
+    <input id="userSearch" placeholder="Buscar por correo o nombre">
+    <div class="table-wrap">
+     <table>
+      <thead>
+       <tr>
+        <th>Usuario</th>
+        <th>Correo</th>
+        <th>Plan</th>
+        <th>Estado</th>
+       </tr>
+      </thead>
+      <tbody id="usersTable">
+       <tr><td colspan="4">Conexión de usuarios pendiente.</td></tr>
+      </tbody>
+     </table>
+    </div>
+   </div>
   </section>
 
-</main>
+  <!-- PLANES -->
+
+  <section class="section" id="plans">
+   <div class="panel">
+    <h3>💎 Gestión de suscripciones</h3>
+    <p>Precios configurados en TIK-PRO.</p>
+    <br>
+
+    <div class="form-grid">
+     <div>
+      <label for="proPrice">Precio PRO (€)</label>
+      <input type="number" id="proPrice" min="0" step="0.01" value="10.99">
+     </div>
+     <div>
+      <label for="premiumPrice">Precio PREMIUM (€)</label>
+      <input type="number" id="premiumPrice" min="0" step="0.01" value="14.99">
+     </div>
+    </div>
+
+    <button class="primary" id="savePrices">GUARDAR PRECIOS</button>
+    <p class="result" id="priceResult"></p>
+    <br>
+    <div class="notice">
+     Estos campos permiten guardar una configuración local de prueba.
+     Para cambiar los precios reales de la plataforma habrá que conectar
+     esta acción a Supabase con permisos de administrador.
+    </div>
+   </div>
+  </section>
+
+  <!-- PAGOS -->
+
+  <section class="section" id="payments">
+   <div class="panel">
+    <h3>💳 Gestión de pagos</h3>
+    <div class="notice">
+     Los pagos de PayPal todavía necesitan verificación en el servidor.
+     Un pedido creado no significa que se haya pagado.
+    </div>
+    <div class="table-wrap">
+     <table>
+      <thead>
+       <tr>
+        <th>Pedido</th>
+        <th>Plan</th>
+        <th>Importe</th>
+        <th>Estado</th>
+       </tr>
+      </thead>
+      <tbody>
+       <tr><td colspan="4">No hay pagos verificados conectados.</td></tr>
+      </tbody>
+     </table>
+    </div>
+   </div>
+  </section>
+
+  <!-- JUEGOS -->
+
+  <section class="section" id="games">
+   <div class="panel">
+    <h3>🎮 Gestión de juegos</h3>
+    <p>Catálogo de juegos configurados en la web.</p>
+    <br>
+
+    <div class="table-wrap">
+     <table>
+      <thead>
+       <tr><th>Juego</th><th>Archivo</th><th>Estado</th></tr>
+      </thead>
+      <tbody id="gamesTable"></tbody>
+     </table>
+    </div>
+   </div>
+
+   <div class="panel">
+    <h3>Añadir juego al catálogo</h3>
+    <label for="newGame">Nombre del juego</label>
+    <input id="newGame" placeholder="Nombre del juego">
+
+    <label for="newGameFile">Archivo HTML</label>
+    <input id="newGameFile" placeholder="ejemplo.html">
+
+    <button class="primary" id="addGame">AÑADIR JUEGO</button>
+    <p class="result" id="gameResult"></p>
+   </div>
+  </section>
+
+  <!-- OVERLAYS -->
+
+  <section class="section" id="overlays">
+   <div class="panel">
+    <h3>🖼️ Gestión de overlays</h3>
+    <div class="cards">
+     <div class="module-card"><h3>🏆 TOP DONADORES</h3><p>Clasificación de donadores.</p></div>
+     <div class="module-card"><h3>❤️ TOP LIKES</h3><p>Clasificación de me gusta.</p></div>
+     <div class="module-card"><h3>🎁 MEJOR REGALO</h3><p>Panel de regalos destacados.</p></div>
+     <div class="module-card"><h3>🔥 MEJOR RACHA</h3><p>Panel de rachas.</p></div>
+    </div>
+    <br>
+    <a href="overlays.html" style="color:var(--blue)">ABRIR PÁGINA DE OVERLAYS →</a>
+   </div>
+  </section>
+
+  <!-- NOTICIAS -->
+
+  <section class="section" id="news">
+   <div class="panel">
+    <h3>📰 Publicar noticia</h3>
+
+    <label for="newsTitle">Título</label>
+    <input id="newsTitle" placeholder="Título de la noticia">
+
+    <label for="newsText">Contenido</label>
+    <textarea id="newsText" placeholder="Escribe tu noticia..."></textarea>
+
+    <button class="primary" id="publishNews">PUBLICAR EN ESTE NAVEGADOR</button>
+    <p class="result" id="newsResult"></p>
+   </div>
+
+   <div class="panel">
+    <h3>Noticias guardadas</h3>
+    <div id="newsList"><p class="empty">Todavía no hay noticias.</p></div>
+   </div>
+  </section>
+
+  <!-- ACTIVIDAD -->
+
+  <section class="section" id="activity">
+   <div class="panel">
+    <h3>📅 Actividad y horarios</h3>
+
+    <label for="activityTitle">Nombre de la actividad</label>
+    <input id="activityTitle" placeholder="Ej. Directo especial">
+
+    <div class="form-grid">
+     <div>
+      <label for="activityDate">Fecha</label>
+      <input type="date" id="activityDate">
+     </div>
+     <div>
+      <label for="activityTime">Hora</label>
+      <input type="time" id="activityTime">
+     </div>
+    </div>
+
+    <button class="primary" id="saveActivity">GUARDAR ACTIVIDAD</button>
+    <p class="result" id="activityResult"></p>
+   </div>
+
+   <div class="panel">
+    <h3>Actividades guardadas</h3>
+    <div id="activityList"><p class="empty">No hay actividades guardadas.</p></div>
+   </div>
+  </section>
+
+  <!-- IMÁGENES -->
+
+  <section class="section" id="images">
+   <div class="panel">
+    <h3>🎨 Gestión de imágenes</h3>
+    <p>
+     Añade direcciones de imágenes alojadas en tu web
+     o en un servicio público de imágenes.
+    </p>
+    <br>
+
+    <label for="imageName">Nombre de la imagen</label>
+    <input id="imageName" placeholder="Imagen de NEON JUMP">
+
+    <label for="imageUrl">Dirección de la imagen</label>
+    <input id="imageUrl" type="url" placeholder="https://...">
+
+    <button class="primary" id="saveImage">GUARDAR IMAGEN</button>
+    <p class="result" id="imageResult"></p>
+   </div>
+
+   <div class="panel">
+    <h3>Imágenes guardadas</h3>
+    <div id="imageList"><p class="empty">No hay imágenes guardadas.</p></div>
+   </div>
+  </section>
+
+  <!-- CONFIGURACIÓN -->
+
+  <section class="section" id="settings">
+   <div class="panel">
+    <h3>⚙️ Configuración general</h3>
+
+    <label for="siteName">Nombre de la plataforma</label>
+    <input id="siteName" value="TIK-PRO">
+
+    <label for="siteDescription">Descripción</label>
+    <textarea id="siteDescription">Juegos y herramientas para directos.</textarea>
+
+    <button class="primary" id="saveSettings">GUARDAR CONFIGURACIÓN</button>
+    <p class="result" id="settingsResult"></p>
+   </div>
+
+   <div class="panel">
+    <h3 class="danger">Zona de mantenimiento</h3>
+    <p>Esta acción elimina los datos locales de demostración de este navegador.</p>
+    <br>
+    <button class="secondary" id="exportData">EXPORTAR DATOS LOCALES</button>
+   </div>
+  </section>
+
+ </main>
+</div>
 
 <script src="supabase.js" defer></script>
 <script src="admin.js" defer></script>
+
+<script>
+(() => {
+ "use strict";
+
+ const $ = id => document.getElementById(id);
+ const storage = {
+  games:"tikpro_admin_games",
+  news:"tikpro_admin_news",
+  activities:"tikpro_admin_activities",
+  images:"tikpro_admin_images",
+  prices:"tikpro_admin_prices",
+  settings:"tikpro_admin_settings"
+ };
+
+ function read(key,fallback){
+  try{
+   const value=localStorage.getItem(key);
+   return value ? JSON.parse(value) : fallback;
+  }catch{
+   return fallback;
+  }
+ }
+
+ function write(key,value){
+  localStorage.setItem(key,JSON.stringify(value));
+ }
+
+ const defaultGames=[
+  {name:"NEON JUMP",file:"neon-jump.html"},
+  {name:"BALLOON CHALLENGE",file:"juego.html"},
+  {name:"PARKOURPRO",file:"parkourpro.html"},
+  {name:"TURBO ARENA",file:"turbo-arena.html"},
+  {name:"TIKJORDI RACING",file:""},
+  {name:"TIKJORDI HORROR",file:""},
+  {name:"TIKJORDI BALLS",file:""}
+ ];
+
+ function showSection(id){
+  document.querySelectorAll(".section").forEach(s=>s.classList.remove("active"));
+  document.querySelectorAll(".menu button").forEach(b=>b.classList.remove("active"));
+
+  const section=$(id);
+  const button=document.querySelector('[data-section="'+id+'"]');
+
+  if(section)section.classList.add("active");
+  if(button)button.classList.add("active");
+ }
+
+ document.querySelectorAll("[data-section]").forEach(button=>{
+  button.addEventListener("click",()=>showSection(button.dataset.section));
+ });
+
+ document.querySelectorAll("[data-go]").forEach(button=>{
+  button.addEventListener("click",()=>showSection(button.dataset.go));
+ });
+
+ function renderGames(){
+  const games=read(storage.games,defaultGames);
+  $("gamesTable").replaceChildren();
+
+  games.forEach((game,index)=>{
+   const tr=document.createElement("tr");
+   const name=document.createElement("td");
+   const file=document.createElement("td");
+   const status=document.createElement("td");
+
+   name.textContent=game.name;
+   file.textContent=game.file || "Sin archivo asignado";
+   status.textContent=game.file ? "Configurado" : "Pendiente";
+   tr.append(name,file,status);
+
+   $("gamesTable").append(tr);
+  });
+
+  $("totalGames").textContent=games.length;
+ }
+
+ $("addGame").addEventListener("click",()=>{
+  const name=$("newGame").value.trim();
+  const file=$("newGameFile").value.trim();
+
+  if(!name || !file){
+   $("gameResult").textContent="Escribe el nombre y el archivo.";
+   return;
+  }
+
+  if(!/^[a-zA-Z0-9_-]+\.html$/.test(file)){
+   $("gameResult").textContent="Escribe un nombre de archivo HTML válido.";
+   return;
+  }
+
+  const games=read(storage.games,defaultGames);
+  games.push({name,file});
+  write(storage.games,games);
+
+  $("newGame").value="";
+  $("newGameFile").value="";
+  $("gameResult").textContent="Juego añadido al catálogo local.";
+  renderGames();
+ });
+
+ function renderNews(){
+  const news=read(storage.news,[]);
+  $("newsList").replaceChildren();
+
+  if(!news.length){
+   $("newsList").textContent="Todavía no hay noticias.";
+  }
+
+  news.forEach(item=>{
+   const box=document.createElement("div");
+   box.className="module-card";
+
+   const title=document.createElement("h3");
+   title.textContent=item.title;
+
+   const content=document.createElement("p");
+   content.textContent=item.text;
+
+   const date=document.createElement("p");
+   date.textContent=item.date;
+
+   box.append(title,content,date);
+   $("newsList").append(box);
+  });
+
+  $("totalNews").textContent=news.length;
+ }
+
+ $("publishNews").addEventListener("click",()=>{
+  const title=$("newsTitle").value.trim();
+  const text=$("newsText").value.trim();
+
+  if(!title || !text){
+   $("newsResult").textContent="Completa el título y el contenido.";
+   return;
+  }
+
+  const news=read(storage.news,[]);
+  news.unshift({
+   title,
+   text,
+   date:new Date().toLocaleString("es-ES")
+  });
+
+  write(storage.news,news);
+  $("newsTitle").value="";
+  $("newsText").value="";
+  $("newsResult").textContent="Noticia guardada en este navegador.";
+  renderNews();
+ });
+
+ function renderActivities(){
+  const items=read(storage.activities,[]);
+  $("activityList").replaceChildren();
+
+  if(!items.length){
+   $("activityList").textContent="No hay actividades guardadas.";
+  }
+
+  items.forEach(item=>{
+   const box=document.createElement("div");
+   box.className="module-card";
+
+   const title=document.createElement("h3");
+   title.textContent=item.title;
+
+   const detail=document.createElement("p");
+   detail.textContent=item.date+" · "+item.time;
+
+   box.append(title,detail);
+   $("activityList").append(box);
+  });
+ }
+
+ $("saveActivity").addEventListener("click",()=>{
+  const title=$("activityTitle").value.trim();
+  const date=$("activityDate").value;
+  const time=$("activityTime").value;
+
+  if(!title || !date || !time){
+   $("activityResult").textContent="Completa todos los campos.";
+   return;
+  }
+
+  const items=read(storage.activities,[]);
+  items.push({title,date,time});
+  write(storage.activities,items);
+
+  $("activityTitle").value="";
+  $("activityDate").value="";
+  $("activityTime").value="";
+  $("activityResult").textContent="Actividad guardada en este navegador.";
+  renderActivities();
+ });
+
+ function renderImages(){
+  const items=read(storage.images,[]);
+  $("imageList").replaceChildren();
+
+  if(!items.length){
+   $("imageList").textContent="No hay imágenes guardadas.";
+  }
+
+  items.forEach(item=>{
+   const box=document.createElement("div");
+   box.className="module-card";
+
+   const title=document.createElement("h3");
+   title.textContent=item.name;
+
+   const link=document.createElement("a");
+   link.href=item.url;
+   link.target="_blank";
+   link.rel="noopener noreferrer";
+   link.textContent="Abrir imagen";
+   link.style.color="var(--blue)";
+
+   box.append(title,link);
+   $("imageList").append(box);
+  });
+ }
+
+ $("saveImage").addEventListener("click",()=>{
+  const name=$("imageName").value.trim();
+  const url=$("imageUrl").value.trim();
+
+  try{
+   const parsed=new URL(url);
+   if(!name || !["http:","https:"].includes(parsed.protocol))throw new Error();
+  }catch{
+   $("imageResult").textContent="Escribe un nombre y una URL válida.";
+   return;
+  }
+
+  const items=read(storage.images,[]);
+  items.push({name,url});
+  write(storage.images,items);
+
+  $("imageName").value="";
+  $("imageUrl").value="";
+  $("imageResult").textContent="Imagen guardada localmente.";
+  renderImages();
+ });
+
+ $("savePrices").addEventListener("click",()=>{
+  const pro=Number($("proPrice").value);
+  const premium=Number($("premiumPrice").value);
+
+  if(!Number.isFinite(pro)||!Number.isFinite(premium)||pro<0||premium<0){
+   $("priceResult").textContent="Introduce precios válidos.";
+   return;
+  }
+
+  write(storage.prices,{pro,premium});
+  $("priceResult").textContent="Precios guardados localmente. Aún no se han cambiado en la tienda.";
+ });
+
+ const prices=read(storage.prices,null);
+ if(prices){
+  $("proPrice").value=prices.pro;
+  $("premiumPrice").value=prices.premium;
+ }
+
+ $("saveSettings").addEventListener("click",()=>{
+  write(storage.settings,{
+   name:$("siteName").value.trim(),
+   description:$("siteDescription").value.trim()
+  });
+  $("settingsResult").textContent="Configuración guardada en este navegador.";
+ });
+
+ const settings=read(storage.settings,null);
+ if(settings){
+  $("siteName").value=settings.name;
+  $("siteDescription").value=settings.description;
+ }
+
+ $("exportData").addEventListener("click",()=>{
+  const data={};
+
+  Object.entries(storage).forEach(([name,key])=>{
+   data[name]=read(key,null);
+  });
+
+  const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});
+  const url=URL.createObjectURL(blob);
+  const link=document.createElement("a");
+
+  link.href=url;
+  link.download="tikpro-admin-backup.json";
+  link.click();
+
+  URL.revokeObjectURL(url);
+ });
+
+ renderGames();
+ renderNews();
+ renderActivities();
+ renderImages();
+
+ // Los usuarios y pagos se conectarán cuando esté configurado
+ // el acceso administrativo seguro de Supabase.
+ $("totalUsers").textContent="Pendiente";
+})();
+</script>
 
 </body>
 </html>
