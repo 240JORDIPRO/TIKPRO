@@ -50,6 +50,7 @@ button.secondary{background:#25253A;color:white;border:1px solid var(--border);p
 button:disabled{opacity:.55;cursor:not-allowed}
 input,select,textarea{width:100%;padding:13px;background:#090914;color:white;border:1px solid #383850;border-radius:8px;outline:none;margin:8px 0 15px;font:inherit}
 input:focus,select:focus,textarea:focus{border-color:var(--blue)}
+select option{background:#111120;color:white}
 label{color:#ccc;font-size:13px}
 textarea{min-height:100px;resize:vertical}
 .form-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
@@ -68,6 +69,9 @@ td{color:#ccc}
 .user-toolbar{display:flex;gap:12px;align-items:center;margin-bottom:12px}
 .user-toolbar input{margin:8px 0}
 .user-count{color:var(--muted);font-size:13px;margin:10px 0}
+.plan-expiry{display:block;color:var(--muted);font-size:11px;margin-top:5px}
+.gift-panel{border-color:#34436B}
+.gift-panel h3{color:var(--purple)}
 @media(max-width:950px){.stats{grid-template-columns:repeat(2,1fr)}.layout{grid-template-columns:190px 1fr}}
 @media(max-width:650px){
  header{height:auto;padding:20px;flex-wrap:wrap}
@@ -128,7 +132,7 @@ td{color:#ccc}
   <h3>Accesos rápidos</h3>
   <div class="cards">
    <div class="module-card"><h3>👥 Usuarios</h3><p>Consulta las cuentas registradas.</p><br><button class="primary" data-go="users">ABRIR</button></div>
-   <div class="module-card"><h3>💎 Planes</h3><p>Consulta la configuración de precios.</p><br><button class="primary" data-go="plans">ABRIR</button></div>
+   <div class="module-card"><h3>💎 Planes</h3><p>Regala suscripciones y consulta los precios.</p><br><button class="primary" data-go="plans">ABRIR</button></div>
    <div class="module-card"><h3>🎮 Juegos</h3><p>Administra el catálogo local.</p><br><button class="primary" data-go="games">ABRIR</button></div>
   </div>
  </div>
@@ -173,6 +177,33 @@ td{color:#ccc}
   </div>
   <button class="primary" id="savePrices">GUARDAR PRECIOS LOCALES</button>
   <p class="result" id="priceResult"></p>
+ </div>
+
+ <div class="panel gift-panel">
+  <h3>🎁 Regalar una suscripción</h3>
+  <div class="notice">
+   Elige un usuario, selecciona PRO o PREMIUM y decide durante cuántos días tendrá el plan.
+  </div>
+
+  <label for="giftUser">Usuario que recibirá el regalo</label>
+  <select id="giftUser">
+   <option value="">Carga primero los usuarios</option>
+  </select>
+
+  <label for="giftPlan">Plan que quieres regalar</label>
+  <select id="giftPlan">
+   <option value="PRO">💎 PRO</option>
+   <option value="PREMIUM">👑 PREMIUM</option>
+  </select>
+
+  <label for="giftDays">Duración del regalo (días)</label>
+  <input type="number" id="giftDays" min="1" max="3650" value="30">
+
+  <button class="primary" id="grantSubscription" type="button">
+   🎁 REGALAR SUSCRIPCIÓN
+  </button>
+
+  <p class="result" id="giftResult" role="status"></p>
  </div>
 </section>
 
@@ -266,7 +297,6 @@ td{color:#ccc}
 </main>
 </div>
 
-<!-- La configuración pública de Supabase se carga desde tu archivo existente -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="supabase.js"></script>
 
@@ -313,7 +343,7 @@ function showSection(id){
  const button=document.querySelector('[data-section="'+id+'"]');
  if(section)section.classList.add("active");
  if(button)button.classList.add("active");
- if(id==="users" && !usersLoaded)loadUsers();
+ if((id==="users" || id==="plans") && !usersLoaded)loadUsers();
 }
 
 document.querySelectorAll("[data-section]").forEach(button=>{
@@ -323,7 +353,7 @@ document.querySelectorAll("[data-go]").forEach(button=>{
  button.addEventListener("click",()=>showSection(button.dataset.go));
 });
 
-/* USUARIOS REALES DE SUPABASE */
+/* USUARIOS DE SUPABASE */
 let allUsers=[];
 let usersLoaded=false;
 
@@ -331,6 +361,30 @@ function formatDate(value){
  if(!value)return "Nunca";
  const date=new Date(value);
  return Number.isNaN(date.getTime()) ? "—" : date.toLocaleString("es-ES");
+}
+
+function renderGiftUsers(){
+ const select=$("giftUser");
+ const previous=select.value;
+ select.replaceChildren();
+
+ const placeholder=document.createElement("option");
+ placeholder.value="";
+ placeholder.textContent=allUsers.length
+  ? "Selecciona un usuario"
+  : "No hay usuarios cargados";
+ select.append(placeholder);
+
+ allUsers.forEach(user=>{
+  const option=document.createElement("option");
+  option.value=user.id;
+  option.textContent=user.email || ("Usuario "+user.id.slice(0,8));
+  select.append(option);
+ });
+
+ if(allUsers.some(user=>user.id===previous)){
+  select.value=previous;
+ }
 }
 
 function renderUsers(){
@@ -345,7 +399,9 @@ function renderUsers(){
   const tr=document.createElement("tr");
   const td=document.createElement("td");
   td.colSpan=5;
-  td.textContent=allUsers.length ? "No se encontraron usuarios." : "No hay usuarios para mostrar.";
+  td.textContent=allUsers.length
+   ? "No se encontraron usuarios."
+   : "No hay usuarios para mostrar.";
   tr.append(td);
   tbody.append(tr);
  }else{
@@ -358,7 +414,14 @@ function renderUsers(){
    const lastLogin=document.createElement("td");
 
    email.textContent=user.email||"Sin correo";
-   plan.textContent="Sin conectar";
+   plan.textContent=user.plan||"FREE";
+
+   if(user.plan==="PRO" || user.plan==="PREMIUM"){
+    const expiry=document.createElement("span");
+    expiry.className="plan-expiry";
+    expiry.textContent="Hasta: "+formatDate(user.expires_at);
+    plan.append(expiry);
+   }
 
    const badge=document.createElement("span");
    badge.className="status"+(user.confirmed_at ? "" : " pending");
@@ -375,33 +438,39 @@ function renderUsers(){
 
  $("userCount").textContent=
   "Mostrando "+filtered.length+" de "+allUsers.length+" usuarios cargados.";
+
+ renderGiftUsers();
+}
+
+async function getAdminSession(){
+ if(typeof supabaseClient==="undefined"){
+  throw new Error("No se ha encontrado supabaseClient. Comprueba supabase.js.");
+ }
+
+ const {data,error}=await supabaseClient.auth.getSession();
+ if(error)throw error;
+
+ if(!data.session){
+  throw new Error("No has iniciado sesión. Entra con tu cuenta de administrador.");
+ }
+
+ if(typeof SUPABASE_PUBLIC_KEY==="undefined"){
+  throw new Error("No se ha encontrado la clave pública de Supabase.");
+ }
+
+ return data.session;
 }
 
 async function loadUsers(){
  const button=$("refreshUsers");
  const message=$("usersMessage");
+
  button.disabled=true;
  button.textContent="CARGANDO...";
  message.textContent="Conectando con Supabase...";
 
  try{
-  if(typeof supabaseClient==="undefined"){
-   throw new Error("No se ha encontrado supabaseClient. Comprueba supabase.js.");
-  }
-
-  const {data:sessionData,error:sessionError} =
-   await supabaseClient.auth.getSession();
-
-  if(sessionError)throw sessionError;
-
-  const session=sessionData.session;
-  if(!session){
-   throw new Error("No has iniciado sesión. Entra en TIK-PRO con tu cuenta de administrador.");
-  }
-
-  if(typeof SUPABASE_PUBLIC_KEY==="undefined"){
-   throw new Error("No se ha encontrado la clave pública de Supabase en supabase.js.");
-  }
+  const session=await getAdminSession();
 
   const response=await fetch(FUNCTION_URL,{
    method:"GET",
@@ -431,11 +500,96 @@ async function loadUsers(){
  }catch(error){
   message.textContent=error.message||"Ha ocurrido un error.";
   $("userCount").textContent="No se pudieron cargar los usuarios.";
-  $("usersTable").innerHTML=
-   '<tr><td colspan="5">No se han podido cargar las cuentas. Revisa el mensaje anterior.</td></tr>';
+  $("usersTable").replaceChildren();
+
+  const tr=document.createElement("tr");
+  const td=document.createElement("td");
+  td.colSpan=5;
+  td.textContent="No se han podido cargar las cuentas. Revisa el mensaje anterior.";
+  tr.append(td);
+  $("usersTable").append(tr);
  }finally{
   button.disabled=false;
   button.textContent="ACTUALIZAR";
+ }
+}
+
+/* REGALAR SUSCRIPCIONES */
+async function grantSubscription(){
+ const button=$("grantSubscription");
+ const resultBox=$("giftResult");
+
+ const userId=$("giftUser").value;
+ const plan=$("giftPlan").value;
+ const days=Number($("giftDays").value);
+
+ if(!userId){
+  resultBox.textContent="Selecciona primero un usuario.";
+  return;
+ }
+
+ if(!["PRO","PREMIUM"].includes(plan)){
+  resultBox.textContent="Selecciona un plan válido.";
+  return;
+ }
+
+ if(!Number.isInteger(days)||days<1||days>3650){
+  resultBox.textContent="Introduce una duración entre 1 y 3650 días.";
+  return;
+ }
+
+ const selectedUser=allUsers.find(user=>user.id===userId);
+ if(!selectedUser){
+  resultBox.textContent="No se encuentra el usuario seleccionado. Actualiza la lista.";
+  return;
+ }
+
+ const confirmed=window.confirm(
+  "¿Quieres regalar "+plan+" durante "+days+" días a "+(selectedUser.email||"este usuario")+"?"
+ );
+
+ if(!confirmed)return;
+
+ button.disabled=true;
+ button.textContent="PROCESANDO...";
+ resultBox.textContent="Enviando el regalo al servidor...";
+
+ try{
+  const session=await getAdminSession();
+
+  const response=await fetch(FUNCTION_URL,{
+   method:"POST",
+   headers:{
+    "Authorization":"Bearer "+session.access_token,
+    "apikey":SUPABASE_PUBLIC_KEY,
+    "Content-Type":"application/json"
+   },
+   body:JSON.stringify({
+    action:"grant",
+    user_id:userId,
+    plan:plan,
+    days:days
+   })
+  });
+
+  const data=await response.json();
+
+  if(!response.ok || !data.success){
+   throw new Error(data.error||"No se ha podido regalar la suscripción.");
+  }
+
+  resultBox.textContent=
+   "¡Regalo realizado! "+plan+" durante "+days+
+   " días para "+(selectedUser.email||"el usuario")+
+   ". Caduca: "+formatDate(data.expires_at)+".";
+
+  await loadUsers();
+
+ }catch(error){
+  resultBox.textContent=error.message||"Ha ocurrido un error al regalar el plan.";
+ }finally{
+  button.disabled=false;
+  button.textContent="🎁 REGALAR SUSCRIPCIÓN";
  }
 }
 
@@ -443,6 +597,7 @@ $("refreshUsers").addEventListener("click",loadUsers);
 $("userSearch").addEventListener("input",()=>{
  if(usersLoaded)renderUsers();
 });
+$("grantSubscription").addEventListener("click",grantSubscription);
 
 /* JUEGOS LOCALES */
 function renderGames(){
