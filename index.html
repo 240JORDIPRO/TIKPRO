@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -439,7 +438,7 @@ footer{
 
  <div class="games">
 
-  <article class="game-card">
+  <article class="game-card" data-game="NEON JUMP">
    <div class="game-icon">⚡</div>
    <span class="category">PLATAFORMAS</span>
    <h3>NEON JUMP</h3>
@@ -447,7 +446,7 @@ footer{
    <a href="neon-jump.html">JUGAR AHORA →</a>
   </article>
 
-  <article class="game-card">
+  <article class="game-card" data-game="TURBO ARENA">
    <div class="game-icon">🏁</div>
    <span class="category">VELOCIDAD</span>
    <h3>TURBO ARENA</h3>
@@ -455,7 +454,7 @@ footer{
    <a href="turbo-arena.html">JUGAR AHORA →</a>
   </article>
 
-  <article class="game-card">
+  <article class="game-card" data-game="BALLOON CHALLENGE">
    <div class="game-icon">🎈</div>
    <span class="category">ARCADE</span>
    <h3>BALLOON CHALLENGE</h3>
@@ -463,20 +462,20 @@ footer{
    <a href="juego.html">JUGAR AHORA →</a>
   </article>
 
-  <article class="game-card">
+  <article class="game-card" data-game="DARK MYSTERY">
    <div class="game-icon">🌑</div>
    <span class="category">MISTERIO</span>
    <h3>DARK MYSTERY</h3>
    <p>Explora escenarios misteriosos y descubre sus secretos.</p>
-   <a href="#proximamente">PRÓXIMAMENTE →</a>
+   <a href="#juegos">PRÓXIMAMENTE →</a>
   </article>
 
-  <article class="game-card">
+  <article class="game-card" data-game="PROBALLS">
    <div class="game-icon">🔮</div>
    <span class="category">ARCADE</span>
    <h3>PROBALLS</h3>
    <p>Diviértete con desafíos y partidas llenas de acción.</p>
-   <a href="#proximamente">PRÓXIMAMENTE →</a>
+   <a href="#juegos">PRÓXIMAMENTE →</a>
   </article>
 
  </div>
@@ -564,7 +563,7 @@ footer{
   <article class="price-card pro">
    <div class="plan-label">⚡ PLAN PRO</div>
    <h3>PRO</h3>
-   <div class="price">10,99 € <small>/ mes</small></div>
+   <div class="price" id="proPriceDisplay">10,99 € <small>/ mes</small></div>
    <p class="price-description">
     Para creadores que quieren llevar sus directos al siguiente nivel.
    </p>
@@ -580,7 +579,7 @@ footer{
   <article class="price-card premium">
    <div class="plan-label">👑 PLAN PREMIUM</div>
    <h3>PREMIUM</h3>
-   <div class="price">14,99 € <small>/ mes</small></div>
+   <div class="price" id="premiumPriceDisplay">14,99 € <small>/ mes</small></div>
    <p class="price-description">
     La experiencia más completa de TIK-PRO.
    </p>
@@ -618,6 +617,57 @@ footer{
 <footer>
  © 2026 TIK-PRO · NEXT LEVEL GAMING
 </footer>
+
+<script>
+(function () {
+  function readAdmin(key) {
+    try {
+      const raw = localStorage.getItem("tikpro_admin_" + key);
+      return raw !== null ? JSON.parse(raw) : null;
+    } catch {
+      return null;
+    }
+  }
+
+  function formatEuro(val) {
+    const num = Number(val);
+    if (Number.isNaN(num)) return null;
+    return num.toFixed(2).replace(".", ",") + " €";
+  }
+
+  const proSaved = formatEuro(readAdmin("pro"));
+  const premiumSaved = formatEuro(readAdmin("premium"));
+
+  const proEl = document.getElementById("proPriceDisplay");
+  const premiumEl = document.getElementById("premiumPriceDisplay");
+
+  if (proEl && proSaved) {
+    proEl.innerHTML = `${proSaved} <small>/ mes</small>`;
+  }
+  if (premiumEl && premiumSaved) {
+    premiumEl.innerHTML = `${premiumSaved} <small>/ mes</small>`;
+  }
+
+  const gamesSaved = readAdmin("games");
+  if (Array.isArray(gamesSaved)) {
+    document.querySelectorAll(".game-card[data-game]").forEach((card) => {
+      const name = card.dataset.game.toUpperCase();
+      const match = gamesSaved.find((g) => String(g.name || "").toUpperCase() === name);
+      if (!match) return;
+
+      const descEl = card.querySelector("p");
+      if (descEl && match.description) {
+        descEl.textContent = match.description;
+      }
+
+      const linkEl = card.querySelector("a");
+      if (linkEl && match.status) {
+        linkEl.textContent = match.status === "Activo" ? "JUGAR AHORA →" : "PRÓXIMAMENTE →";
+      }
+    });
+  }
+})();
+</script>
 
 </body>
 </html>
