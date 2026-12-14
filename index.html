@@ -20,7 +20,6 @@
 }
 
 *{margin:0;padding:0;box-sizing:border-box}
-
 html{scroll-behavior:smooth}
 
 body{
@@ -163,7 +162,6 @@ section{padding:80px 8%}
 }
 
 .game-icon{font-size:48px;margin-bottom:22px}
-
 .game-card h3{font-size:21px;margin-bottom:13px}
 
 .category{
@@ -327,6 +325,7 @@ section{padding:80px 8%}
  background:#25253A;
  border:1px solid var(--border);
  transition:.2s;
+ cursor:pointer;
 }
 
 .pro .price-button{
@@ -344,6 +343,12 @@ section{padding:80px 8%}
  filter:brightness(1.15);
 }
 
+.price-button:disabled{
+ opacity:.6;
+ cursor:wait;
+ transform:none;
+}
+
 .price-note{
  text-align:center;
  color:var(--muted);
@@ -351,6 +356,21 @@ section{padding:80px 8%}
  line-height:1.7;
  margin-top:28px;
 }
+
+.payment-status{
+ display:none;
+ margin-top:20px;
+ padding:16px;
+ border:1px solid var(--border);
+ border-radius:10px;
+ background:var(--surface);
+ color:var(--white);
+ line-height:1.6;
+ overflow-wrap:anywhere;
+}
+
+.payment-status.visible{display:block}
+.payment-status a{color:var(--blue)}
 
 .account-section{
  background:
@@ -363,6 +383,7 @@ section{padding:80px 8%}
  max-width:600px;
  margin:auto;
  line-height:1.8;
+ color:var(--muted);
 }
 
 footer{
@@ -438,7 +459,7 @@ footer{
 
  <div class="games">
 
-  <article class="game-card" data-game="NEON JUMP">
+  <article class="game-card">
    <div class="game-icon">⚡</div>
    <span class="category">PLATAFORMAS</span>
    <h3>NEON JUMP</h3>
@@ -446,7 +467,7 @@ footer{
    <a href="neon-jump.html">JUGAR AHORA →</a>
   </article>
 
-  <article class="game-card" data-game="TURBO ARENA">
+  <article class="game-card">
    <div class="game-icon">🏁</div>
    <span class="category">VELOCIDAD</span>
    <h3>TURBO ARENA</h3>
@@ -454,7 +475,7 @@ footer{
    <a href="turbo-arena.html">JUGAR AHORA →</a>
   </article>
 
-  <article class="game-card" data-game="BALLOON CHALLENGE">
+  <article class="game-card">
    <div class="game-icon">🎈</div>
    <span class="category">ARCADE</span>
    <h3>BALLOON CHALLENGE</h3>
@@ -462,7 +483,7 @@ footer{
    <a href="juego.html">JUGAR AHORA →</a>
   </article>
 
-  <article class="game-card" data-game="DARK MYSTERY">
+  <article class="game-card">
    <div class="game-icon">🌑</div>
    <span class="category">MISTERIO</span>
    <h3>DARK MYSTERY</h3>
@@ -470,7 +491,7 @@ footer{
    <a href="#juegos">PRÓXIMAMENTE →</a>
   </article>
 
-  <article class="game-card" data-game="PROBALLS">
+  <article class="game-card">
    <div class="game-icon">🔮</div>
    <span class="category">ARCADE</span>
    <h3>PROBALLS</h3>
@@ -531,15 +552,10 @@ footer{
  </div>
 </section>
 
-<!-- PRECIOS -->
 <section class="pricing-section" id="precios">
-
  <div class="section-title">
   <h2>ELIGE TU PLAN TIK-PRO</h2>
-  <p>
-   Empieza gratis o desbloquea nuevas posibilidades
-   con nuestros planes.
-  </p>
+  <p>Empieza gratis o descubre nuevas posibilidades con nuestros planes.</p>
  </div>
 
  <div class="pricing-grid">
@@ -548,12 +564,10 @@ footer{
    <div class="plan-label">PLAN BÁSICO</div>
    <h3>FREE</h3>
    <div class="price">0 € <small>/ siempre</small></div>
-   <p class="price-description">
-    Descubre TIK-PRO y empieza a disfrutar de sus herramientas.
-   </p>
+   <p class="price-description">Descubre TIK-PRO y empieza a disfrutar de sus herramientas.</p>
    <ul class="price-features">
     <li>Acceso a tu cuenta</li>
-    <li>Juegos disponibles gratuitos</li>
+    <li>Juegos gratuitos disponibles</li>
     <li>Herramientas básicas</li>
    </ul>
    <a class="price-button" href="cuenta.html">EMPEZAR GRATIS →</a>
@@ -562,4 +576,109 @@ footer{
   <article class="price-card pro">
    <div class="plan-label">⚡ PLAN PRO</div>
    <h3>PRO</h3>
-   <div class="price">10,99 € <small>/ mes</
+   <div class="price">10,99 € <small>/ mes</small></div>
+   <p class="price-description">Más posibilidades para mejorar tus directos.</p>
+   <ul class="price-features">
+    <li>Ventajas del plan FREE</li>
+    <li>Herramientas PRO</li>
+    <li>Más opciones de personalización</li>
+    <li>Contenido exclusivo PRO</li>
+   </ul>
+   <button class="price-button" id="buy-pro" type="button" onclick="buyPlan('PRO',this)">
+    PROBAR PRO EN SANDBOX →
+   </button>
+  </article>
+
+  <article class="price-card premium">
+   <div class="plan-label">👑 PLAN PREMIUM</div>
+   <h3>PREMIUM</h3>
+   <div class="price">14,99 € <small>/ mes</small></div>
+   <p class="price-description">La experiencia más completa de TIK-PRO.</p>
+   <ul class="price-features">
+    <li>Todas las ventajas PRO</li>
+    <li>Herramientas Premium</li>
+    <li>Personalización avanzada</li>
+    <li>Contenido exclusivo Premium</li>
+   </ul>
+   <button class="price-button" id="buy-premium" type="button" onclick="buyPlan('PREMIUM',this)">
+    PROBAR PREMIUM EN SANDBOX →
+   </button>
+  </article>
+
+ </div>
+
+ <div id="payment-status" class="payment-status" role="status" aria-live="polite"></div>
+
+ <p class="price-note">
+  Los botones PRO y PREMIUM utilizan PayPal Sandbox para pruebas.
+  No se realizan cobros reales. Los pedidos de prueba no activan
+  automáticamente una suscripción ni una membresía.
+ </p>
+</section>
+
+<section class="account-section">
+ <div class="section-title">
+  <h2>BIENVENIDO A TIK-PRO</h2>
+  <p>Tu espacio para jugar, crear y compartir experiencias con tu comunidad.</p>
+ </div>
+ <a class="main-button" href="cuenta.html">ENTRAR EN MI CUENTA →</a>
+</section>
+
+</main>
+
+<footer>
+ © 2026 TIK-PRO. Todos los derechos reservados.
+</footer>
+
+<script>
+const SUPABASE_FUNCTION_URL =
+ "https://etyruszkrrdsqadenuxp.supabase.co/functions/v1/hyper-task";
+
+async function buyPlan(plan, button) {
+ const status = document.getElementById("payment-status");
+ const originalText = button.textContent;
+
+ button.disabled = true;
+ button.textContent = "CONECTANDO CON PAYPAL...";
+
+ status.className = "payment-status visible";
+ status.textContent = "Estamos preparando tu pedido de prueba...";
+
+ try {
+  const response = await fetch(SUPABASE_FUNCTION_URL, {
+   method: "POST",
+   headers: {
+    "Content-Type": "application/json"
+   },
+   body: JSON.stringify({ plan })
+  });
+
+  const data = await response.json();
+
+  if (!response.ok) {
+   throw new Error(data.error || "No se pudo crear el pedido.");
+  }
+
+  if (!data.approvalUrl) {
+   throw new Error("PayPal no ha devuelto el enlace de aprobación.");
+  }
+
+  status.innerHTML =
+   "Pedido de prueba creado correctamente.<br>" +
+   "Plan: " + plan + "<br>" +
+   "Número de pedido: " + data.orderId + "<br>" +
+   '<a href="' + data.approvalUrl + '" target="_blank" rel="noopener noreferrer">' +
+   "CONTINUAR EN PAYPAL SANDBOX →</a>";
+
+ } catch (error) {
+  status.textContent =
+   "Error: " + (error.message || "No se pudo conectar con PayPal Sandbox.");
+ } finally {
+  button.disabled = false;
+  button.textContent = originalText;
+ }
+}
+</script>
+
+</body>
+</html>
