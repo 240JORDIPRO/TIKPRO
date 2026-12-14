@@ -283,6 +283,18 @@ header {
  overflow-wrap:anywhere;
 }
 
+.plan-value {
+ color:var(--blue);
+}
+
+.plan-value.pro {
+ color:var(--blue);
+}
+
+.plan-value.premium {
+ color:#c084fc;
+}
+
 .logout {
  width:100%;
  margin-top:20px;
@@ -503,6 +515,17 @@ header {
  margin-top:15px;
 }
 
+.subscription-message {
+ margin-top:12px;
+ padding:12px;
+ border-radius:8px;
+ background:#00D9FF10;
+ border:1px solid #00D9FF33;
+ color:var(--blue);
+ font-size:12px;
+ line-height:1.6;
+}
+
 footer {
  text-align:center;
  padding:30px 10px;
@@ -575,7 +598,7 @@ footer {
   <p>Gestiona tu perfil, consulta tu progreso y descubre tus herramientas.</p>
  </div>
 
- <!-- REGISTRO E INICIO DE SESIÓN -->
+ <!-- INICIO DE SESIÓN Y REGISTRO -->
 
  <section class="auth-panel" id="authPanel">
   <h2>ACCEDE A TIK-PRO</h2>
@@ -625,7 +648,12 @@ footer {
 
     <div class="info-line">
      <span>Plan actual</span>
-     <span id="currentPlan">FREE</span>
+     <span class="plan-value" id="currentPlan">CARGANDO...</span>
+    </div>
+
+    <div class="info-line">
+     <span>Caducidad</span>
+     <span id="subscriptionExpiry">Consultando...</span>
     </div>
 
     <div class="info-line">
@@ -757,6 +785,8 @@ footer {
 
     </div>
 
+    <div class="subscription-message" id="subscriptionMessage" hidden></div>
+
     <p class="notice" id="plansNotice">
      Consultando los planes de TIK-PRO...
     </p>
@@ -886,6 +916,87 @@ function showAvatar(src) {
  avatar.appendChild(img);
 }
 
+/* CONSULTAR LA SUSCRIPCIÓN DEL USUARIO */
+
+async function loadUserSubscription() {
+ const planElement = document.getElementById("currentPlan");
+ const expiryElement = document.getElementById("subscriptionExpiry");
+ const subscriptionMessage = document.getElementById("subscriptionMessage");
+
+ planElement.textContent = "CARGANDO...";
+ expiryElement.textContent = "Consultando...";
+ subscriptionMessage.hidden = true;
+
+ try {
+  const { data, error } = await supabaseClient
+   .from("user_subscriptions")
+   .select("plan, starts_at, expires_at")
+   .eq("user_id", currentUser.id)
+   .maybeSingle();
+
+  if (error) throw error;
+
+  if (!data) {
+   planElement.textContent = "FREE";
+   planElement.className = "plan-value";
+   expiryElement.textContent = "Sin suscripción activa";
+   return;
+  }
+
+  const now = new Date();
+  const startDate = data.starts_at ? new Date(data.starts_at) : null;
+  const expiration = data.expires_at ? new Date(data.expires_at) : null;
+
+  let activePlan = (data.plan || "FREE").toUpperCase();
+
+  if (!["FREE", "PRO", "PREMIUM"].includes(activePlan)) {
+   activePlan = "FREE";
+  }
+
+  if (startDate && startDate > now) {
+   activePlan = "FREE";
+  }
+
+  if (expiration && expiration <= now) {
+   activePlan = "FREE";
+  }
+
+  planElement.textContent = activePlan;
+  planElement.className = "plan-value " + activePlan.toLowerCase();
+
+  if (activePlan === "FREE") {
+   expiryElement.textContent = "Sin suscripción activa";
+
+   if (data.plan && data.plan.toUpperCase() !== "FREE" && expiration && expiration <= now) {
+    subscriptionMessage.textContent = "Tu suscripción ha caducado. Tu cuenta ha vuelto al plan FREE.";
+    subscriptionMessage.hidden = false;
+   }
+
+  } else if (expiration) {
+   expiryElement.textContent = expiration.toLocaleDateString("es-ES");
+   subscriptionMessage.textContent =
+    "¡Disfruta de tu plan " + activePlan + "! Tu suscripción está activa hasta el " +
+    expiration.toLocaleDateString("es-ES") + ".";
+   subscriptionMessage.hidden = false;
+
+  } else {
+   expiryElement.textContent = "Sin fecha de caducidad";
+   subscriptionMessage.textContent = "Tu plan " + activePlan + " está activo.";
+   subscriptionMessage.hidden = false;
+  }
+
+ } catch (error) {
+  console.error("Error consultando la suscripción:", error);
+  planElement.textContent = "NO DISPONIBLE";
+  expiryElement.textContent = "Error al consultar";
+  subscriptionMessage.textContent =
+   "No se pudo consultar tu suscripción. Comprueba los permisos de Supabase.";
+  subscriptionMessage.hidden = false;
+ }
+}
+
+/* CARGAR LA CUENTA */
+
 async function loadAccount() {
  const { data, error } = await supabaseClient.auth.getUser();
 
@@ -900,7 +1011,7 @@ async function loadAccount() {
   .from("profiles")
   .select("username")
   .eq("id", currentUser.id)
-  .single();
+  .maybeSingle();
 
  if (profileError) {
   console.error("Error cargando el perfil:", profileError);
@@ -909,17 +1020,17 @@ async function loadAccount() {
  const username =
   profile?.username ||
   currentUser.user_metadata?.username ||
-  currentUser.email.split("@")[0];
+  (currentUser.email || "usuario").split("@")[0];
 
  authPanel.hidden = true;
  dashboard.hidden = false;
 
  document.getElementById("username").textContent = username;
  document.getElementById("profileName").textContent = username;
- document.getElementById("useremail").textContent = currentUser.email;
+ document.getElementById("useremail").textContent = currentUser.email || "";
 
- // El plan todavía no se activa automáticamente.
- document.getElementById("currentPlan").textContent = "FREE";
+ // CARGAR SUSCRIPCIÓN REAL DESDE SUPABASE
+ await loadUserSubscription();
 
  const avatarKey = "tikpro_avatar_" + currentUser.id;
  const xpKey = "tikpro_xp_" + currentUser.id;
@@ -930,7 +1041,7 @@ async function loadAccount() {
  if (savedAvatar) {
   showAvatar(savedAvatar);
  } else {
-  document.getElementById("avatar").textContent =
+  document.getElementById("avatar").innerHTML =
    username.charAt(0).toUpperCase();
  }
 
@@ -977,7 +1088,7 @@ async function loadAccount() {
  document.getElementById("xpProgress").style.width = xpInLevel + "%";
  document.getElementById("progressPercent").textContent = xpInLevel + "%";
 
- // HISTORIAL
+ // HISTORIAL DE JUEGOS
 
  const history = readStorage(historyKey, []);
  const historyList = document.getElementById("historyList");
@@ -1019,6 +1130,8 @@ async function loadAccount() {
  await loadPlans();
 }
 
+/* CARGAR PRECIOS DE LOS PLANES */
+
 async function loadPlans() {
  const proPrice = document.getElementById("proPrice");
  const premiumPrice = document.getElementById("premiumPrice");
@@ -1037,12 +1150,12 @@ async function loadPlans() {
   plans.forEach(plan => {
    const price = Number(plan.price).toFixed(2).replace(".", ",") + " €";
 
-   if (plan.plan_key.toLowerCase() === "pro") {
+   if (String(plan.plan_key).toLowerCase() === "pro") {
     proPrice.textContent = price + " / mes";
     foundPro = true;
    }
 
-   if (plan.plan_key.toLowerCase() === "premium") {
+   if (String(plan.plan_key).toLowerCase() === "premium") {
     premiumPrice.textContent = price + " / mes";
     foundPremium = true;
    }
@@ -1058,9 +1171,12 @@ async function loadPlans() {
   console.error("Error cargando planes:", error);
   proPrice.textContent = "No disponible";
   premiumPrice.textContent = "No disponible";
-  notice.textContent = "No se pudieron cargar los precios. Comprueba la conexión con Supabase.";
+  notice.textContent =
+   "No se pudieron cargar los precios. Comprueba la conexión con Supabase.";
  }
 }
+
+/* CERRAR SESIÓN */
 
 async function logout() {
  if (!confirm("¿Seguro que quieres cerrar sesión?")) return;
@@ -1078,6 +1194,8 @@ async function logout() {
 document.getElementById("registerButton").addEventListener("click", register);
 document.getElementById("loginButton").addEventListener("click", login);
 document.getElementById("logoutButton").addEventListener("click", logout);
+
+/* INICIAR PÁGINA */
 
 async function start() {
  if (typeof supabaseClient === "undefined") {
