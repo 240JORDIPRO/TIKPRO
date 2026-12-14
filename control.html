@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -260,6 +259,85 @@ footer{
  .stat .number{font-size:25px}
  .section{padding:18px}
 }
+
+/* OVERLAY PARA TIKTOK LIVE STUDIO */
+#liveOverlay{
+ display:none;
+ position:fixed;
+ inset:0;
+ pointer-events:none;
+ background:transparent;
+ color:#fff;
+ font-family:Arial,sans-serif;
+}
+
+#liveOverlay .overlay-top{
+ position:absolute;
+ top:5%;
+ left:50%;
+ transform:translateX(-50%);
+ min-width:280px;
+ max-width:90%;
+ padding:16px 24px;
+ text-align:center;
+ border:1px solid #00D9FF88;
+ border-radius:14px;
+ background:linear-gradient(120deg,#101020dd,#25143ddd);
+ box-shadow:0 0 25px #00D9FF33;
+}
+
+#liveOverlay .overlay-brand{
+ font-weight:900;
+ letter-spacing:2px;
+ color:#00D9FF;
+ font-size:18px;
+}
+
+#liveOverlay .overlay-game{
+ font-size:14px;
+ color:#fff;
+ margin-top:5px;
+}
+
+#liveOverlay .overlay-alert{
+ display:none;
+ position:absolute;
+ left:50%;
+ top:38%;
+ transform:translate(-50%,-50%);
+ text-align:center;
+ min-width:300px;
+ max-width:90%;
+ padding:22px 30px;
+ border:2px solid #A855F7;
+ border-radius:18px;
+ background:linear-gradient(135deg,#111120ee,#35145bee);
+ box-shadow:0 0 35px #A855F766;
+ animation:overlayPop .35s ease-out;
+}
+
+#liveOverlay .overlay-alert strong{
+ display:block;
+ font-size:28px;
+ color:#00D9FF;
+ margin-bottom:8px;
+}
+
+#liveOverlay .overlay-alert span{
+ font-size:18px;
+ font-weight:bold;
+}
+
+@keyframes overlayPop{
+ from{
+  opacity:0;
+  transform:translate(-50%,-50%) scale(.65);
+ }
+ to{
+  opacity:1;
+  transform:translate(-50%,-50%) scale(1);
+ }
+}
 </style>
 </head>
 
@@ -270,9 +348,24 @@ footer{
  <a href="index.html">← VOLVER AL INICIO</a>
 </header>
 
+<div id="liveOverlay">
+ <div class="overlay-top">
+  <div class="overlay-brand">TIK-PRO LIVE</div>
+  <div class="overlay-game" id="overlayGame">
+   Esperando juego...
+  </div>
+ </div>
+
+ <div class="overlay-alert" id="overlayAlert">
+  <strong id="overlayAlertTitle">TIK-PRO</strong>
+  <span id="overlayAlertText">¡Interacción recibida!</span>
+ </div>
+</div>
+
 <main class="container">
 
  <h1>CONTROL LIVE</h1>
+
  <p class="subtitle">
   Tu centro de control. Gestiona tus juegos y las interacciones de tu comunidad.
  </p>
@@ -281,7 +374,12 @@ footer{
   <h2>👤 MI CUENTA LIVE</h2>
 
   <label for="streamer">Nombre de usuario</label>
-  <input type="text" id="streamer" placeholder="Escribe tu nombre de usuario">
+
+  <input
+   type="text"
+   id="streamer"
+   placeholder="Escribe tu nombre de usuario"
+  >
 
   <button onclick="saveStreamer()">GUARDAR USUARIO</button>
 
@@ -307,7 +405,12 @@ footer{
   </select>
 
   <button onclick="saveGame()">GUARDAR JUEGO</button>
+
   <button class="secondary" onclick="openGame()">ABRIR JUEGO</button>
+
+  <button onclick="openLiveOverlay()">
+   📡 ABRIR OVERLAY PARA LIVE STUDIO
+  </button>
 
   <p class="status" id="gameStatus"></p>
  </section>
@@ -316,6 +419,7 @@ footer{
   <h2>📊 ESTADÍSTICAS LIVE</h2>
 
   <div class="grid">
+
    <div class="stat">
     <div class="number" id="likes">0</div>
     <div class="name">❤️ ME GUSTA</div>
@@ -335,6 +439,7 @@ footer{
     <div class="number" id="viewers">0</div>
     <div class="name">👀 ESPECTADORES</div>
    </div>
+
   </div>
  </section>
 
@@ -343,7 +448,11 @@ footer{
 
   <div class="actions">
    <button onclick="addLike()">❤️ ME GUSTA</button>
-   <button class="secondary" onclick="addComment()">💬 COMENTARIO</button>
+
+   <button class="secondary" onclick="addComment()">
+    💬 COMENTARIO
+   </button>
+
    <button onclick="addGift()">🎁 REGALO</button>
   </div>
  </section>
@@ -356,7 +465,10 @@ footer{
   </div>
 
   <br>
-  <button class="secondary" onclick="resetPanel()">REINICIAR ESTADÍSTICAS</button>
+
+  <button class="secondary" onclick="resetPanel()">
+   REINICIAR ESTADÍSTICAS
+  </button>
  </section>
 
  <div class="notice">
@@ -469,18 +581,108 @@ function addActivity(message){
  activity.prepend(item);
 }
 
+const liveChannel = ("BroadcastChannel" in window)
+ ? new BroadcastChannel("tikpro_live_events")
+ : null;
+
 function sendGameEvent(type){
  const event={
   type:type,
   time:Date.now(),
-  game:localStorage.getItem("tikpro_game")||"NEON JUMP"
+  game:localStorage.getItem("tikpro_game")||"NEON JUMP",
+  streamer:localStorage.getItem("tikpro_streamer")||""
  };
 
  localStorage.setItem("tikpro_game_event",JSON.stringify(event));
+
+ if(liveChannel){
+  liveChannel.postMessage(event);
+ }
+}
+
+function openLiveOverlay(){
+ const overlayUrl=window.location.href.split("#")[0].split("?")[0]+"?overlay=1";
+
+ window.open(
+  overlayUrl,
+  "tikpro_live_overlay",
+  "width=1080,height=1920"
+ );
+
+ addActivity("📡 Overlay abierto. Añade su URL como fuente Link en LIVE Studio.");
+}
+
+function showOverlayEvent(event){
+ const alertBox=document.getElementById("overlayAlert");
+ const title=document.getElementById("overlayAlertTitle");
+ const message=document.getElementById("overlayAlertText");
+ const gameLabel=document.getElementById("overlayGame");
+
+ if(!alertBox||!event)return;
+
+ gameLabel.textContent=
+  (event.game||"TIK-PRO").toUpperCase()+
+  (event.streamer ? " · @"+event.streamer : "");
+
+ const labels={
+  like:"❤️ NUEVO ME GUSTA",
+  comment:"💬 NUEVO COMENTARIO",
+  gift:"🎁 NUEVO REGALO"
+ };
+
+ title.textContent=labels[event.type]||"⚡ INTERACCIÓN LIVE";
+
+ message.textContent="¡La comunidad está jugando!";
+
+ alertBox.style.display="block";
+
+ clearTimeout(window.overlayAlertTimer);
+
+ window.overlayAlertTimer=setTimeout(()=>{
+  alertBox.style.display="none";
+ },4500);
+}
+
+function initOverlayMode(){
+ if(new URLSearchParams(window.location.search).get("overlay")!=="1"){
+  return;
+ }
+
+ document.body.style.background="transparent";
+ document.body.style.margin="0";
+
+ document.querySelector("header").style.display="none";
+ document.querySelector("main").style.display="none";
+ document.querySelector("footer").style.display="none";
+
+ document.getElementById("liveOverlay").style.display="block";
+
+ const savedGame=localStorage.getItem("tikpro_game")||"NEON JUMP";
+ const savedStreamer=localStorage.getItem("tikpro_streamer")||"";
+
+ document.getElementById("overlayGame").textContent=
+  savedGame.toUpperCase()+
+  (savedStreamer ? " · @"+savedStreamer : "");
+
+ if(liveChannel){
+  liveChannel.onmessage=(e)=>{
+   showOverlayEvent(e.data);
+  };
+ }
+
+ window.addEventListener("storage",(e)=>{
+  if(e.key==="tikpro_game_event"&&e.newValue){
+   try{
+    showOverlayEvent(JSON.parse(e.newValue));
+   }catch(err){}
+  }
+ });
 }
 
 function resetPanel(){
- if(!confirm("¿Seguro que quieres reiniciar las estadísticas?"))return;
+ if(!confirm("¿Seguro que quieres reiniciar las estadísticas?")){
+  return;
+ }
 
  likes=0;
  comments=0;
@@ -518,6 +720,7 @@ function loadSettings(){
 
 loadSettings();
 updateStats();
+initOverlayMode();
 </script>
 
 </body>
