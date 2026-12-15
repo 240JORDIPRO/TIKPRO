@@ -18,11 +18,7 @@
  --border:#292943;
 }
 
-* {
- margin:0;
- padding:0;
- box-sizing:border-box;
-}
+* { margin:0; padding:0; box-sizing:border-box; }
 
 body {
  background:var(--bg);
@@ -31,14 +27,8 @@ body {
  min-height:100vh;
 }
 
-a {
- color:inherit;
- text-decoration:none;
-}
-
-button,input {
- font-family:inherit;
-}
+a { color:inherit; text-decoration:none; }
+button,input { font-family:inherit; }
 
 header {
  min-height:75px;
@@ -58,9 +48,7 @@ header {
  color:var(--blue);
 }
 
-.logo span {
- color:white;
-}
+.logo span { color:white; }
 
 .header-links {
  display:flex;
@@ -74,9 +62,7 @@ header {
  font-size:13px;
 }
 
-.header-links a:hover {
- color:var(--blue);
-}
+.header-links a:hover { color:var(--blue); }
 
 .container {
  width:90%;
@@ -84,9 +70,7 @@ header {
  margin:40px auto;
 }
 
-.welcome {
- margin-bottom:30px;
-}
+.welcome { margin-bottom:30px; }
 
 .welcome small {
  color:var(--blue);
@@ -121,9 +105,7 @@ header {
  box-shadow:0 0 30px #00D9FF0c;
 }
 
-.auth-panel h2 {
- margin-bottom:10px;
-}
+.auth-panel h2 { margin-bottom:10px; }
 
 .auth-panel p {
  color:var(--muted);
@@ -149,9 +131,7 @@ header {
  outline:none;
 }
 
-.auth-panel input:focus {
- border-color:var(--blue);
-}
+.auth-panel input:focus { border-color:var(--blue); }
 
 .auth-actions {
  display:flex;
@@ -194,9 +174,7 @@ header {
  gap:22px;
 }
 
-.profile {
- text-align:center;
-}
+.profile { text-align:center; }
 
 .avatar {
  width:110px;
@@ -254,9 +232,7 @@ header {
  cursor:pointer;
 }
 
-.upload input {
- display:none;
-}
+.upload input { display:none; }
 
 .profile-info {
  border-top:1px solid var(--border);
@@ -273,9 +249,7 @@ header {
  font-size:13px;
 }
 
-.info-line span:first-child {
- color:var(--muted);
-}
+.info-line span:first-child { color:var(--muted); }
 
 .info-line span:last-child {
  font-weight:bold;
@@ -283,17 +257,9 @@ header {
  overflow-wrap:anywhere;
 }
 
-.plan-value {
- color:var(--blue);
-}
-
-.plan-value.pro {
- color:var(--blue);
-}
-
-.plan-value.premium {
- color:#c084fc;
-}
+.plan-value { color:var(--blue); }
+.plan-value.pro { color:var(--blue); }
+.plan-value.premium { color:#c084fc; }
 
 .logout {
  width:100%;
@@ -307,8 +273,33 @@ header {
  font-weight:bold;
 }
 
-.logout:hover {
- background:#ff4d6730;
+.logout:hover { background:#ff4d6730; }
+
+.delete-account {
+ width:100%;
+ margin-top:12px;
+ padding:13px;
+ border:1px solid #ff343466;
+ background:#ff343415;
+ color:#ff6464;
+ border-radius:8px;
+ cursor:pointer;
+ font-weight:bold;
+}
+
+.delete-account:hover { background:#ff343430; }
+
+.delete-account:disabled {
+ opacity:.6;
+ cursor:wait;
+}
+
+.delete-help {
+ color:var(--muted);
+ font-size:10px;
+ line-height:1.5;
+ margin-top:9px;
+ text-align:center;
 }
 
 .main {
@@ -416,9 +407,7 @@ header {
  font-size:13px;
 }
 
-.history-item:last-child {
- border-bottom:0;
-}
+.history-item:last-child { border-bottom:0; }
 
 .history-item small {
  display:block;
@@ -426,9 +415,7 @@ header {
  margin-top:5px;
 }
 
-.history-item strong {
- color:var(--blue);
-}
+.history-item strong { color:var(--blue); }
 
 .plans {
  display:grid;
@@ -530,9 +517,7 @@ header {
  border:0;
 }
 
-.plan button:disabled {
- opacity:.75;
-}
+.plan button:disabled { opacity:.75; }
 
 .notice {
  color:var(--muted);
@@ -561,53 +546,33 @@ footer {
  margin-top:50px;
 }
 
-[hidden] {
- display:none !important;
-}
+[hidden] { display:none !important; }
 
 @media(max-width:1000px) {
- .plans {
-  grid-template-columns:repeat(2,minmax(0,1fr));
- }
+ .plans { grid-template-columns:repeat(2,minmax(0,1fr)); }
 }
 
 @media(max-width:850px) {
- .layout {
-  grid-template-columns:1fr;
- }
- .stats {
-  grid-template-columns:1fr;
- }
+ .layout { grid-template-columns:1fr; }
+ .stats { grid-template-columns:1fr; }
 }
 
 @media(max-width:500px) {
- header {
-  padding:18px 5%;
- }
+ header { padding:18px 5%; }
  .header-links {
   width:100%;
   justify-content:space-between;
   gap:10px;
  }
- .header-links a {
-  font-size:11px;
- }
- .welcome h1 {
-  font-size:29px;
- }
- .plans {
-  grid-template-columns:1fr;
- }
+ .header-links a { font-size:11px; }
+ .welcome h1 { font-size:29px; }
+ .plans { grid-template-columns:1fr; }
  .container {
   width:92%;
   margin:28px auto;
  }
- .panel {
-  padding:18px;
- }
- .auth-actions {
-  flex-direction:column;
- }
+ .panel { padding:18px; }
+ .auth-actions { flex-direction:column; }
 }
 </style>
 </head>
@@ -633,8 +598,6 @@ footer {
   <p>Gestiona tu perfil, consulta tu progreso y descubre tus herramientas.</p>
  </div>
 
- <!-- ACCESO Y REGISTRO -->
-
  <section class="auth-panel" id="authPanel">
   <h2>ACCEDE A TIK-PRO</h2>
   <p>Crea tu cuenta o inicia sesión para entrar en tu espacio personal.</p>
@@ -655,8 +618,6 @@ footer {
 
   <div class="auth-message" id="authMessage" role="status"></div>
  </section>
-
- <!-- CUENTA DEL USUARIO -->
 
  <div class="layout" id="accountDashboard" hidden>
 
@@ -701,6 +662,14 @@ footer {
    <button class="logout" id="logoutButton">
     CERRAR SESIÓN
    </button>
+
+   <button class="delete-account" id="deleteAccountButton">
+    ELIMINAR MI CUENTA
+   </button>
+
+   <p class="delete-help">
+    Esta acción es permanente. Se eliminará tu cuenta de TIK-PRO.
+   </p>
 
   </aside>
 
@@ -780,8 +749,6 @@ footer {
     </div>
    </section>
 
-   <!-- PLANES TIK-PRO -->
-
    <section class="panel">
     <h2 class="section-title">💎 MIS PLANES</h2>
 
@@ -846,7 +813,6 @@ footer {
     <p class="notice" id="plansNotice">
      Consultando los planes de TIK-PRO...
     </p>
-
    </section>
 
   </main>
@@ -861,6 +827,8 @@ footer {
 <script src="supabase.js"></script>
 
 <script>
+const FUNCTION_URL =
+ "https://etyruszkrrdsqadenuxp.supabase.co/functions/v1/super-processor";
 
 const authPanel = document.getElementById("authPanel");
 const dashboard = document.getElementById("accountDashboard");
@@ -883,7 +851,6 @@ function showLogin() {
 /* REGISTRO */
 
 async function register() {
-
  const username = document.getElementById("authUsername").value.trim();
  const email = document.getElementById("authEmail").value.trim();
  const password = document.getElementById("authPassword").value;
@@ -903,13 +870,10 @@ async function register() {
  button.textContent = "CREANDO CUENTA...";
 
  try {
-
   const { data, error } = await supabaseClient.auth.signUp({
    email,
    password,
-   options: {
-    data: { username }
-   }
+   options: { data: { username } }
   });
 
   if (error) throw error;
@@ -919,7 +883,6 @@ async function register() {
   } else {
    showMessage("¡Registro realizado! Revisa tu correo para confirmar la cuenta y después inicia sesión.");
   }
-
  } catch (error) {
   showMessage(error.message || "No se pudo crear la cuenta.", true);
  } finally {
@@ -931,7 +894,6 @@ async function register() {
 /* INICIO DE SESIÓN */
 
 async function login() {
-
  const email = document.getElementById("authEmail").value.trim();
  const password = document.getElementById("authPassword").value;
 
@@ -945,16 +907,13 @@ async function login() {
  button.textContent = "ENTRANDO...";
 
  try {
-
   const { error } = await supabaseClient.auth.signInWithPassword({
    email,
    password
   });
 
   if (error) throw error;
-
   await loadAccount();
-
  } catch (error) {
   showMessage(error.message || "No se pudo iniciar sesión.", true);
  } finally {
@@ -987,7 +946,6 @@ function showAvatar(src) {
 /* SUSCRIPCIÓN */
 
 async function loadUserSubscription() {
-
  const planElement = document.getElementById("currentPlan");
  const expiryElement = document.getElementById("subscriptionExpiry");
  const subscriptionMessage = document.getElementById("subscriptionMessage");
@@ -997,7 +955,6 @@ async function loadUserSubscription() {
  subscriptionMessage.hidden = true;
 
  try {
-
   const { data, error } = await supabaseClient
    .from("user_subscriptions")
    .select("plan, starts_at, expires_at")
@@ -1016,7 +973,6 @@ async function loadUserSubscription() {
   const now = new Date();
   const startDate = data.starts_at ? new Date(data.starts_at) : null;
   const expiration = data.expires_at ? new Date(data.expires_at) : null;
-
   const storedPlan = (data.plan || "FREE").toUpperCase();
 
   const planNames = {
@@ -1031,27 +987,20 @@ async function loadUserSubscription() {
 
   let activePlan = planNames[storedPlan] || "FREE";
 
-  if (startDate && startDate > now) {
-   activePlan = "FREE";
-  }
-
-  if (expiration && expiration <= now) {
-   activePlan = "FREE";
-  }
+  if (startDate && startDate > now) activePlan = "FREE";
+  if (expiration && expiration <= now) activePlan = "FREE";
 
   planElement.textContent = activePlan;
   planElement.className = "plan-value";
 
   if (activePlan !== "FREE") {
    planElement.classList.add("pro");
-
    if (storedPlan === "BIMENSUAL") {
     planElement.classList.add("premium");
    }
   }
 
   if (activePlan === "FREE") {
-
    expiryElement.textContent = "Sin caducidad";
 
    if (storedPlan !== "FREE" && expiration && expiration <= now) {
@@ -1059,37 +1008,23 @@ async function loadUserSubscription() {
      "Tu suscripción TIK-PRO ha caducado. Tu cuenta ha vuelto al plan FREE.";
     subscriptionMessage.hidden = false;
    }
-
   } else if (expiration) {
-
    expiryElement.textContent = expiration.toLocaleDateString("es-ES");
-
    subscriptionMessage.textContent =
     "¡Tu " + activePlan + " está activo hasta el " +
     expiration.toLocaleDateString("es-ES") + "!";
-
    subscriptionMessage.hidden = false;
-
   } else {
-
    expiryElement.textContent = "Sin fecha de caducidad";
-
-   subscriptionMessage.textContent =
-    "Tu " + activePlan + " está activo.";
-
+   subscriptionMessage.textContent = "Tu " + activePlan + " está activo.";
    subscriptionMessage.hidden = false;
   }
-
  } catch (error) {
-
   console.error("Error consultando la suscripción:", error);
-
   planElement.textContent = "NO DISPONIBLE";
   expiryElement.textContent = "Error al consultar";
-
   subscriptionMessage.textContent =
    "No se pudo consultar tu suscripción. Comprueba los permisos de Supabase.";
-
   subscriptionMessage.hidden = false;
  }
 }
@@ -1097,7 +1032,6 @@ async function loadUserSubscription() {
 /* CARGAR CUENTA */
 
 async function loadAccount() {
-
  const { data, error } = await supabaseClient.auth.getUser();
 
  if (error || !data.user) {
@@ -1144,12 +1078,8 @@ async function loadAccount() {
    username.charAt(0).toUpperCase();
  }
 
- /* FOTO DE PERFIL */
-
  document.getElementById("avatarInput").onchange = function() {
-
   const file = this.files[0];
-
   if (!file) return;
 
   if (!file.type.startsWith("image/")) {
@@ -1176,8 +1106,6 @@ async function loadAccount() {
   reader.readAsDataURL(file);
  };
 
- /* EXPERIENCIA Y NIVEL */
-
  const xp = Math.max(0, Number(localStorage.getItem(xpKey)) || 0);
  const level = Math.floor(xp / 100) + 1;
  const xpInLevel = xp % 100;
@@ -1190,8 +1118,6 @@ async function loadAccount() {
  document.getElementById("xpProgress").style.width = xpInLevel + "%";
  document.getElementById("progressPercent").textContent = xpInLevel + "%";
 
- /* HISTORIAL */
-
  const history = readStorage(historyKey, []);
  const historyList = document.getElementById("historyList");
 
@@ -1201,18 +1127,14 @@ async function loadAccount() {
  historyList.innerHTML = "";
 
  if (!Array.isArray(history) || history.length === 0) {
-
   historyList.innerHTML = `
    <div class="history-empty">
     Todavía no tienes juegos registrados.<br>
     ¡Entra en un juego de TIK-PRO para empezar!
    </div>
   `;
-
  } else {
-
   history.slice().reverse().slice(0, 10).forEach(item => {
-
    const row = document.createElement("div");
    row.className = "history-item";
 
@@ -1222,7 +1144,6 @@ async function loadAccount() {
 
    title.textContent = item.game || "Juego";
    date.textContent = item.date || "";
-
    left.append(title, date);
 
    const right = document.createElement("span");
@@ -1239,17 +1160,101 @@ async function loadAccount() {
 /* PLANES */
 
 async function loadPlans() {
-
- const notice = document.getElementById("plansNotice");
-
- notice.textContent =
+ document.getElementById("plansNotice").textContent =
   "Precios oficiales de TIK-PRO. Las compras online todavía no están activadas.";
+}
+
+/* ELIMINAR MI CUENTA */
+
+async function deleteMyAccount() {
+ if (!currentUser) {
+  alert("No se ha encontrado una sesión activa.");
+  return;
+ }
+
+ const firstConfirm = confirm(
+  "¿Estás seguro de que quieres eliminar tu cuenta de TIK-PRO? Esta acción es permanente."
+ );
+
+ if (!firstConfirm) return;
+
+ const confirmation = prompt(
+  'Para confirmar la eliminación, escribe exactamente: ELIMINAR'
+ );
+
+ if (confirmation !== "ELIMINAR") {
+  alert("La eliminación se ha cancelado.");
+  return;
+ }
+
+ const button = document.getElementById("deleteAccountButton");
+ button.disabled = true;
+ button.textContent = "ELIMINANDO CUENTA...";
+
+ try {
+  const { data: sessionData, error: sessionError } =
+   await supabaseClient.auth.getSession();
+
+  if (sessionError) throw sessionError;
+
+  const session = sessionData.session;
+
+  if (!session?.access_token) {
+   throw new Error("Tu sesión ha caducado. Vuelve a iniciar sesión.");
+  }
+
+  if (typeof SUPABASE_PUBLIC_KEY === "undefined") {
+   throw new Error("No se encuentra la clave pública de Supabase en supabase.js.");
+  }
+
+  const response = await fetch(FUNCTION_URL, {
+   method: "POST",
+   headers: {
+    "Authorization": "Bearer " + session.access_token,
+    "apikey": SUPABASE_PUBLIC_KEY,
+    "Content-Type": "application/json"
+   },
+   body: JSON.stringify({
+    action: "delete_self"
+   })
+  });
+
+  let result;
+
+  try {
+   result = await response.json();
+  } catch {
+   throw new Error("El servidor devolvió una respuesta no válida.");
+  }
+
+  if (!response.ok || !result.success) {
+   throw new Error(result.error || "No se pudo eliminar la cuenta.");
+  }
+
+  // Borrar solo los datos locales de esta cuenta.
+  const userId = currentUser.id;
+
+  localStorage.removeItem("tikpro_avatar_" + userId);
+  localStorage.removeItem("tikpro_xp_" + userId);
+  localStorage.removeItem("tikpro_history_" + userId);
+
+  alert("Tu cuenta de TIK-PRO se ha eliminado correctamente.");
+
+  await supabaseClient.auth.signOut();
+  currentUser = null;
+  window.location.href = "index.html";
+
+ } catch (error) {
+  console.error("Error eliminando cuenta:", error);
+  alert(error.message || "No se pudo eliminar tu cuenta.");
+  button.disabled = false;
+  button.textContent = "ELIMINAR MI CUENTA";
+ }
 }
 
 /* CERRAR SESIÓN */
 
 async function logout() {
-
  if (!confirm("¿Seguro que quieres cerrar sesión?")) return;
 
  const { error } = await supabaseClient.auth.signOut();
@@ -1273,10 +1278,12 @@ document.getElementById("loginButton")
 document.getElementById("logoutButton")
  .addEventListener("click", logout);
 
+document.getElementById("deleteAccountButton")
+ .addEventListener("click", deleteMyAccount);
+
 /* INICIAR PÁGINA */
 
 async function start() {
-
  if (typeof supabaseClient === "undefined") {
   showMessage("No se encuentra la conexión con Supabase. Revisa supabase.js.", true);
   return;
@@ -1285,7 +1292,6 @@ async function start() {
  showLogin();
 
  try {
-
   const { data, error } = await supabaseClient.auth.getSession();
 
   if (error) throw error;
@@ -1293,16 +1299,13 @@ async function start() {
   if (data.session) {
    await loadAccount();
   }
-
  } catch (error) {
-
   console.error(error);
   showMessage("No se pudo comprobar la sesión. Recarga la página.", true);
  }
 }
 
 start();
-
 </script>
 
 </body>
