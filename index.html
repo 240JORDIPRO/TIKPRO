@@ -1,423 +1,102 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
 <title>TIK-PRO | Next Level Gaming</title>
 <meta name="description" content="TIK-PRO: juegos interactivos y herramientas para directos.">
 
 <style>
 :root{
- --bg:#080812;
- --surface:#111120;
- --card:#151526;
- --blue:#00D9FF;
- --purple:#A855F7;
- --white:#FFFFFF;
- --muted:#A3A3B5;
- --border:#292943;
+ --bg:#080812;--surface:#111120;--card:#151526;
+ --blue:#00D9FF;--purple:#A855F7;--white:#fff;
+ --muted:#A3A3B5;--border:#292943;
 }
-
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
-
-body{
- background:var(--bg);
- color:var(--white);
- font-family:Arial,sans-serif;
- overflow-x:hidden;
-}
-
-header{
- min-height:76px;
- padding:15px 7%;
- display:flex;
- align-items:center;
- justify-content:space-between;
- gap:20px;
- background:#0D0D19;
- border-bottom:1px solid var(--border);
- position:sticky;
- top:0;
- z-index:100;
- box-shadow:0 4px 25px #0008;
-}
-
-.logo{
- font-size:29px;
- font-weight:900;
- color:var(--blue);
- letter-spacing:1px;
- text-shadow:0 0 15px #00D9FF66;
-}
-
+body{background:var(--bg);color:var(--white);font-family:Arial,sans-serif;overflow-x:hidden}
+header{min-height:76px;padding:15px 7%;display:flex;align-items:center;justify-content:space-between;gap:20px;background:#0D0D19;border-bottom:1px solid var(--border);position:sticky;top:0;z-index:100;box-shadow:0 4px 25px #0008}
+.logo{font-size:29px;font-weight:900;color:var(--blue);letter-spacing:1px;text-shadow:0 0 15px #00D9FF66}
 .logo span{color:white}
-
 nav{display:flex;gap:20px}
-
-nav a{
- color:#ccc;
- text-decoration:none;
- font-size:14px;
- transition:.2s;
-}
-
+nav a{color:#ccc;text-decoration:none;font-size:14px;transition:.2s}
 nav a:hover{color:var(--blue)}
-
-.account,.main-button{
- display:inline-block;
- background:linear-gradient(100deg,var(--blue),var(--purple));
- color:white;
- padding:13px 20px;
- border-radius:8px;
- text-decoration:none;
- font-weight:bold;
- font-size:13px;
- border:0;
- cursor:pointer;
- box-shadow:0 0 15px #00D9FF33;
- transition:.25s;
-}
-
-.main-button{
- margin-top:28px;
- padding:16px 27px;
-}
-
-.account:hover,.main-button:hover{
- transform:translateY(-4px);
- box-shadow:0 0 28px #A855F766;
-}
-
-.hero{
- min-height:570px;
- padding:100px 8%;
- display:flex;
- align-items:center;
- background:
- radial-gradient(ellipse at 80% 45%,#38136c88 0%,transparent 42%),
- radial-gradient(ellipse at 15% 50%,#003b5880 0%,transparent 45%),
- #080812;
-}
-
+.account,.main-button{display:inline-block;background:linear-gradient(100deg,var(--blue),var(--purple));color:white;padding:13px 20px;border-radius:8px;text-decoration:none;font-weight:bold;font-size:13px;border:0;cursor:pointer;box-shadow:0 0 15px #00D9FF33;transition:.25s}
+.main-button{margin-top:28px;padding:16px 27px}
+.account:hover,.main-button:hover{transform:translateY(-4px);box-shadow:0 0 28px #A855F766}
+.hero{min-height:570px;padding:100px 8%;display:flex;align-items:center;background:radial-gradient(ellipse at 80% 45%,#38136c88 0%,transparent 42%),radial-gradient(ellipse at 15% 50%,#003b5880 0%,transparent 45%),#080812}
 .hero-content{max-width:760px}
-
-.tag{
- color:var(--blue);
- font-size:13px;
- font-weight:bold;
- letter-spacing:3px;
-}
-
-.hero h1{
- font-size:clamp(45px,7vw,85px);
- line-height:1.05;
- margin:22px 0;
- font-weight:900;
-}
-
+.tag{color:var(--blue);font-size:13px;font-weight:bold;letter-spacing:3px}
+.hero h1{font-size:clamp(45px,7vw,85px);line-height:1.05;margin:22px 0;font-weight:900}
 .hero h1 .blue{color:var(--blue)}
 .hero h1 .purple{color:var(--purple)}
-
-.hero p{
- color:var(--muted);
- max-width:550px;
- line-height:1.8;
- font-size:16px;
-}
-
+.hero p{color:var(--muted);max-width:550px;line-height:1.8;font-size:16px}
 section{padding:80px 8%}
-
 .section-title{margin-bottom:35px}
-
-.section-title h2{
- font-size:32px;
- margin-bottom:12px;
-}
-
-.section-title p{
- color:var(--muted);
- line-height:1.7;
-}
-
-.games{
- display:grid;
- grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
- gap:22px;
-}
-
-.game-card{
- background:linear-gradient(145deg,#17172B,#10101C);
- border:1px solid var(--border);
- border-radius:15px;
- padding:28px;
- transition:.25s;
-}
-
-.game-card:hover{
- transform:translateY(-7px);
- border-color:var(--blue);
- box-shadow:0 0 25px #00D9FF22;
-}
-
+.section-title h2{font-size:32px;margin-bottom:12px}
+.section-title p{color:var(--muted);line-height:1.7}
+.games{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:22px}
+.game-card{background:linear-gradient(145deg,#17172B,#10101C);border:1px solid var(--border);border-radius:15px;padding:28px;transition:.25s}
+.game-card:hover{transform:translateY(-7px);border-color:var(--blue);box-shadow:0 0 25px #00D9FF22}
 .game-icon{font-size:48px;margin-bottom:22px}
 .game-card h3{font-size:21px;margin-bottom:13px}
-
-.category{
- display:inline-block;
- color:var(--blue);
- font-size:11px;
- font-weight:bold;
- letter-spacing:1px;
- margin-bottom:13px;
-}
-
-.game-card p{
- color:var(--muted);
- font-size:14px;
- line-height:1.7;
- min-height:70px;
-}
-
-.game-card a{
- display:inline-block;
- margin-top:20px;
- color:var(--blue);
- text-decoration:none;
- font-size:13px;
- font-weight:bold;
-}
-
+.category{display:inline-block;color:var(--blue);font-size:11px;font-weight:bold;letter-spacing:1px;margin-bottom:13px}
+.game-card p{color:var(--muted);font-size:14px;line-height:1.7;min-height:70px}
+.game-card a{display:inline-block;margin-top:20px;color:var(--blue);text-decoration:none;font-size:13px;font-weight:bold}
 .game-card a:hover{color:var(--purple)}
-
 .features{background:#0D0D19}
-
-.feature-grid{
- display:grid;
- grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
- gap:20px;
-}
-
-.feature{
- background:linear-gradient(145deg,#19192D,#111120);
- border:1px solid var(--border);
- border-radius:13px;
- padding:27px;
- transition:.2s;
-}
-
-.feature:hover{
- border-color:var(--purple);
- box-shadow:0 0 20px #A855F722;
-}
-
+.feature-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
+.feature{background:linear-gradient(145deg,#19192D,#111120);border:1px solid var(--border);border-radius:13px;padding:27px;transition:.2s}
+.feature:hover{border-color:var(--purple);box-shadow:0 0 20px #A855F722}
 .feature h3{color:var(--blue);margin-bottom:13px}
-
-.feature p{
- color:var(--muted);
- font-size:14px;
- line-height:1.7;
-}
+.feature p{color:var(--muted);font-size:14px;line-height:1.7}
 
 /* PRECIOS */
-
-.pricing-section{
- background:
- radial-gradient(ellipse at 50% 20%,#24104466,transparent 65%),
- #080812;
-}
-
-.pricing-grid{
- display:grid;
- grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
- gap:24px;
- align-items:stretch;
-}
-
-.price-card{
- background:linear-gradient(145deg,#17172B,#10101C);
- border:1px solid var(--border);
- border-radius:17px;
- padding:32px 25px;
- display:flex;
- flex-direction:column;
- transition:.25s;
- position:relative;
-}
-
-.price-card:hover{
- transform:translateY(-7px);
- border-color:var(--blue);
- box-shadow:0 0 25px #00D9FF22;
-}
-
-.price-card.pro{
- border-color:var(--blue);
- box-shadow:0 0 22px #00D9FF18;
-}
-
-.price-card.premium{
- border-color:var(--purple);
- box-shadow:0 0 22px #A855F722;
-}
-
-.plan-label{
- font-size:12px;
- font-weight:bold;
- letter-spacing:2px;
- color:var(--blue);
- margin-bottom:18px;
-}
-
-.premium .plan-label{color:var(--purple)}
-
-.price{
- font-size:39px;
- font-weight:900;
- margin-bottom:5px;
-}
-
-.price small{
- font-size:14px;
- color:var(--muted);
- font-weight:normal;
-}
-
-.price-description{
- color:var(--muted);
- font-size:14px;
- line-height:1.6;
- min-height:48px;
- margin:12px 0 22px;
-}
-
-.price-features{
- list-style:none;
- margin-bottom:28px;
- flex:1;
-}
-
-.price-features li{
- color:#ddd;
- font-size:14px;
- margin:15px 0;
-}
-
-.price-features li::before{
- content:"✓";
- color:var(--blue);
- font-weight:bold;
- margin-right:10px;
-}
-
-.premium .price-features li::before{color:var(--purple)}
-
-.price-button{
- display:block;
- text-align:center;
- padding:14px;
- border-radius:8px;
- text-decoration:none;
- font-size:13px;
- font-weight:bold;
- color:white;
- background:#25253A;
- border:1px solid var(--border);
- transition:.2s;
- cursor:pointer;
-}
-
-.pro .price-button{
- background:linear-gradient(100deg,#00AFCF,#5365E8);
- border:0;
-}
-
-.premium .price-button{
- background:linear-gradient(100deg,#7836D9,#A855F7);
- border:0;
-}
-
-.price-button:hover{
- transform:translateY(-3px);
- filter:brightness(1.15);
-}
-
-.price-button:disabled{
- opacity:.6;
- cursor:wait;
- transform:none;
-}
-
-.price-note{
- text-align:center;
- color:var(--muted);
- font-size:12px;
- line-height:1.7;
- margin-top:28px;
-}
-
-.payment-status{
- display:none;
- margin-top:20px;
- padding:16px;
- border:1px solid var(--border);
- border-radius:10px;
- background:var(--surface);
- color:var(--white);
- line-height:1.6;
- overflow-wrap:anywhere;
-}
-
+.pricing-section{background:radial-gradient(ellipse at 50% 20%,#24104466,transparent 65%),#080812}
+.pricing-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:24px;align-items:stretch}
+.price-card{background:linear-gradient(145deg,#17172B,#10101C);border:1px solid var(--border);border-radius:17px;padding:32px 25px;display:flex;flex-direction:column;transition:.25s;position:relative}
+.price-card:hover{transform:translateY(-7px);border-color:var(--blue);box-shadow:0 0 25px #00D9FF22}
+.price-card.weekly{border-color:#00AFCF}
+.price-card.monthly{border-color:var(--blue);box-shadow:0 0 22px #00D9FF18}
+.price-card.bimonthly{border-color:var(--purple);box-shadow:0 0 22px #A855F722}
+.plan-label{font-size:12px;font-weight:bold;letter-spacing:2px;color:var(--blue);margin-bottom:18px}
+.bimonthly .plan-label{color:var(--purple)}
+.price{font-size:39px;font-weight:900;margin-bottom:5px}
+.price small{font-size:14px;color:var(--muted);font-weight:normal}
+.price-description{color:var(--muted);font-size:14px;line-height:1.6;min-height:48px;margin:12px 0 22px}
+.price-features{list-style:none;margin-bottom:28px;flex:1}
+.price-features li{color:#ddd;font-size:14px;margin:15px 0}
+.price-features li::before{content:"✓";color:var(--blue);font-weight:bold;margin-right:10px}
+.bimonthly .price-features li::before{color:var(--purple)}
+.price-button{display:block;text-align:center;padding:14px;border-radius:8px;text-decoration:none;font-size:13px;font-weight:bold;color:white;background:#25253A;border:1px solid var(--border);transition:.2s;cursor:pointer;width:100%}
+.weekly .price-button{background:linear-gradient(100deg,#008CA8,#5365E8);border:0}
+.monthly .price-button{background:linear-gradient(100deg,#00AFCF,#5365E8);border:0}
+.bimonthly .price-button{background:linear-gradient(100deg,#7836D9,#A855F7);border:0}
+.price-button:hover{transform:translateY(-3px);filter:brightness(1.15)}
+.price-button:disabled{opacity:.6;cursor:wait;transform:none}
+.recommended{position:absolute;top:-13px;right:18px;background:var(--blue);color:#080812;font-size:10px;font-weight:bold;padding:7px 12px;border-radius:20px}
+.payment-status{display:none;margin-top:20px;padding:16px;border:1px solid var(--border);border-radius:10px;background:var(--surface);color:var(--white);line-height:1.6;overflow-wrap:anywhere}
 .payment-status.visible{display:block}
 .payment-status a{color:var(--blue)}
-
-.account-section{
- background:
- radial-gradient(ellipse at center,#24104466,transparent 65%),
- #0B0B16;
- text-align:center;
-}
-
-.account-section p{
- max-width:600px;
- margin:auto;
- line-height:1.8;
- color:var(--muted);
-}
-
-footer{
- padding:30px 8%;
- text-align:center;
- color:#777;
- border-top:1px solid var(--border);
- font-size:13px;
-}
-
+.price-note{text-align:center;color:var(--muted);font-size:12px;line-height:1.7;margin-top:28px}
+.account-section{background:radial-gradient(ellipse at center,#24104466,transparent 65%),#0B0B16;text-align:center}
+.account-section p{max-width:600px;margin:auto;line-height:1.8;color:var(--muted)}
+footer{padding:30px 8%;text-align:center;color:#777;border-top:1px solid var(--border);font-size:13px}
 @media(max-width:750px){
  header{flex-wrap:wrap;gap:18px}
- nav{
-  order:3;
-  width:100%;
-  overflow-x:auto;
-  padding:8px 0;
- }
+ nav{order:3;width:100%;overflow-x:auto;padding:8px 0}
  nav a{white-space:nowrap}
  .hero{padding:75px 7%}
  section{padding:55px 7%}
 }
-
-@media(max-width:400px){
- .hero h1{font-size:43px}
-}
+@media(max-width:400px){.hero h1{font-size:43px}}
 </style>
 </head>
-
 <body>
 
 <header>
  <div class="logo">TIK<span>-PRO</span></div>
-
  <nav>
   <a href="#inicio">Inicio</a>
   <a href="#juegos">Juegos</a>
@@ -425,28 +104,15 @@ footer{
   <a href="overlays.html">Overlays</a>
   <a href="#precios">Precios</a>
  </nav>
-
  <a class="account" href="cuenta.html">MI CUENTA</a>
 </header>
 
 <main>
-
 <section class="hero" id="inicio">
  <div class="hero-content">
   <div class="tag">NEXT LEVEL GAMING</div>
-
-  <h1>
-   TU DIRECTO.<br>
-   <span class="blue">TU JUEGO.</span><br>
-   <span class="purple">TUS REGLAS.</span>
-  </h1>
-
-  <p>
-   Descubre una nueva forma de jugar en directo.
-   Interactúa con tu comunidad, utiliza herramientas
-   exclusivas y transforma tus retransmisiones.
-  </p>
-
+  <h1>TU DIRECTO.<br><span class="blue">TU JUEGO.</span><br><span class="purple">TUS REGLAS.</span></h1>
+  <p>Descubre una nueva forma de jugar en directo. Interactúa con tu comunidad, utiliza herramientas exclusivas y transforma tus retransmisiones.</p>
   <a class="main-button" href="#juegos">DESCUBRIR JUEGOS →</a>
  </div>
 </section>
@@ -456,49 +122,12 @@ footer{
   <h2>EXPLORA LOS JUEGOS</h2>
   <p>Experiencias creadas para jugar e interactuar con tu comunidad.</p>
  </div>
-
  <div class="games">
-
-  <article class="game-card">
-   <div class="game-icon">⚡</div>
-   <span class="category">PLATAFORMAS</span>
-   <h3>NEON JUMP</h3>
-   <p>Salta, esquiva obstáculos, recoge estrellas y supera tu récord.</p>
-   <a href="neon-jump.html">JUGAR AHORA →</a>
-  </article>
-
-  <article class="game-card">
-   <div class="game-icon">🏁</div>
-   <span class="category">VELOCIDAD</span>
-   <h3>TURBO ARENA</h3>
-   <p>Compite, supera desafíos y demuestra tus habilidades.</p>
-   <a href="turbo-arena.html">JUGAR AHORA →</a>
-  </article>
-
-  <article class="game-card">
-   <div class="game-icon">🎈</div>
-   <span class="category">ARCADE</span>
-   <h3>BALLOON CHALLENGE</h3>
-   <p>Lanza tu bola, revienta todos los globos y supera los niveles.</p>
-   <a href="juego.html">JUGAR AHORA →</a>
-  </article>
-
-  <article class="game-card">
-   <div class="game-icon">🌑</div>
-   <span class="category">MISTERIO</span>
-   <h3>DARK MYSTERY</h3>
-   <p>Explora escenarios misteriosos y descubre sus secretos.</p>
-   <a href="#juegos">PRÓXIMAMENTE →</a>
-  </article>
-
-  <article class="game-card">
-   <div class="game-icon">🔮</div>
-   <span class="category">ARCADE</span>
-   <h3>PROBALLS</h3>
-   <p>Diviértete con desafíos y partidas llenas de acción.</p>
-   <a href="#juegos">PRÓXIMAMENTE →</a>
-  </article>
-
+  <article class="game-card"><div class="game-icon">⚡</div><span class="category">PLATAFORMAS</span><h3>NEON JUMP</h3><p>Salta, esquiva obstáculos, recoge estrellas y supera tu récord.</p><a href="neon-jump.html">JUGAR AHORA →</a></article>
+  <article class="game-card"><div class="game-icon">🏁</div><span class="category">VELOCIDAD</span><h3>TURBO ARENA</h3><p>Compite, supera desafíos y demuestra tus habilidades.</p><a href="turbo-arena.html">JUGAR AHORA →</a></article>
+  <article class="game-card"><div class="game-icon">🎈</div><span class="category">ARCADE</span><h3>BALLOON CHALLENGE</h3><p>Lanza tu bola, revienta todos los globos y supera los niveles.</p><a href="juego.html">JUGAR AHORA →</a></article>
+  <article class="game-card"><div class="game-icon">🌑</div><span class="category">MISTERIO</span><h3>DARK MYSTERY</h3><p>Explora escenarios misteriosos y descubre sus secretos.</p><a href="#juegos">PRÓXIMAMENTE →</a></article>
+  <article class="game-card"><div class="game-icon">🔮</div><span class="category">ARCADE</span><h3>PROBALLS</h3><p>Diviértete con desafíos y partidas llenas de acción.</p><a href="#juegos">PRÓXIMAMENTE →</a></article>
  </div>
 </section>
 
@@ -508,20 +137,10 @@ footer{
   <p>Herramientas para gestionar las interacciones de tu comunidad.</p>
   <a class="main-button" href="control.html">ABRIR CONTROL LIVE →</a>
  </div>
-
  <div class="feature-grid">
-  <div class="feature">
-   <h3>🎁 Regalos</h3>
-   <p>Prepara efectos e interacciones especiales para tus partidas.</p>
-  </div>
-  <div class="feature">
-   <h3>❤️ Me gusta</h3>
-   <p>Consulta la participación de los espectadores.</p>
-  </div>
-  <div class="feature">
-   <h3>💬 Comentarios</h3>
-   <p>Transforma los mensajes del chat en experiencias de juego.</p>
-  </div>
+  <div class="feature"><h3>🎁 Regalos</h3><p>Prepara efectos e interacciones especiales para tus partidas.</p></div>
+  <div class="feature"><h3>❤️ Me gusta</h3><p>Consulta la participación de los espectadores.</p></div>
+  <div class="feature"><h3>💬 Comentarios</h3><p>Transforma los mensajes del chat en experiencias de juego.</p></div>
  </div>
 </section>
 
@@ -531,89 +150,69 @@ footer{
   <p>Personaliza tus retransmisiones con diseños especiales.</p>
   <a class="main-button" href="overlays.html">VER OVERLAYS →</a>
  </div>
-
  <div class="feature-grid">
-  <div class="feature">
-   <h3>🏆 TOP 3 JUGADORES</h3>
-   <p>Destaca las tres mejores puntuaciones.</p>
-  </div>
-  <div class="feature">
-   <h3>❤️ TOP ME GUSTA</h3>
-   <p>Muestra la actividad de tu comunidad.</p>
-  </div>
-  <div class="feature">
-   <h3>👑 TOP MVP</h3>
-   <p>Reconoce a los protagonistas de la partida.</p>
-  </div>
-  <div class="feature">
-   <h3>🎁 TOP REGALOS</h3>
-   <p>Destaca las interacciones de tu comunidad.</p>
-  </div>
+  <div class="feature"><h3>🏆 TOP 3 JUGADORES</h3><p>Destaca las tres mejores puntuaciones.</p></div>
+  <div class="feature"><h3>❤️ TOP ME GUSTA</h3><p>Muestra la actividad de tu comunidad.</p></div>
+  <div class="feature"><h3>👑 TOP MVP</h3><p>Reconoce a los protagonistas de la partida.</p></div>
+  <div class="feature"><h3>🎁 TOP REGALOS</h3><p>Destaca las interacciones de tu comunidad.</p></div>
  </div>
 </section>
 
 <section class="pricing-section" id="precios">
  <div class="section-title">
   <h2>ELIGE TU PLAN TIK-PRO</h2>
-  <p>Empieza gratis o descubre nuevas posibilidades con nuestros planes.</p>
+  <p>Empieza gratis o elige la duración que mejor se adapte a ti.</p>
  </div>
 
  <div class="pricing-grid">
-
   <article class="price-card">
    <div class="plan-label">PLAN BÁSICO</div>
    <h3>FREE</h3>
    <div class="price">0 € <small>/ siempre</small></div>
    <p class="price-description">Descubre TIK-PRO y empieza a disfrutar de sus herramientas.</p>
    <ul class="price-features">
-    <li>Acceso a tu cuenta</li>
-    <li>Juegos gratuitos disponibles</li>
-    <li>Herramientas básicas</li>
+    <li>Acceso a tu cuenta</li><li>Juegos gratuitos disponibles</li><li>Herramientas básicas</li>
    </ul>
    <a class="price-button" href="cuenta.html">EMPEZAR GRATIS →</a>
   </article>
 
-  <article class="price-card pro">
-   <div class="plan-label">⚡ PLAN PRO</div>
-   <h3>PRO</h3>
-   <div class="price">10,99 € <small>/ mes</small></div>
-   <p class="price-description">Más posibilidades para mejorar tus directos.</p>
+  <article class="price-card weekly">
+   <div class="plan-label">⚡ PLAN SEMANAL</div>
+   <h3>SEMANAL</h3>
+   <div class="price">5,99 € <small>/ semana</small></div>
+   <p class="price-description">Prueba las ventajas de TIK-PRO durante una semana.</p>
    <ul class="price-features">
-    <li>Ventajas del plan FREE</li>
-    <li>Herramientas PRO</li>
-    <li>Más opciones de personalización</li>
-    <li>Contenido exclusivo PRO</li>
+    <li>Ventajas del plan FREE</li><li>Herramientas de pago</li><li>Opciones adicionales</li>
    </ul>
-   <button class="price-button" id="buy-pro" type="button" onclick="buyPlan('PRO',this)">
-    PROBAR PRO EN SANDBOX →
-   </button>
+   <button class="price-button" type="button" onclick="buyPlan('SEMANAL',this)">ELEGIR SEMANAL →</button>
   </article>
 
-  <article class="price-card premium">
-   <div class="plan-label">👑 PLAN PREMIUM</div>
-   <h3>PREMIUM</h3>
-   <div class="price">14,99 € <small>/ mes</small></div>
-   <p class="price-description">La experiencia más completa de TIK-PRO.</p>
+  <article class="price-card monthly">
+   <div class="recommended">PLAN DESTACADO</div>
+   <div class="plan-label">🚀 PLAN MENSUAL</div>
+   <h3>MENSUAL</h3>
+   <div class="price">13,99 € <small>/ mes</small></div>
+   <p class="price-description">Disfruta de las ventajas de TIK-PRO durante un mes.</p>
    <ul class="price-features">
-    <li>Todas las ventajas PRO</li>
-    <li>Herramientas Premium</li>
-    <li>Personalización avanzada</li>
-    <li>Contenido exclusivo Premium</li>
+    <li>Ventajas del plan FREE</li><li>Herramientas de pago</li><li>Más opciones de personalización</li><li>Contenido exclusivo</li>
    </ul>
-   <button class="price-button" id="buy-premium" type="button" onclick="buyPlan('PREMIUM',this)">
-    PROBAR PREMIUM EN SANDBOX →
-   </button>
+   <button class="price-button" type="button" onclick="buyPlan('MENSUAL',this)">ELEGIR MENSUAL →</button>
   </article>
 
+  <article class="price-card bimonthly">
+   <div class="plan-label">👑 PLAN BIMENSUAL</div>
+   <h3>BIMENSUAL</h3>
+   <div class="price">23,99 € <small>/ 2 meses</small></div>
+   <p class="price-description">Dos meses de acceso a las ventajas de TIK-PRO.</p>
+   <ul class="price-features">
+    <li>Ventajas del plan FREE</li><li>Herramientas de pago</li><li>Personalización avanzada</li><li>Contenido exclusivo</li>
+   </ul>
+   <button class="price-button" type="button" onclick="buyPlan('BIMENSUAL',this)">ELEGIR BIMENSUAL →</button>
+  </article>
  </div>
 
  <div id="payment-status" class="payment-status" role="status" aria-live="polite"></div>
-
- <p class="price-note">
-  Los botones PRO y PREMIUM utilizan PayPal Sandbox para pruebas.
-  No se realizan cobros reales. Los pedidos de prueba no activan
-  automáticamente una suscripción ni una membresía.
- </p>
+ <p class="price-note">Los pagos están sujetos a la configuración del servicio de pago. Comprueba que los importes y las duraciones coincidan con los configurados en el servidor antes de activar cobros reales.</p>
 </section>
 
 <section class="account-section">
@@ -623,12 +222,9 @@ footer{
  </div>
  <a class="main-button" href="cuenta.html">ENTRAR EN MI CUENTA →</a>
 </section>
-
 </main>
 
-<footer>
- © 2026 TIK-PRO. Todos los derechos reservados.
-</footer>
+<footer>© 2026 TIK-PRO. Todos los derechos reservados.</footer>
 
 <script>
 const SUPABASE_FUNCTION_URL =
@@ -637,48 +233,41 @@ const SUPABASE_FUNCTION_URL =
 async function buyPlan(plan, button) {
  const status = document.getElementById("payment-status");
  const originalText = button.textContent;
-
  button.disabled = true;
- button.textContent = "CONECTANDO CON PAYPAL...";
+ button.textContent = "CONECTANDO...";
 
  status.className = "payment-status visible";
- status.textContent = "Estamos preparando tu pedido de prueba...";
+ status.textContent = "Estamos preparando tu pedido...";
 
  try {
   const response = await fetch(SUPABASE_FUNCTION_URL, {
    method: "POST",
-   headers: {
-    "Content-Type": "application/json"
-   },
-   body: JSON.stringify({ plan })
+   headers: {"Content-Type": "application/json"},
+   body: JSON.stringify({plan})
   });
 
   const data = await response.json();
 
   if (!response.ok) {
-   throw new Error(data.error || "No se pudo crear el pedido.");
+   throw new Error(data.error || data.message || "No se pudo crear el pedido.");
   }
-
   if (!data.approvalUrl) {
-   throw new Error("PayPal no ha devuelto el enlace de aprobación.");
+   throw new Error("El servidor no ha devuelto el enlace de aprobación.");
   }
 
   status.innerHTML =
-   "Pedido de prueba creado correctamente.<br>" +
-   "Plan: " + plan + "<br>" +
-   "Número de pedido: " + data.orderId + "<br>" +
-   '<a href="' + data.approvalUrl + '" target="_blank" rel="noopener noreferrer">' +
-   "CONTINUAR EN PAYPAL SANDBOX →</a>";
+   "Pedido creado correctamente.<br>Plan: " + plan +
+   "<br>Número de pedido: " + (data.orderId || "No disponible") +
+   "<br><a href=\"" + data.approvalUrl +
+   "\" target=\"_blank\" rel=\"noopener noreferrer\">CONTINUAR EN PAYPAL →</a>";
 
- } catch (error) {
-  status.textContent =
-   "Error: " + (error.message || "No se pudo conectar con PayPal Sandbox.");
+ } catch(error) {
+  status.textContent = "Error: " + (error.message || "No se pudo conectar con el servicio de pago.");
  } finally {
   button.disabled = false;
   button.textContent = originalText;
  }
 }
 </script>
-
 </body>
 </html>
