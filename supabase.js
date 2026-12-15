@@ -8,6 +8,7 @@ const supabaseClient = window.supabase.createClient(
     SUPABASE_PUBLIC_KEY
 );
 
+// Obtener los planes disponibles
 async function getSubscriptionPlans() {
     const { data, error } = await supabaseClient
         .from("subscription_plans")
@@ -20,7 +21,32 @@ async function getSubscriptionPlans() {
         throw error;
     }
 
-    console.log("PLANES RECIBIDOS:", data);
-
     return data;
+}
+
+// Comprobar si el usuario tiene una suscripción válida
+async function canPlayTikpro() {
+    try {
+        const { data: sessionData, error: sessionError } =
+            await supabaseClient.auth.getSession();
+
+        if (sessionError || !sessionData.session) {
+            return false;
+        }
+
+        const { data, error } = await supabaseClient.rpc(
+            "can_play_tikpro"
+        );
+
+        if (error) {
+            console.error("ERROR COMPROBANDO SUSCRIPCIÓN:", error);
+            return false;
+        }
+
+        return data === true;
+
+    } catch (error) {
+        console.error("ERROR DE ACCESO:", error);
+        return false;
+    }
 }
