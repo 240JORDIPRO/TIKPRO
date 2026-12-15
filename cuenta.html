@@ -1,3 +1,4 @@
+```html
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -443,6 +444,12 @@ header {
  display:flex;
  flex-direction:column;
  min-width:0;
+ transition:.2s;
+}
+
+.plan:hover {
+ transform:translateY(-4px);
+ border-color:var(--blue);
 }
 
 .plan.tikpro {
@@ -475,14 +482,15 @@ header {
 }
 
 .plan h3 {
- font-size:18px;
+ font-size:17px;
  margin-bottom:12px;
 }
 
 .price {
- font-size:25px;
+ font-size:27px;
  font-weight:900;
  margin-bottom:15px;
+ color:var(--blue);
 }
 
 .price small {
@@ -507,7 +515,7 @@ header {
  color:white;
  border-radius:7px;
  font-weight:bold;
- cursor:pointer;
+ cursor:not-allowed;
 }
 
 .plan.tikpro button {
@@ -523,8 +531,7 @@ header {
 }
 
 .plan button:disabled {
- opacity:.65;
- cursor:default;
+ opacity:.75;
 }
 
 .notice {
@@ -626,7 +633,7 @@ footer {
   <p>Gestiona tu perfil, consulta tu progreso y descubre tus herramientas.</p>
  </div>
 
- <!-- INICIO DE SESIÓN Y REGISTRO -->
+ <!-- ACCESO Y REGISTRO -->
 
  <section class="auth-panel" id="authPanel">
   <h2>ACCEDE A TIK-PRO</h2>
@@ -649,7 +656,7 @@ footer {
   <div class="auth-message" id="authMessage" role="status"></div>
  </section>
 
- <!-- PANEL DEL USUARIO -->
+ <!-- CUENTA DEL USUARIO -->
 
  <div class="layout" id="accountDashboard" hidden>
 
@@ -773,10 +780,14 @@ footer {
     </div>
    </section>
 
+   <!-- PLANES TIK-PRO -->
+
    <section class="panel">
     <h2 class="section-title">💎 MIS PLANES</h2>
 
     <div class="plans">
+
+     <!-- FREE -->
 
      <div class="plan">
       <h3>FREE</h3>
@@ -790,8 +801,10 @@ footer {
       <button type="button" disabled>PLAN GRATUITO</button>
      </div>
 
+     <!-- SEMANAL -->
+
      <div class="plan tikpro">
-      <h3>⚡ TIK-PRO</h3>
+      <h3>⚡ TIK-PRO SEMANAL</h3>
       <div class="price">5,99 €</div>
       <div class="plan-duration">7 días · Semanal</div>
       <ul>
@@ -800,12 +813,14 @@ footer {
        <li>✓ Control LIVE</li>
        <li>✓ Actualizaciones</li>
       </ul>
-      <button type="button" disabled>SEMANAL · PRÓXIMAMENTE</button>
+      <button type="button" disabled>PRÓXIMAMENTE</button>
      </div>
+
+     <!-- MENSUAL -->
 
      <div class="plan tikpro recommended">
       <span class="plan-tag">EL MÁS ELEGIDO</span>
-      <h3>⚡ TIK-PRO</h3>
+      <h3>⚡ TIK-PRO MENSUAL</h3>
       <div class="price">13,99 €</div>
       <div class="plan-duration">30 días · Mensual</div>
       <ul>
@@ -814,11 +829,13 @@ footer {
        <li>✓ Control LIVE</li>
        <li>✓ Actualizaciones</li>
       </ul>
-      <button type="button" disabled>MENSUAL · PRÓXIMAMENTE</button>
+      <button type="button" disabled>PRÓXIMAMENTE</button>
      </div>
 
+     <!-- BIMENSUAL -->
+
      <div class="plan tikpro">
-      <h3>⚡ TIK-PRO</h3>
+      <h3>⚡ TIK-PRO BIMENSUAL</h3>
       <div class="price">23,99 €</div>
       <div class="plan-duration">60 días · Bimensual</div>
       <ul>
@@ -827,7 +844,7 @@ footer {
        <li>✓ Control LIVE</li>
        <li>✓ Actualizaciones</li>
       </ul>
-      <button type="button" disabled>BIMENSUAL · PRÓXIMAMENTE</button>
+      <button type="button" disabled>PRÓXIMAMENTE</button>
      </div>
 
     </div>
@@ -837,6 +854,7 @@ footer {
     <p class="notice" id="plansNotice">
      Consultando los planes de TIK-PRO...
     </p>
+
    </section>
 
   </main>
@@ -851,6 +869,7 @@ footer {
 <script src="supabase.js"></script>
 
 <script>
+
 const authPanel = document.getElementById("authPanel");
 const dashboard = document.getElementById("accountDashboard");
 const message = document.getElementById("authMessage");
@@ -869,7 +888,10 @@ function showLogin() {
  message.textContent = "";
 }
 
+/* REGISTRO */
+
 async function register() {
+
  const username = document.getElementById("authUsername").value.trim();
  const email = document.getElementById("authEmail").value.trim();
  const password = document.getElementById("authPassword").value;
@@ -889,6 +911,7 @@ async function register() {
  button.textContent = "CREANDO CUENTA...";
 
  try {
+
   const { data, error } = await supabaseClient.auth.signUp({
    email,
    password,
@@ -913,7 +936,10 @@ async function register() {
  }
 }
 
+/* INICIO DE SESIÓN */
+
 async function login() {
+
  const email = document.getElementById("authEmail").value.trim();
  const password = document.getElementById("authPassword").value;
 
@@ -927,6 +953,7 @@ async function login() {
  button.textContent = "ENTRANDO...";
 
  try {
+
   const { error } = await supabaseClient.auth.signInWithPassword({
    email,
    password
@@ -943,6 +970,8 @@ async function login() {
   button.textContent = "INICIAR SESIÓN";
  }
 }
+
+/* ALMACENAMIENTO */
 
 function readStorage(key, fallback) {
  try {
@@ -963,9 +992,10 @@ function showAvatar(src) {
  avatar.appendChild(img);
 }
 
-/* CONSULTAR LA SUSCRIPCIÓN DEL USUARIO */
+/* SUSCRIPCIÓN */
 
 async function loadUserSubscription() {
+
  const planElement = document.getElementById("currentPlan");
  const expiryElement = document.getElementById("subscriptionExpiry");
  const subscriptionMessage = document.getElementById("subscriptionMessage");
@@ -975,6 +1005,7 @@ async function loadUserSubscription() {
  subscriptionMessage.hidden = true;
 
  try {
+
   const { data, error } = await supabaseClient
    .from("user_subscriptions")
    .select("plan, starts_at, expires_at")
@@ -986,7 +1017,7 @@ async function loadUserSubscription() {
   if (!data) {
    planElement.textContent = "FREE";
    planElement.className = "plan-value";
-   expiryElement.textContent = "Sin suscripción activa";
+   expiryElement.textContent = "Sin caducidad";
    return;
   }
 
@@ -996,9 +1027,9 @@ async function loadUserSubscription() {
 
   const storedPlan = (data.plan || "FREE").toUpperCase();
 
-  // Compatibilidad con cuentas antiguas: PRO y PREMIUM se muestran como TIK-PRO.
-  let activePlan = storedPlan === "FREE" ? "FREE" :
-   (["PRO", "PREMIUM", "TIK-PRO", "TIKPRO"].includes(storedPlan) ? "TIK-PRO" : "FREE");
+  let activePlan = ["SEMANAL", "MENSUAL", "BIMENSUAL", "PRO", "PREMIUM", "TIK-PRO", "TIKPRO"].includes(storedPlan)
+   ? "TIK-PRO"
+   : "FREE";
 
   if (startDate && startDate > now) {
    activePlan = "FREE";
@@ -1012,39 +1043,49 @@ async function loadUserSubscription() {
   planElement.className = "plan-value" + (activePlan === "TIK-PRO" ? " pro" : "");
 
   if (activePlan === "FREE") {
-   expiryElement.textContent = "Sin suscripción activa";
 
-   if (data.plan && data.plan.toUpperCase() !== "FREE" && expiration && expiration <= now) {
+   expiryElement.textContent = "Sin caducidad";
+
+   if (storedPlan !== "FREE" && expiration && expiration <= now) {
     subscriptionMessage.textContent = "Tu suscripción TIK-PRO ha caducado. Tu cuenta ha vuelto al plan FREE.";
     subscriptionMessage.hidden = false;
    }
 
   } else if (expiration) {
+
    expiryElement.textContent = expiration.toLocaleDateString("es-ES");
+
    subscriptionMessage.textContent =
-    "¡Disfruta de tu plan " + activePlan + "! Tu suscripción está activa hasta el " +
+    "¡Disfruta de tu plan TIK-PRO! Tu suscripción está activa hasta el " +
     expiration.toLocaleDateString("es-ES") + ".";
+
    subscriptionMessage.hidden = false;
 
   } else {
+
    expiryElement.textContent = "Sin fecha de caducidad";
-   subscriptionMessage.textContent = "Tu plan " + activePlan + " está activo.";
+   subscriptionMessage.textContent = "Tu plan TIK-PRO está activo.";
    subscriptionMessage.hidden = false;
   }
 
  } catch (error) {
+
   console.error("Error consultando la suscripción:", error);
+
   planElement.textContent = "NO DISPONIBLE";
   expiryElement.textContent = "Error al consultar";
+
   subscriptionMessage.textContent =
    "No se pudo consultar tu suscripción. Comprueba los permisos de Supabase.";
+
   subscriptionMessage.hidden = false;
  }
 }
 
-/* CARGAR LA CUENTA */
+/* CARGAR CUENTA */
 
 async function loadAccount() {
+
  const { data, error } = await supabaseClient.auth.getUser();
 
  if (error || !data.user) {
@@ -1076,7 +1117,6 @@ async function loadAccount() {
  document.getElementById("profileName").textContent = username;
  document.getElementById("useremail").textContent = currentUser.email || "";
 
- // CARGAR SUSCRIPCIÓN REAL DESDE SUPABASE
  await loadUserSubscription();
 
  const avatarKey = "tikpro_avatar_" + currentUser.id;
@@ -1088,11 +1128,14 @@ async function loadAccount() {
  if (savedAvatar) {
   showAvatar(savedAvatar);
  } else {
-  document.getElementById("avatar").innerHTML =
+  document.getElementById("avatar").textContent =
    username.charAt(0).toUpperCase();
  }
 
+ /* FOTO DE PERFIL */
+
  document.getElementById("avatarInput").onchange = function() {
+
   const file = this.files[0];
 
   if (!file) return;
@@ -1121,7 +1164,7 @@ async function loadAccount() {
   reader.readAsDataURL(file);
  };
 
- // EXPERIENCIA Y NIVEL
+ /* EXPERIENCIA Y NIVEL */
 
  const xp = Math.max(0, Number(localStorage.getItem(xpKey)) || 0);
  const level = Math.floor(xp / 100) + 1;
@@ -1135,7 +1178,7 @@ async function loadAccount() {
  document.getElementById("xpProgress").style.width = xpInLevel + "%";
  document.getElementById("progressPercent").textContent = xpInLevel + "%";
 
- // HISTORIAL DE JUEGOS
+ /* HISTORIAL */
 
  const history = readStorage(historyKey, []);
  const historyList = document.getElementById("historyList");
@@ -1146,14 +1189,18 @@ async function loadAccount() {
  historyList.innerHTML = "";
 
  if (!Array.isArray(history) || history.length === 0) {
+
   historyList.innerHTML = `
    <div class="history-empty">
     Todavía no tienes juegos registrados.<br>
     ¡Entra en un juego de TIK-PRO para empezar!
    </div>
   `;
+
  } else {
+
   history.slice().reverse().slice(0, 10).forEach(item => {
+
    const row = document.createElement("div");
    row.className = "history-item";
 
@@ -1177,17 +1224,20 @@ async function loadAccount() {
  await loadPlans();
 }
 
-/* MOSTRAR LOS PRECIOS ACTUALES DE TIK-PRO */
+/* PLANES */
 
 async function loadPlans() {
+
  const notice = document.getElementById("plansNotice");
+
  notice.textContent =
-  "Los precios se muestran como referencia. La compra online todavía no está activada.";
+  "Precios oficiales de TIK-PRO. Las compras online todavía no están activadas.";
 }
 
 /* CERRAR SESIÓN */
 
 async function logout() {
+
  if (!confirm("¿Seguro que quieres cerrar sesión?")) return;
 
  const { error } = await supabaseClient.auth.signOut();
@@ -1200,13 +1250,21 @@ async function logout() {
  showLogin();
 }
 
-document.getElementById("registerButton").addEventListener("click", register);
-document.getElementById("loginButton").addEventListener("click", login);
-document.getElementById("logoutButton").addEventListener("click", logout);
+/* EVENTOS */
+
+document.getElementById("registerButton")
+ .addEventListener("click", register);
+
+document.getElementById("loginButton")
+ .addEventListener("click", login);
+
+document.getElementById("logoutButton")
+ .addEventListener("click", logout);
 
 /* INICIAR PÁGINA */
 
 async function start() {
+
  if (typeof supabaseClient === "undefined") {
   showMessage("No se encuentra la conexión con Supabase. Revisa supabase.js.", true);
   return;
@@ -1215,6 +1273,7 @@ async function start() {
  showLogin();
 
  try {
+
   const { data, error } = await supabaseClient.auth.getSession();
 
   if (error) throw error;
@@ -1222,14 +1281,18 @@ async function start() {
   if (data.session) {
    await loadAccount();
   }
+
  } catch (error) {
+
   console.error(error);
   showMessage("No se pudo comprobar la sesión. Recarga la página.", true);
  }
 }
 
 start();
+
 </script>
 
 </body>
 </html>
+```
