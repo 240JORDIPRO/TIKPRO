@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -786,8 +787,6 @@ footer {
 
     <div class="plans">
 
-     <!-- FREE -->
-
      <div class="plan">
       <h3>FREE</h3>
       <div class="price">0 €</div>
@@ -799,8 +798,6 @@ footer {
       </ul>
       <button type="button" disabled>PLAN GRATUITO</button>
      </div>
-
-     <!-- SEMANAL -->
 
      <div class="plan tikpro">
       <h3>⚡ TIK-PRO SEMANAL</h3>
@@ -815,8 +812,6 @@ footer {
       <button type="button" disabled>PRÓXIMAMENTE</button>
      </div>
 
-     <!-- MENSUAL -->
-
      <div class="plan tikpro recommended">
       <span class="plan-tag">EL MÁS ELEGIDO</span>
       <h3>⚡ TIK-PRO MENSUAL</h3>
@@ -830,8 +825,6 @@ footer {
       </ul>
       <button type="button" disabled>PRÓXIMAMENTE</button>
      </div>
-
-     <!-- BIMENSUAL -->
 
      <div class="plan tikpro">
       <h3>⚡ TIK-PRO BIMENSUAL</h3>
@@ -1026,9 +1019,17 @@ async function loadUserSubscription() {
 
   const storedPlan = (data.plan || "FREE").toUpperCase();
 
-  let activePlan = ["SEMANAL", "MENSUAL", "BIMENSUAL", "PRO", "PREMIUM", "TIK-PRO", "TIKPRO"].includes(storedPlan)
-   ? "TIK-PRO"
-   : "FREE";
+  const planNames = {
+   SEMANAL: "TIK-PRO SEMANAL",
+   MENSUAL: "TIK-PRO MENSUAL",
+   BIMENSUAL: "TIK-PRO BIMENSUAL",
+   "TIK-PRO": "TIK-PRO",
+   TIKPRO: "TIK-PRO",
+   PRO: "TIK-PRO (PLAN ANTIGUO)",
+   PREMIUM: "TIK-PRO (PLAN ANTIGUO)"
+  };
+
+  let activePlan = planNames[storedPlan] || "FREE";
 
   if (startDate && startDate > now) {
    activePlan = "FREE";
@@ -1039,14 +1040,23 @@ async function loadUserSubscription() {
   }
 
   planElement.textContent = activePlan;
-  planElement.className = "plan-value" + (activePlan === "TIK-PRO" ? " pro" : "");
+  planElement.className = "plan-value";
+
+  if (activePlan !== "FREE") {
+   planElement.classList.add("pro");
+
+   if (storedPlan === "BIMENSUAL") {
+    planElement.classList.add("premium");
+   }
+  }
 
   if (activePlan === "FREE") {
 
    expiryElement.textContent = "Sin caducidad";
 
    if (storedPlan !== "FREE" && expiration && expiration <= now) {
-    subscriptionMessage.textContent = "Tu suscripción TIK-PRO ha caducado. Tu cuenta ha vuelto al plan FREE.";
+    subscriptionMessage.textContent =
+     "Tu suscripción TIK-PRO ha caducado. Tu cuenta ha vuelto al plan FREE.";
     subscriptionMessage.hidden = false;
    }
 
@@ -1055,15 +1065,18 @@ async function loadUserSubscription() {
    expiryElement.textContent = expiration.toLocaleDateString("es-ES");
 
    subscriptionMessage.textContent =
-    "¡Disfruta de tu plan TIK-PRO! Tu suscripción está activa hasta el " +
-    expiration.toLocaleDateString("es-ES") + ".";
+    "¡Tu " + activePlan + " está activo hasta el " +
+    expiration.toLocaleDateString("es-ES") + "!";
 
    subscriptionMessage.hidden = false;
 
   } else {
 
    expiryElement.textContent = "Sin fecha de caducidad";
-   subscriptionMessage.textContent = "Tu plan TIK-PRO está activo.";
+
+   subscriptionMessage.textContent =
+    "Tu " + activePlan + " está activo.";
+
    subscriptionMessage.hidden = false;
   }
 
@@ -1294,4 +1307,3 @@ start();
 
 </body>
 </html>
-```
