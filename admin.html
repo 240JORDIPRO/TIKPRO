@@ -72,7 +72,14 @@ td{color:#ccc}
 .plan-expiry{display:block;color:var(--muted);font-size:11px;margin-top:5px}
 .gift-panel{border-color:#34436B}
 .gift-panel h3{color:var(--purple)}
-@media(max-width:950px){.stats{grid-template-columns:repeat(2,1fr)}.layout{grid-template-columns:190px 1fr}}
+.plan-price{font-size:23px;color:var(--white);font-weight:bold;margin:12px 0}
+.plan-days{font-size:12px;color:var(--muted)}
+.action-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media(max-width:950px){
+ .stats{grid-template-columns:repeat(2,1fr)}
+ .layout{grid-template-columns:190px 1fr}
+ .action-grid{grid-template-columns:1fr}
+}
 @media(max-width:650px){
  header{height:auto;padding:20px;flex-wrap:wrap}
  .layout{grid-template-columns:1fr}
@@ -89,14 +96,17 @@ td{color:#ccc}
 </head>
 
 <body>
+
 <header>
  <h1>TIK-PRO <span>ADMIN</span></h1>
  <a href="index.html">← VOLVER A TIK-PRO</a>
 </header>
 
 <div class="layout">
+
 <aside class="sidebar">
  <div class="sidebar-title">ADMINISTRACIÓN</div>
+
  <nav class="menu">
   <button class="active" data-section="dashboard"><span>📊</span> Dashboard</button>
   <button data-section="users"><span>👥</span> Usuarios</button>
@@ -112,188 +122,383 @@ td{color:#ccc}
 </aside>
 
 <main class="main">
+
 <section class="welcome">
  <h2>Centro de administración</h2>
  <p>Gestiona los módulos de TIK-PRO desde un solo lugar.</p>
 </section>
 
+<!-- DASHBOARD -->
 <section class="section active" id="dashboard">
+
  <div class="stats">
-  <div class="stat-card"><div class="icon">👥</div><div class="value" id="totalUsers">—</div><div class="label">USUARIOS REGISTRADOS</div></div>
-  <div class="stat-card"><div class="icon">💎</div><div class="value">3</div><div class="label">PLANES DISPONIBLES</div></div>
-  <div class="stat-card"><div class="icon">🎮</div><div class="value" id="totalGames">7</div><div class="label">JUEGOS CONFIGURADOS</div></div>
-  <div class="stat-card"><div class="icon">📰</div><div class="value" id="totalNews">0</div><div class="label">NOTICIAS GUARDADAS</div></div>
+  <div class="stat-card">
+   <div class="icon">👥</div>
+   <div class="value" id="totalUsers">—</div>
+   <div class="label">USUARIOS REGISTRADOS</div>
+  </div>
+
+  <div class="stat-card">
+   <div class="icon">💎</div>
+   <div class="value">4</div>
+   <div class="label">PLANES DISPONIBLES</div>
+  </div>
+
+  <div class="stat-card">
+   <div class="icon">🎮</div>
+   <div class="value" id="totalGames">7</div>
+   <div class="label">JUEGOS CONFIGURADOS</div>
+  </div>
+
+  <div class="stat-card">
+   <div class="icon">📰</div>
+   <div class="value" id="totalNews">0</div>
+   <div class="label">NOTICIAS GUARDADAS</div>
+  </div>
  </div>
+
  <div class="panel">
   <h3>Bienvenido a TIK-PRO ADMIN</h3>
   <p>Centro de gestión de tu plataforma. Selecciona una sección del menú para administrar sus contenidos.</p>
  </div>
+
  <div class="panel">
   <h3>Accesos rápidos</h3>
+
   <div class="cards">
-   <div class="module-card"><h3>👥 Usuarios</h3><p>Consulta las cuentas registradas.</p><br><button class="primary" data-go="users">ABRIR</button></div>
-   <div class="module-card"><h3>💎 Planes</h3><p>Regala suscripciones y consulta los precios.</p><br><button class="primary" data-go="plans">ABRIR</button></div>
-   <div class="module-card"><h3>🎮 Juegos</h3><p>Administra el catálogo local.</p><br><button class="primary" data-go="games">ABRIR</button></div>
+   <div class="module-card">
+    <h3>👥 Usuarios</h3>
+    <p>Consulta las cuentas registradas.</p><br>
+    <button class="primary" data-go="users">ABRIR</button>
+   </div>
+
+   <div class="module-card">
+    <h3>💎 Planes</h3>
+    <p>Regala, renueva y administra suscripciones.</p><br>
+    <button class="primary" data-go="plans">ABRIR</button>
+   </div>
+
+   <div class="module-card">
+    <h3>🎮 Juegos</h3>
+    <p>Administra el catálogo local.</p><br>
+    <button class="primary" data-go="games">ABRIR</button>
+   </div>
   </div>
  </div>
 </section>
 
+<!-- USUARIOS -->
 <section class="section" id="users">
+
  <div class="panel">
   <h3>👥 Gestión de usuarios</h3>
+
   <div class="notice">
-   Esta sección consulta Supabase Auth mediante la función protegida <strong>super-processor</strong>.
-   Solo una cuenta incluida en la tabla de administradores podrá ver los usuarios.
+   Esta sección consulta Supabase Auth mediante la función protegida
+   <strong>super-processor</strong>.
+   Solo una cuenta autorizada podrá ver y administrar los usuarios.
   </div>
+
   <div class="user-toolbar">
    <div style="flex:1">
     <label for="userSearch">Buscar usuario por correo</label>
     <input id="userSearch" placeholder="Escribe un correo para buscar...">
    </div>
+
    <button class="primary" id="refreshUsers" type="button">ACTUALIZAR</button>
   </div>
+
   <div class="user-count" id="userCount">Usuarios todavía no cargados.</div>
+
   <div class="table-wrap">
    <table>
     <thead>
-     <tr><th>Correo electrónico</th><th>Plan</th><th>Estado</th><th>Registro</th><th>Último acceso</th></tr>
+     <tr>
+      <th>Correo electrónico</th>
+      <th>Plan</th>
+      <th>Estado</th>
+      <th>Registro</th>
+      <th>Último acceso</th>
+     </tr>
     </thead>
+
     <tbody id="usersTable">
-     <tr><td colspan="5">Pulsa ACTUALIZAR para consultar los usuarios.</td></tr>
+     <tr>
+      <td colspan="5">Pulsa ACTUALIZAR para consultar los usuarios.</td>
+     </tr>
     </tbody>
    </table>
   </div>
+
   <p class="result" id="usersMessage" role="status"></p>
  </div>
 </section>
 
+<!-- SUSCRIPCIONES -->
 <section class="section" id="plans">
+
  <div class="panel">
-  <h3>💎 Gestión de suscripciones</h3>
-  <p>Precios de referencia. Estos campos todavía no modifican los precios reales de la tienda.</p><br>
-  <div class="form-grid">
-   <div><label for="proPrice">Precio PRO (€)</label><input type="number" id="proPrice" min="0" step="0.01" value="10.99"></div>
-   <div><label for="premiumPrice">Precio PREMIUM (€)</label><input type="number" id="premiumPrice" min="0" step="0.01" value="14.99"></div>
+  <h3>💎 Planes oficiales TIK-PRO</h3>
+  <p>Estos son los planes disponibles en la plataforma.</p><br>
+
+  <div class="cards">
+
+   <div class="module-card">
+    <h3>FREE</h3>
+    <div class="plan-price">0 €</div>
+    <p>Acceso gratuito.</p>
+    <div class="plan-days">Sin caducidad</div>
+   </div>
+
+   <div class="module-card">
+    <h3>SEMANAL</h3>
+    <div class="plan-price">5,99 €</div>
+    <p>Acceso TIK-PRO.</p>
+    <div class="plan-days">Duración: 7 días</div>
+   </div>
+
+   <div class="module-card">
+    <h3>MENSUAL</h3>
+    <div class="plan-price">13,99 €</div>
+    <p>Acceso TIK-PRO.</p>
+    <div class="plan-days">Duración: 30 días</div>
+   </div>
+
+   <div class="module-card">
+    <h3>BIMENSUAL</h3>
+    <div class="plan-price">23,99 €</div>
+    <p>Acceso TIK-PRO.</p>
+    <div class="plan-days">Duración: 60 días</div>
+   </div>
+
   </div>
-  <button class="primary" id="savePrices">GUARDAR PRECIOS LOCALES</button>
-  <p class="result" id="priceResult"></p>
  </div>
 
  <div class="panel gift-panel">
-  <h3>🎁 Regalar una suscripción</h3>
+  <h3>🎁 Administración de suscripciones</h3>
+
   <div class="notice">
-   Elige un usuario, selecciona PRO o PREMIUM y decide durante cuántos días tendrá el plan.
+   Selecciona un usuario y el plan que quieres asignarle.
+   Los cambios se enviarán a Supabase mediante la función protegida
+   <strong>super-processor</strong>.
   </div>
 
-  <label for="giftUser">Usuario que recibirá el regalo</label>
+  <label for="giftUser">Seleccionar usuario</label>
   <select id="giftUser">
    <option value="">Carga primero los usuarios</option>
   </select>
 
-  <label for="giftPlan">Plan que quieres regalar</label>
+  <label for="giftPlan">Seleccionar plan</label>
   <select id="giftPlan">
-   <option value="PRO">💎 PRO</option>
-   <option value="PREMIUM">👑 PREMIUM</option>
+   <option value="SEMANAL">TIK-PRO SEMANAL · 5,99 €</option>
+   <option value="MENSUAL">TIK-PRO MENSUAL · 13,99 €</option>
+   <option value="BIMENSUAL">TIK-PRO BIMENSUAL · 23,99 €</option>
   </select>
 
-  <label for="giftDays">Duración del regalo (días)</label>
-  <input type="number" id="giftDays" min="1" max="3650" value="30">
+  <label for="giftDays">Duración en días</label>
+  <input type="number" id="giftDays" min="1" max="3650" value="7">
 
-  <button class="primary" id="grantSubscription" type="button">
-   🎁 REGALAR SUSCRIPCIÓN
-  </button>
+  <div class="action-grid">
+
+   <div class="module-card">
+    <h3>🎁 Regalar plan</h3>
+    <p>Asigna una suscripción nueva al usuario.</p><br>
+    <button class="primary" id="grantSubscription" type="button">
+     REGALAR
+    </button>
+   </div>
+
+   <div class="module-card">
+    <h3>🔄 Renovar plan</h3>
+    <p>Añade días al vencimiento vigente del usuario.</p><br>
+    <button class="primary" id="renewSubscription" type="button">
+     RENOVAR
+    </button>
+   </div>
+
+   <div class="module-card">
+    <h3>⬇️ Volver a FREE</h3>
+    <p>Quita la suscripción de pago y devuelve la cuenta a FREE.</p><br>
+    <button class="secondary" id="setFree" type="button">
+     ASIGNAR FREE
+    </button>
+   </div>
+
+  </div>
 
   <p class="result" id="giftResult" role="status"></p>
  </div>
+
 </section>
 
+<!-- PAGOS -->
 <section class="section" id="payments">
  <div class="panel">
   <h3>💳 Gestión de pagos</h3>
-  <div class="notice">Los pagos todavía necesitan captura, verificación y confirmación mediante PayPal en el servidor. Crear un pedido no significa que se haya pagado.</div>
+
+  <div class="notice">
+   Los pagos todavía necesitan captura, verificación y confirmación mediante una pasarela en el servidor.
+   Crear un pedido no significa que se haya pagado.
+  </div>
+
   <p>No hay pagos verificados conectados.</p>
  </div>
 </section>
 
+<!-- JUEGOS -->
 <section class="section" id="games">
+
  <div class="panel">
   <h3>🎮 Gestión de juegos</h3>
   <p>Catálogo guardado en este navegador.</p><br>
-  <div class="table-wrap"><table><thead><tr><th>Juego</th><th>Archivo</th><th>Estado</th></tr></thead><tbody id="gamesTable"></tbody></table></div>
+
+  <div class="table-wrap">
+   <table>
+    <thead>
+     <tr><th>Juego</th><th>Archivo</th><th>Estado</th></tr>
+    </thead>
+    <tbody id="gamesTable"></tbody>
+   </table>
+  </div>
  </div>
+
  <div class="panel">
   <h3>Añadir juego al catálogo local</h3>
-  <label for="newGame">Nombre del juego</label><input id="newGame" placeholder="Nombre del juego">
-  <label for="newGameFile">Archivo HTML</label><input id="newGameFile" placeholder="ejemplo.html">
+
+  <label for="newGame">Nombre del juego</label>
+  <input id="newGame" placeholder="Nombre del juego">
+
+  <label for="newGameFile">Archivo HTML</label>
+  <input id="newGameFile" placeholder="ejemplo.html">
+
   <button class="primary" id="addGame">AÑADIR JUEGO</button>
   <p class="result" id="gameResult"></p>
  </div>
+
 </section>
 
+<!-- OVERLAYS -->
 <section class="section" id="overlays">
+
  <div class="panel">
   <h3>🖼️ Gestión de overlays</h3>
+
   <div class="cards">
    <div class="module-card"><h3>🏆 TOP DONADORES</h3><p>Clasificación de donadores.</p></div>
    <div class="module-card"><h3>❤️ TOP LIKES</h3><p>Clasificación de me gusta.</p></div>
    <div class="module-card"><h3>🎁 MEJOR REGALO</h3><p>Panel de regalos destacados.</p></div>
    <div class="module-card"><h3>🔥 MEJOR RACHA</h3><p>Panel de rachas.</p></div>
-  </div><br>
+  </div>
+
+  <br>
   <a href="overlays.html" style="color:var(--blue)">ABRIR PÁGINA DE OVERLAYS →</a>
  </div>
+
 </section>
 
+<!-- NOTICIAS -->
 <section class="section" id="news">
+
  <div class="panel">
   <h3>📰 Publicar noticia local</h3>
-  <label for="newsTitle">Título</label><input id="newsTitle" placeholder="Título de la noticia">
-  <label for="newsText">Contenido</label><textarea id="newsText" placeholder="Escribe tu noticia..."></textarea>
+
+  <label for="newsTitle">Título</label>
+  <input id="newsTitle" placeholder="Título de la noticia">
+
+  <label for="newsText">Contenido</label>
+  <textarea id="newsText" placeholder="Escribe tu noticia..."></textarea>
+
   <button class="primary" id="publishNews">GUARDAR NOTICIA</button>
   <p class="result" id="newsResult"></p>
  </div>
- <div class="panel"><h3>Noticias guardadas</h3><div id="newsList"><p class="empty">Todavía no hay noticias.</p></div></div>
+
+ <div class="panel">
+  <h3>Noticias guardadas</h3>
+  <div id="newsList"><p class="empty">Todavía no hay noticias.</p></div>
+ </div>
+
 </section>
 
+<!-- ACTIVIDAD -->
 <section class="section" id="activity">
+
  <div class="panel">
   <h3>📅 Actividad y horarios locales</h3>
-  <label for="activityTitle">Nombre de la actividad</label><input id="activityTitle" placeholder="Ej. Directo especial">
+
+  <label for="activityTitle">Nombre de la actividad</label>
+  <input id="activityTitle" placeholder="Ej. Directo especial">
+
   <div class="form-grid">
-   <div><label for="activityDate">Fecha</label><input type="date" id="activityDate"></div>
-   <div><label for="activityTime">Hora</label><input type="time" id="activityTime"></div>
+   <div>
+    <label for="activityDate">Fecha</label>
+    <input type="date" id="activityDate">
+   </div>
+
+   <div>
+    <label for="activityTime">Hora</label>
+    <input type="time" id="activityTime">
+   </div>
   </div>
+
   <button class="primary" id="saveActivity">GUARDAR ACTIVIDAD</button>
   <p class="result" id="activityResult"></p>
  </div>
- <div class="panel"><h3>Actividades guardadas</h3><div id="activityList"><p class="empty">No hay actividades guardadas.</p></div></div>
+
+ <div class="panel">
+  <h3>Actividades guardadas</h3>
+  <div id="activityList"><p class="empty">No hay actividades guardadas.</p></div>
+ </div>
+
 </section>
 
+<!-- IMÁGENES -->
 <section class="section" id="images">
+
  <div class="panel">
   <h3>🎨 Gestión de imágenes</h3>
   <p>Añade direcciones de imágenes alojadas en tu web o en un servicio público.</p><br>
-  <label for="imageName">Nombre de la imagen</label><input id="imageName" placeholder="Imagen de NEON JUMP">
-  <label for="imageUrl">Dirección de la imagen</label><input id="imageUrl" type="url" placeholder="https://...">
+
+  <label for="imageName">Nombre de la imagen</label>
+  <input id="imageName" placeholder="Imagen de NEON JUMP">
+
+  <label for="imageUrl">Dirección de la imagen</label>
+  <input id="imageUrl" type="url" placeholder="https://...">
+
   <button class="primary" id="saveImage">GUARDAR IMAGEN</button>
   <p class="result" id="imageResult"></p>
  </div>
- <div class="panel"><h3>Imágenes guardadas</h3><div id="imageList"><p class="empty">No hay imágenes guardadas.</p></div></div>
+
+ <div class="panel">
+  <h3>Imágenes guardadas</h3>
+  <div id="imageList"><p class="empty">No hay imágenes guardadas.</p></div>
+ </div>
+
 </section>
 
+<!-- CONFIGURACIÓN -->
 <section class="section" id="settings">
+
  <div class="panel">
   <h3>⚙️ Configuración general local</h3>
-  <label for="siteName">Nombre de la plataforma</label><input id="siteName" value="TIK-PRO">
-  <label for="siteDescription">Descripción</label><textarea id="siteDescription">Juegos y herramientas para directos.</textarea>
+
+  <label for="siteName">Nombre de la plataforma</label>
+  <input id="siteName" value="TIK-PRO">
+
+  <label for="siteDescription">Descripción</label>
+  <textarea id="siteDescription">Juegos y herramientas para directos.</textarea>
+
   <button class="primary" id="saveSettings">GUARDAR CONFIGURACIÓN</button>
   <p class="result" id="settingsResult"></p>
  </div>
+
  <div class="panel">
   <h3 class="danger">Copia de seguridad</h3>
   <p>Exporta los datos locales de este navegador.</p><br>
   <button class="secondary" id="exportData">EXPORTAR DATOS LOCALES</button>
  </div>
+
 </section>
+
 </main>
 </div>
 
@@ -305,26 +510,47 @@ td{color:#ccc}
 "use strict";
 
 const $ = id => document.getElementById(id);
-const FUNCTION_URL = "https://etyruszkrrdsqadenuxp.supabase.co/functions/v1/super-processor";
+
+const FUNCTION_URL =
+ "https://etyruszkrrdsqadenuxp.supabase.co/functions/v1/super-processor";
 
 const storage = {
  games:"tikpro_admin_games",
  news:"tikpro_admin_news",
  activities:"tikpro_admin_activities",
  images:"tikpro_admin_images",
- prices:"tikpro_admin_prices",
  settings:"tikpro_admin_settings"
+};
+
+const PLAN_DURATIONS = {
+ SEMANAL:7,
+ MENSUAL:30,
+ BIMENSUAL:60
+};
+
+const PLAN_NAMES = {
+ FREE:"FREE",
+ SEMANAL:"TIK-PRO SEMANAL",
+ MENSUAL:"TIK-PRO MENSUAL",
+ BIMENSUAL:"TIK-PRO BIMENSUAL",
+ PRO:"PRO (PLAN ANTIGUO)",
+ PREMIUM:"PREMIUM (PLAN ANTIGUO)"
 };
 
 function read(key,fallback){
  try{
   const value=localStorage.getItem(key);
   return value ? JSON.parse(value) : fallback;
- }catch{return fallback;}
+ }catch{
+  return fallback;
+ }
 }
+
 function write(key,value){
  localStorage.setItem(key,JSON.stringify(value));
 }
+
+/* JUEGOS PREDETERMINADOS */
 
 const defaultGames=[
  {name:"NEON JUMP",file:"neon-jump.html"},
@@ -336,36 +562,59 @@ const defaultGames=[
  {name:"TIKJORDI BALLS",file:""}
 ];
 
+/* NAVEGACIÓN */
+
 function showSection(id){
- document.querySelectorAll(".section").forEach(s=>s.classList.remove("active"));
- document.querySelectorAll(".menu button").forEach(b=>b.classList.remove("active"));
+ document.querySelectorAll(".section").forEach(section=>{
+  section.classList.remove("active");
+ });
+
+ document.querySelectorAll(".menu button").forEach(button=>{
+  button.classList.remove("active");
+ });
+
  const section=$(id);
  const button=document.querySelector('[data-section="'+id+'"]');
+
  if(section)section.classList.add("active");
  if(button)button.classList.add("active");
- if((id==="users" || id==="plans") && !usersLoaded)loadUsers();
+
+ if((id==="users" || id==="plans") && !usersLoaded){
+  loadUsers();
+ }
 }
 
 document.querySelectorAll("[data-section]").forEach(button=>{
- button.addEventListener("click",()=>showSection(button.dataset.section));
-});
-document.querySelectorAll("[data-go]").forEach(button=>{
- button.addEventListener("click",()=>showSection(button.dataset.go));
+ button.addEventListener("click",()=>{
+  showSection(button.dataset.section);
+ });
 });
 
-/* USUARIOS DE SUPABASE */
+document.querySelectorAll("[data-go]").forEach(button=>{
+ button.addEventListener("click",()=>{
+  showSection(button.dataset.go);
+ });
+});
+
+/* SUPABASE - USUARIOS */
+
 let allUsers=[];
 let usersLoaded=false;
 
 function formatDate(value){
- if(!value)return "Nunca";
+ if(!value)return "Sin caducidad";
+
  const date=new Date(value);
- return Number.isNaN(date.getTime()) ? "—" : date.toLocaleString("es-ES");
+
+ return Number.isNaN(date.getTime())
+  ? "—"
+  : date.toLocaleString("es-ES");
 }
 
 function renderGiftUsers(){
  const select=$("giftUser");
  const previous=select.value;
+
  select.replaceChildren();
 
  const placeholder=document.createElement("option");
@@ -373,6 +622,7 @@ function renderGiftUsers(){
  placeholder.textContent=allUsers.length
   ? "Selecciona un usuario"
   : "No hay usuarios cargados";
+
  select.append(placeholder);
 
  allUsers.forEach(user=>{
@@ -389,24 +639,31 @@ function renderGiftUsers(){
 
 function renderUsers(){
  const search=$("userSearch").value.trim().toLowerCase();
+
  const filtered=allUsers.filter(user=>
   (user.email||"").toLowerCase().includes(search)
  );
+
  const tbody=$("usersTable");
  tbody.replaceChildren();
 
  if(!filtered.length){
   const tr=document.createElement("tr");
   const td=document.createElement("td");
+
   td.colSpan=5;
   td.textContent=allUsers.length
    ? "No se encontraron usuarios."
    : "No hay usuarios para mostrar.";
+
   tr.append(td);
   tbody.append(tr);
+
  }else{
+
   filtered.forEach(user=>{
    const tr=document.createElement("tr");
+
    const email=document.createElement("td");
    const plan=document.createElement("td");
    const status=document.createElement("td");
@@ -414,18 +671,24 @@ function renderUsers(){
    const lastLogin=document.createElement("td");
 
    email.textContent=user.email||"Sin correo";
-   plan.textContent=user.plan||"FREE";
 
-   if(user.plan==="PRO" || user.plan==="PREMIUM"){
+   const currentPlan=user.plan||"FREE";
+   plan.textContent=PLAN_NAMES[currentPlan]||currentPlan;
+
+   if(currentPlan!=="FREE" && user.expires_at){
     const expiry=document.createElement("span");
     expiry.className="plan-expiry";
-    expiry.textContent="Hasta: "+formatDate(user.expires_at);
+    expiry.textContent="Caduca: "+formatDate(user.expires_at);
     plan.append(expiry);
    }
 
    const badge=document.createElement("span");
+
    badge.className="status"+(user.confirmed_at ? "" : " pending");
-   badge.textContent=user.confirmed_at ? "Correo confirmado" : "Pendiente";
+   badge.textContent=user.confirmed_at
+    ? "Correo confirmado"
+    : "Pendiente";
+
    status.append(badge);
 
    created.textContent=formatDate(user.created_at);
@@ -437,31 +700,45 @@ function renderUsers(){
  }
 
  $("userCount").textContent=
-  "Mostrando "+filtered.length+" de "+allUsers.length+" usuarios cargados.";
+  "Mostrando "+filtered.length+" de "+allUsers.length+
+  " usuarios cargados.";
 
  renderGiftUsers();
 }
 
+/* SESIÓN DE ADMINISTRADOR */
+
 async function getAdminSession(){
+
  if(typeof supabaseClient==="undefined"){
-  throw new Error("No se ha encontrado supabaseClient. Comprueba supabase.js.");
+  throw new Error(
+   "No se ha encontrado supabaseClient. Comprueba supabase.js."
+  );
  }
 
  const {data,error}=await supabaseClient.auth.getSession();
+
  if(error)throw error;
 
  if(!data.session){
-  throw new Error("No has iniciado sesión. Entra con tu cuenta de administrador.");
+  throw new Error(
+   "No has iniciado sesión. Entra con tu cuenta de administrador."
+  );
  }
 
  if(typeof SUPABASE_PUBLIC_KEY==="undefined"){
-  throw new Error("No se ha encontrado la clave pública de Supabase.");
+  throw new Error(
+   "No se ha encontrado la clave pública de Supabase."
+  );
  }
 
  return data.session;
 }
 
+/* CARGAR USUARIOS */
+
 async function loadUsers(){
+
  const button=$("refreshUsers");
  const message=$("usersMessage");
 
@@ -470,6 +747,7 @@ async function loadUsers(){
  message.textContent="Conectando con Supabase...";
 
  try{
+
   const session=await getAdminSession();
 
   const response=await fetch(FUNCTION_URL,{
@@ -483,41 +761,74 @@ async function loadUsers(){
   const result=await response.json();
 
   if(!response.ok){
-   throw new Error(result.error||"No se pudieron cargar los usuarios.");
+   throw new Error(
+    result.error||"No se pudieron cargar los usuarios."
+   );
   }
 
   if(!result.success || !Array.isArray(result.users)){
-   throw new Error("La función no devolvió una lista válida de usuarios.");
+   throw new Error(
+    "La función no devolvió una lista válida de usuarios."
+   );
   }
 
   allUsers=result.users;
   usersLoaded=true;
+
   renderUsers();
 
-  $("totalUsers").textContent=String(result.total ?? allUsers.length);
-  message.textContent="Usuarios cargados correctamente desde Supabase.";
+  $("totalUsers").textContent=String(
+   result.total ?? allUsers.length
+  );
+
+  message.textContent=
+   "Usuarios cargados correctamente desde Supabase.";
 
  }catch(error){
-  message.textContent=error.message||"Ha ocurrido un error.";
-  $("userCount").textContent="No se pudieron cargar los usuarios.";
+
+  message.textContent=
+   error.message||"Ha ocurrido un error.";
+
+  $("userCount").textContent=
+   "No se pudieron cargar los usuarios.";
+
   $("usersTable").replaceChildren();
 
   const tr=document.createElement("tr");
   const td=document.createElement("td");
+
   td.colSpan=5;
-  td.textContent="No se han podido cargar las cuentas. Revisa el mensaje anterior.";
+  td.textContent=
+   "No se han podido cargar las cuentas. Revisa el mensaje anterior.";
+
   tr.append(td);
   $("usersTable").append(tr);
+
  }finally{
+
   button.disabled=false;
   button.textContent="ACTUALIZAR";
  }
 }
 
-/* REGALAR SUSCRIPCIONES */
-async function grantSubscription(){
- const button=$("grantSubscription");
+/* CAMBIAR DURACIÓN AUTOMÁTICAMENTE */
+
+$("giftPlan").addEventListener("change",()=>{
+ const plan=$("giftPlan").value;
+ $("giftDays").value=PLAN_DURATIONS[plan]||7;
+});
+
+/* REGALAR, RENOVAR Y QUITAR PLAN */
+
+async function subscriptionAction(action){
+
  const resultBox=$("giftResult");
+
+ const buttons=[
+  $("grantSubscription"),
+  $("renewSubscription"),
+  $("setFree")
+ ];
 
  const userId=$("giftUser").value;
  const plan=$("giftPlan").value;
@@ -528,34 +839,66 @@ async function grantSubscription(){
   return;
  }
 
- if(!["PRO","PREMIUM"].includes(plan)){
-  resultBox.textContent="Selecciona un plan válido.";
-  return;
- }
+ if(action!=="set_free"){
 
- if(!Number.isInteger(days)||days<1||days>3650){
-  resultBox.textContent="Introduce una duración entre 1 y 3650 días.";
-  return;
+  if(!Object.prototype.hasOwnProperty.call(PLAN_DURATIONS,plan)){
+   resultBox.textContent="Selecciona un plan válido.";
+   return;
+  }
+
+  if(!Number.isInteger(days)||days<1||days>3650){
+   resultBox.textContent=
+    "Introduce una duración entre 1 y 3650 días.";
+   return;
+  }
  }
 
  const selectedUser=allUsers.find(user=>user.id===userId);
+
  if(!selectedUser){
-  resultBox.textContent="No se encuentra el usuario seleccionado. Actualiza la lista.";
+  resultBox.textContent=
+   "No se encuentra el usuario. Actualiza la lista.";
   return;
  }
 
+ let description="";
+
+ if(action==="grant"){
+  description="asignar "+plan+" durante "+days+" días";
+ }
+
+ if(action==="renew"){
+  description="renovar "+plan+" durante "+days+" días";
+ }
+
+ if(action==="set_free"){
+  description="devolver la cuenta al plan FREE";
+ }
+
  const confirmed=window.confirm(
-  "¿Quieres regalar "+plan+" durante "+days+" días a "+(selectedUser.email||"este usuario")+"?"
+  "¿Quieres "+description+" a "+
+  (selectedUser.email||"este usuario")+"?"
  );
 
  if(!confirmed)return;
 
- button.disabled=true;
- button.textContent="PROCESANDO...";
- resultBox.textContent="Enviando el regalo al servidor...";
+ buttons.forEach(button=>button.disabled=true);
+
+ resultBox.textContent="Procesando en Supabase...";
 
  try{
+
   const session=await getAdminSession();
+
+  const body={
+   action:action,
+   user_id:userId
+  };
+
+  if(action!=="set_free"){
+   body.plan=plan;
+   body.days=days;
+  }
 
   const response=await fetch(FUNCTION_URL,{
    method:"POST",
@@ -564,223 +907,373 @@ async function grantSubscription(){
     "apikey":SUPABASE_PUBLIC_KEY,
     "Content-Type":"application/json"
    },
-   body:JSON.stringify({
-    action:"grant",
-    user_id:userId,
-    plan:plan,
-    days:days
-   })
+   body:JSON.stringify(body)
   });
 
   const data=await response.json();
 
   if(!response.ok || !data.success){
-   throw new Error(data.error||"No se ha podido regalar la suscripción.");
+   throw new Error(
+    data.error||"No se pudo modificar la suscripción."
+   );
   }
 
-  resultBox.textContent=
-   "¡Regalo realizado! "+plan+" durante "+days+
-   " días para "+(selectedUser.email||"el usuario")+
-   ". Caduca: "+formatDate(data.expires_at)+".";
+  if(action==="set_free"){
+
+   resultBox.textContent=
+    "La cuenta de "+selectedUser.email+
+    " ahora tiene el plan FREE.";
+
+  }else{
+
+   resultBox.textContent=
+    "Operación realizada correctamente. "+
+    plan+" durante "+days+" días. Caducidad: "+
+    formatDate(data.expires_at);
+  }
+
+  usersLoaded=false;
 
   await loadUsers();
 
  }catch(error){
-  resultBox.textContent=error.message||"Ha ocurrido un error al regalar el plan.";
+
+  resultBox.textContent=
+   error.message||"Error al modificar la suscripción.";
+
  }finally{
-  button.disabled=false;
-  button.textContent="🎁 REGALAR SUSCRIPCIÓN";
+
+  buttons.forEach(button=>button.disabled=false);
  }
 }
 
+$("grantSubscription").addEventListener("click",()=>{
+ subscriptionAction("grant");
+});
+
+$("renewSubscription").addEventListener("click",()=>{
+ subscriptionAction("renew");
+});
+
+$("setFree").addEventListener("click",()=>{
+ subscriptionAction("set_free");
+});
+
 $("refreshUsers").addEventListener("click",loadUsers);
+
 $("userSearch").addEventListener("input",()=>{
  if(usersLoaded)renderUsers();
 });
-$("grantSubscription").addEventListener("click",grantSubscription);
 
 /* JUEGOS LOCALES */
+
 function renderGames(){
+
  const games=read(storage.games,defaultGames);
+
  $("gamesTable").replaceChildren();
+
  games.forEach(game=>{
+
   const tr=document.createElement("tr");
-  [game.name,game.file||"Sin archivo asignado",game.file?"Configurado":"Pendiente"].forEach(value=>{
+
+  [
+   game.name,
+   game.file||"Sin archivo asignado",
+   game.file?"Configurado":"Pendiente"
+  ].forEach(value=>{
+
    const td=document.createElement("td");
    td.textContent=value;
    tr.append(td);
+
   });
+
   $("gamesTable").append(tr);
  });
+
  $("totalGames").textContent=games.length;
 }
 
 $("addGame").addEventListener("click",()=>{
+
  const name=$("newGame").value.trim();
  const file=$("newGameFile").value.trim();
- if(!name||!file){$("gameResult").textContent="Escribe el nombre y el archivo.";return;}
- if(!/^[a-zA-Z0-9_-]+\.html$/.test(file)){$("gameResult").textContent="Escribe un archivo HTML válido.";return;}
+
+ if(!name||!file){
+  $("gameResult").textContent=
+   "Escribe el nombre y el archivo.";
+  return;
+ }
+
+ if(!/^[a-zA-Z0-9_-]+\.html$/.test(file)){
+  $("gameResult").textContent=
+   "Escribe un archivo HTML válido.";
+  return;
+ }
+
  const games=read(storage.games,defaultGames);
+
  games.push({name,file});
+
  write(storage.games,games);
+
  $("newGame").value="";
  $("newGameFile").value="";
- $("gameResult").textContent="Juego añadido localmente.";
+
+ $("gameResult").textContent=
+  "Juego añadido localmente.";
+
  renderGames();
 });
 
 /* NOTICIAS LOCALES */
+
 function renderNews(){
+
  const news=read(storage.news,[]);
+
  $("newsList").replaceChildren();
- if(!news.length)$("newsList").textContent="Todavía no hay noticias.";
+
+ if(!news.length){
+  $("newsList").textContent="Todavía no hay noticias.";
+ }
+
  news.forEach(item=>{
+
   const box=document.createElement("div");
   box.className="module-card";
+
   const title=document.createElement("h3");
   title.textContent=item.title;
+
   const content=document.createElement("p");
   content.textContent=item.text;
+
   const date=document.createElement("p");
   date.textContent=item.date;
+
   box.append(title,content,date);
+
   $("newsList").append(box);
  });
+
  $("totalNews").textContent=news.length;
 }
 
 $("publishNews").addEventListener("click",()=>{
+
  const title=$("newsTitle").value.trim();
  const text=$("newsText").value.trim();
- if(!title||!text){$("newsResult").textContent="Completa el título y el contenido.";return;}
+
+ if(!title||!text){
+  $("newsResult").textContent=
+   "Completa el título y el contenido.";
+  return;
+ }
+
  const news=read(storage.news,[]);
- news.unshift({title,text,date:new Date().toLocaleString("es-ES")});
+
+ news.unshift({
+  title,
+  text,
+  date:new Date().toLocaleString("es-ES")
+ });
+
  write(storage.news,news);
+
  $("newsTitle").value="";
  $("newsText").value="";
- $("newsResult").textContent="Noticia guardada en este navegador.";
+
+ $("newsResult").textContent=
+  "Noticia guardada en este navegador.";
+
  renderNews();
 });
 
 /* ACTIVIDADES LOCALES */
+
 function renderActivities(){
+
  const items=read(storage.activities,[]);
+
  $("activityList").replaceChildren();
- if(!items.length)$("activityList").textContent="No hay actividades guardadas.";
+
+ if(!items.length){
+  $("activityList").textContent=
+   "No hay actividades guardadas.";
+ }
+
  items.forEach(item=>{
+
   const box=document.createElement("div");
   box.className="module-card";
+
   const title=document.createElement("h3");
   title.textContent=item.title;
+
   const detail=document.createElement("p");
   detail.textContent=item.date+" · "+item.time;
+
   box.append(title,detail);
+
   $("activityList").append(box);
  });
 }
 
 $("saveActivity").addEventListener("click",()=>{
+
  const title=$("activityTitle").value.trim();
  const date=$("activityDate").value;
  const time=$("activityTime").value;
- if(!title||!date||!time){$("activityResult").textContent="Completa todos los campos.";return;}
+
+ if(!title||!date||!time){
+  $("activityResult").textContent=
+   "Completa todos los campos.";
+  return;
+ }
+
  const items=read(storage.activities,[]);
+
  items.push({title,date,time});
+
  write(storage.activities,items);
+
  $("activityTitle").value="";
  $("activityDate").value="";
  $("activityTime").value="";
- $("activityResult").textContent="Actividad guardada localmente.";
+
+ $("activityResult").textContent=
+  "Actividad guardada localmente.";
+
  renderActivities();
 });
 
 /* IMÁGENES LOCALES */
+
 function renderImages(){
+
  const items=read(storage.images,[]);
+
  $("imageList").replaceChildren();
- if(!items.length)$("imageList").textContent="No hay imágenes guardadas.";
+
+ if(!items.length){
+  $("imageList").textContent="No hay imágenes guardadas.";
+ }
+
  items.forEach(item=>{
+
   const box=document.createElement("div");
   box.className="module-card";
+
   const title=document.createElement("h3");
   title.textContent=item.name;
+
   const link=document.createElement("a");
   link.href=item.url;
   link.target="_blank";
   link.rel="noopener noreferrer";
   link.textContent="Abrir imagen";
   link.style.color="var(--blue)";
+
   box.append(title,link);
+
   $("imageList").append(box);
  });
 }
 
 $("saveImage").addEventListener("click",()=>{
+
  const name=$("imageName").value.trim();
  const url=$("imageUrl").value.trim();
+
  try{
+
   const parsed=new URL(url);
-  if(!name||!["http:","https:"].includes(parsed.protocol))throw new Error();
- }catch{$("imageResult").textContent="Escribe un nombre y una URL válida.";return;}
+
+  if(!name||!["http:","https:"].includes(parsed.protocol)){
+   throw new Error();
+  }
+
+ }catch{
+
+  $("imageResult").textContent=
+   "Escribe un nombre y una URL válida.";
+
+  return;
+ }
+
  const items=read(storage.images,[]);
+
  items.push({name,url});
+
  write(storage.images,items);
+
  $("imageName").value="";
  $("imageUrl").value="";
- $("imageResult").textContent="Imagen guardada localmente.";
+
+ $("imageResult").textContent=
+  "Imagen guardada localmente.";
+
  renderImages();
 });
 
-/* PRECIOS LOCALES */
-const prices=read(storage.prices,null);
-if(prices){
- $("proPrice").value=prices.pro;
- $("premiumPrice").value=prices.premium;
-}
-$("savePrices").addEventListener("click",()=>{
- const pro=Number($("proPrice").value);
- const premium=Number($("premiumPrice").value);
- if(!Number.isFinite(pro)||!Number.isFinite(premium)||pro<0||premium<0){
-  $("priceResult").textContent="Introduce precios válidos.";return;
- }
- write(storage.prices,{pro,premium});
- $("priceResult").textContent="Precios guardados en este navegador. No se han cambiado en la tienda.";
-});
-
 /* CONFIGURACIÓN LOCAL */
+
 const settings=read(storage.settings,null);
+
 if(settings){
- $("siteName").value=settings.name;
- $("siteDescription").value=settings.description;
+ $("siteName").value=settings.name||"TIK-PRO";
+ $("siteDescription").value=settings.description||"";
 }
+
 $("saveSettings").addEventListener("click",()=>{
+
  write(storage.settings,{
   name:$("siteName").value.trim(),
   description:$("siteDescription").value.trim()
  });
- $("settingsResult").textContent="Configuración guardada en este navegador.";
+
+ $("settingsResult").textContent=
+  "Configuración guardada en este navegador.";
 });
 
 /* COPIA DE SEGURIDAD */
+
 $("exportData").addEventListener("click",()=>{
+
  const data={};
- Object.entries(storage).forEach(([name,key])=>data[name]=read(key,null));
- const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});
+
+ Object.entries(storage).forEach(([name,key])=>{
+  data[name]=read(key,null);
+ });
+
+ const blob=new Blob(
+  [JSON.stringify(data,null,2)],
+  {type:"application/json"}
+ );
+
  const url=URL.createObjectURL(blob);
+
  const link=document.createElement("a");
  link.href=url;
  link.download="tikpro-admin-backup.json";
  link.click();
+
  URL.revokeObjectURL(url);
 });
+
+/* INICIALIZACIÓN */
 
 renderGames();
 renderNews();
 renderActivities();
 renderImages();
+
 $("totalUsers").textContent="—";
 
 })();
 </script>
+
 </body>
 </html>
