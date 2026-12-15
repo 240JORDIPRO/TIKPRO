@@ -1,0 +1,500 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard | TIK-PRO</title>
+<style>
+:root {
+  --bg:#080812;
+  --panel:#111322;
+  --card:#171b30;
+  --blue:#00D9FF;
+  --purple:#A855F7;
+  --text:#f5f7ff;
+  --muted:#9299b5;
+  --border:rgba(255,255,255,.09);
+}
+* {box-sizing:border-box}
+body {
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:Arial,Helvetica,sans-serif;
+}
+button,a {font:inherit}
+a {color:inherit;text-decoration:none}
+.layout {display:flex;min-height:100vh}
+.sidebar {
+  width:245px;
+  background:#0d1020;
+  border-right:1px solid var(--border);
+  padding:25px 17px;
+  position:fixed;
+  inset:0 auto 0 0;
+  display:flex;
+  flex-direction:column;
+  z-index:5;
+}
+.logo {
+  font-size:25px;
+  font-weight:900;
+  letter-spacing:1px;
+  padding:5px 10px 30px;
+}
+.logo span {color:var(--blue)}
+.nav-title {
+  color:var(--muted);
+  font-size:11px;
+  font-weight:bold;
+  letter-spacing:1.5px;
+  padding:12px 10px;
+}
+.nav a {
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding:13px 12px;
+  margin:3px 0;
+  border-radius:11px;
+  color:#b9bfd4;
+  font-size:14px;
+  transition:.2s;
+}
+.nav a:hover,.nav a.active {
+  color:white;
+  background:linear-gradient(100deg,rgba(0,217,255,.15),rgba(168,85,247,.13));
+  border:1px solid rgba(0,217,255,.13);
+}
+.nav a.active {color:var(--blue)}
+.sidebar-bottom {margin-top:auto}
+.sidebar-note {
+  background:var(--card);
+  border:1px solid var(--border);
+  padding:14px;
+  border-radius:13px;
+  color:var(--muted);
+  font-size:12px;
+  line-height:1.5;
+}
+.sidebar-note strong {color:white}
+.main {
+  margin-left:245px;
+  width:calc(100% - 245px);
+  padding:30px;
+  max-width:1600px;
+}
+.topbar {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:15px;
+  margin-bottom:30px;
+}
+.welcome h1 {margin:0 0 7px;font-size:27px}
+.welcome p {margin:0;color:var(--muted);font-size:14px}
+.profile {
+  display:flex;
+  align-items:center;
+  gap:11px;
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:13px;
+  padding:9px 14px;
+}
+.avatar {
+  width:38px;height:38px;border-radius:12px;
+  display:grid;place-items:center;
+  background:linear-gradient(135deg,var(--blue),var(--purple));
+  color:#080812;font-weight:900;
+}
+.profile small {display:block;color:var(--muted);margin-top:4px}
+.section-title {
+  display:flex;align-items:center;justify-content:space-between;
+  gap:10px;margin:28px 0 15px;
+}
+.section-title h2 {font-size:17px;margin:0}
+.section-title span {font-size:12px;color:var(--muted)}
+.stats {
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:15px;
+}
+.stat {
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:16px;
+  padding:19px;
+  min-height:125px;
+}
+.stat-top {display:flex;justify-content:space-between;align-items:center}
+.stat-icon {
+  width:37px;height:37px;border-radius:11px;
+  display:grid;place-items:center;
+  background:rgba(0,217,255,.1);
+  color:var(--blue);font-size:18px;
+}
+.stat-label {color:var(--muted);font-size:12px}
+.stat-number {font-size:27px;font-weight:800;margin-top:15px}
+.stat-foot {font-size:11px;color:var(--muted);margin-top:5px}
+.content-grid {
+  display:grid;
+  grid-template-columns:1.4fr 1fr;
+  gap:17px;
+}
+.panel {
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:16px;
+  padding:20px;
+  min-width:0;
+}
+.panel h3 {margin:0 0 7px;font-size:16px}
+.panel-desc {color:var(--muted);font-size:12px;margin:0 0 18px}
+.game-grid {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:12px;
+}
+.game {
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:13px;
+  padding:15px;
+  min-width:0;
+}
+.game-icon {font-size:25px;margin-bottom:12px}
+.game h4 {margin:0 0 6px;font-size:14px}
+.game p {margin:0 0 13px;color:var(--muted);font-size:11px;line-height:1.5}
+.game a {
+  display:inline-block;
+  color:var(--blue);
+  font-size:12px;
+  font-weight:bold;
+}
+.quick-list {display:grid;gap:10px}
+.quick-link {
+  display:flex;align-items:center;justify-content:space-between;
+  gap:10px;padding:13px;
+  border-radius:12px;background:var(--card);
+  border:1px solid var(--border);
+}
+.quick-link strong {font-size:13px}
+.quick-link small {display:block;color:var(--muted);font-size:11px;margin-top:4px}
+.arrow {color:var(--blue);font-size:19px}
+.activity {display:grid;gap:10px}
+.activity-item {
+  display:flex;align-items:center;gap:11px;
+  padding:10px 0;border-bottom:1px solid var(--border);
+}
+.activity-item:last-child {border:0}
+.activity-dot {
+  width:9px;height:9px;border-radius:50%;
+  background:var(--blue);flex-shrink:0;
+}
+.activity-item strong {font-size:12px;display:block}
+.activity-item small {font-size:11px;color:var(--muted);display:block;margin-top:4px}
+.empty {color:var(--muted);font-size:12px;padding:12px 0}
+.status {
+  display:inline-flex;align-items:center;gap:7px;
+  color:#f6c76b;font-size:11px;
+  background:rgba(246,199,107,.09);
+  border:1px solid rgba(246,199,107,.2);
+  border-radius:20px;padding:7px 10px;
+}
+.status:before {
+  content:"";width:7px;height:7px;border-radius:50%;
+  background:#f6c76b;
+}
+.footer {
+  color:var(--muted);font-size:11px;
+  text-align:center;margin:35px 0 10px;
+}
+.menu-btn {
+  display:none;background:var(--panel);color:white;
+  border:1px solid var(--border);border-radius:9px;
+  padding:9px 12px;cursor:pointer;
+}
+@media(max-width:1050px) {
+  .stats {grid-template-columns:repeat(2,1fr)}
+  .content-grid {grid-template-columns:1fr}
+}
+@media(max-width:700px) {
+  .sidebar {transform:translateX(-100%);transition:.25s}
+  .sidebar.open {transform:translateX(0)}
+  .main {margin:0;width:100%;padding:20px 15px}
+  .menu-btn {display:block}
+  .topbar {align-items:flex-start}
+  .welcome h1 {font-size:21px}
+  .profile {padding:7px}
+  .profile .profile-text {display:none}
+  .stats {gap:9px}
+  .stat {padding:13px;min-height:110px}
+  .stat-number {font-size:22px}
+  .game-grid {grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<div class="layout">
+
+<aside class="sidebar" id="sidebar">
+  <div class="logo">TIK<span>-PRO</span></div>
+
+  <div class="nav-title">PLATAFORMA</div>
+  <nav class="nav">
+    <a class="active" href="dashboard.html">▦ Dashboard</a>
+    <a href="index.html">⌂ Inicio</a>
+    <a href="control.html">◉ Control LIVE</a>
+    <a href="overlays.html">▣ Overlays</a>
+    <a href="cuenta.html">♙ Mi cuenta</a>
+  </nav>
+
+  <div class="nav-title">JUEGOS</div>
+  <nav class="nav">
+    <a href="neon-jump.html">⚡ NEON JUMP</a>
+    <a href="juego.html">🎈 BALLOON CHALLENGE</a>
+    <a href="parkourpro.html">🏃 PARKOURPRO</a>
+    <a href="turbo-arena.html">🏎️ TURBO ARENA</a>
+  </nav>
+
+  <div class="sidebar-bottom">
+    <div class="sidebar-note">
+      <strong>TIK-PRO 2.0</strong><br>
+      Tu centro de operaciones para directos y juegos interactivos.
+    </div>
+  </div>
+</aside>
+
+<main class="main">
+  <header class="topbar">
+    <div style="display:flex;align-items:flex-start;gap:12px">
+      <button class="menu-btn" id="menuBtn" aria-label="Abrir menú">☰</button>
+      <div class="welcome">
+        <h1>Dashboard</h1>
+        <p>Bienvenido a tu centro de control TIK-PRO.</p>
+      </div>
+    </div>
+    <div class="profile">
+      <div class="avatar" id="avatar">T</div>
+      <div class="profile-text">
+        <strong id="streamerName">Streamer</strong>
+        <small>Cuenta TIK-PRO</small>
+      </div>
+    </div>
+  </header>
+
+  <div class="status">Panel local · Datos de este navegador</div>
+
+  <div class="section-title">
+    <h2>Resumen de actividad</h2>
+    <span>Estadísticas guardadas en este dispositivo</span>
+  </div>
+
+  <section class="stats">
+    <article class="stat">
+      <div class="stat-top"><span class="stat-label">Likes de prueba</span><span class="stat-icon">♥</span></div>
+      <div class="stat-number" id="likes">0</div>
+      <div class="stat-foot">Eventos de prueba registrados</div>
+    </article>
+    <article class="stat">
+      <div class="stat-top"><span class="stat-label">Comentarios</span><span class="stat-icon">▤</span></div>
+      <div class="stat-number" id="comments">0</div>
+      <div class="stat-foot">Eventos de prueba registrados</div>
+    </article>
+    <article class="stat">
+      <div class="stat-top"><span class="stat-label">Regalos</span><span class="stat-icon">✦</span></div>
+      <div class="stat-number" id="gifts">0</div>
+      <div class="stat-foot">Eventos de prueba registrados</div>
+    </article>
+    <article class="stat">
+      <div class="stat-top"><span class="stat-label">Espectadores</span><span class="stat-icon">◉</span></div>
+      <div class="stat-number" id="viewers">0</div>
+      <div class="stat-foot">Último valor guardado</div>
+    </article>
+  </section>
+
+  <div class="content-grid">
+    <section>
+      <div class="section-title">
+        <h2>Tus juegos</h2>
+        <span>Acceso rápido</span>
+      </div>
+      <div class="panel">
+        <h3>Biblioteca de juegos</h3>
+        <p class="panel-desc">Abre tus experiencias interactivas.</p>
+        <div class="game-grid">
+          <article class="game">
+            <div class="game-icon">⚡</div>
+            <h4>NEON JUMP</h4>
+            <p>Salta, supera obstáculos y consigue récords.</p>
+            <a href="neon-jump.html">Abrir juego →</a>
+          </article>
+          <article class="game">
+            <div class="game-icon">🎈</div>
+            <h4>BALLOON CHALLENGE</h4>
+            <p>Un reto interactivo para tus directos.</p>
+            <a href="juego.html">Abrir juego →</a>
+          </article>
+          <article class="game">
+            <div class="game-icon">🏃</div>
+            <h4>PARKOURPRO</h4>
+            <p>Tu proyecto de parkour en desarrollo.</p>
+            <a href="parkourpro.html">Abrir proyecto →</a>
+          </article>
+          <article class="game">
+            <div class="game-icon">🏎️</div>
+            <h4>TURBO ARENA</h4>
+            <p>Acción y velocidad en una arena.</p>
+            <a href="turbo-arena.html">Abrir juego →</a>
+          </article>
+        </div>
+      </div>
+
+      <div class="section-title">
+        <h2>Actividad reciente</h2>
+        <span>Últimos movimientos</span>
+      </div>
+      <div class="panel">
+        <div class="activity" id="activityList">
+          <div class="empty">Todavía no hay actividad guardada.</div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-title"><h2>Accesos rápidos</h2></div>
+      <div class="panel">
+        <h3>Gestiona tu directo</h3>
+        <p class="panel-desc">Accede a las herramientas principales.</p>
+        <div class="quick-list">
+          <a class="quick-link" href="control.html">
+            <span><strong>Control LIVE</strong><small>Gestiona eventos y juegos</small></span><span class="arrow">›</span>
+          </a>
+          <a class="quick-link" href="overlays.html">
+            <span><strong>Overlays</strong><small>Elementos visuales para tu directo</small></span><span class="arrow">›</span>
+          </a>
+          <a class="quick-link" href="cuenta.html">
+            <span><strong>Mi cuenta</strong><small>Consulta tu perfil y tu plan</small></span><span class="arrow">›</span>
+          </a>
+          <a class="quick-link" href="index.html">
+            <span><strong>Página principal</strong><small>Volver a TIK-PRO</small></span><span class="arrow">›</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="section-title"><h2>Estado de la plataforma</h2></div>
+      <div class="panel">
+        <h3>Conexiones</h3>
+        <p class="panel-desc">Información del funcionamiento actual.</p>
+        <div class="quick-list">
+          <div class="quick-link">
+            <span><strong>Dashboard</strong><small>Funcionamiento local</small></span>
+            <span style="color:#65dba0;font-size:12px">● Activo</span>
+          </div>
+          <div class="quick-link">
+            <span><strong>Datos del navegador</strong><small>Almacenamiento local</small></span>
+            <span style="color:#65dba0;font-size:12px">● Disponible</span>
+          </div>
+          <div class="quick-link">
+            <span><strong>TikTok LIVE</strong><small>Conexión automática pendiente</small></span>
+            <span style="color:#f6c76b;font-size:12px">● Pendiente</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <footer class="footer">TIK-PRO · Next Level Gaming · Dashboard 2.0</footer>
+</main>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+
+function readStorage(key, fallback) {
+  try {
+    const value = localStorage.getItem(key);
+    return value ? JSON.parse(value) : fallback;
+  } catch {
+    return fallback;
+  }
+}
+
+function showNumber(id, value) {
+  const number = Number(value);
+  $(id).textContent = Number.isFinite(number) ? number.toLocaleString("es-ES") : "0";
+}
+
+function loadDashboard() {
+  const streamer = localStorage.getItem("tikpro_streamer") || "Streamer";
+  $("streamerName").textContent = streamer;
+  $("avatar").textContent = streamer.trim().charAt(0).toUpperCase() || "T";
+
+  const stats = readStorage("tikpro_control_stats", {});
+  showNumber("likes", stats.likes);
+  showNumber("comments", stats.comments);
+  showNumber("gifts", stats.gifts);
+  showNumber("viewers", stats.viewers);
+
+  const activity = readStorage("tikpro_control_activity", []);
+  const list = $("activityList");
+  list.replaceChildren();
+
+  if (!Array.isArray(activity) || activity.length === 0) {
+    const empty = document.createElement("div");
+    empty.className = "empty";
+    empty.textContent = "Todavía no hay actividad guardada. Prueba los controles LIVE para registrar eventos.";
+    list.appendChild(empty);
+    return;
+  }
+
+  activity.slice(0, 8).forEach(item => {
+    const row = document.createElement("div");
+    row.className = "activity-item";
+
+    const dot = document.createElement("span");
+    dot.className = "activity-dot";
+
+    const content = document.createElement("div");
+    const title = document.createElement("strong");
+    const detail = document.createElement("small");
+
+    title.textContent = item && (item.message || item.text || item.type)
+      ? String(item.message || item.text || item.type)
+      : "Actividad registrada";
+
+    let dateText = "";
+    if (item && item.time) {
+      const date = new Date(item.time);
+      if (!Number.isNaN(date.getTime())) {
+        dateText = date.toLocaleString("es-ES");
+      }
+    }
+
+    detail.textContent = dateText || "Fecha no disponible";
+    content.append(title, detail);
+    row.append(dot, content);
+    list.appendChild(row);
+  });
+}
+
+$("menuBtn").addEventListener("click", () => {
+  $("sidebar").classList.toggle("open");
+});
+
+window.addEventListener("storage", event => {
+  if (
+    event.key === "tikpro_control_stats" ||
+    event.key === "tikpro_control_activity" ||
+    event.key === "tikpro_streamer"
+  ) {
+    loadDashboard();
+  }
+});
+
+loadDashboard();
+</script>
+</body>
+</html>
