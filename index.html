@@ -113,7 +113,41 @@ section{padding:80px 8%}
 .section-title h2{font-size:32px;margin-bottom:12px}
 .section-title p{color:var(--muted);line-height:1.7}
 
-/* CATÁLOGO DE JUEGOS */
+/* ESTADO DE SUSCRIPCIÓN */
+.access-panel{
+ margin:0 8% 25px;
+ padding:18px 22px;
+ border:1px solid var(--border);
+ border-radius:12px;
+ background:linear-gradient(120deg,#111120,#19132b);
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:15px;
+ flex-wrap:wrap
+}
+.access-panel strong{color:var(--blue)}
+.access-message{color:var(--muted);font-size:13px;line-height:1.6}
+.access-badge{
+ padding:7px 12px;
+ border-radius:20px;
+ font-size:11px;
+ font-weight:bold;
+ background:#292943;
+ color:#ccc
+}
+.access-badge.allowed{
+ background:#00D9FF18;
+ color:var(--blue);
+ border:1px solid #00D9FF55
+}
+.access-badge.denied{
+ background:#ff555518;
+ color:#ff8585;
+ border:1px solid #ff555544
+}
+
+/* CATÁLOGO */
 .games{
  display:grid;
  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
@@ -128,7 +162,7 @@ section{padding:80px 8%}
  position:relative
 }
 .game-card:hover{
- transform:translateY(-8px);
+ transform:translateY(-5px);
  border-color:var(--blue);
  box-shadow:0 0 30px #00D9FF22
 }
@@ -165,37 +199,25 @@ section{padding:80px 8%}
  transition:.3s
 }
 .game-card:hover .game-symbol{
- transform:scale(1.13) rotate(-5deg)
+ transform:scale(1.1) rotate(-5deg)
 }
 .cover-balls{
- background:
- radial-gradient(circle at 30% 40%,#A855F788,transparent 30%),
- linear-gradient(135deg,#201044,#101b37)
+ background:radial-gradient(circle at 30% 40%,#A855F788,transparent 30%),linear-gradient(135deg,#201044,#101b37)
 }
 .cover-tower{
- background:
- radial-gradient(circle at 70% 40%,#00D9FF66,transparent 35%),
- linear-gradient(135deg,#082d48,#15112d)
+ background:radial-gradient(circle at 70% 40%,#00D9FF66,transparent 35%),linear-gradient(135deg,#082d48,#15112d)
 }
 .cover-parkour{
- background:
- radial-gradient(circle at 50% 40%,#A855F777,transparent 35%),
- linear-gradient(135deg,#241044,#101020)
+ background:radial-gradient(circle at 50% 40%,#A855F777,transparent 35%),linear-gradient(135deg,#241044,#101020)
 }
 .cover-neon{
- background:
- radial-gradient(circle at 50% 50%,#00D9FF77,transparent 40%),
- linear-gradient(135deg,#062a3d,#11152d)
+ background:radial-gradient(circle at 50% 50%,#00D9FF77,transparent 40%),linear-gradient(135deg,#062a3d,#11152d)
 }
 .cover-turbo{
- background:
- radial-gradient(circle at 65% 35%,#ff7b3977,transparent 35%),
- linear-gradient(135deg,#39162b,#101020)
+ background:radial-gradient(circle at 65% 35%,#ff7b3977,transparent 35%),linear-gradient(135deg,#39162b,#101020)
 }
 .cover-pop{
- background:
- radial-gradient(circle at 30% 40%,#ff55c477,transparent 35%),
- linear-gradient(135deg,#36134b,#101020)
+ background:radial-gradient(circle at 30% 40%,#ff55c477,transparent 35%),linear-gradient(135deg,#36134b,#101020)
 }
 .game-content{padding:22px}
 .game-top{
@@ -334,13 +356,12 @@ section{padding:80px 8%}
  position:relative
 }
 .price-card:hover{
- transform:translateY(-7px);
+ transform:translateY(-5px);
  border-color:var(--blue);
  box-shadow:0 0 25px #00D9FF22
 }
-.price-card.weekly{border-color:#00AFCF}
-.price-card.monthly{border-color:var(--blue);box-shadow:0 0 22px #00D9FF18}
-.price-card.bimonthly{border-color:var(--purple);box-shadow:0 0 22px #A855F722}
+.price-card.pro{border-color:#00AFCF}
+.price-card.premium{border-color:var(--purple);box-shadow:0 0 22px #A855F722}
 .plan-label{
  font-size:12px;
  font-weight:bold;
@@ -348,7 +369,7 @@ section{padding:80px 8%}
  color:var(--blue);
  margin-bottom:18px
 }
-.bimonthly .plan-label{color:var(--purple)}
+.premium .plan-label{color:var(--purple)}
 .price{font-size:39px;font-weight:900;margin-bottom:5px}
 .price small{font-size:14px;color:var(--muted);font-weight:normal}
 .price-description{
@@ -366,7 +387,7 @@ section{padding:80px 8%}
  font-weight:bold;
  margin-right:10px
 }
-.bimonthly .price-features li::before{color:var(--purple)}
+.premium .price-features li::before{color:var(--purple)}
 .price-button{
  display:block;
  text-align:center;
@@ -378,39 +399,11 @@ section{padding:80px 8%}
  color:white;
  background:#25253A;
  border:1px solid var(--border);
- transition:.2s;
- cursor:pointer;
- width:100%
+ width:100%;
+ cursor:pointer
 }
-.weekly .price-button{background:linear-gradient(100deg,#008CA8,#5365E8);border:0}
-.monthly .price-button{background:linear-gradient(100deg,#00AFCF,#5365E8);border:0}
-.bimonthly .price-button{background:linear-gradient(100deg,#7836D9,#A855F7);border:0}
-.price-button:hover{transform:translateY(-3px);filter:brightness(1.15)}
-.price-button:disabled{opacity:.6;cursor:wait;transform:none}
-.recommended{
- position:absolute;
- top:-13px;
- right:18px;
- background:var(--blue);
- color:#080812;
- font-size:10px;
- font-weight:bold;
- padding:7px 12px;
- border-radius:20px
-}
-.payment-status{
- display:none;
- margin-top:20px;
- padding:16px;
- border:1px solid var(--border);
- border-radius:10px;
- background:var(--surface);
- color:var(--white);
- line-height:1.6;
- overflow-wrap:anywhere
-}
-.payment-status.visible{display:block}
-.payment-status a{color:var(--blue)}
+.pro .price-button{background:linear-gradient(100deg,#008CA8,#5365E8);border:0}
+.premium .price-button{background:linear-gradient(100deg,#7836D9,#A855F7);border:0}
 .price-note{
  text-align:center;
  color:var(--muted);
@@ -445,6 +438,7 @@ footer{
  .video-frame{padding:5px;border-radius:13px}
  .video-frame iframe{border-radius:9px}
  .game-cover{height:155px}
+ .access-panel{margin-left:7%;margin-right:7%}
 }
 @media(max-width:400px){
  .hero h1{font-size:43px}
@@ -464,7 +458,7 @@ footer{
   <a href="#juegos">Juegos</a>
   <a href="control.html">Control en directo</a>
   <a href="overlays.html">Overlays</a>
-  <a href="#precios">Precios</a>
+  <a href="#precios">Planes</a>
  </nav>
 
  <a class="account" href="cuenta.html">MI CUENTA</a>
@@ -472,26 +466,33 @@ footer{
 
 <main>
 
-<!-- PORTADA -->
 <section class="hero" id="inicio">
  <div class="hero-content">
   <div class="tag">NEXT LEVEL GAMING</div>
-
   <h1>
    TU DIRECTO.<br>
    <span class="blue">TU JUEGO.</span><br>
    <span class="purple">TUS REGLAS.</span>
   </h1>
-
   <p>
    Descubre una nueva forma de jugar en directo.
    Interactúa con tu comunidad, utiliza herramientas
    exclusivas y transforma tus retransmisiones.
   </p>
-
   <a class="main-button" href="#juegos">DESCUBRIR JUEGOS →</a>
  </div>
 </section>
+
+<!-- ESTADO DE LA CUENTA -->
+<div class="access-panel">
+ <div>
+  <strong id="access-title">COMPROBANDO TU CUENTA...</strong>
+  <p class="access-message" id="access-message">
+   Estamos verificando tu sesión y tu suscripción.
+  </p>
+ </div>
+ <span class="access-badge" id="access-badge">COMPROBANDO</span>
+</div>
 
 <!-- VIDEO -->
 <section class="video-section" id="video">
@@ -513,151 +514,114 @@ footer{
    loading="lazy">
   </iframe>
  </div>
-
  <p class="video-caption">TIK-PRO · NEXT LEVEL GAMING</p>
 </section>
 
-<!-- CATÁLOGO NUEVO -->
+<!-- CATÁLOGO -->
 <section id="juegos">
-
  <div class="section-title">
   <span class="tag">NUESTRAS EXPERIENCIAS</span>
   <h2>CATÁLOGO DE JUEGOS</h2>
   <p>
-   Estamos preparando nuevas experiencias para que
-   puedas jugar e interactuar con tu comunidad.
+   Los juegos estarán disponibles para las cuentas con
+   un plan de pago activo cuando estén terminados.
   </p>
  </div>
 
  <div class="games">
 
   <article class="game-card">
-   <div class="game-cover cover-balls">
-    <div class="game-symbol">⚽</div>
-   </div>
+   <div class="game-cover cover-balls"><div class="game-symbol">⚽</div></div>
    <div class="game-content">
     <div class="game-top">
      <span class="category">CARRERAS · ARCADE</span>
      <span class="game-status">PRÓXIMAMENTE</span>
     </div>
     <h3>PROBALLS</h3>
-    <p>
-     Bolas, circuitos, obstáculos y desafíos.
-     Compite y descubre quién consigue llegar primero.
-    </p>
-    <div class="game-button">EN PREPARACIÓN</div>
+    <p>Bolas, circuitos, obstáculos y desafíos. Compite y descubre quién consigue llegar primero.</p>
+    <div class="game-button">🔒 EN PREPARACIÓN</div>
    </div>
   </article>
 
   <article class="game-card">
-   <div class="game-cover cover-tower">
-    <div class="game-symbol">🏗️</div>
-   </div>
+   <div class="game-cover cover-tower"><div class="game-symbol">🏗️</div></div>
    <div class="game-content">
     <div class="game-top">
      <span class="category">PLATAFORMAS</span>
      <span class="game-status">PRÓXIMAMENTE</span>
     </div>
     <h3>TOWER RUSH</h3>
-    <p>
-     Sube una torre llena de plataformas y obstáculos.
-     ¿Conseguirás alcanzar la cima?
-    </p>
-    <div class="game-button">EN PREPARACIÓN</div>
+    <p>Sube una torre llena de plataformas y obstáculos. ¿Conseguirás alcanzar la cima?</p>
+    <div class="game-button">🔒 EN PREPARACIÓN</div>
    </div>
   </article>
 
   <article class="game-card">
-   <div class="game-cover cover-parkour">
-    <div class="game-symbol">🏃</div>
-   </div>
+   <div class="game-cover cover-parkour"><div class="game-symbol">🏃</div></div>
    <div class="game-content">
     <div class="game-top">
      <span class="category">PARKOUR 3D</span>
      <span class="game-status development">EN DESARROLLO</span>
     </div>
     <h3>PARKOURPRO</h3>
-    <p>
-     Salta entre plataformas, supera obstáculos
-     y avanza por diferentes niveles.
-    </p>
-    <div class="game-button">PROYECTO EN DESARROLLO</div>
+    <p>Salta entre plataformas, supera obstáculos y avanza por diferentes niveles.</p>
+    <div class="game-button">🔒 PROYECTO EN DESARROLLO</div>
    </div>
   </article>
 
   <article class="game-card">
-   <div class="game-cover cover-neon">
-    <div class="game-symbol">⚡</div>
-   </div>
+   <div class="game-cover cover-neon"><div class="game-symbol">⚡</div></div>
    <div class="game-content">
     <div class="game-top">
      <span class="category">HABILIDAD</span>
      <span class="game-status">PRÓXIMAMENTE</span>
     </div>
     <h3>NEON JUMP</h3>
-    <p>
-     Salta entre plataformas, esquiva obstáculos
-     y consigue superar tus propios récords.
-    </p>
-    <div class="game-button">EN PREPARACIÓN</div>
+    <p>Salta entre plataformas, esquiva obstáculos y consigue superar tus propios récords.</p>
+    <div class="game-button">🔒 EN PREPARACIÓN</div>
    </div>
   </article>
 
   <article class="game-card">
-   <div class="game-cover cover-turbo">
-    <div class="game-symbol">🏎️</div>
-   </div>
+   <div class="game-cover cover-turbo"><div class="game-symbol">🏎️</div></div>
    <div class="game-content">
     <div class="game-top">
      <span class="category">VELOCIDAD</span>
      <span class="game-status">PRÓXIMAMENTE</span>
     </div>
     <h3>TURBO ARENA</h3>
-    <p>
-     Desafíos de velocidad, circuitos y competición
-     en una arena llena de acción.
-    </p>
-    <div class="game-button">EN PREPARACIÓN</div>
+    <p>Desafíos de velocidad, circuitos y competición en una arena llena de acción.</p>
+    <div class="game-button">🔒 EN PREPARACIÓN</div>
    </div>
   </article>
 
   <article class="game-card">
-   <div class="game-cover cover-pop">
-    <div class="game-symbol">🎈</div>
-   </div>
+   <div class="game-cover cover-pop"><div class="game-symbol">🎈</div></div>
    <div class="game-content">
     <div class="game-top">
      <span class="category">ARCADE</span>
      <span class="game-status">PRÓXIMAMENTE</span>
     </div>
     <h3>POP MASTER</h3>
-    <p>
-     Pon a prueba tu habilidad con globos,
-     objetivos y desafíos contrarreloj.
-    </p>
-    <div class="game-button">EN PREPARACIÓN</div>
+    <p>Pon a prueba tu habilidad con globos, objetivos y desafíos contrarreloj.</p>
+    <div class="game-button">🔒 EN PREPARACIÓN</div>
    </div>
   </article>
 
  </div>
 
  <div class="catalog-note">
-  <strong>🎮 Estamos preparando algo grande.</strong>
-  <br>
-  Los juegos se irán publicando cuando estén terminados
-  y probados. ¡Pronto habrá novedades en TIK-PRO!
+  <strong>🎮 ACCESO EXCLUSIVO TIK-PRO</strong><br>
+  Para jugar necesitarás iniciar sesión y tener una suscripción
+  de pago activa. Los juegos se habilitarán cuando estén terminados.
  </div>
-
 </section>
 
 <!-- CONTROL LIVE -->
 <section class="features" id="control">
  <div class="section-title">
   <h2>CONTROL EN DIRECTO</h2>
-  <p>
-   Herramientas para gestionar las interacciones
-   de tu comunidad.
-  </p>
+  <p>Herramientas para gestionar las interacciones de tu comunidad.</p>
   <a class="main-button" href="control.html">ABRIR CONTROL LIVE →</a>
  </div>
 
@@ -705,11 +669,11 @@ footer{
  </div>
 </section>
 
-<!-- PRECIOS -->
+<!-- PLANES -->
 <section class="pricing-section" id="precios">
  <div class="section-title">
   <h2>ELIGE TU PLAN TIK-PRO</h2>
-  <p>Empieza gratis o elige la duración que mejor se adapte a ti.</p>
+  <p>Los planes de pago permiten acceder a los juegos publicados.</p>
  </div>
 
  <div class="pricing-grid">
@@ -718,79 +682,46 @@ footer{
    <div class="plan-label">PLAN BÁSICO</div>
    <h3>FREE</h3>
    <div class="price">0 € <small>/ siempre</small></div>
-   <p class="price-description">
-    Descubre TIK-PRO y empieza a disfrutar de sus herramientas.
-   </p>
+   <p class="price-description">Descubre TIK-PRO y empieza a conocer la plataforma.</p>
    <ul class="price-features">
     <li>Acceso a tu cuenta</li>
-    <li>Juegos gratuitos disponibles</li>
-    <li>Herramientas básicas</li>
+    <li>Ver el catálogo de juegos</li>
+    <li>Sin acceso a los juegos</li>
    </ul>
-   <a class="price-button" href="cuenta.html">EMPEZAR GRATIS →</a>
+   <a class="price-button" href="cuenta.html">MI CUENTA →</a>
   </article>
 
-  <article class="price-card weekly">
-   <div class="plan-label">⚡ PLAN SEMANAL</div>
-   <h3>SEMANAL</h3>
-   <div class="price">5,99 € <small>/ semana</small></div>
-   <p class="price-description">
-    Prueba las ventajas de TIK-PRO durante una semana.
-   </p>
+  <article class="price-card pro">
+   <div class="plan-label">⚡ PLAN PRO</div>
+   <h3>PRO</h3>
+   <div class="price">10,99 €</div>
+   <p class="price-description">Acceso a los juegos publicados con una suscripción PRO activa.</p>
    <ul class="price-features">
-    <li>Ventajas del plan FREE</li>
+    <li>Acceso a juegos publicados</li>
     <li>Herramientas de pago</li>
-    <li>Opciones adicionales</li>
+    <li>Ventajas PRO</li>
    </ul>
-   <button class="price-button" type="button" onclick="buyPlan('SEMANAL',this)">
-    ELEGIR SEMANAL →
-   </button>
+   <a class="price-button" href="cuenta.html">CONSULTAR PLAN →</a>
   </article>
 
-  <article class="price-card monthly">
-   <div class="recommended">PLAN DESTACADO</div>
-   <div class="plan-label">🚀 PLAN MENSUAL</div>
-   <h3>MENSUAL</h3>
-   <div class="price">13,99 € <small>/ mes</small></div>
-   <p class="price-description">
-    Disfruta de las ventajas de TIK-PRO durante un mes.
-   </p>
+  <article class="price-card premium">
+   <div class="plan-label">👑 PLAN PREMIUM</div>
+   <h3>PREMIUM</h3>
+   <div class="price">14,99 €</div>
+   <p class="price-description">Acceso a los juegos publicados con una suscripción PREMIUM activa.</p>
    <ul class="price-features">
-    <li>Ventajas del plan FREE</li>
+    <li>Acceso a juegos publicados</li>
     <li>Herramientas de pago</li>
-    <li>Más opciones de personalización</li>
-    <li>Contenido exclusivo</li>
+    <li>Ventajas PREMIUM</li>
    </ul>
-   <button class="price-button" type="button" onclick="buyPlan('MENSUAL',this)">
-    ELEGIR MENSUAL →
-   </button>
-  </article>
-
-  <article class="price-card bimonthly">
-   <div class="plan-label">👑 PLAN BIMENSUAL</div>
-   <h3>BIMENSUAL</h3>
-   <div class="price">23,99 € <small>/ 2 meses</small></div>
-   <p class="price-description">
-    Dos meses de acceso a las ventajas de TIK-PRO.
-   </p>
-   <ul class="price-features">
-    <li>Ventajas del plan FREE</li>
-    <li>Herramientas de pago</li>
-    <li>Personalización avanzada</li>
-    <li>Contenido exclusivo</li>
-   </ul>
-   <button class="price-button" type="button" onclick="buyPlan('BIMENSUAL',this)">
-    ELEGIR BIMENSUAL →
-   </button>
+   <a class="price-button" href="cuenta.html">CONSULTAR PLAN →</a>
   </article>
 
  </div>
 
- <div id="payment-status" class="payment-status" role="status" aria-live="polite"></div>
-
  <p class="price-note">
-  Los pagos dependen de la configuración del servicio de pago.
-  Los planes y sus precios deben estar configurados y verificados
-  en el servidor antes de activar cobros reales.
+  Los precios mostrados son los registrados en el catálogo de planes.
+  No se realizan cobros desde esta página.
  </p>
 </section>
 
@@ -798,10 +729,7 @@ footer{
 <section class="account-section">
  <div class="section-title">
   <h2>BIENVENIDO A TIK-PRO</h2>
-  <p>
-   Tu espacio para jugar, crear y compartir experiencias
-   con tu comunidad.
-  </p>
+  <p>Tu espacio para jugar, crear y compartir experiencias con tu comunidad.</p>
  </div>
  <a class="main-button" href="cuenta.html">ENTRAR EN MI CUENTA →</a>
 </section>
@@ -812,69 +740,82 @@ footer{
  © 2026 TIK-PRO. Todos los derechos reservados.
 </footer>
 
+<!-- SUPABASE -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase.js"></script>
+
 <script>
-const SUPABASE_FUNCTION_URL =
- "https://etyruszkrrdsqadenuxp.supabase.co/functions/v1/hyper-task";
+const accessTitle = document.getElementById("access-title");
+const accessMessage = document.getElementById("access-message");
+const accessBadge = document.getElementById("access-badge");
 
-async function buyPlan(plan, button) {
- const status = document.getElementById("payment-status");
- const originalText = button.textContent;
+function showAccess(title, message, badge, allowed) {
+ accessTitle.textContent = title;
+ accessMessage.textContent = message;
+ accessBadge.textContent = badge;
+ accessBadge.className = "access-badge " + (allowed ? "allowed" : "denied");
+}
 
- button.disabled = true;
- button.textContent = "CONECTANDO...";
-
- status.className = "payment-status visible";
- status.textContent = "Estamos preparando tu pedido...";
-
+async function checkTikproAccess() {
  try {
-  const response = await fetch(SUPABASE_FUNCTION_URL, {
-   method: "POST",
-   headers: {"Content-Type": "application/json"},
-   body: JSON.stringify({plan})
-  });
+  if (typeof supabaseClient === "undefined") {
+   throw new Error("No se ha cargado la conexión con Supabase.");
+  }
 
-  const data = await response.json();
+  const { data: sessionData, error: sessionError } =
+   await supabaseClient.auth.getSession();
 
-  if (!response.ok) {
-   throw new Error(
-    data.error || data.message || "No se pudo crear el pedido."
+  if (sessionError) throw sessionError;
+
+  if (!sessionData.session) {
+   showAccess(
+    "NO HAS INICIADO SESIÓN",
+    "Inicia sesión en tu cuenta. Necesitas un plan de pago activo para jugar.",
+    "🔒 SIN SESIÓN",
+    false
+   );
+   return;
+  }
+
+  const { data: allowed, error } =
+   await supabaseClient.rpc("can_play_tikpro");
+
+  if (error) throw error;
+
+  if (allowed === true) {
+   showAccess(
+    "SUSCRIPCIÓN ACTIVA",
+    "Tu cuenta tiene acceso a los juegos publicados de TIK-PRO.",
+    "✓ PLAN ACTIVO",
+    true
+   );
+  } else {
+   showAccess(
+    "NO TIENES UN PLAN ACTIVO",
+    "Tu cuenta puede consultar el catálogo, pero necesitas una suscripción de pago vigente para jugar.",
+    "🔒 JUEGOS BLOQUEADOS",
+    false
    );
   }
 
-  if (!data.approvalUrl) {
-   throw new Error("El servidor no ha devuelto el enlace de aprobación.");
-  }
+ } catch (error) {
+  console.error("Error comprobando el acceso:", error);
 
-  const approvalUrl = new URL(data.approvalUrl);
-
-  if (approvalUrl.protocol !== "https:") {
-   throw new Error("El enlace de pago recibido no es seguro.");
-  }
-
-  status.replaceChildren();
-
-  const message = document.createElement("p");
-  message.textContent =
-   "Pedido creado correctamente. Plan: " + plan +
-   ". Número de pedido: " + (data.orderId || "No disponible");
-
-  const link = document.createElement("a");
-  link.href = approvalUrl.href;
-  link.target = "_blank";
-  link.rel = "noopener noreferrer";
-  link.textContent = "CONTINUAR EN PAYPAL →";
-
-  status.append(message, link);
-
- } catch(error) {
-  status.textContent =
-   "Error: " +
-   (error.message || "No se pudo conectar con el servicio de pago.");
- } finally {
-  button.disabled = false;
-  button.textContent = originalText;
+  showAccess(
+   "NO SE PUDO VERIFICAR TU CUENTA",
+   "No hemos podido comprobar tu suscripción. Por seguridad, el acceso a los juegos permanece bloqueado.",
+   "🔒 VERIFICACIÓN",
+   false
+  );
  }
 }
+
+checkTikproAccess();
+
+// Actualizar el estado si el usuario inicia o cierra sesión
+supabaseClient.auth.onAuthStateChange(() => {
+ checkTikproAccess();
+});
 </script>
 
 </body>
