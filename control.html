@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -15,26 +16,39 @@
  --white:#fff;
  --muted:#A3A3B5;
  --border:#292943;
+ --green:#35D69A;
+ --red:#FF5577;
+ --yellow:#FFC857;
 }
 
 *{box-sizing:border-box;margin:0;padding:0}
 
+html{scroll-behavior:smooth}
+
 body{
- background:var(--bg);
+ background:
+ radial-gradient(ellipse at 10% 0%,#07344a33,transparent 35%),
+ radial-gradient(ellipse at 90% 15%,#501b7133,transparent 35%),
+ var(--bg);
  color:var(--white);
  font-family:Arial,sans-serif;
  min-height:100vh;
 }
 
+button,input,select{font:inherit}
+
 header{
  background:#0D0D19;
- padding:20px 6%;
+ padding:17px 6%;
  border-bottom:1px solid var(--border);
  display:flex;
  justify-content:space-between;
  align-items:center;
  flex-wrap:wrap;
  gap:15px;
+ position:sticky;
+ top:0;
+ z-index:20;
 }
 
 .logo{
@@ -47,70 +61,162 @@ header{
 
 .logo span{color:white}
 
+.header-right{
+ display:flex;
+ align-items:center;
+ gap:18px;
+}
+
 header a{
  color:white;
  text-decoration:none;
- font-size:14px;
+ font-size:13px;
  font-weight:bold;
- transition:.2s;
 }
 
 header a:hover{color:var(--blue)}
 
+.live-indicator{
+ display:flex;
+ align-items:center;
+ gap:8px;
+ color:var(--green);
+ font-size:12px;
+ font-weight:bold;
+}
+
+.live-dot{
+ width:9px;
+ height:9px;
+ background:var(--green);
+ border-radius:50%;
+ box-shadow:0 0 12px var(--green);
+}
+
 .container{
- max-width:1150px;
- margin:40px auto;
- padding:0 20px;
+ max-width:1200px;
+ margin:35px auto;
+ padding:0 22px;
+}
+
+.heading{
+ display:flex;
+ justify-content:space-between;
+ align-items:flex-end;
+ gap:20px;
+ flex-wrap:wrap;
+ margin-bottom:28px;
 }
 
 h1{
- font-size:36px;
- margin-bottom:10px;
+ font-size:clamp(29px,5vw,43px);
+ background:linear-gradient(90deg,var(--blue),var(--purple));
+ -webkit-background-clip:text;
+ background-clip:text;
+ color:transparent;
+ margin-bottom:9px;
+}
+
+.subtitle{
+ color:var(--muted);
+ font-size:14px;
+ line-height:1.6;
+}
+
+.date-label{
+ color:var(--muted);
+ font-size:12px;
+ background:#111120;
+ border:1px solid var(--border);
+ padding:10px 14px;
+ border-radius:9px;
+}
+
+.section{
+ background:linear-gradient(145deg,#151526,#10101C);
+ border:1px solid var(--border);
+ border-radius:16px;
+ padding:24px;
+ margin-bottom:22px;
+ box-shadow:0 8px 25px #0003;
+}
+
+.section h2{
+ color:var(--blue);
+ font-size:17px;
+ margin-bottom:19px;
+ letter-spacing:.5px;
+}
+
+.top-grid{
+ display:grid;
+ grid-template-columns:repeat(4,1fr);
+ gap:15px;
+ margin-bottom:22px;
+}
+
+.stat{
+ background:linear-gradient(145deg,#151526,#090914);
+ border:1px solid var(--border);
+ border-radius:14px;
+ padding:21px 13px;
+ transition:.2s;
+}
+
+.stat:hover{
+ border-color:var(--blue);
+ transform:translateY(-3px);
+}
+
+.stat-icon{font-size:23px;margin-bottom:12px}
+
+.number{
+ font-size:31px;
+ font-weight:900;
+ margin-bottom:7px;
  background:linear-gradient(90deg,var(--blue),var(--purple));
  -webkit-background-clip:text;
  background-clip:text;
  color:transparent;
 }
 
-.subtitle{
+.stat-name{
  color:var(--muted);
- margin-bottom:30px;
- line-height:1.6;
+ font-size:11px;
+ letter-spacing:1px;
 }
 
-.section{
- background:linear-gradient(145deg,#151526,#10101C);
- border:1px solid var(--border);
- border-radius:15px;
- padding:25px;
- margin-bottom:23px;
- box-shadow:0 8px 25px #0003;
+.stat small{
+ display:block;
+ color:#77778e;
+ font-size:11px;
+ margin-top:8px;
 }
 
-.section h2{
- color:var(--blue);
- font-size:19px;
- margin-bottom:20px;
- letter-spacing:.5px;
+.content-grid{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:22px;
 }
+
+.field{margin-bottom:15px}
 
 label{
  display:block;
  color:#ccc;
- margin-bottom:9px;
- font-size:14px;
+ margin-bottom:8px;
+ font-size:13px;
 }
 
 input,select{
  width:100%;
- padding:14px;
+ padding:13px;
  background:#090914;
  color:white;
  border:1px solid #383850;
  border-radius:9px;
  outline:none;
- font-size:15px;
- margin-bottom:15px;
+ font-size:14px;
 }
 
 input:focus,select:focus{
@@ -118,146 +224,227 @@ input:focus,select:focus{
  box-shadow:0 0 12px #00D9FF22;
 }
 
+select option{background:#111120;color:white}
+
 button{
  border:0;
  background:linear-gradient(100deg,#00AFCF,#5365E8);
  color:white;
- padding:13px 19px;
+ padding:12px 17px;
  border-radius:8px;
  font-weight:bold;
+ font-size:12px;
  cursor:pointer;
- transition:.25s;
+ transition:.2s;
 }
 
 button:hover{
- transform:translateY(-3px);
- box-shadow:0 0 18px #00D9FF55;
+ transform:translateY(-2px);
+ box-shadow:0 0 17px #00D9FF44;
 }
 
-button:active{transform:scale(.98)}
+button:disabled{
+ opacity:.4;
+ cursor:not-allowed;
+ transform:none;
+ box-shadow:none;
+}
 
 .secondary{
  background:linear-gradient(100deg,#6933B9,#A855F7);
 }
 
-.secondary:hover{
- box-shadow:0 0 18px #A855F755;
+.danger{
+ background:linear-gradient(100deg,#A92D51,#E64D6D);
 }
 
-.profile-info{
+.success{
+ background:linear-gradient(100deg,#138B69,#27C994);
+}
+
+.neutral{
+ background:#292943;
+}
+
+.full{width:100%}
+
+.button-row{
+ display:flex;
+ flex-wrap:wrap;
+ gap:10px;
+}
+
+.button-row button{flex:1}
+
+.info-line{
  color:var(--muted);
- font-size:14px;
- margin-top:14px;
+ font-size:13px;
+ margin-top:13px;
+ line-height:1.6;
 }
 
-.profile-info span{
- color:var(--blue);
- font-weight:bold;
-}
+.info-line strong{color:var(--blue)}
 
-.grid{
- display:grid;
- grid-template-columns:repeat(4,1fr);
- gap:15px;
-}
-
-.stat{
+.status-card{
  background:#090914;
  border:1px solid var(--border);
- border-radius:13px;
- padding:22px 12px;
- text-align:center;
- transition:.25s;
+ border-radius:12px;
+ padding:18px;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:15px;
+ margin-bottom:17px;
 }
 
-.stat:hover{
- border-color:var(--blue);
- transform:translateY(-4px);
- box-shadow:0 0 18px #00D9FF20;
-}
+.status-title{font-size:14px;font-weight:bold}
 
-.stat .number{
- background:linear-gradient(90deg,var(--blue),var(--purple));
- -webkit-background-clip:text;
- background-clip:text;
- color:transparent;
- font-size:32px;
- font-weight:900;
- margin-bottom:8px;
-}
-
-.stat .name{
+.status-description{
  color:var(--muted);
  font-size:12px;
- letter-spacing:1px;
+ margin-top:6px;
 }
 
-.actions{
+.status-badge{
+ border-radius:30px;
+ padding:8px 12px;
+ font-size:11px;
+ font-weight:bold;
+ white-space:nowrap;
+ background:#27243B;
+ color:var(--yellow);
+}
+
+.status-badge.running{
+ background:#123B31;
+ color:var(--green);
+}
+
+.status-badge.paused{
+ background:#40351C;
+ color:var(--yellow);
+}
+
+.status-badge.stopped{
+ background:#3B202B;
+ color:var(--red);
+}
+
+.game-preview{
+ background:
+ radial-gradient(circle at 85% 20%,#A855F733,transparent 35%),
+ linear-gradient(135deg,#0A1B2A,#151526);
+ border:1px solid #34436B;
+ border-radius:12px;
+ padding:20px;
+ margin-top:15px;
+}
+
+.game-preview .game-label{
+ color:var(--blue);
+ font-size:10px;
+ font-weight:bold;
+ letter-spacing:2px;
+ margin-bottom:10px;
+}
+
+.game-preview h3{
+ font-size:23px;
+ margin-bottom:7px;
+}
+
+.game-preview p{
+ color:var(--muted);
+ font-size:12px;
+ line-height:1.6;
+}
+
+.actions-grid{
  display:grid;
  grid-template-columns:repeat(3,1fr);
  gap:12px;
 }
 
-.actions button{
- min-height:58px;
- font-size:14px;
+.action-button{
+ min-height:75px;
+ font-size:13px;
+}
+
+.action-button span{
+ display:block;
+ font-size:23px;
+ margin-bottom:7px;
 }
 
 .activity{
  background:#090914;
  border:1px solid var(--border);
- border-radius:10px;
- padding:15px;
- min-height:100px;
- max-height:260px;
+ border-radius:11px;
+ padding:8px 15px;
+ min-height:110px;
+ max-height:330px;
  overflow-y:auto;
 }
 
-.activity p{
- color:#ccc;
- font-size:14px;
- padding:11px 0;
+.activity-item{
+ display:flex;
+ justify-content:space-between;
+ gap:15px;
+ padding:13px 0;
  border-bottom:1px solid #222238;
+ font-size:13px;
+ color:#ddd;
 }
 
-.activity p:last-child{border-bottom:none}
+.activity-item:last-child{border-bottom:0}
+
+.activity-time{
+ color:#77778e;
+ font-size:11px;
+ white-space:nowrap;
+}
+
+.empty{
+ color:var(--muted);
+ padding:20px 0;
+ text-align:center;
+ font-size:13px;
+}
 
 .notice{
  border:1px solid #34436B;
  background:linear-gradient(110deg,#111C32,#17132B);
  color:#B8C6E5;
  padding:17px;
- border-radius:10px;
- font-size:13px;
- line-height:1.7;
+ border-radius:11px;
+ font-size:12px;
+ line-height:1.8;
+ margin-top:22px;
 }
 
 .notice strong{color:var(--blue)}
 
-.status{
- color:var(--blue);
- font-size:13px;
- margin-top:13px;
-}
-
 footer{
  text-align:center;
- padding:25px;
+ padding:27px;
  color:#777;
  border-top:1px solid var(--border);
  font-size:12px;
 }
 
-@media(max-width:750px){
- .grid{grid-template-columns:repeat(2,1fr)}
- .actions{grid-template-columns:1fr}
- h1{font-size:29px}
+@media(max-width:850px){
+ .top-grid{grid-template-columns:repeat(2,1fr)}
+ .content-grid{grid-template-columns:1fr}
 }
 
-@media(max-width:400px){
- .stat{padding:15px 7px}
- .stat .number{font-size:25px}
+@media(max-width:550px){
+ header{padding:15px 5%}
+ .container{padding:0 14px;margin:25px auto}
  .section{padding:18px}
+ .actions-grid{grid-template-columns:1fr}
+ .button-row{flex-direction:column}
+ .button-row button{width:100%}
+ .date-label{width:100%}
 }
 </style>
 </head>
@@ -266,147 +453,398 @@ footer{
 
 <header>
  <div class="logo">TIK<span>-PRO</span></div>
- <a href="index.html">← VOLVER AL INICIO</a>
+
+ <div class="header-right">
+  <div class="live-indicator">
+   <span class="live-dot"></span>
+   CONTROL ACTIVO
+  </div>
+  <a href="index.html">← VOLVER AL INICIO</a>
+ </div>
 </header>
 
 <main class="container">
 
- <h1>CONTROL LIVE</h1>
- <p class="subtitle">
-  Tu centro de control. Gestiona tus juegos y las interacciones de tu comunidad.
- </p>
+ <div class="heading">
+  <div>
+   <h1>CENTRO DE CONTROL LIVE</h1>
+   <p class="subtitle">
+    Gestiona tus partidas, configura tus juegos y controla las interacciones.
+   </p>
+  </div>
+  <div class="date-label" id="currentDate">Cargando fecha...</div>
+ </div>
+
+ <!-- ESTADÍSTICAS -->
+
+ <div class="top-grid">
+
+  <div class="stat">
+   <div class="stat-icon">❤️</div>
+   <div class="number" id="likes">0</div>
+   <div class="stat-name">ME GUSTA</div>
+   <small>Eventos de demostración</small>
+  </div>
+
+  <div class="stat">
+   <div class="stat-icon">💬</div>
+   <div class="number" id="comments">0</div>
+   <div class="stat-name">COMENTARIOS</div>
+   <small>Eventos de demostración</small>
+  </div>
+
+  <div class="stat">
+   <div class="stat-icon">🎁</div>
+   <div class="number" id="gifts">0</div>
+   <div class="stat-name">REGALOS</div>
+   <small>Eventos de demostración</small>
+  </div>
+
+  <div class="stat">
+   <div class="stat-icon">👀</div>
+   <div class="number" id="viewers">0</div>
+   <div class="stat-name">ESPECTADORES</div>
+   <small>Dato de prueba manual</small>
+  </div>
+
+ </div>
+
+ <div class="content-grid">
+
+  <!-- PERFIL -->
+
+  <section class="section">
+   <h2>👤 PERFIL DEL DIRECTO</h2>
+
+   <div class="field">
+    <label for="streamer">Nombre de usuario</label>
+    <input id="streamer" type="text"
+     placeholder="Escribe tu usuario de TikTok"
+     maxlength="30">
+   </div>
+
+   <button class="full" id="saveStreamer">
+    GUARDAR USUARIO
+   </button>
+
+   <p class="info-line">
+    Usuario configurado:
+    <strong id="savedStreamer">No configurado</strong>
+   </p>
+  </section>
+
+  <!-- SELECCIÓN DE JUEGO -->
+
+  <section class="section">
+   <h2>🎮 SELECCIÓN DE JUEGO</h2>
+
+   <div class="field">
+    <label for="game">Selecciona tu juego</label>
+    <select id="game">
+     <option value="NEON JUMP">⚡ NEON JUMP</option>
+     <option value="BALLOON CHALLENGE">🎈 BALLOON CHALLENGE</option>
+     <option value="PARKOURPRO">🏃 PARKOURPRO</option>
+     <option value="TURBO ARENA">🏁 TURBO ARENA</option>
+     <option value="DARK MYSTERY">🌑 DARK MYSTERY</option>
+     <option value="PROBALLS">🔮 PROBALLS</option>
+    </select>
+   </div>
+
+   <div class="button-row">
+    <button id="saveGame">GUARDAR JUEGO</button>
+    <button class="secondary" id="openGame">ABRIR JUEGO ↗</button>
+   </div>
+
+   <div class="game-preview">
+    <div class="game-label">JUEGO SELECCIONADO</div>
+    <h3 id="previewName">NEON JUMP</h3>
+    <p id="previewDescription">
+     Salta, esquiva obstáculos y supera tu récord.
+    </p>
+   </div>
+  </section>
+
+ </div>
+
+ <!-- CONTROL DE PARTIDA -->
 
  <section class="section">
-  <h2>👤 MI CUENTA LIVE</h2>
+  <h2>⚡ CONTROL DE PARTIDA</h2>
 
-  <label for="streamer">Nombre de usuario</label>
-  <input type="text" id="streamer" placeholder="Escribe tu nombre de usuario">
+  <div class="status-card">
+   <div>
+    <div class="status-title">Estado de la partida</div>
+    <div class="status-description" id="statusDescription">
+     La partida todavía no ha comenzado.
+    </div>
+   </div>
 
-  <button onclick="saveStreamer()">GUARDAR USUARIO</button>
+   <span class="status-badge stopped" id="gameStatus">
+    DETENIDA
+   </span>
+  </div>
 
-  <p class="profile-info">
-   Usuario configurado:
-   <span id="savedStreamer">No configurado</span>
+  <div class="button-row">
+   <button class="success" id="startGame">▶ INICIAR</button>
+   <button class="secondary" id="pauseGame">Ⅱ PAUSAR</button>
+   <button class="danger" id="resetGame">↻ REINICIAR</button>
+  </div>
+
+  <p class="info-line">
+   Los controles envían órdenes a la pestaña del juego.
+   El juego debe estar preparado para recibirlas.
   </p>
  </section>
 
- <section class="section">
-  <h2>🎮 SELECCIONAR JUEGO</h2>
-
-  <label for="game">Elige el juego que quieres utilizar</label>
-
-  <select id="game">
-   <option value="NEON JUMP">⚡ NEON JUMP</option>
-   <option value="BALLOON CHALLENGE">🎈 BALLOON CHALLENGE</option>
-   <option value="PARKOURPRO">🏃 PARKOURPRO</option>
-   <option value="TIKJORDI RACING">🏎️ TIKJORDI RACING</option>
-   <option value="TIKJORDI HORROR">👻 TIKJORDI HORROR</option>
-   <option value="TIKJORDI BALLS">⚽ TIKJORDI BALLS</option>
-   <option value="TURBO ARENA">🏁 TURBO ARENA</option>
-  </select>
-
-  <button onclick="saveGame()">GUARDAR JUEGO</button>
-  <button class="secondary" onclick="openGame()">ABRIR JUEGO</button>
-
-  <p class="status" id="gameStatus"></p>
- </section>
+ <!-- INTERACCIONES -->
 
  <section class="section">
-  <h2>📊 ESTADÍSTICAS LIVE</h2>
+  <h2>🎁 SIMULADOR DE INTERACCIONES</h2>
 
-  <div class="grid">
-   <div class="stat">
-    <div class="number" id="likes">0</div>
-    <div class="name">❤️ ME GUSTA</div>
-   </div>
+  <p class="subtitle" style="margin-bottom:18px">
+   Prueba los eventos y comprueba cómo llegan al juego.
+  </p>
 
-   <div class="stat">
-    <div class="number" id="comments">0</div>
-    <div class="name">💬 COMENTARIOS</div>
-   </div>
+  <div class="actions-grid">
 
-   <div class="stat">
-    <div class="number" id="gifts">0</div>
-    <div class="name">🎁 REGALOS</div>
-   </div>
+   <button class="action-button" id="addLike">
+    <span>❤️</span>
+    ENVIAR LIKE
+   </button>
 
-   <div class="stat">
-    <div class="number" id="viewers">0</div>
-    <div class="name">👀 ESPECTADORES</div>
-   </div>
+   <button class="action-button secondary" id="addComment">
+    <span>💬</span>
+    ENVIAR COMENTARIO
+   </button>
+
+   <button class="action-button success" id="addGift">
+    <span>🎁</span>
+    ENVIAR REGALO
+   </button>
+
   </div>
+
+  <p class="info-line">
+   Estos botones generan eventos de prueba. No envían regalos ni likes reales a TikTok.
+  </p>
  </section>
 
- <section class="section">
-  <h2>⚡ INTERACCIONES LIVE</h2>
+ <!-- ESPECTADORES -->
 
-  <div class="actions">
-   <button onclick="addLike()">❤️ ME GUSTA</button>
-   <button class="secondary" onclick="addComment()">💬 COMENTARIO</button>
-   <button onclick="addGift()">🎁 REGALO</button>
+ <section class="section">
+  <h2>👀 ESPECTADORES DE PRUEBA</h2>
+
+  <div class="field">
+   <label for="viewersInput">Cantidad de espectadores para la simulación</label>
+   <input id="viewersInput" type="number" min="0" max="999999"
+    placeholder="Ejemplo: 25">
   </div>
+
+  <button id="saveViewers">ACTUALIZAR ESPECTADORES</button>
  </section>
 
+ <!-- ACTIVIDAD -->
+
  <section class="section">
-  <h2>📡 ACTIVIDAD RECIENTE</h2>
+  <h2>📡 REGISTRO DE ACTIVIDAD</h2>
 
   <div class="activity" id="activity">
-   <p>Esperando actividad...</p>
+   <div class="empty">Esperando actividad...</div>
   </div>
 
   <br>
-  <button class="secondary" onclick="resetPanel()">REINICIAR ESTADÍSTICAS</button>
+
+  <div class="button-row">
+   <button class="neutral" id="clearActivity">LIMPIAR ACTIVIDAD</button>
+   <button class="danger" id="resetStats">REINICIAR ESTADÍSTICAS</button>
+  </div>
+ </section>
+
+ <!-- ACCESOS -->
+
+ <section class="section">
+  <h2>🔗 ACCESOS RÁPIDOS</h2>
+
+  <div class="button-row">
+   <button onclick="location.href='overlays.html'">
+    ABRIR OVERLAYS ↗
+   </button>
+
+   <button class="secondary" onclick="location.href='index.html'">
+    PÁGINA PRINCIPAL ↗
+   </button>
+
+   <button class="neutral" onclick="location.href='cuenta.html'">
+    MI CUENTA ↗
+   </button>
+  </div>
  </section>
 
  <div class="notice">
-  <strong>ESTADO DEL SISTEMA:</strong>
-  Panel en modo de desarrollo. Las interacciones son datos de demostración.
-  Todavía no existe conexión automática con TikTok LIVE.
+  <strong>INFORMACIÓN DEL SISTEMA</strong><br>
+  Este centro de control guarda la configuración en este navegador.
+  Las estadísticas y las interacciones son simuladas.
+  Para recibir datos reales de TikTok LIVE hace falta conectar una fuente
+  de eventos compatible y autorizada. Los juegos también deben implementar
+  la recepción de las órdenes enviadas desde este panel.
  </div>
 
 </main>
 
 <footer>
- © 2026 TIK-PRO · CONTROL LIVE
+ © 2026 TIK-PRO · CENTRO DE CONTROL LIVE
 </footer>
 
 <script>
-let likes=0;
-let comments=0;
-let gifts=0;
-let viewers=0;
+const STORAGE={
+ streamer:"tikpro_streamer",
+ game:"tikpro_game",
+ stats:"tikpro_control_stats",
+ activity:"tikpro_control_activity",
+ event:"tikpro_game_event"
+};
+
+const descriptions={
+ "NEON JUMP":"Salta, esquiva obstáculos y supera tu récord.",
+ "BALLOON CHALLENGE":"Disfruta de desafíos interactivos con globos.",
+ "PARKOURPRO":"Supera plataformas y alcanza la meta.",
+ "TURBO ARENA":"Compite y demuestra tus habilidades.",
+ "DARK MYSTERY":"Explora escenarios misteriosos.",
+ "PROBALLS":"Disfruta de desafíos arcade."
+};
+
+let stats={
+ likes:0,
+ comments:0,
+ gifts:0,
+ viewers:0
+};
+
+let activities=[];
+
+let gameState="stopped";
+
+const $=id=>document.getElementById(id);
+
+function saveJSON(key,value){
+ localStorage.setItem(key,JSON.stringify(value));
+}
+
+function loadJSON(key,fallback){
+ try{
+  return JSON.parse(localStorage.getItem(key))||fallback;
+ }catch(error){
+  return fallback;
+ }
+}
+
+function updateDate(){
+ $("currentDate").textContent=
+  new Date().toLocaleDateString("es-ES",{
+   weekday:"long",
+   day:"numeric",
+   month:"long",
+   year:"numeric"
+  });
+}
+
+function updateStats(){
+ $("likes").textContent=stats.likes;
+ $("comments").textContent=stats.comments;
+ $("gifts").textContent=stats.gifts;
+ $("viewers").textContent=stats.viewers;
+ saveJSON(STORAGE.stats,stats);
+}
+
+function addActivity(message){
+ const time=new Date().toLocaleTimeString("es-ES",{
+  hour:"2-digit",
+  minute:"2-digit",
+  second:"2-digit"
+ });
+
+ activities.unshift({message,time});
+ activities=activities.slice(0,40);
+
+ saveJSON(STORAGE.activity,activities);
+ renderActivity();
+}
+
+function renderActivity(){
+ const container=$("activity");
+ container.innerHTML="";
+
+ if(!activities.length){
+  container.innerHTML='<div class="empty">Esperando actividad...</div>';
+  return;
+ }
+
+ activities.forEach(item=>{
+  const row=document.createElement("div");
+  row.className="activity-item";
+
+  const message=document.createElement("span");
+  message.textContent=item.message;
+
+  const time=document.createElement("span");
+  time.className="activity-time";
+  time.textContent=item.time;
+
+  row.append(message,time);
+  container.appendChild(row);
+ });
+}
+
+function sendEvent(type,extra={}){
+ const event={
+  type,
+  game:localStorage.getItem(STORAGE.game)||"NEON JUMP",
+  username:localStorage.getItem(STORAGE.streamer)||"",
+  time:Date.now(),
+  id:Date.now()+"-"+Math.random().toString(16).slice(2),
+  ...extra
+ };
+
+ localStorage.setItem(STORAGE.event,JSON.stringify(event));
+ return event;
+}
 
 function saveStreamer(){
- const username=document.getElementById("streamer").value.trim();
+ const username=$("streamer").value.trim().replace(/^@+/,"");
 
  if(!username){
   alert("Escribe tu nombre de usuario.");
   return;
  }
 
- const cleanUsername=username.replace(/^@+/,"");
+ localStorage.setItem(STORAGE.streamer,username);
+ $("streamer").value=username;
+ $("savedStreamer").textContent="@"+username;
 
- localStorage.setItem("tikpro_streamer",cleanUsername);
+ addActivity("👤 Usuario configurado: @"+username);
+}
 
- document.getElementById("savedStreamer").textContent="@"+cleanUsername;
- document.getElementById("streamer").value=cleanUsername;
+function updateGamePreview(){
+ const game=$("game").value;
 
- addActivity("👤 Usuario guardado: @"+cleanUsername);
+ $("previewName").textContent=game;
+ $("previewDescription").textContent=descriptions[game]||"Juego seleccionado.";
 }
 
 function saveGame(){
- const game=document.getElementById("game").value;
+ const game=$("game").value;
 
- localStorage.setItem("tikpro_game",game);
+ localStorage.setItem(STORAGE.game,game);
+ updateGamePreview();
 
- document.getElementById("gameStatus").textContent=
-  "Juego seleccionado: "+game;
-
+ sendEvent("game_selected",{game});
  addActivity("🎮 Juego seleccionado: "+game);
 }
 
 function openGame(){
- const game=document.getElementById("game").value;
+ saveGame();
+
+ const game=$("game").value;
 
  const games={
   "NEON JUMP":"neon-jump.html",
@@ -417,106 +855,171 @@ function openGame(){
 
  const url=games[game];
 
- if(url){
-  localStorage.setItem("tikpro_game",game);
-  window.open(url,"_blank");
-  addActivity("🚀 Abriendo "+game);
- }else{
+ if(!url){
   alert("Este juego todavía no tiene una página disponible.");
+  return;
+ }
+
+ const newWindow=window.open(url,"_blank");
+
+ if(!newWindow){
+  alert("El navegador ha bloqueado la ventana. Permite las ventanas emergentes para TIK-PRO.");
+  return;
+ }
+
+ addActivity("🚀 Abriendo "+game);
+}
+
+function updateGameState(state){
+ gameState=state;
+
+ const badge=$("gameStatus");
+ const description=$("statusDescription");
+
+ badge.className="status-badge";
+
+ if(state==="running"){
+  badge.textContent="EN MARCHA";
+  badge.classList.add("running");
+  description.textContent="La partida está iniciada.";
+ }
+
+ if(state==="paused"){
+  badge.textContent="PAUSADA";
+  badge.classList.add("paused");
+  description.textContent="La partida está pausada.";
+ }
+
+ if(state==="stopped"){
+  badge.textContent="DETENIDA";
+  badge.classList.add("stopped");
+  description.textContent="La partida está detenida.";
+ }
+}
+
+function controlGame(action){
+ const game=localStorage.getItem(STORAGE.game)||"NEON JUMP";
+
+ if(action==="start"){
+  updateGameState("running");
+  sendEvent("start");
+  addActivity("▶ Orden de inicio enviada a "+game);
+ }
+
+ if(action==="pause"){
+  if(gameState!=="running"){
+   addActivity("⚠ No hay una partida en marcha para pausar.");
+   return;
+  }
+
+  updateGameState("paused");
+  sendEvent("pause");
+  addActivity("Ⅱ Orden de pausa enviada a "+game);
+ }
+
+ if(action==="reset"){
+  updateGameState("stopped");
+  sendEvent("reset");
+  addActivity("↻ Orden de reinicio enviada a "+game);
  }
 }
 
 function addLike(){
- likes++;
+ stats.likes++;
  updateStats();
- addActivity("❤️ Nuevo me gusta de demostración");
- sendGameEvent("like");
+ sendEvent("like");
+ addActivity("❤️ Like de demostración enviado");
 }
 
 function addComment(){
- comments++;
+ stats.comments++;
  updateStats();
- addActivity("💬 Nuevo comentario de demostración");
- sendGameEvent("comment");
+ sendEvent("comment",{comment:"Comentario de prueba"});
+ addActivity("💬 Comentario de demostración enviado");
 }
 
 function addGift(){
- gifts++;
+ stats.gifts++;
  updateStats();
- addActivity("🎁 Nuevo regalo de demostración");
- sendGameEvent("gift");
+ sendEvent("gift",{gift:"Regalo de prueba"});
+ addActivity("🎁 Regalo de demostración enviado");
 }
 
-function updateStats(){
- document.getElementById("likes").textContent=likes;
- document.getElementById("comments").textContent=comments;
- document.getElementById("gifts").textContent=gifts;
- document.getElementById("viewers").textContent=viewers;
-}
+function saveViewers(){
+ const value=Number($("viewersInput").value);
 
-function addActivity(message){
- const activity=document.getElementById("activity");
-
- if(activity.querySelector("p")?.textContent==="Esperando actividad..."){
-  activity.innerHTML="";
+ if(!Number.isInteger(value)||value<0||value>999999){
+  alert("Introduce una cantidad válida entre 0 y 999999.");
+  return;
  }
 
- const item=document.createElement("p");
- const time=new Date().toLocaleTimeString("es-ES");
-
- item.textContent=time+" — "+message;
- activity.prepend(item);
-}
-
-function sendGameEvent(type){
- const event={
-  type:type,
-  time:Date.now(),
-  game:localStorage.getItem("tikpro_game")||"NEON JUMP"
- };
-
- localStorage.setItem("tikpro_game_event",JSON.stringify(event));
-}
-
-function resetPanel(){
- if(!confirm("¿Seguro que quieres reiniciar las estadísticas?"))return;
-
- likes=0;
- comments=0;
- gifts=0;
- viewers=0;
-
+ stats.viewers=value;
  updateStats();
+ addActivity("👀 Espectadores de prueba actualizados: "+value);
+ $("viewersInput").value="";
+}
 
- document.getElementById("activity").innerHTML=
-  "<p>Esperando actividad...</p>";
+function clearActivity(){
+ if(!confirm("¿Quieres limpiar el registro de actividad?"))return;
+
+ activities=[];
+ saveJSON(STORAGE.activity,activities);
+ renderActivity();
+}
+
+function resetStats(){
+ if(!confirm("¿Quieres reiniciar todas las estadísticas de prueba?"))return;
+
+ stats={likes:0,comments:0,gifts:0,viewers:0};
+ updateStats();
 
  addActivity("🔄 Estadísticas reiniciadas");
 }
 
 function loadSettings(){
- const username=localStorage.getItem("tikpro_streamer");
- const game=localStorage.getItem("tikpro_game");
+ const username=localStorage.getItem(STORAGE.streamer);
+ const game=localStorage.getItem(STORAGE.game);
 
  if(username){
-  document.getElementById("streamer").value=username;
-  document.getElementById("savedStreamer").textContent="@"+username;
+  $("streamer").value=username;
+  $("savedStreamer").textContent="@"+username;
  }
 
- if(game){
-  const selector=document.getElementById("game");
-
-  if([...selector.options].some(option=>option.value===game)){
-   selector.value=game;
-  }
-
-  document.getElementById("gameStatus").textContent=
-   "Juego seleccionado: "+game;
+ if(game&&[...$("game").options].some(option=>option.value===game)){
+  $("game").value=game;
  }
+
+ updateGamePreview();
+
+ stats=loadJSON(STORAGE.stats,stats);
+ activities=loadJSON(STORAGE.activity,[]);
+ updateStats();
+ renderActivity();
+ updateGameState("stopped");
+
+ $("viewersInput").value=stats.viewers;
 }
 
+$("saveStreamer").addEventListener("click",saveStreamer);
+$("saveGame").addEventListener("click",saveGame);
+$("openGame").addEventListener("click",openGame);
+
+$("game").addEventListener("change",updateGamePreview);
+
+$("startGame").addEventListener("click",()=>controlGame("start"));
+$("pauseGame").addEventListener("click",()=>controlGame("pause"));
+$("resetGame").addEventListener("click",()=>controlGame("reset"));
+
+$("addLike").addEventListener("click",addLike);
+$("addComment").addEventListener("click",addComment);
+$("addGift").addEventListener("click",addGift);
+
+$("saveViewers").addEventListener("click",saveViewers);
+$("clearActivity").addEventListener("click",clearActivity);
+$("resetStats").addEventListener("click",resetStats);
+
+updateDate();
 loadSettings();
-updateStats();
 </script>
 
 </body>
