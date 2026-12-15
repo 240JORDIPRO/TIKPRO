@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -5,96 +6,351 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#080812">
 <title>TIK-PRO | ADMIN</title>
-<link rel="stylesheet" href="admin.css">
 
 <style>
 :root{
- --bg:#080812;--panel:#111120;--card:#151526;
- --blue:#00D9FF;--purple:#A855F7;--white:#fff;
- --muted:#A3A3B5;--border:#292943;
+ --bg:#080812;
+ --panel:#111120;
+ --card:#151526;
+ --blue:#00D9FF;
+ --purple:#A855F7;
+ --white:#fff;
+ --muted:#A3A3B5;
+ --border:#292943;
 }
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:var(--bg);color:var(--white);font-family:Arial,sans-serif;min-height:100vh}
-header{min-height:75px;padding:15px 5%;background:#0D0D19;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;gap:15px}
-header h1{color:var(--blue);font-size:25px;font-weight:900}
+body{
+ background:var(--bg);
+ color:var(--white);
+ font-family:Arial,sans-serif;
+ min-height:100vh;
+}
+header{
+ min-height:75px;
+ padding:15px 5%;
+ background:#0D0D19;
+ border-bottom:1px solid var(--border);
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:15px;
+}
+header h1{
+ color:var(--blue);
+ font-size:25px;
+ font-weight:900;
+}
 header h1 span{color:var(--purple)}
-header a{color:var(--muted);text-decoration:none;font-size:13px}
-.layout{display:grid;grid-template-columns:245px 1fr;min-height:calc(100vh - 75px)}
-.sidebar{background:#0D0D19;border-right:1px solid var(--border);padding:25px 15px}
-.sidebar-title{color:#77778D;font-size:11px;font-weight:bold;letter-spacing:2px;padding:10px 12px 18px}
-.menu{display:flex;flex-direction:column;gap:7px}
-.menu button{background:transparent;border:1px solid transparent;color:#B8B8C9;text-align:left;padding:14px;border-radius:9px;cursor:pointer;font-size:14px}
-.menu button:hover,.menu button.active{color:var(--blue);background:#101D2C;border-color:#17435A}
-.menu button span{display:inline-block;width:28px}
-.main{padding:32px;min-width:0}
+header a{
+ color:var(--muted);
+ text-decoration:none;
+ font-size:13px;
+}
+.layout{
+ display:grid;
+ grid-template-columns:245px 1fr;
+ min-height:calc(100vh - 75px);
+}
+.sidebar{
+ background:#0D0D19;
+ border-right:1px solid var(--border);
+ padding:25px 15px;
+}
+.sidebar-title{
+ color:#77778D;
+ font-size:11px;
+ font-weight:bold;
+ letter-spacing:2px;
+ padding:10px 12px 18px;
+}
+.menu{
+ display:flex;
+ flex-direction:column;
+ gap:7px;
+}
+.menu button{
+ background:transparent;
+ border:1px solid transparent;
+ color:#B8B8C9;
+ text-align:left;
+ padding:14px;
+ border-radius:9px;
+ cursor:pointer;
+ font-size:14px;
+}
+.menu button:hover,
+.menu button.active{
+ color:var(--blue);
+ background:#101D2C;
+ border-color:#17435A;
+}
+.menu button span{
+ display:inline-block;
+ width:28px;
+}
+.main{
+ padding:32px;
+ min-width:0;
+}
 .welcome{margin-bottom:28px}
-.welcome h2{font-size:29px;margin-bottom:9px}
-.welcome p{color:var(--muted);font-size:14px;line-height:1.6}
+.welcome h2{
+ font-size:29px;
+ margin-bottom:9px;
+}
+.welcome p{
+ color:var(--muted);
+ font-size:14px;
+ line-height:1.6;
+}
 .section{display:none}
 .section.active{display:block}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:25px}
-.stat-card{background:linear-gradient(145deg,#17172B,#10101C);border:1px solid var(--border);border-radius:13px;padding:21px}
-.stat-card .icon{font-size:23px;margin-bottom:15px}
-.stat-card .value{font-size:29px;font-weight:900;color:var(--blue);margin-bottom:7px}
-.stat-card .label{color:var(--muted);font-size:12px}
-.panel{background:var(--panel);border:1px solid var(--border);border-radius:13px;padding:23px;margin-bottom:20px}
-.panel h3{color:var(--blue);font-size:18px;margin-bottom:18px}
-.panel p{color:var(--muted);font-size:14px;line-height:1.7}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px}
-.module-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:20px}
-.module-card h3{color:var(--blue);margin-bottom:10px;font-size:16px}
-.module-card p{color:var(--muted);font-size:13px;line-height:1.6}
-button.primary{background:linear-gradient(100deg,#00AFCF,#5365E8);color:white;border:0;padding:12px 17px;border-radius:8px;font-weight:bold;cursor:pointer}
-button.secondary{background:#25253A;color:white;border:1px solid var(--border);padding:12px 17px;border-radius:8px;cursor:pointer}
-button.delete-user{background:#351820;color:#FF8585;border:1px solid #783344;padding:9px 12px;border-radius:7px;font-size:11px;font-weight:bold;cursor:pointer}
+.stats{
+ display:grid;
+ grid-template-columns:repeat(4,1fr);
+ gap:16px;
+ margin-bottom:25px;
+}
+.stat-card{
+ background:linear-gradient(145deg,#17172B,#10101C);
+ border:1px solid var(--border);
+ border-radius:13px;
+ padding:21px;
+}
+.stat-card .icon{
+ font-size:23px;
+ margin-bottom:15px;
+}
+.stat-card .value{
+ font-size:29px;
+ font-weight:900;
+ color:var(--blue);
+ margin-bottom:7px;
+}
+.stat-card .label{
+ color:var(--muted);
+ font-size:12px;
+}
+.panel{
+ background:var(--panel);
+ border:1px solid var(--border);
+ border-radius:13px;
+ padding:23px;
+ margin-bottom:20px;
+}
+.panel h3{
+ color:var(--blue);
+ font-size:18px;
+ margin-bottom:18px;
+}
+.panel p{
+ color:var(--muted);
+ font-size:14px;
+ line-height:1.7;
+}
+.cards{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+ gap:16px;
+}
+.module-card{
+ background:var(--card);
+ border:1px solid var(--border);
+ border-radius:12px;
+ padding:20px;
+}
+.module-card h3{
+ color:var(--blue);
+ margin-bottom:10px;
+ font-size:16px;
+}
+.module-card p{
+ color:var(--muted);
+ font-size:13px;
+ line-height:1.6;
+}
+button.primary{
+ background:linear-gradient(100deg,#00AFCF,#5365E8);
+ color:white;
+ border:0;
+ padding:12px 17px;
+ border-radius:8px;
+ font-weight:bold;
+ cursor:pointer;
+}
+button.secondary{
+ background:#25253A;
+ color:white;
+ border:1px solid var(--border);
+ padding:12px 17px;
+ border-radius:8px;
+ cursor:pointer;
+}
+button.delete-user{
+ background:#351820;
+ color:#FF8585;
+ border:1px solid #783344;
+ padding:9px 12px;
+ border-radius:7px;
+ font-size:11px;
+ font-weight:bold;
+ cursor:pointer;
+}
 button.delete-user:hover{background:#55202D}
-button:disabled{opacity:.55;cursor:not-allowed}
-input,select,textarea{width:100%;padding:13px;background:#090914;color:white;border:1px solid #383850;border-radius:8px;outline:none;margin:8px 0 15px;font:inherit}
-input:focus,select:focus,textarea:focus{border-color:var(--blue)}
-select option{background:#111120;color:white}
-label{color:#ccc;font-size:13px}
-textarea{min-height:100px;resize:vertical}
-.form-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+button:disabled{
+ opacity:.55;
+ cursor:not-allowed;
+}
+input,select,textarea{
+ width:100%;
+ padding:13px;
+ background:#090914;
+ color:white;
+ border:1px solid #383850;
+ border-radius:8px;
+ outline:none;
+ margin:8px 0 15px;
+ font:inherit;
+}
+input:focus,select:focus,textarea:focus{
+ border-color:var(--blue);
+}
+select option{
+ background:#111120;
+ color:white;
+}
+label{
+ color:#ccc;
+ font-size:13px;
+}
+textarea{
+ min-height:100px;
+ resize:vertical;
+}
+.form-grid{
+ display:grid;
+ grid-template-columns:repeat(2,1fr);
+ gap:12px;
+}
 .table-wrap{overflow-x:auto}
-table{width:100%;border-collapse:collapse;min-width:720px}
-th,td{text-align:left;padding:14px 12px;border-bottom:1px solid var(--border);font-size:13px}
+table{
+ width:100%;
+ border-collapse:collapse;
+ min-width:720px;
+}
+th,td{
+ text-align:left;
+ padding:14px 12px;
+ border-bottom:1px solid var(--border);
+ font-size:13px;
+}
 th{color:var(--blue)}
 td{color:#ccc}
-.status{display:inline-block;padding:6px 9px;border-radius:20px;background:#132D27;color:#62E5B0;font-size:11px}
-.status.pending{background:#352C16;color:#FFD36A}
-.status.admin{background:#292044;color:#D0A7FF}
-.notice{padding:15px;border:1px solid #34436B;background:#111C32;border-radius:9px;color:#B8C6E5;font-size:13px;line-height:1.7;margin-bottom:20px}
+.status{
+ display:inline-block;
+ padding:6px 9px;
+ border-radius:20px;
+ background:#132D27;
+ color:#62E5B0;
+ font-size:11px;
+}
+.status.pending{
+ background:#352C16;
+ color:#FFD36A;
+}
+.notice{
+ padding:15px;
+ border:1px solid #34436B;
+ background:#111C32;
+ border-radius:9px;
+ color:#B8C6E5;
+ font-size:13px;
+ line-height:1.7;
+ margin-bottom:20px;
+}
 .notice strong{color:var(--blue)}
-.result{margin-top:15px;color:var(--blue);font-size:13px;line-height:1.7}
-.empty{color:var(--muted);padding:15px 0;font-size:14px}
+.result{
+ margin-top:15px;
+ color:var(--blue);
+ font-size:13px;
+ line-height:1.7;
+ overflow-wrap:anywhere;
+}
+.empty{
+ color:var(--muted);
+ padding:15px 0;
+ font-size:14px;
+}
 .danger{color:#FF7777}
-.user-toolbar{display:flex;gap:12px;align-items:center;margin-bottom:12px}
+.user-toolbar{
+ display:flex;
+ gap:12px;
+ align-items:center;
+ margin-bottom:12px;
+}
 .user-toolbar input{margin:8px 0}
-.user-count{color:var(--muted);font-size:13px;margin:10px 0}
-.plan-expiry{display:block;color:var(--muted);font-size:11px;margin-top:5px}
+.user-count{
+ color:var(--muted);
+ font-size:13px;
+ margin:10px 0;
+}
+.plan-expiry{
+ display:block;
+ color:var(--muted);
+ font-size:11px;
+ margin-top:5px;
+}
 .gift-panel{border-color:#34436B}
 .gift-panel h3{color:var(--purple)}
-.plan-price{font-size:23px;color:var(--white);font-weight:bold;margin:12px 0}
-.plan-days{font-size:12px;color:var(--muted)}
-.action-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-.protected-label{color:#D0A7FF;font-size:11px;font-weight:bold}
+.plan-price{
+ font-size:23px;
+ color:var(--white);
+ font-weight:bold;
+ margin:12px 0;
+}
+.plan-days{
+ font-size:12px;
+ color:var(--muted);
+}
+.action-grid{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:12px;
+}
+.protected-label{
+ color:#D0A7FF;
+ font-size:11px;
+ font-weight:bold;
+}
 @media(max-width:950px){
  .stats{grid-template-columns:repeat(2,1fr)}
  .layout{grid-template-columns:190px 1fr}
  .action-grid{grid-template-columns:1fr}
 }
 @media(max-width:650px){
- header{height:auto;padding:20px;flex-wrap:wrap}
+ header{
+  height:auto;
+  padding:20px;
+  flex-wrap:wrap;
+ }
  .layout{grid-template-columns:1fr}
- .sidebar{border-right:0;border-bottom:1px solid var(--border);padding:12px}
+ .sidebar{
+  border-right:0;
+  border-bottom:1px solid var(--border);
+  padding:12px;
+ }
  .menu{display:grid;grid-template-columns:repeat(2,1fr)}
  .sidebar-title{padding-bottom:10px}
  .main{padding:20px}
  .stats{grid-template-columns:repeat(2,1fr)}
  .form-grid{grid-template-columns:1fr}
- .user-toolbar{align-items:stretch;flex-direction:column}
+ .user-toolbar{
+  align-items:stretch;
+  flex-direction:column;
+ }
 }
-@media(max-width:380px){.stats{grid-template-columns:1fr}}
+@media(max-width:380px){
+ .stats{grid-template-columns:1fr}
+}
 </style>
 </head>
 
@@ -200,7 +456,7 @@ td{color:#ccc}
    Esta sección consulta Supabase Auth mediante la función protegida
    <strong>super-processor</strong>.
    Desde aquí puedes consultar usuarios y eliminar cuentas normales.
-   Las cuentas de administrador deben estar protegidas también en el servidor.
+   Las cuentas administradoras están protegidas en el servidor.
   </div>
 
   <div class="user-toolbar">
@@ -208,7 +464,6 @@ td{color:#ccc}
     <label for="userSearch">Buscar usuario por correo</label>
     <input id="userSearch" placeholder="Escribe un correo para buscar...">
    </div>
-
    <button class="primary" id="refreshUsers" type="button">ACTUALIZAR</button>
   </div>
 
@@ -226,7 +481,6 @@ td{color:#ccc}
       <th>Acciones</th>
      </tr>
     </thead>
-
     <tbody id="usersTable">
      <tr>
       <td colspan="6">Pulsa ACTUALIZAR para consultar los usuarios.</td>
@@ -247,7 +501,6 @@ td{color:#ccc}
   <p>Estos son los planes disponibles en la plataforma.</p><br>
 
   <div class="cards">
-
    <div class="module-card">
     <h3>FREE</h3>
     <div class="plan-price">0 €</div>
@@ -275,7 +528,6 @@ td{color:#ccc}
     <p>Acceso TIK-PRO.</p>
     <div class="plan-days">Duración: 60 días</div>
    </div>
-
   </div>
  </div>
 
@@ -304,48 +556,37 @@ td{color:#ccc}
   <input type="number" id="giftDays" min="1" max="3650" value="7">
 
   <div class="action-grid">
-
    <div class="module-card">
     <h3>🎁 Regalar plan</h3>
     <p>Asigna una suscripción nueva al usuario.</p><br>
-    <button class="primary" id="grantSubscription" type="button">
-     REGALAR
-    </button>
+    <button class="primary" id="grantSubscription" type="button">REGALAR</button>
    </div>
 
    <div class="module-card">
     <h3>🔄 Renovar plan</h3>
     <p>Añade días al vencimiento vigente del usuario.</p><br>
-    <button class="primary" id="renewSubscription" type="button">
-     RENOVAR
-    </button>
+    <button class="primary" id="renewSubscription" type="button">RENOVAR</button>
    </div>
 
    <div class="module-card">
     <h3>⬇️ Volver a FREE</h3>
-    <p>Quita la suscripción de pago y devuelve la cuenta a FREE.</p><br>
-    <button class="secondary" id="setFree" type="button">
-     ASIGNAR FREE
-    </button>
+    <p>Devuelve la cuenta al plan gratuito.</p><br>
+    <button class="secondary" id="setFree" type="button">ASIGNAR FREE</button>
    </div>
-
   </div>
 
   <p class="result" id="giftResult" role="status"></p>
  </div>
-
 </section>
 
 <!-- PAGOS -->
 <section class="section" id="payments">
  <div class="panel">
   <h3>💳 Gestión de pagos</h3>
-
   <div class="notice">
    Los pagos todavía necesitan captura, verificación y confirmación mediante una pasarela en el servidor.
    Crear un pedido no significa que se haya pagado.
   </div>
-
   <p>No hay pagos verificados conectados.</p>
  </div>
 </section>
@@ -369,50 +610,38 @@ td{color:#ccc}
 
  <div class="panel">
   <h3>Añadir juego al catálogo local</h3>
-
   <label for="newGame">Nombre del juego</label>
   <input id="newGame" placeholder="Nombre del juego">
-
   <label for="newGameFile">Archivo HTML</label>
   <input id="newGameFile" placeholder="ejemplo.html">
-
   <button class="primary" id="addGame">AÑADIR JUEGO</button>
   <p class="result" id="gameResult"></p>
  </div>
-
 </section>
 
 <!-- OVERLAYS -->
 <section class="section" id="overlays">
-
  <div class="panel">
   <h3>🖼️ Gestión de overlays</h3>
-
   <div class="cards">
    <div class="module-card"><h3>🏆 TOP DONADORES</h3><p>Clasificación de donadores.</p></div>
    <div class="module-card"><h3>❤️ TOP LIKES</h3><p>Clasificación de me gusta.</p></div>
    <div class="module-card"><h3>🎁 MEJOR REGALO</h3><p>Panel de regalos destacados.</p></div>
    <div class="module-card"><h3>🔥 MEJOR RACHA</h3><p>Panel de rachas.</p></div>
   </div>
-
   <br>
   <a href="overlays.html" style="color:var(--blue)">ABRIR PÁGINA DE OVERLAYS →</a>
  </div>
-
 </section>
 
 <!-- NOTICIAS -->
 <section class="section" id="news">
-
  <div class="panel">
   <h3>📰 Publicar noticia local</h3>
-
   <label for="newsTitle">Título</label>
   <input id="newsTitle" placeholder="Título de la noticia">
-
   <label for="newsText">Contenido</label>
   <textarea id="newsText" placeholder="Escribe tu noticia..."></textarea>
-
   <button class="primary" id="publishNews">GUARDAR NOTICIA</button>
   <p class="result" id="newsResult"></p>
  </div>
@@ -421,15 +650,12 @@ td{color:#ccc}
   <h3>Noticias guardadas</h3>
   <div id="newsList"><p class="empty">Todavía no hay noticias.</p></div>
  </div>
-
 </section>
 
 <!-- ACTIVIDAD -->
 <section class="section" id="activity">
-
  <div class="panel">
   <h3>📅 Actividad y horarios locales</h3>
-
   <label for="activityTitle">Nombre de la actividad</label>
   <input id="activityTitle" placeholder="Ej. Directo especial">
 
@@ -438,7 +664,6 @@ td{color:#ccc}
     <label for="activityDate">Fecha</label>
     <input type="date" id="activityDate">
    </div>
-
    <div>
     <label for="activityTime">Hora</label>
     <input type="time" id="activityTime">
@@ -453,18 +678,16 @@ td{color:#ccc}
   <h3>Actividades guardadas</h3>
   <div id="activityList"><p class="empty">No hay actividades guardadas.</p></div>
  </div>
-
 </section>
 
 <!-- IMÁGENES -->
 <section class="section" id="images">
-
  <div class="panel">
   <h3>🎨 Gestión de imágenes</h3>
   <p>Añade direcciones de imágenes alojadas en tu web o en un servicio público.</p><br>
 
   <label for="imageName">Nombre de la imagen</label>
-  <input id="imageName" placeholder="Imagen de NEON JUMP">
+  <input id="imageName" placeholder="Imagen del juego">
 
   <label for="imageUrl">Dirección de la imagen</label>
   <input id="imageUrl" type="url" placeholder="https://...">
@@ -477,12 +700,10 @@ td{color:#ccc}
   <h3>Imágenes guardadas</h3>
   <div id="imageList"><p class="empty">No hay imágenes guardadas.</p></div>
  </div>
-
 </section>
 
 <!-- CONFIGURACIÓN -->
 <section class="section" id="settings">
-
  <div class="panel">
   <h3>⚙️ Configuración general local</h3>
 
@@ -501,7 +722,6 @@ td{color:#ccc}
   <p>Exporta los datos locales de este navegador.</p><br>
   <button class="secondary" id="exportData">EXPORTAR DATOS LOCALES</button>
  </div>
-
 </section>
 
 </main>
@@ -556,19 +776,17 @@ function write(key,value){
 }
 
 /* JUEGOS PREDETERMINADOS */
-
 const defaultGames=[
  {name:"NEON JUMP",file:"neon-jump.html"},
  {name:"BALLOON CHALLENGE",file:"juego.html"},
  {name:"PARKOURPRO",file:"parkourpro.html"},
  {name:"TURBO ARENA",file:"turbo-arena.html"},
- {name:"TIKJORDI RACING",file:""},
- {name:"TIKJORDI HORROR",file:""},
- {name:"TIKJORDI BALLS",file:""}
+ {name:"TIK-PRO HORROR",file:""},
+ {name:"TIK-PRO BALLS",file:""},
+ {name:"TIK-PRO RACING",file:""}
 ];
 
 /* NAVEGACIÓN */
-
 function showSection(id){
  document.querySelectorAll(".section").forEach(section=>{
   section.classList.remove("active");
@@ -601,16 +819,13 @@ document.querySelectorAll("[data-go]").forEach(button=>{
  });
 });
 
-/* SUPABASE - USUARIOS */
-
+/* SUPABASE */
 let allUsers=[];
 let usersLoaded=false;
 
 function formatDate(value){
  if(!value)return "Sin caducidad";
-
  const date=new Date(value);
-
  return Number.isNaN(date.getTime())
   ? "—"
   : date.toLocaleString("es-ES");
@@ -619,7 +834,6 @@ function formatDate(value){
 function renderGiftUsers(){
  const select=$("giftUser");
  const previous=select.value;
-
  select.replaceChildren();
 
  const placeholder=document.createElement("option");
@@ -627,7 +841,6 @@ function renderGiftUsers(){
  placeholder.textContent=allUsers.length
   ? "Selecciona un usuario"
   : "No hay usuarios cargados";
-
  select.append(placeholder);
 
  allUsers.forEach(user=>{
@@ -642,8 +855,7 @@ function renderGiftUsers(){
  }
 }
 
-/* PINTAR TABLA DE USUARIOS */
-
+/* TABLA DE USUARIOS */
 function renderUsers(){
  const search=$("userSearch").value.trim().toLowerCase();
 
@@ -657,17 +869,13 @@ function renderUsers(){
  if(!filtered.length){
   const tr=document.createElement("tr");
   const td=document.createElement("td");
-
   td.colSpan=6;
   td.textContent=allUsers.length
    ? "No se encontraron usuarios."
    : "No hay usuarios para mostrar.";
-
   tr.append(td);
   tbody.append(tr);
-
  }else{
-
   filtered.forEach(user=>{
    const tr=document.createElement("tr");
 
@@ -691,44 +899,30 @@ function renderUsers(){
    }
 
    const badge=document.createElement("span");
-
    badge.className="status"+(user.confirmed_at ? "" : " pending");
    badge.textContent=user.confirmed_at
     ? "Correo confirmado"
     : "Pendiente";
-
    status.append(badge);
 
    created.textContent=formatDate(user.created_at);
    lastLogin.textContent=formatDate(user.last_sign_in_at);
 
-   /*
-    La función GET debe devolver is_admin:true o false.
-    Si el usuario es administrador, no se muestra el botón.
-   */
-
    if(user.is_admin===true){
-
     const protectedText=document.createElement("span");
     protectedText.className="protected-label";
     protectedText.textContent="ADMIN PROTEGIDO";
     actions.append(protectedText);
-
    }else if(user.is_admin===false){
-
     const deleteButton=document.createElement("button");
     deleteButton.type="button";
     deleteButton.className="delete-user";
     deleteButton.textContent="ELIMINAR";
-
     deleteButton.addEventListener("click",()=>{
      deleteUser(user.id);
     });
-
     actions.append(deleteButton);
-
    }else{
-
     const unavailable=document.createElement("span");
     unavailable.className="protected-label";
     unavailable.textContent="VERIFICAR ADMIN";
@@ -741,45 +935,33 @@ function renderUsers(){
  }
 
  $("userCount").textContent=
-  "Mostrando "+filtered.length+" de "+allUsers.length+
-  " usuarios cargados.";
+  "Mostrando "+filtered.length+" de "+allUsers.length+" usuarios cargados.";
 
  renderGiftUsers();
 }
 
-/* SESIÓN DE ADMINISTRADOR */
-
+/* SESIÓN DE ADMIN */
 async function getAdminSession(){
-
  if(typeof supabaseClient==="undefined"){
-  throw new Error(
-   "No se ha encontrado supabaseClient. Comprueba supabase.js."
-  );
+  throw new Error("No se ha encontrado supabaseClient. Comprueba supabase.js.");
  }
 
  const {data,error}=await supabaseClient.auth.getSession();
-
  if(error)throw error;
 
  if(!data.session){
-  throw new Error(
-   "No has iniciado sesión. Entra con tu cuenta de administrador."
-  );
+  throw new Error("No has iniciado sesión. Entra con tu cuenta de administrador.");
  }
 
  if(typeof SUPABASE_PUBLIC_KEY==="undefined"){
-  throw new Error(
-   "No se ha encontrado la clave pública de Supabase."
-  );
+  throw new Error("No se ha encontrado la clave pública de Supabase.");
  }
 
  return data.session;
 }
 
 /* CARGAR USUARIOS */
-
 async function loadUsers(){
-
  const button=$("refreshUsers");
  const message=$("usersMessage");
 
@@ -788,7 +970,6 @@ async function loadUsers(){
  message.textContent="Conectando con Supabase...";
 
  try{
-
   const session=await getAdminSession();
 
   const response=await fetch(FUNCTION_URL,{
@@ -802,97 +983,73 @@ async function loadUsers(){
   const result=await response.json();
 
   if(!response.ok){
-   throw new Error(
-    result.error||"No se pudieron cargar los usuarios."
-   );
+   throw new Error(result.error||"No se pudieron cargar los usuarios.");
   }
 
   if(!result.success || !Array.isArray(result.users)){
-   throw new Error(
-    "La función no devolvió una lista válida de usuarios."
-   );
+   throw new Error("La función no devolvió una lista válida de usuarios.");
   }
 
   allUsers=result.users;
   usersLoaded=true;
-
   renderUsers();
 
-  $("totalUsers").textContent=String(
-   result.total ?? allUsers.length
-  );
+  $("totalUsers").textContent=String(result.total ?? allUsers.length);
+  message.textContent="Usuarios cargados correctamente desde Supabase.";
 
-  message.textContent=
-   "Usuarios cargados correctamente desde Supabase.";
+  return true;
 
  }catch(error){
-
-  message.textContent=
-   error.message||"Ha ocurrido un error.";
-
-  $("userCount").textContent=
-   "No se pudieron cargar los usuarios.";
-
+  usersLoaded=false;
+  message.textContent=error.message||"Ha ocurrido un error.";
+  $("userCount").textContent="No se pudieron cargar los usuarios.";
   $("usersTable").replaceChildren();
 
   const tr=document.createElement("tr");
   const td=document.createElement("td");
-
   td.colSpan=6;
-  td.textContent=
-   "No se han podido cargar las cuentas. Revisa el mensaje anterior.";
-
+  td.textContent="No se han podido cargar las cuentas. Revisa el mensaje anterior.";
   tr.append(td);
   $("usersTable").append(tr);
 
- }finally{
+  return false;
 
+ }finally{
   button.disabled=false;
   button.textContent="ACTUALIZAR";
  }
 }
 
-/* ELIMINAR USUARIO */
-
+/* ELIMINAR USUARIO CON COMPROBACIÓN */
 async function deleteUser(userId){
-
  const selectedUser=allUsers.find(user=>user.id===userId);
 
  if(!selectedUser){
-  $("usersMessage").textContent=
-   "No se encuentra el usuario. Actualiza la lista.";
-  return;
- }
-
- if(selectedUser.is_admin===true){
-  $("usersMessage").textContent=
-   "No se puede eliminar una cuenta de administrador.";
+  $("usersMessage").textContent="No se encuentra el usuario. Actualiza la lista.";
   return;
  }
 
  if(selectedUser.is_admin!==false){
   $("usersMessage").textContent=
-   "No se puede eliminar esta cuenta porque no se ha verificado si es administrador.";
+   "No se puede eliminar: la cuenta no está verificada como usuario normal.";
   return;
  }
 
  const email=selectedUser.email||"esta cuenta";
 
  const confirmation=window.confirm(
-  "ATENCIÓN: vas a eliminar la cuenta de "+email+
-  ". Esta acción no se puede deshacer.\n\n"+
-  "¿Quieres continuar?"
+  "ATENCIÓN: vas a eliminar permanentemente la cuenta de "+email+
+  ". Esta acción no se puede deshacer.\n\n¿Quieres continuar?"
  );
 
  if(!confirmation)return;
 
  const typedConfirmation=window.prompt(
-  'Para confirmar la eliminación, escribe exactamente: ELIMINAR'
+  "Para confirmar la eliminación, escribe exactamente: ELIMINAR"
  );
 
  if(typedConfirmation!=="ELIMINAR"){
-  $("usersMessage").textContent=
-   "Eliminación cancelada. No se ha modificado la cuenta.";
+  $("usersMessage").textContent="Eliminación cancelada. No se ha modificado la cuenta.";
   return;
  }
 
@@ -900,11 +1057,9 @@ async function deleteUser(userId){
  const buttons=document.querySelectorAll(".delete-user");
 
  buttons.forEach(button=>button.disabled=true);
-
  message.textContent="Eliminando cuenta en Supabase...";
 
  try{
-
   const session=await getAdminSession();
 
   const response=await fetch(FUNCTION_URL,{
@@ -922,39 +1077,47 @@ async function deleteUser(userId){
 
   const result=await response.json();
 
-  if(!response.ok || !result.success){
-   throw new Error(
-    result.error||"No se pudo eliminar la cuenta."
-   );
+  if(!response.ok || result.success!==true){
+   throw new Error(result.error||"Supabase no ha confirmado la eliminación.");
   }
 
-  message.textContent=
-   "La cuenta "+email+" se ha eliminado correctamente.";
+  if(result.deleted_user_id!==userId){
+   throw new Error("La respuesta del servidor no coincide con la cuenta seleccionada.");
+  }
 
+  message.textContent="El servidor ha confirmado el borrado. Actualizando usuarios...";
+
+  // Volver a consultar la lista real del servidor.
   usersLoaded=false;
+  const refreshed=await loadUsers();
 
-  await loadUsers();
+  if(!refreshed){
+   throw new Error("La cuenta recibió confirmación de borrado, pero no se pudo actualizar la lista. Pulsa ACTUALIZAR para comprobarlo.");
+  }
+
+  const stillExists=allUsers.some(user=>user.id===userId);
+
+  if(stillExists){
+   throw new Error("La cuenta todavía aparece en Supabase Auth. Revisa los registros de la función.");
+  }
+
+  message.textContent="Cuenta eliminada y comprobada correctamente: "+email;
 
  }catch(error){
-
-  message.textContent=
-   error.message||"Ha ocurrido un error al eliminar la cuenta.";
-
+  message.textContent="ERROR: "+(error.message||"No se pudo eliminar la cuenta.");
+ }finally{
   buttons.forEach(button=>button.disabled=false);
  }
 }
 
-/* CAMBIAR DURACIÓN AUTOMÁTICAMENTE */
-
+/* DURACIÓN DE PLANES */
 $("giftPlan").addEventListener("change",()=>{
  const plan=$("giftPlan").value;
  $("giftDays").value=PLAN_DURATIONS[plan]||7;
 });
 
-/* REGALAR, RENOVAR Y QUITAR PLAN */
-
+/* SUSCRIPCIONES */
 async function subscriptionAction(action){
-
  const resultBox=$("giftResult");
 
  const buttons=[
@@ -973,15 +1136,12 @@ async function subscriptionAction(action){
  }
 
  if(action!=="set_free"){
-
   if(!Object.prototype.hasOwnProperty.call(PLAN_DURATIONS,plan)){
    resultBox.textContent="Selecciona un plan válido.";
    return;
   }
-
   if(!Number.isInteger(days)||days<1||days>3650){
-   resultBox.textContent=
-    "Introduce una duración entre 1 y 3650 días.";
+   resultBox.textContent="Introduce una duración entre 1 y 3650 días.";
    return;
   }
  }
@@ -989,38 +1149,31 @@ async function subscriptionAction(action){
  const selectedUser=allUsers.find(user=>user.id===userId);
 
  if(!selectedUser){
-  resultBox.textContent=
-   "No se encuentra el usuario. Actualiza la lista.";
+  resultBox.textContent="No se encuentra el usuario. Actualiza la lista.";
+  return;
+ }
+
+ if(selectedUser.is_admin!==false){
+  resultBox.textContent="No puedes modificar la suscripción de una cuenta no verificada como usuario normal.";
   return;
  }
 
  let description="";
 
- if(action==="grant"){
-  description="asignar "+plan+" durante "+days+" días";
- }
-
- if(action==="renew"){
-  description="renovar "+plan+" durante "+days+" días";
- }
-
- if(action==="set_free"){
-  description="devolver la cuenta al plan FREE";
- }
+ if(action==="grant")description="asignar "+plan+" durante "+days+" días";
+ if(action==="renew")description="renovar "+plan+" durante "+days+" días";
+ if(action==="set_free")description="devolver la cuenta al plan FREE";
 
  const confirmed=window.confirm(
-  "¿Quieres "+description+" a "+
-  (selectedUser.email||"este usuario")+"?"
+  "¿Quieres "+description+" a "+(selectedUser.email||"este usuario")+"?"
  );
 
  if(!confirmed)return;
 
  buttons.forEach(button=>button.disabled=true);
-
  resultBox.textContent="Procesando en Supabase...";
 
  try{
-
   const session=await getAdminSession();
 
   const body={
@@ -1045,52 +1198,31 @@ async function subscriptionAction(action){
 
   const data=await response.json();
 
-  if(!response.ok || !data.success){
-   throw new Error(
-    data.error||"No se pudo modificar la suscripción."
-   );
+  if(!response.ok || data.success!==true){
+   throw new Error(data.error||"No se pudo modificar la suscripción.");
   }
 
   if(action==="set_free"){
-
-   resultBox.textContent=
-    "La cuenta de "+selectedUser.email+
-    " ahora tiene el plan FREE.";
-
+   resultBox.textContent="La cuenta de "+selectedUser.email+" ahora tiene el plan FREE.";
   }else{
-
    resultBox.textContent=
-    "Operación realizada correctamente. "+
-    plan+" durante "+days+" días. Caducidad: "+
-    formatDate(data.expires_at);
+    "Operación realizada correctamente. "+plan+
+    " durante "+days+" días. Caducidad: "+formatDate(data.expires_at);
   }
 
   usersLoaded=false;
-
   await loadUsers();
 
  }catch(error){
-
-  resultBox.textContent=
-   error.message||"Error al modificar la suscripción.";
-
+  resultBox.textContent=error.message||"Error al modificar la suscripción.";
  }finally{
-
   buttons.forEach(button=>button.disabled=false);
  }
 }
 
-$("grantSubscription").addEventListener("click",()=>{
- subscriptionAction("grant");
-});
-
-$("renewSubscription").addEventListener("click",()=>{
- subscriptionAction("renew");
-});
-
-$("setFree").addEventListener("click",()=>{
- subscriptionAction("set_free");
-});
+$("grantSubscription").addEventListener("click",()=>subscriptionAction("grant"));
+$("renewSubscription").addEventListener("click",()=>subscriptionAction("renew"));
+$("setFree").addEventListener("click",()=>subscriptionAction("set_free"));
 
 $("refreshUsers").addEventListener("click",loadUsers);
 
@@ -1099,27 +1231,17 @@ $("userSearch").addEventListener("input",()=>{
 });
 
 /* JUEGOS LOCALES */
-
 function renderGames(){
-
  const games=read(storage.games,defaultGames);
-
  $("gamesTable").replaceChildren();
 
  games.forEach(game=>{
-
   const tr=document.createElement("tr");
 
-  [
-   game.name,
-   game.file||"Sin archivo asignado",
-   game.file?"Configurado":"Pendiente"
-  ].forEach(value=>{
-
+  [game.name,game.file||"Sin archivo asignado",game.file?"Configurado":"Pendiente"].forEach(value=>{
    const td=document.createElement("td");
    td.textContent=value;
    tr.append(td);
-
   });
 
   $("gamesTable").append(tr);
@@ -1129,43 +1251,33 @@ function renderGames(){
 }
 
 $("addGame").addEventListener("click",()=>{
-
  const name=$("newGame").value.trim();
  const file=$("newGameFile").value.trim();
 
  if(!name||!file){
-  $("gameResult").textContent=
-   "Escribe el nombre y el archivo.";
+  $("gameResult").textContent="Escribe el nombre y el archivo.";
   return;
  }
 
  if(!/^[a-zA-Z0-9_-]+\.html$/.test(file)){
-  $("gameResult").textContent=
-   "Escribe un archivo HTML válido.";
+  $("gameResult").textContent="Escribe un archivo HTML válido.";
   return;
  }
 
  const games=read(storage.games,defaultGames);
-
  games.push({name,file});
-
  write(storage.games,games);
 
  $("newGame").value="";
  $("newGameFile").value="";
-
- $("gameResult").textContent=
-  "Juego añadido localmente.";
+ $("gameResult").textContent="Juego añadido localmente.";
 
  renderGames();
 });
 
 /* NOTICIAS LOCALES */
-
 function renderNews(){
-
  const news=read(storage.news,[]);
-
  $("newsList").replaceChildren();
 
  if(!news.length){
@@ -1173,7 +1285,6 @@ function renderNews(){
  }
 
  news.forEach(item=>{
-
   const box=document.createElement("div");
   box.className="module-card";
 
@@ -1187,7 +1298,6 @@ function renderNews(){
   date.textContent=item.date;
 
   box.append(title,content,date);
-
   $("newsList").append(box);
  });
 
@@ -1195,18 +1305,15 @@ function renderNews(){
 }
 
 $("publishNews").addEventListener("click",()=>{
-
  const title=$("newsTitle").value.trim();
  const text=$("newsText").value.trim();
 
  if(!title||!text){
-  $("newsResult").textContent=
-   "Completa el título y el contenido.";
+  $("newsResult").textContent="Completa el título y el contenido.";
   return;
  }
 
  const news=read(storage.news,[]);
-
  news.unshift({
   title,
   text,
@@ -1214,31 +1321,23 @@ $("publishNews").addEventListener("click",()=>{
  });
 
  write(storage.news,news);
-
  $("newsTitle").value="";
  $("newsText").value="";
-
- $("newsResult").textContent=
-  "Noticia guardada en este navegador.";
+ $("newsResult").textContent="Noticia guardada en este navegador.";
 
  renderNews();
 });
 
 /* ACTIVIDADES LOCALES */
-
 function renderActivities(){
-
  const items=read(storage.activities,[]);
-
  $("activityList").replaceChildren();
 
  if(!items.length){
-  $("activityList").textContent=
-   "No hay actividades guardadas.";
+  $("activityList").textContent="No hay actividades guardadas.";
  }
 
  items.forEach(item=>{
-
   const box=document.createElement("div");
   box.className="module-card";
 
@@ -1249,45 +1348,35 @@ function renderActivities(){
   detail.textContent=item.date+" · "+item.time;
 
   box.append(title,detail);
-
   $("activityList").append(box);
  });
 }
 
 $("saveActivity").addEventListener("click",()=>{
-
  const title=$("activityTitle").value.trim();
  const date=$("activityDate").value;
  const time=$("activityTime").value;
 
  if(!title||!date||!time){
-  $("activityResult").textContent=
-   "Completa todos los campos.";
+  $("activityResult").textContent="Completa todos los campos.";
   return;
  }
 
  const items=read(storage.activities,[]);
-
  items.push({title,date,time});
-
  write(storage.activities,items);
 
  $("activityTitle").value="";
  $("activityDate").value="";
  $("activityTime").value="";
-
- $("activityResult").textContent=
-  "Actividad guardada localmente.";
+ $("activityResult").textContent="Actividad guardada localmente.";
 
  renderActivities();
 });
 
 /* IMÁGENES LOCALES */
-
 function renderImages(){
-
  const items=read(storage.images,[]);
-
  $("imageList").replaceChildren();
 
  if(!items.length){
@@ -1295,7 +1384,6 @@ function renderImages(){
  }
 
  items.forEach(item=>{
-
   const box=document.createElement("div");
   box.className="module-card";
 
@@ -1310,49 +1398,37 @@ function renderImages(){
   link.style.color="var(--blue)";
 
   box.append(title,link);
-
   $("imageList").append(box);
  });
 }
 
 $("saveImage").addEventListener("click",()=>{
-
  const name=$("imageName").value.trim();
  const url=$("imageUrl").value.trim();
 
  try{
-
   const parsed=new URL(url);
 
   if(!name||!["http:","https:"].includes(parsed.protocol)){
    throw new Error();
   }
-
  }catch{
-
-  $("imageResult").textContent=
-   "Escribe un nombre y una URL válida.";
-
+  $("imageResult").textContent="Escribe un nombre y una URL válida.";
   return;
  }
 
  const items=read(storage.images,[]);
-
  items.push({name,url});
-
  write(storage.images,items);
 
  $("imageName").value="";
  $("imageUrl").value="";
-
- $("imageResult").textContent=
-  "Imagen guardada localmente.";
+ $("imageResult").textContent="Imagen guardada localmente.";
 
  renderImages();
 });
 
 /* CONFIGURACIÓN LOCAL */
-
 const settings=read(storage.settings,null);
 
 if(settings){
@@ -1361,20 +1437,16 @@ if(settings){
 }
 
 $("saveSettings").addEventListener("click",()=>{
-
  write(storage.settings,{
   name:$("siteName").value.trim(),
   description:$("siteDescription").value.trim()
  });
 
- $("settingsResult").textContent=
-  "Configuración guardada en este navegador.";
+ $("settingsResult").textContent="Configuración guardada en este navegador.";
 });
 
 /* COPIA DE SEGURIDAD */
-
 $("exportData").addEventListener("click",()=>{
-
  const data={};
 
  Object.entries(storage).forEach(([name,key])=>{
@@ -1387,8 +1459,8 @@ $("exportData").addEventListener("click",()=>{
  );
 
  const url=URL.createObjectURL(blob);
-
  const link=document.createElement("a");
+
  link.href=url;
  link.download="tikpro-admin-backup.json";
  link.click();
@@ -1397,7 +1469,6 @@ $("exportData").addEventListener("click",()=>{
 });
 
 /* INICIALIZACIÓN */
-
 renderGames();
 renderNews();
 renderActivities();
