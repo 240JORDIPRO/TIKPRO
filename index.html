@@ -4,6 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <title>TIK-PRO | Next Level Gaming</title>
 <meta name="description" content="TIK-PRO: juegos interactivos y herramientas para directos.">
 
@@ -18,14 +19,24 @@
  --muted:#A3A3B5;
  --border:#292943;
 }
-*{margin:0;padding:0;box-sizing:border-box}
+
+*{
+ margin:0;
+ padding:0;
+ box-sizing:border-box;
+}
+
 html{scroll-behavior:smooth}
+
 body{
  background:var(--bg);
  color:var(--white);
  font-family:Arial,sans-serif;
- overflow-x:hidden
+ overflow-x:hidden;
 }
+
+/* CABECERA */
+
 header{
  min-height:76px;
  padding:15px 7%;
@@ -38,24 +49,33 @@ header{
  position:sticky;
  top:0;
  z-index:100;
- box-shadow:0 4px 25px #0008
+ box-shadow:0 4px 25px #0008;
 }
+
 .logo{
  font-size:29px;
  font-weight:900;
  color:var(--blue);
  letter-spacing:1px;
- text-shadow:0 0 15px #00D9FF66
+ text-shadow:0 0 15px #00D9FF66;
 }
+
 .logo span{color:white}
-nav{display:flex;gap:20px}
+
+nav{
+ display:flex;
+ gap:20px;
+}
+
 nav a{
  color:#ccc;
  text-decoration:none;
  font-size:14px;
- transition:.2s
+ transition:.2s;
 }
+
 nav a:hover{color:var(--blue)}
+
 .account,.main-button{
  display:inline-block;
  background:linear-gradient(100deg,var(--blue),var(--purple));
@@ -68,15 +88,21 @@ nav a:hover{color:var(--blue)}
  border:0;
  cursor:pointer;
  box-shadow:0 0 15px #00D9FF33;
- transition:.25s
+ transition:.25s;
 }
-.main-button{margin-top:28px;padding:16px 27px}
+
+.main-button{
+ margin-top:28px;
+ padding:16px 27px;
+}
+
 .account:hover,.main-button:hover{
  transform:translateY(-4px);
- box-shadow:0 0 28px #A855F766
+ box-shadow:0 0 28px #A855F766;
 }
 
 /* PORTADA */
+
 .hero{
  min-height:570px;
  padding:100px 8%;
@@ -85,35 +111,51 @@ nav a:hover{color:var(--blue)}
  background:
  radial-gradient(ellipse at 80% 45%,#38136c88 0%,transparent 42%),
  radial-gradient(ellipse at 15% 50%,#003b5880 0%,transparent 45%),
- #080812
+ #080812;
 }
+
 .hero-content{max-width:760px}
+
 .tag{
  color:var(--blue);
  font-size:13px;
  font-weight:bold;
- letter-spacing:3px
+ letter-spacing:3px;
 }
+
 .hero h1{
  font-size:clamp(45px,7vw,85px);
  line-height:1.05;
  margin:22px 0;
- font-weight:900
+ font-weight:900;
 }
+
 .hero h1 .blue{color:var(--blue)}
 .hero h1 .purple{color:var(--purple)}
+
 .hero p{
  color:var(--muted);
  max-width:550px;
  line-height:1.8;
- font-size:16px
+ font-size:16px;
 }
+
 section{padding:80px 8%}
+
 .section-title{margin-bottom:35px}
-.section-title h2{font-size:32px;margin-bottom:12px}
-.section-title p{color:var(--muted);line-height:1.7}
+
+.section-title h2{
+ font-size:32px;
+ margin-bottom:12px;
+}
+
+.section-title p{
+ color:var(--muted);
+ line-height:1.7;
+}
 
 /* ESTADO DE SUSCRIPCIÓN */
+
 .access-panel{
  margin:0 8% 25px;
  padding:18px 22px;
@@ -124,48 +166,61 @@ section{padding:80px 8%}
  align-items:center;
  justify-content:space-between;
  gap:15px;
- flex-wrap:wrap
+ flex-wrap:wrap;
 }
+
 .access-panel strong{color:var(--blue)}
-.access-message{color:var(--muted);font-size:13px;line-height:1.6}
+
+.access-message{
+ color:var(--muted);
+ font-size:13px;
+ line-height:1.6;
+}
+
 .access-badge{
  padding:7px 12px;
  border-radius:20px;
  font-size:11px;
  font-weight:bold;
  background:#292943;
- color:#ccc
+ color:#ccc;
 }
+
 .access-badge.allowed{
  background:#00D9FF18;
  color:var(--blue);
- border:1px solid #00D9FF55
+ border:1px solid #00D9FF55;
 }
+
 .access-badge.denied{
  background:#ff555518;
  color:#ff8585;
- border:1px solid #ff555544
+ border:1px solid #ff555544;
 }
 
 /* CATÁLOGO */
+
 .games{
  display:grid;
  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
- gap:23px
+ gap:23px;
 }
+
 .game-card{
  background:linear-gradient(145deg,#17172B,#10101C);
  border:1px solid var(--border);
  border-radius:17px;
  overflow:hidden;
  transition:.3s;
- position:relative
+ position:relative;
 }
+
 .game-card:hover{
  transform:translateY(-5px);
  border-color:var(--blue);
- box-shadow:0 0 30px #00D9FF22
+ box-shadow:0 0 30px #00D9FF22;
 }
+
 .game-cover{
  height:175px;
  display:flex;
@@ -175,8 +230,9 @@ section{padding:80px 8%}
  overflow:hidden;
  background:
  radial-gradient(circle at 50% 50%,#00D9FF55,transparent 55%),
- linear-gradient(135deg,#10213c,#17112c)
+ linear-gradient(135deg,#10213c,#17112c);
 }
+
 .game-cover::before{
  content:"";
  position:absolute;
@@ -184,55 +240,80 @@ section{padding:80px 8%}
  height:180px;
  border:1px solid #ffffff20;
  border-radius:50%;
- box-shadow:0 0 0 25px #ffffff08,0 0 0 50px #ffffff05
+ box-shadow:0 0 0 25px #ffffff08,0 0 0 50px #ffffff05;
 }
+
 .game-cover::after{
  content:"";
  position:absolute;
  inset:0;
- background:linear-gradient(transparent 55%,#111120)
+ background:linear-gradient(transparent 55%,#111120);
 }
+
 .game-symbol{
  font-size:76px;
  z-index:1;
  filter:drop-shadow(0 0 20px #00D9FF88);
- transition:.3s
+ transition:.3s;
 }
+
 .game-card:hover .game-symbol{
- transform:scale(1.1) rotate(-5deg)
+ transform:scale(1.1) rotate(-5deg);
 }
+
 .cover-balls{
- background:radial-gradient(circle at 30% 40%,#A855F788,transparent 30%),linear-gradient(135deg,#201044,#101b37)
+ background:radial-gradient(circle at 30% 40%,#A855F788,transparent 30%),linear-gradient(135deg,#201044,#101b37);
 }
+
 .cover-tower{
- background:radial-gradient(circle at 70% 40%,#00D9FF66,transparent 35%),linear-gradient(135deg,#082d48,#15112d)
+ background:radial-gradient(circle at 70% 40%,#00D9FF66,transparent 35%),linear-gradient(135deg,#082d48,#15112d);
 }
+
 .cover-parkour{
- background:radial-gradient(circle at 50% 40%,#A855F777,transparent 35%),linear-gradient(135deg,#241044,#101020)
+ background:radial-gradient(circle at 50% 40%,#A855F777,transparent 35%),linear-gradient(135deg,#241044,#101020);
 }
+
 .cover-neon{
- background:radial-gradient(circle at 50% 50%,#00D9FF77,transparent 40%),linear-gradient(135deg,#062a3d,#11152d)
+ background:radial-gradient(circle at 50% 50%,#00D9FF77,transparent 40%),linear-gradient(135deg,#062a3d,#11152d);
 }
+
 .cover-turbo{
- background:radial-gradient(circle at 65% 35%,#ff7b3977,transparent 35%),linear-gradient(135deg,#39162b,#101020)
+ background:radial-gradient(circle at 65% 35%,#ff7b3977,transparent 35%),linear-gradient(135deg,#39162b,#101020);
 }
+
 .cover-pop{
- background:radial-gradient(circle at 30% 40%,#ff55c477,transparent 35%),linear-gradient(135deg,#36134b,#101020)
+ background:radial-gradient(circle at 30% 40%,#ff55c477,transparent 35%),linear-gradient(135deg,#36134b,#101020);
 }
+
+/* NUEVO JUEGO NAVIDEÑO */
+
+.cover-christmas{
+ background:
+ radial-gradient(circle at 50% 40%,#00ff8855,transparent 40%),
+ linear-gradient(135deg,#063d32,#102044);
+}
+
+.cover-christmas .game-symbol{
+ filter:drop-shadow(0 0 25px #00ff88aa);
+}
+
 .game-content{padding:22px}
+
 .game-top{
  display:flex;
  align-items:center;
  justify-content:space-between;
  gap:8px;
- margin-bottom:13px
+ margin-bottom:13px;
 }
+
 .category{
  color:var(--blue);
  font-size:10px;
  font-weight:bold;
- letter-spacing:1.3px
+ letter-spacing:1.3px;
 }
+
 .game-status{
  display:inline-block;
  padding:6px 9px;
@@ -243,20 +324,33 @@ section{padding:80px 8%}
  white-space:nowrap;
  color:#f4c76b;
  background:#f4c76b16;
- border:1px solid #f4c76b44
+ border:1px solid #f4c76b44;
 }
+
 .game-status.development{
  color:var(--blue);
  background:#00D9FF13;
- border-color:#00D9FF44
+ border-color:#00D9FF44;
 }
-.game-card h3{font-size:21px;margin-bottom:10px}
+
+.game-status.available{
+ color:#55e99b;
+ background:#00ff8815;
+ border-color:#00ff8855;
+}
+
+.game-card h3{
+ font-size:21px;
+ margin-bottom:10px;
+}
+
 .game-card p{
  color:var(--muted);
  font-size:13px;
  line-height:1.7;
- min-height:66px
+ min-height:66px;
 }
+
 .game-button{
  display:block;
  width:100%;
@@ -270,8 +364,32 @@ section{padding:80px 8%}
  font-size:11px;
  font-weight:bold;
  letter-spacing:1px;
- cursor:not-allowed
+ cursor:not-allowed;
 }
+
+.game-button-active{
+ display:block;
+ width:100%;
+ margin-top:19px;
+ padding:13px;
+ border-radius:8px;
+ text-align:center;
+ background:linear-gradient(100deg,#00a86b,#00aaff);
+ color:white;
+ border:0;
+ font-size:12px;
+ font-weight:bold;
+ letter-spacing:1px;
+ text-decoration:none;
+ cursor:pointer;
+ transition:.25s;
+}
+
+.game-button-active:hover{
+ transform:translateY(-3px);
+ box-shadow:0 0 20px #00d9ff66;
+}
+
 .catalog-note{
  margin-top:27px;
  padding:17px 20px;
@@ -280,71 +398,100 @@ section{padding:80px 8%}
  border-radius:12px;
  color:var(--muted);
  font-size:13px;
- line-height:1.7
+ line-height:1.7;
 }
+
 .catalog-note strong{color:var(--blue)}
 
 /* HERRAMIENTAS */
+
 .features{background:#0D0D19}
+
 .feature-grid{
  display:grid;
  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
- gap:20px
+ gap:20px;
 }
+
 .feature{
  background:linear-gradient(145deg,#19192D,#111120);
  border:1px solid var(--border);
  border-radius:13px;
  padding:27px;
- transition:.2s
+ transition:.2s;
 }
+
 .feature:hover{
  border-color:var(--purple);
- box-shadow:0 0 20px #A855F722
+ box-shadow:0 0 20px #A855F722;
 }
-.feature h3{color:var(--blue);margin-bottom:13px}
-.feature p{color:var(--muted);font-size:14px;line-height:1.7}
+
+.feature h3{
+ color:var(--blue);
+ margin-bottom:13px;
+}
+
+.feature p{
+ color:var(--muted);
+ font-size:14px;
+ line-height:1.7;
+}
 
 /* VIDEO */
+
 .video-section{
  background:radial-gradient(ellipse at center,#24104466,transparent 70%),#0B0B16;
- text-align:center
+ text-align:center;
 }
-.video-section .section-title{max-width:700px;margin:0 auto 35px}
-.video-section .tag{display:block;margin-bottom:15px}
+
+.video-section .section-title{
+ max-width:700px;
+ margin:0 auto 35px;
+}
+
+.video-section .tag{
+ display:block;
+ margin-bottom:15px;
+}
+
 .video-frame{
  max-width:950px;
  margin:auto;
  padding:8px;
  border-radius:18px;
  background:linear-gradient(120deg,var(--blue),var(--purple));
- box-shadow:0 0 35px #00D9FF22,0 0 45px #A855F722
+ box-shadow:0 0 35px #00D9FF22,0 0 45px #A855F722;
 }
+
 .video-frame iframe{
  display:block;
  width:100%;
  aspect-ratio:16/9;
  border:0;
  border-radius:12px;
- background:#080812
+ background:#080812;
 }
+
 .video-caption{
  color:var(--muted);
  font-size:13px;
  margin-top:22px;
- line-height:1.7
+ line-height:1.7;
 }
 
 /* PRECIOS */
+
 .pricing-section{
- background:radial-gradient(ellipse at 50% 20%,#24104466,transparent 65%),#080812
+ background:radial-gradient(ellipse at 50% 20%,#24104466,transparent 65%),#080812;
 }
+
 .pricing-grid{
  display:grid;
  grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
  gap:24px;
- align-items:stretch
+ align-items:stretch;
 }
+
 .price-card{
  background:linear-gradient(145deg,#17172B,#10101C);
  border:1px solid var(--border);
@@ -353,41 +500,73 @@ section{padding:80px 8%}
  display:flex;
  flex-direction:column;
  transition:.25s;
- position:relative
+ position:relative;
 }
+
 .price-card:hover{
  transform:translateY(-5px);
  border-color:var(--blue);
- box-shadow:0 0 25px #00D9FF22
+ box-shadow:0 0 25px #00D9FF22;
 }
+
 .price-card.pro{border-color:#00AFCF}
-.price-card.premium{border-color:var(--purple);box-shadow:0 0 22px #A855F722}
+
+.price-card.premium{
+ border-color:var(--purple);
+ box-shadow:0 0 22px #A855F722;
+}
+
 .plan-label{
  font-size:12px;
  font-weight:bold;
  letter-spacing:2px;
  color:var(--blue);
- margin-bottom:18px
+ margin-bottom:18px;
 }
+
 .premium .plan-label{color:var(--purple)}
-.price{font-size:39px;font-weight:900;margin-bottom:5px}
-.price small{font-size:14px;color:var(--muted);font-weight:normal}
+
+.price{
+ font-size:39px;
+ font-weight:900;
+ margin-bottom:5px;
+}
+
+.price small{
+ font-size:14px;
+ color:var(--muted);
+ font-weight:normal;
+}
+
 .price-description{
  color:var(--muted);
  font-size:14px;
  line-height:1.6;
  min-height:48px;
- margin:12px 0 22px
+ margin:12px 0 22px;
 }
-.price-features{list-style:none;margin-bottom:28px;flex:1}
-.price-features li{color:#ddd;font-size:14px;margin:15px 0}
+
+.price-features{
+ list-style:none;
+ margin-bottom:28px;
+ flex:1;
+}
+
+.price-features li{
+ color:#ddd;
+ font-size:14px;
+ margin:15px 0;
+}
+
 .price-features li::before{
  content:"✓";
  color:var(--blue);
  font-weight:bold;
- margin-right:10px
+ margin-right:10px;
 }
+
 .premium .price-features li::before{color:var(--purple)}
+
 .price-button{
  display:block;
  text-align:center;
@@ -400,49 +579,90 @@ section{padding:80px 8%}
  background:#25253A;
  border:1px solid var(--border);
  width:100%;
- cursor:pointer
+ cursor:pointer;
 }
-.pro .price-button{background:linear-gradient(100deg,#008CA8,#5365E8);border:0}
-.premium .price-button{background:linear-gradient(100deg,#7836D9,#A855F7);border:0}
+
+.pro .price-button{
+ background:linear-gradient(100deg,#008CA8,#5365E8);
+ border:0;
+}
+
+.premium .price-button{
+ background:linear-gradient(100deg,#7836D9,#A855F7);
+ border:0;
+}
+
 .price-note{
  text-align:center;
  color:var(--muted);
  font-size:12px;
  line-height:1.7;
- margin-top:28px
+ margin-top:28px;
 }
+
 .account-section{
  background:radial-gradient(ellipse at center,#24104466,transparent 65%),#0B0B16;
- text-align:center
+ text-align:center;
 }
+
 .account-section p{
  max-width:600px;
  margin:auto;
  line-height:1.8;
- color:var(--muted)
+ color:var(--muted);
 }
+
 footer{
  padding:30px 8%;
  text-align:center;
  color:#777;
  border-top:1px solid var(--border);
- font-size:13px
+ font-size:13px;
 }
 
+/* MÓVILES */
+
 @media(max-width:750px){
- header{flex-wrap:wrap;gap:18px}
- nav{order:3;width:100%;overflow-x:auto;padding:8px 0}
+ header{
+  flex-wrap:wrap;
+  gap:18px;
+ }
+
+ nav{
+  order:3;
+  width:100%;
+  overflow-x:auto;
+  padding:8px 0;
+ }
+
  nav a{white-space:nowrap}
+
  .hero{padding:75px 7%}
+
  section{padding:55px 7%}
- .video-frame{padding:5px;border-radius:13px}
+
+ .video-frame{
+  padding:5px;
+  border-radius:13px;
+ }
+
  .video-frame iframe{border-radius:9px}
+
  .game-cover{height:155px}
- .access-panel{margin-left:7%;margin-right:7%}
+
+ .access-panel{
+  margin-left:7%;
+  margin-right:7%;
+ }
 }
+
 @media(max-width:400px){
  .hero h1{font-size:43px}
- .game-top{align-items:flex-start;flex-direction:column}
+
+ .game-top{
+  align-items:flex-start;
+  flex-direction:column;
+ }
 }
 </style>
 </head>
@@ -466,24 +686,30 @@ footer{
 
 <main>
 
+<!-- PORTADA -->
+
 <section class="hero" id="inicio">
  <div class="hero-content">
   <div class="tag">NEXT LEVEL GAMING</div>
+
   <h1>
    TU DIRECTO.<br>
    <span class="blue">TU JUEGO.</span><br>
    <span class="purple">TUS REGLAS.</span>
   </h1>
+
   <p>
    Descubre una nueva forma de jugar en directo.
    Interactúa con tu comunidad, utiliza herramientas
    exclusivas y transforma tus retransmisiones.
   </p>
+
   <a class="main-button" href="#juegos">DESCUBRIR JUEGOS →</a>
  </div>
 </section>
 
-<!-- ESTADO DE LA CUENTA -->
+<!-- ESTADO DE CUENTA -->
+
 <div class="access-panel">
  <div>
   <strong id="access-title">COMPROBANDO TU CUENTA...</strong>
@@ -491,14 +717,18 @@ footer{
    Estamos verificando tu sesión y tu suscripción.
   </p>
  </div>
+
  <span class="access-badge" id="access-badge">COMPROBANDO</span>
 </div>
 
 <!-- VIDEO -->
+
 <section class="video-section" id="video">
+
  <div class="section-title">
   <span class="tag">DESCUBRE LA EXPERIENCIA</span>
   <h2>CONOCE TIK-PRO</h2>
+
   <p>
    Descubre cómo funciona nuestra plataforma y todo
    lo que puedes hacer con ella.
@@ -514,97 +744,193 @@ footer{
    loading="lazy">
   </iframe>
  </div>
+
  <p class="video-caption">TIK-PRO · NEXT LEVEL GAMING</p>
 </section>
 
-<!-- CATÁLOGO -->
+<!-- CATÁLOGO DE JUEGOS -->
+
 <section id="juegos">
+
  <div class="section-title">
   <span class="tag">NUESTRAS EXPERIENCIAS</span>
   <h2>CATÁLOGO DE JUEGOS</h2>
+
   <p>
-   Los juegos estarán disponibles para las cuentas con
-   un plan de pago activo cuando estén terminados.
+   Descubre nuestros juegos interactivos y prepárate
+   para disfrutar de nuevas experiencias.
   </p>
  </div>
 
  <div class="games">
 
+  <!-- PROBALLS -->
+
   <article class="game-card">
-   <div class="game-cover cover-balls"><div class="game-symbol">⚽</div></div>
+   <div class="game-cover cover-balls">
+    <div class="game-symbol">⚽</div>
+   </div>
+
    <div class="game-content">
     <div class="game-top">
      <span class="category">CARRERAS · ARCADE</span>
      <span class="game-status">PRÓXIMAMENTE</span>
     </div>
+
     <h3>PROBALLS</h3>
-    <p>Bolas, circuitos, obstáculos y desafíos. Compite y descubre quién consigue llegar primero.</p>
+
+    <p>
+     Bolas, circuitos, obstáculos y desafíos.
+     Compite y descubre quién consigue llegar primero.
+    </p>
+
     <div class="game-button">🔒 EN PREPARACIÓN</div>
    </div>
   </article>
 
+  <!-- TOWER RUSH -->
+
   <article class="game-card">
-   <div class="game-cover cover-tower"><div class="game-symbol">🏗️</div></div>
+   <div class="game-cover cover-tower">
+    <div class="game-symbol">🏗️</div>
+   </div>
+
    <div class="game-content">
     <div class="game-top">
      <span class="category">PLATAFORMAS</span>
      <span class="game-status">PRÓXIMAMENTE</span>
     </div>
+
     <h3>TOWER RUSH</h3>
-    <p>Sube una torre llena de plataformas y obstáculos. ¿Conseguirás alcanzar la cima?</p>
+
+    <p>
+     Sube una torre llena de plataformas y obstáculos.
+     ¿Conseguirás alcanzar la cima?
+    </p>
+
     <div class="game-button">🔒 EN PREPARACIÓN</div>
    </div>
   </article>
 
+  <!-- PARKOURPRO -->
+
   <article class="game-card">
-   <div class="game-cover cover-parkour"><div class="game-symbol">🏃</div></div>
+   <div class="game-cover cover-parkour">
+    <div class="game-symbol">🏃</div>
+   </div>
+
    <div class="game-content">
     <div class="game-top">
      <span class="category">PARKOUR 3D</span>
      <span class="game-status development">EN DESARROLLO</span>
     </div>
+
     <h3>PARKOURPRO</h3>
-    <p>Salta entre plataformas, supera obstáculos y avanza por diferentes niveles.</p>
+
+    <p>
+     Salta entre plataformas, supera obstáculos
+     y avanza por diferentes niveles.
+    </p>
+
     <div class="game-button">🔒 PROYECTO EN DESARROLLO</div>
    </div>
   </article>
 
+  <!-- NEON JUMP -->
+
   <article class="game-card">
-   <div class="game-cover cover-neon"><div class="game-symbol">⚡</div></div>
+   <div class="game-cover cover-neon">
+    <div class="game-symbol">⚡</div>
+   </div>
+
    <div class="game-content">
     <div class="game-top">
      <span class="category">HABILIDAD</span>
      <span class="game-status">PRÓXIMAMENTE</span>
     </div>
+
     <h3>NEON JUMP</h3>
-    <p>Salta entre plataformas, esquiva obstáculos y consigue superar tus propios récords.</p>
+
+    <p>
+     Salta entre plataformas, esquiva obstáculos
+     y consigue superar tus propios récords.
+    </p>
+
     <div class="game-button">🔒 EN PREPARACIÓN</div>
    </div>
   </article>
 
+  <!-- TURBO ARENA -->
+
   <article class="game-card">
-   <div class="game-cover cover-turbo"><div class="game-symbol">🏎️</div></div>
+   <div class="game-cover cover-turbo">
+    <div class="game-symbol">🏎️</div>
+   </div>
+
    <div class="game-content">
     <div class="game-top">
      <span class="category">VELOCIDAD</span>
      <span class="game-status">PRÓXIMAMENTE</span>
     </div>
+
     <h3>TURBO ARENA</h3>
-    <p>Desafíos de velocidad, circuitos y competición en una arena llena de acción.</p>
+
+    <p>
+     Desafíos de velocidad, circuitos y competición
+     en una arena llena de acción.
+    </p>
+
     <div class="game-button">🔒 EN PREPARACIÓN</div>
    </div>
   </article>
 
+  <!-- POP MASTER -->
+
   <article class="game-card">
-   <div class="game-cover cover-pop"><div class="game-symbol">🎈</div></div>
+   <div class="game-cover cover-pop">
+    <div class="game-symbol">🎈</div>
+   </div>
+
    <div class="game-content">
     <div class="game-top">
      <span class="category">ARCADE</span>
      <span class="game-status">PRÓXIMAMENTE</span>
     </div>
+
     <h3>POP MASTER</h3>
-    <p>Pon a prueba tu habilidad con globos, objetivos y desafíos contrarreloj.</p>
+
+    <p>
+     Pon a prueba tu habilidad con globos,
+     objetivos y desafíos contrarreloj.
+    </p>
+
     <div class="game-button">🔒 EN PREPARACIÓN</div>
+   </div>
+  </article>
+
+  <!-- ATRAPA LOS REGALOS 3D -->
+
+  <article class="game-card">
+   <div class="game-cover cover-christmas">
+    <div class="game-symbol">🎄</div>
+   </div>
+
+   <div class="game-content">
+    <div class="game-top">
+     <span class="category">NAVIDAD · ARCADE 3D</span>
+     <span class="game-status available">DISPONIBLE</span>
+    </div>
+
+    <h3>ATRAPA LOS REGALOS 3D</h3>
+
+    <p>
+     Súbete al trineo de Papá Noel, atrapa regalos,
+     evita el carbón y consigue la máxima puntuación.
+    </p>
+
+    <a href="atrapa-regalos.html" class="game-button-active">
+     🎁 JUGAR AHORA →
+    </a>
    </div>
   </article>
 
@@ -612,108 +938,166 @@ footer{
 
  <div class="catalog-note">
   <strong>🎮 ACCESO EXCLUSIVO TIK-PRO</strong><br>
-  Para jugar necesitarás iniciar sesión y tener una suscripción
-  de pago activa. Los juegos se habilitarán cuando estén terminados.
+  Los juegos que todavía están en desarrollo se habilitarán
+  cuando estén terminados.
  </div>
+
 </section>
 
 <!-- CONTROL LIVE -->
+
 <section class="features" id="control">
+
  <div class="section-title">
   <h2>CONTROL EN DIRECTO</h2>
-  <p>Herramientas para gestionar las interacciones de tu comunidad.</p>
-  <a class="main-button" href="control.html">ABRIR CONTROL LIVE →</a>
+
+  <p>
+   Herramientas para gestionar las interacciones
+   de tu comunidad.
+  </p>
+
+  <a class="main-button" href="control.html">
+   ABRIR CONTROL LIVE →
+  </a>
  </div>
 
  <div class="feature-grid">
+
   <div class="feature">
    <h3>🎁 Regalos</h3>
    <p>Prepara efectos e interacciones especiales para tus partidas.</p>
   </div>
+
   <div class="feature">
    <h3>❤️ Me gusta</h3>
    <p>Consulta la participación de los espectadores.</p>
   </div>
+
   <div class="feature">
    <h3>💬 Comentarios</h3>
    <p>Transforma los mensajes del chat en experiencias de juego.</p>
   </div>
+
  </div>
 </section>
 
 <!-- OVERLAYS -->
+
 <section id="overlays">
+
  <div class="section-title">
   <h2>OVERLAYS</h2>
+
   <p>Personaliza tus retransmisiones con diseños especiales.</p>
-  <a class="main-button" href="overlays.html">VER OVERLAYS →</a>
+
+  <a class="main-button" href="overlays.html">
+   VER OVERLAYS →
+  </a>
  </div>
 
  <div class="feature-grid">
+
   <div class="feature">
    <h3>🏆 TOP 3 JUGADORES</h3>
    <p>Destaca las tres mejores puntuaciones.</p>
   </div>
+
   <div class="feature">
    <h3>❤️ TOP ME GUSTA</h3>
    <p>Muestra la actividad de tu comunidad.</p>
   </div>
+
   <div class="feature">
    <h3>👑 TOP MVP</h3>
    <p>Reconoce a los protagonistas de la partida.</p>
   </div>
+
   <div class="feature">
    <h3>🎁 TOP REGALOS</h3>
    <p>Destaca las interacciones de tu comunidad.</p>
   </div>
+
  </div>
 </section>
 
 <!-- PLANES -->
+
 <section class="pricing-section" id="precios">
+
  <div class="section-title">
   <h2>ELIGE TU PLAN TIK-PRO</h2>
-  <p>Los planes de pago permiten acceder a los juegos publicados.</p>
+
+  <p>
+   Descubre los planes disponibles para acceder
+   a las funciones de la plataforma.
+  </p>
  </div>
 
  <div class="pricing-grid">
 
+  <!-- FREE -->
+
   <article class="price-card">
    <div class="plan-label">PLAN BÁSICO</div>
+
    <h3>FREE</h3>
+
    <div class="price">0 € <small>/ siempre</small></div>
-   <p class="price-description">Descubre TIK-PRO y empieza a conocer la plataforma.</p>
+
+   <p class="price-description">
+    Descubre TIK-PRO y empieza a conocer la plataforma.
+   </p>
+
    <ul class="price-features">
     <li>Acceso a tu cuenta</li>
     <li>Ver el catálogo de juegos</li>
-    <li>Sin acceso a los juegos</li>
+    <li>Sin acceso a los juegos de pago</li>
    </ul>
+
    <a class="price-button" href="cuenta.html">MI CUENTA →</a>
   </article>
 
+  <!-- PRO -->
+
   <article class="price-card pro">
    <div class="plan-label">⚡ PLAN PRO</div>
+
    <h3>PRO</h3>
+
    <div class="price">10,99 €</div>
-   <p class="price-description">Acceso a los juegos publicados con una suscripción PRO activa.</p>
+
+   <p class="price-description">
+    Acceso a los juegos publicados con una suscripción PRO activa.
+   </p>
+
    <ul class="price-features">
     <li>Acceso a juegos publicados</li>
     <li>Herramientas de pago</li>
     <li>Ventajas PRO</li>
    </ul>
+
    <a class="price-button" href="cuenta.html">CONSULTAR PLAN →</a>
   </article>
 
+  <!-- PREMIUM -->
+
   <article class="price-card premium">
    <div class="plan-label">👑 PLAN PREMIUM</div>
+
    <h3>PREMIUM</h3>
+
    <div class="price">14,99 €</div>
-   <p class="price-description">Acceso a los juegos publicados con una suscripción PREMIUM activa.</p>
+
+   <p class="price-description">
+    Acceso a los juegos publicados con una suscripción PREMIUM activa.
+   </p>
+
    <ul class="price-features">
     <li>Acceso a juegos publicados</li>
     <li>Herramientas de pago</li>
     <li>Ventajas PREMIUM</li>
    </ul>
+
    <a class="price-button" href="cuenta.html">CONSULTAR PLAN →</a>
   </article>
 
@@ -723,15 +1107,26 @@ footer{
   Los precios mostrados son los registrados en el catálogo de planes.
   No se realizan cobros desde esta página.
  </p>
+
 </section>
 
 <!-- CUENTA -->
+
 <section class="account-section">
+
  <div class="section-title">
   <h2>BIENVENIDO A TIK-PRO</h2>
-  <p>Tu espacio para jugar, crear y compartir experiencias con tu comunidad.</p>
+
+  <p>
+   Tu espacio para jugar, crear y compartir experiencias
+   con tu comunidad.
+  </p>
  </div>
- <a class="main-button" href="cuenta.html">ENTRAR EN MI CUENTA →</a>
+
+ <a class="main-button" href="cuenta.html">
+  ENTRAR EN MI CUENTA →
+ </a>
+
 </section>
 
 </main>
@@ -741,6 +1136,7 @@ footer{
 </footer>
 
 <!-- SUPABASE -->
+
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="supabase.js"></script>
 
@@ -749,73 +1145,84 @@ const accessTitle = document.getElementById("access-title");
 const accessMessage = document.getElementById("access-message");
 const accessBadge = document.getElementById("access-badge");
 
-function showAccess(title, message, badge, allowed) {
+function showAccess(title,message,badge,allowed){
  accessTitle.textContent = title;
  accessMessage.textContent = message;
  accessBadge.textContent = badge;
- accessBadge.className = "access-badge " + (allowed ? "allowed" : "denied");
+
+ accessBadge.className =
+  "access-badge " + (allowed ? "allowed" : "denied");
 }
 
-async function checkTikproAccess() {
- try {
-  if (typeof supabaseClient === "undefined") {
+async function checkTikproAccess(){
+ try{
+
+  if(typeof supabaseClient === "undefined"){
    throw new Error("No se ha cargado la conexión con Supabase.");
   }
 
-  const { data: sessionData, error: sessionError } =
+  const {data:sessionData,error:sessionError} =
    await supabaseClient.auth.getSession();
 
-  if (sessionError) throw sessionError;
+  if(sessionError) throw sessionError;
 
-  if (!sessionData.session) {
+  if(!sessionData.session){
    showAccess(
     "NO HAS INICIADO SESIÓN",
-    "Inicia sesión en tu cuenta. Necesitas un plan de pago activo para jugar.",
+    "Inicia sesión en tu cuenta para consultar tus permisos.",
     "🔒 SIN SESIÓN",
     false
    );
    return;
   }
 
-  const { data: allowed, error } =
+  const {data:allowed,error} =
    await supabaseClient.rpc("can_play_tikpro");
 
-  if (error) throw error;
+  if(error) throw error;
 
-  if (allowed === true) {
+  if(allowed === true){
+
    showAccess(
     "SUSCRIPCIÓN ACTIVA",
     "Tu cuenta tiene acceso a los juegos publicados de TIK-PRO.",
     "✓ PLAN ACTIVO",
     true
    );
-  } else {
+
+  }else{
+
    showAccess(
     "NO TIENES UN PLAN ACTIVO",
-    "Tu cuenta puede consultar el catálogo, pero necesitas una suscripción de pago vigente para jugar.",
-    "🔒 JUEGOS BLOQUEADOS",
+    "Tu cuenta puede consultar el catálogo, pero necesita una suscripción de pago vigente para acceder a los juegos de pago.",
+    "🔒 JUEGOS DE PAGO",
     false
    );
+
   }
 
- } catch (error) {
-  console.error("Error comprobando el acceso:", error);
+ }catch(error){
+
+  console.error("Error comprobando el acceso:",error);
 
   showAccess(
    "NO SE PUDO VERIFICAR TU CUENTA",
-   "No hemos podido comprobar tu suscripción. Por seguridad, el acceso a los juegos permanece bloqueado.",
+   "No hemos podido comprobar tu suscripción.",
    "🔒 VERIFICACIÓN",
    false
   );
  }
 }
 
-checkTikproAccess();
+if(typeof supabaseClient !== "undefined"){
 
-// Actualizar el estado si el usuario inicia o cierra sesión
-supabaseClient.auth.onAuthStateChange(() => {
  checkTikproAccess();
-});
+
+ supabaseClient.auth.onAuthStateChange(()=>{
+  checkTikproAccess();
+ });
+
+}
 </script>
 
 </body>
