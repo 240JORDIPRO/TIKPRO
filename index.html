@@ -52,6 +52,36 @@ section{padding:80px 8%}
 .feature h3{color:var(--blue);margin-bottom:13px}
 .feature p{color:var(--muted);font-size:14px;line-height:1.7}
 
+/* VIDEO TIK-PRO */
+.video-section{
+ background:radial-gradient(ellipse at center,#24104466,transparent 70%),#0B0B16;
+ text-align:center;
+}
+.video-section .section-title{max-width:700px;margin:0 auto 35px}
+.video-section .tag{display:block;margin-bottom:15px}
+.video-frame{
+ max-width:950px;
+ margin:auto;
+ padding:8px;
+ border-radius:18px;
+ background:linear-gradient(120deg,var(--blue),var(--purple));
+ box-shadow:0 0 35px #00D9FF22,0 0 45px #A855F722;
+}
+.video-frame iframe{
+ display:block;
+ width:100%;
+ aspect-ratio:16/9;
+ border:0;
+ border-radius:12px;
+ background:#080812;
+}
+.video-caption{
+ color:var(--muted);
+ font-size:13px;
+ margin-top:22px;
+ line-height:1.7;
+}
+
 /* PRECIOS */
 .pricing-section{background:radial-gradient(ellipse at 50% 20%,#24104466,transparent 65%),#080812}
 .pricing-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:24px;align-items:stretch}
@@ -83,12 +113,15 @@ section{padding:80px 8%}
 .account-section{background:radial-gradient(ellipse at center,#24104466,transparent 65%),#0B0B16;text-align:center}
 .account-section p{max-width:600px;margin:auto;line-height:1.8;color:var(--muted)}
 footer{padding:30px 8%;text-align:center;color:#777;border-top:1px solid var(--border);font-size:13px}
+
 @media(max-width:750px){
  header{flex-wrap:wrap;gap:18px}
  nav{order:3;width:100%;overflow-x:auto;padding:8px 0}
  nav a{white-space:nowrap}
  .hero{padding:75px 7%}
  section{padding:55px 7%}
+ .video-frame{padding:5px;border-radius:13px}
+ .video-frame iframe{border-radius:9px}
 }
 @media(max-width:400px){.hero h1{font-size:43px}}
 </style>
@@ -99,6 +132,7 @@ footer{padding:30px 8%;text-align:center;color:#777;border-top:1px solid var(--b
  <div class="logo">TIK<span>-PRO</span></div>
  <nav>
   <a href="#inicio">Inicio</a>
+  <a href="#video">Conócenos</a>
   <a href="#juegos">Juegos</a>
   <a href="control.html">Control en directo</a>
   <a href="overlays.html">Overlays</a>
@@ -115,6 +149,25 @@ footer{padding:30px 8%;text-align:center;color:#777;border-top:1px solid var(--b
   <p>Descubre una nueva forma de jugar en directo. Interactúa con tu comunidad, utiliza herramientas exclusivas y transforma tus retransmisiones.</p>
   <a class="main-button" href="#juegos">DESCUBRIR JUEGOS →</a>
  </div>
+</section>
+
+<!-- VIDEO DE PRESENTACION -->
+<section class="video-section" id="video">
+ <div class="section-title">
+  <span class="tag">DESCUBRE LA EXPERIENCIA</span>
+  <h2>CONOCE TIK-PRO</h2>
+  <p>Descubre cómo funciona nuestra plataforma y todo lo que puedes hacer con ella.</p>
+ </div>
+ <div class="video-frame">
+  <iframe
+   src="https://drive.google.com/file/d/1svE9Cqemshp6dKnDTw2PpExDbCUcTslD/preview"
+   title="Vídeo de presentación de TIK-PRO"
+   allow="autoplay; fullscreen"
+   allowfullscreen
+   loading="lazy">
+  </iframe>
+ </div>
+ <p class="video-caption">TIK-PRO · NEXT LEVEL GAMING</p>
 </section>
 
 <section id="juegos">
