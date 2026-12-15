@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -47,6 +46,8 @@ header a{color:var(--muted);text-decoration:none;font-size:13px}
 .module-card p{color:var(--muted);font-size:13px;line-height:1.6}
 button.primary{background:linear-gradient(100deg,#00AFCF,#5365E8);color:white;border:0;padding:12px 17px;border-radius:8px;font-weight:bold;cursor:pointer}
 button.secondary{background:#25253A;color:white;border:1px solid var(--border);padding:12px 17px;border-radius:8px;cursor:pointer}
+button.delete-user{background:#351820;color:#FF8585;border:1px solid #783344;padding:9px 12px;border-radius:7px;font-size:11px;font-weight:bold;cursor:pointer}
+button.delete-user:hover{background:#55202D}
 button:disabled{opacity:.55;cursor:not-allowed}
 input,select,textarea{width:100%;padding:13px;background:#090914;color:white;border:1px solid #383850;border-radius:8px;outline:none;margin:8px 0 15px;font:inherit}
 input:focus,select:focus,textarea:focus{border-color:var(--blue)}
@@ -55,12 +56,13 @@ label{color:#ccc;font-size:13px}
 textarea{min-height:100px;resize:vertical}
 .form-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
 .table-wrap{overflow-x:auto}
-table{width:100%;border-collapse:collapse;min-width:550px}
+table{width:100%;border-collapse:collapse;min-width:720px}
 th,td{text-align:left;padding:14px 12px;border-bottom:1px solid var(--border);font-size:13px}
 th{color:var(--blue)}
 td{color:#ccc}
 .status{display:inline-block;padding:6px 9px;border-radius:20px;background:#132D27;color:#62E5B0;font-size:11px}
 .status.pending{background:#352C16;color:#FFD36A}
+.status.admin{background:#292044;color:#D0A7FF}
 .notice{padding:15px;border:1px solid #34436B;background:#111C32;border-radius:9px;color:#B8C6E5;font-size:13px;line-height:1.7;margin-bottom:20px}
 .notice strong{color:var(--blue)}
 .result{margin-top:15px;color:var(--blue);font-size:13px;line-height:1.7}
@@ -75,6 +77,7 @@ td{color:#ccc}
 .plan-price{font-size:23px;color:var(--white);font-weight:bold;margin:12px 0}
 .plan-days{font-size:12px;color:var(--muted)}
 .action-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.protected-label{color:#D0A7FF;font-size:11px;font-weight:bold}
 @media(max-width:950px){
  .stats{grid-template-columns:repeat(2,1fr)}
  .layout{grid-template-columns:190px 1fr}
@@ -168,7 +171,7 @@ td{color:#ccc}
   <div class="cards">
    <div class="module-card">
     <h3>👥 Usuarios</h3>
-    <p>Consulta las cuentas registradas.</p><br>
+    <p>Consulta y administra las cuentas registradas.</p><br>
     <button class="primary" data-go="users">ABRIR</button>
    </div>
 
@@ -196,7 +199,8 @@ td{color:#ccc}
   <div class="notice">
    Esta sección consulta Supabase Auth mediante la función protegida
    <strong>super-processor</strong>.
-   Solo una cuenta autorizada podrá ver y administrar los usuarios.
+   Desde aquí puedes consultar usuarios y eliminar cuentas normales.
+   Las cuentas de administrador deben estar protegidas también en el servidor.
   </div>
 
   <div class="user-toolbar">
@@ -219,12 +223,13 @@ td{color:#ccc}
       <th>Estado</th>
       <th>Registro</th>
       <th>Último acceso</th>
+      <th>Acciones</th>
      </tr>
     </thead>
 
     <tbody id="usersTable">
      <tr>
-      <td colspan="5">Pulsa ACTUALIZAR para consultar los usuarios.</td>
+      <td colspan="6">Pulsa ACTUALIZAR para consultar los usuarios.</td>
      </tr>
     </tbody>
    </table>
@@ -637,6 +642,8 @@ function renderGiftUsers(){
  }
 }
 
+/* PINTAR TABLA DE USUARIOS */
+
 function renderUsers(){
  const search=$("userSearch").value.trim().toLowerCase();
 
@@ -651,7 +658,7 @@ function renderUsers(){
   const tr=document.createElement("tr");
   const td=document.createElement("td");
 
-  td.colSpan=5;
+  td.colSpan=6;
   td.textContent=allUsers.length
    ? "No se encontraron usuarios."
    : "No hay usuarios para mostrar.";
@@ -669,6 +676,7 @@ function renderUsers(){
    const status=document.createElement("td");
    const created=document.createElement("td");
    const lastLogin=document.createElement("td");
+   const actions=document.createElement("td");
 
    email.textContent=user.email||"Sin correo";
 
@@ -694,7 +702,40 @@ function renderUsers(){
    created.textContent=formatDate(user.created_at);
    lastLogin.textContent=formatDate(user.last_sign_in_at);
 
-   tr.append(email,plan,status,created,lastLogin);
+   /*
+    La función GET debe devolver is_admin:true o false.
+    Si el usuario es administrador, no se muestra el botón.
+   */
+
+   if(user.is_admin===true){
+
+    const protectedText=document.createElement("span");
+    protectedText.className="protected-label";
+    protectedText.textContent="ADMIN PROTEGIDO";
+    actions.append(protectedText);
+
+   }else if(user.is_admin===false){
+
+    const deleteButton=document.createElement("button");
+    deleteButton.type="button";
+    deleteButton.className="delete-user";
+    deleteButton.textContent="ELIMINAR";
+
+    deleteButton.addEventListener("click",()=>{
+     deleteUser(user.id);
+    });
+
+    actions.append(deleteButton);
+
+   }else{
+
+    const unavailable=document.createElement("span");
+    unavailable.className="protected-label";
+    unavailable.textContent="VERIFICAR ADMIN";
+    actions.append(unavailable);
+   }
+
+   tr.append(email,plan,status,created,lastLogin,actions);
    tbody.append(tr);
   });
  }
@@ -797,7 +838,7 @@ async function loadUsers(){
   const tr=document.createElement("tr");
   const td=document.createElement("td");
 
-  td.colSpan=5;
+  td.colSpan=6;
   td.textContent=
    "No se han podido cargar las cuentas. Revisa el mensaje anterior.";
 
@@ -808,6 +849,98 @@ async function loadUsers(){
 
   button.disabled=false;
   button.textContent="ACTUALIZAR";
+ }
+}
+
+/* ELIMINAR USUARIO */
+
+async function deleteUser(userId){
+
+ const selectedUser=allUsers.find(user=>user.id===userId);
+
+ if(!selectedUser){
+  $("usersMessage").textContent=
+   "No se encuentra el usuario. Actualiza la lista.";
+  return;
+ }
+
+ if(selectedUser.is_admin===true){
+  $("usersMessage").textContent=
+   "No se puede eliminar una cuenta de administrador.";
+  return;
+ }
+
+ if(selectedUser.is_admin!==false){
+  $("usersMessage").textContent=
+   "No se puede eliminar esta cuenta porque no se ha verificado si es administrador.";
+  return;
+ }
+
+ const email=selectedUser.email||"esta cuenta";
+
+ const confirmation=window.confirm(
+  "ATENCIÓN: vas a eliminar la cuenta de "+email+
+  ". Esta acción no se puede deshacer.\n\n"+
+  "¿Quieres continuar?"
+ );
+
+ if(!confirmation)return;
+
+ const typedConfirmation=window.prompt(
+  'Para confirmar la eliminación, escribe exactamente: ELIMINAR'
+ );
+
+ if(typedConfirmation!=="ELIMINAR"){
+  $("usersMessage").textContent=
+   "Eliminación cancelada. No se ha modificado la cuenta.";
+  return;
+ }
+
+ const message=$("usersMessage");
+ const buttons=document.querySelectorAll(".delete-user");
+
+ buttons.forEach(button=>button.disabled=true);
+
+ message.textContent="Eliminando cuenta en Supabase...";
+
+ try{
+
+  const session=await getAdminSession();
+
+  const response=await fetch(FUNCTION_URL,{
+   method:"POST",
+   headers:{
+    "Authorization":"Bearer "+session.access_token,
+    "apikey":SUPABASE_PUBLIC_KEY,
+    "Content-Type":"application/json"
+   },
+   body:JSON.stringify({
+    action:"delete_user",
+    user_id:userId
+   })
+  });
+
+  const result=await response.json();
+
+  if(!response.ok || !result.success){
+   throw new Error(
+    result.error||"No se pudo eliminar la cuenta."
+   );
+  }
+
+  message.textContent=
+   "La cuenta "+email+" se ha eliminado correctamente.";
+
+  usersLoaded=false;
+
+  await loadUsers();
+
+ }catch(error){
+
+  message.textContent=
+   error.message||"Ha ocurrido un error al eliminar la cuenta.";
+
+  buttons.forEach(button=>button.disabled=false);
  }
 }
 
