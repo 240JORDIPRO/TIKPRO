@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -432,7 +431,7 @@ header {
 
 .plans {
  display:grid;
- grid-template-columns:repeat(3,1fr);
+ grid-template-columns:repeat(4,minmax(0,1fr));
  gap:14px;
 }
 
@@ -443,16 +442,36 @@ header {
  padding:20px;
  display:flex;
  flex-direction:column;
+ min-width:0;
 }
 
-.plan.pro {
+.plan.tikpro {
  border-color:var(--blue);
- box-shadow:0 0 20px #00D9FF15;
+ box-shadow:0 0 20px #00D9FF18;
 }
 
-.plan.premium {
+.plan.recommended {
  border-color:var(--purple);
- box-shadow:0 0 20px #A855F715;
+ box-shadow:0 0 20px #A855F725;
+}
+
+.plan-tag {
+ display:inline-block;
+ align-self:flex-start;
+ margin:-3px 0 12px;
+ padding:5px 8px;
+ border-radius:20px;
+ background:#A855F722;
+ color:#d8b4fe;
+ font-size:10px;
+ font-weight:bold;
+}
+
+.plan-duration {
+ color:var(--muted);
+ font-size:12px;
+ margin-top:-8px;
+ margin-bottom:14px;
 }
 
 .plan h3 {
@@ -491,13 +510,13 @@ header {
  cursor:pointer;
 }
 
-.plan.pro button {
- background:var(--blue);
+.plan.tikpro button {
+ background:linear-gradient(90deg,var(--blue),#55bfff);
  color:#080812;
  border:0;
 }
 
-.plan.premium button {
+.plan.recommended button {
  background:var(--purple);
  color:white;
  border:0;
@@ -539,11 +558,17 @@ footer {
  display:none !important;
 }
 
+@media(max-width:1000px) {
+ .plans {
+  grid-template-columns:repeat(2,minmax(0,1fr));
+ }
+}
+
 @media(max-width:850px) {
  .layout {
   grid-template-columns:1fr;
  }
- .plans,.stats {
+ .stats {
   grid-template-columns:1fr;
  }
 }
@@ -562,6 +587,9 @@ footer {
  }
  .welcome h1 {
   font-size:29px;
+ }
+ .plans {
+  grid-template-columns:1fr;
  }
  .container {
   width:92%;
@@ -753,34 +781,53 @@ footer {
      <div class="plan">
       <h3>FREE</h3>
       <div class="price">0 €</div>
+      <div class="plan-duration">Gratis · Sin caducidad</div>
       <ul>
        <li>✓ Acceso básico</li>
        <li>✓ Juegos disponibles</li>
        <li>✓ Herramientas básicas</li>
       </ul>
-      <button disabled>PLAN BASE</button>
+      <button type="button" disabled>PLAN GRATUITO</button>
      </div>
 
-     <div class="plan pro">
-      <h3>⚡ PRO</h3>
-      <div class="price" id="proPrice">Cargando...</div>
+     <div class="plan tikpro">
+      <h3>⚡ TIK-PRO</h3>
+      <div class="price">5,99 €</div>
+      <div class="plan-duration">7 días · Semanal</div>
       <ul>
-       <li>✓ Funciones PRO</li>
-       <li>✓ Más personalización</li>
-       <li>✓ Herramientas avanzadas</li>
+       <li>✓ Todos los juegos</li>
+       <li>✓ Todos los overlays</li>
+       <li>✓ Control LIVE</li>
+       <li>✓ Actualizaciones</li>
       </ul>
-      <button type="button" disabled>ELEGIR PRO</button>
+      <button type="button" disabled>SEMANAL · PRÓXIMAMENTE</button>
      </div>
 
-     <div class="plan premium">
-      <h3>👑 PREMIUM</h3>
-      <div class="price" id="premiumPrice">Cargando...</div>
+     <div class="plan tikpro recommended">
+      <span class="plan-tag">EL MÁS ELEGIDO</span>
+      <h3>⚡ TIK-PRO</h3>
+      <div class="price">13,99 €</div>
+      <div class="plan-duration">30 días · Mensual</div>
       <ul>
-       <li>✓ Funciones PREMIUM</li>
-       <li>✓ Personalización extra</li>
-       <li>✓ Experiencia avanzada</li>
+       <li>✓ Todos los juegos</li>
+       <li>✓ Todos los overlays</li>
+       <li>✓ Control LIVE</li>
+       <li>✓ Actualizaciones</li>
       </ul>
-      <button type="button" disabled>ELEGIR PREMIUM</button>
+      <button type="button" disabled>MENSUAL · PRÓXIMAMENTE</button>
+     </div>
+
+     <div class="plan tikpro">
+      <h3>⚡ TIK-PRO</h3>
+      <div class="price">23,99 €</div>
+      <div class="plan-duration">60 días · Bimensual</div>
+      <ul>
+       <li>✓ Todos los juegos</li>
+       <li>✓ Todos los overlays</li>
+       <li>✓ Control LIVE</li>
+       <li>✓ Actualizaciones</li>
+      </ul>
+      <button type="button" disabled>BIMENSUAL · PRÓXIMAMENTE</button>
      </div>
 
     </div>
@@ -947,11 +994,11 @@ async function loadUserSubscription() {
   const startDate = data.starts_at ? new Date(data.starts_at) : null;
   const expiration = data.expires_at ? new Date(data.expires_at) : null;
 
-  let activePlan = (data.plan || "FREE").toUpperCase();
+  const storedPlan = (data.plan || "FREE").toUpperCase();
 
-  if (!["FREE", "PRO", "PREMIUM"].includes(activePlan)) {
-   activePlan = "FREE";
-  }
+  // Compatibilidad con cuentas antiguas: PRO y PREMIUM se muestran como TIK-PRO.
+  let activePlan = storedPlan === "FREE" ? "FREE" :
+   (["PRO", "PREMIUM", "TIK-PRO", "TIKPRO"].includes(storedPlan) ? "TIK-PRO" : "FREE");
 
   if (startDate && startDate > now) {
    activePlan = "FREE";
@@ -962,13 +1009,13 @@ async function loadUserSubscription() {
   }
 
   planElement.textContent = activePlan;
-  planElement.className = "plan-value " + activePlan.toLowerCase();
+  planElement.className = "plan-value" + (activePlan === "TIK-PRO" ? " pro" : "");
 
   if (activePlan === "FREE") {
    expiryElement.textContent = "Sin suscripción activa";
 
    if (data.plan && data.plan.toUpperCase() !== "FREE" && expiration && expiration <= now) {
-    subscriptionMessage.textContent = "Tu suscripción ha caducado. Tu cuenta ha vuelto al plan FREE.";
+    subscriptionMessage.textContent = "Tu suscripción TIK-PRO ha caducado. Tu cuenta ha vuelto al plan FREE.";
     subscriptionMessage.hidden = false;
    }
 
@@ -1130,50 +1177,12 @@ async function loadAccount() {
  await loadPlans();
 }
 
-/* CARGAR PRECIOS DE LOS PLANES */
+/* MOSTRAR LOS PRECIOS ACTUALES DE TIK-PRO */
 
 async function loadPlans() {
- const proPrice = document.getElementById("proPrice");
- const premiumPrice = document.getElementById("premiumPrice");
  const notice = document.getElementById("plansNotice");
-
- try {
-  if (typeof getSubscriptionPlans !== "function") {
-   throw new Error("No se encuentra getSubscriptionPlans en supabase.js.");
-  }
-
-  const plans = await getSubscriptionPlans();
-
-  let foundPro = false;
-  let foundPremium = false;
-
-  plans.forEach(plan => {
-   const price = Number(plan.price).toFixed(2).replace(".", ",") + " €";
-
-   if (String(plan.plan_key).toLowerCase() === "pro") {
-    proPrice.textContent = price + " / mes";
-    foundPro = true;
-   }
-
-   if (String(plan.plan_key).toLowerCase() === "premium") {
-    premiumPrice.textContent = price + " / mes";
-    foundPremium = true;
-   }
-  });
-
-  if (!foundPro) proPrice.textContent = "No disponible";
-  if (!foundPremium) premiumPrice.textContent = "No disponible";
-
-  notice.textContent =
-   "Precios consultados desde Supabase. Las compras y activaciones se conectarán más adelante.";
-
- } catch (error) {
-  console.error("Error cargando planes:", error);
-  proPrice.textContent = "No disponible";
-  premiumPrice.textContent = "No disponible";
-  notice.textContent =
-   "No se pudieron cargar los precios. Comprueba la conexión con Supabase.";
- }
+ notice.textContent =
+  "Los precios se muestran como referencia. La compra online todavía no está activada.";
 }
 
 /* CERRAR SESIÓN */
