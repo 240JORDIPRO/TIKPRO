@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -8,30 +9,56 @@
 <style>
 *{box-sizing:border-box}
 
+:root{
+ --blue:#00D9FF;
+ --purple:#A855F7;
+ --bg:#080812;
+ --panel:#121222;
+}
+
 body{
  margin:0;
- background:#080808;
+ background:var(--bg);
  color:white;
  font-family:Arial,sans-serif;
 }
 
 header{
+ padding:28px 5%;
  text-align:center;
- padding:30px 15px;
+ border-bottom:1px solid #25253b;
+ background:linear-gradient(120deg,#10102a,#17102b);
 }
 
-header h1{
- color:#ff5722;
- font-size:35px;
- margin:0;
+.logo{
+ font-size:34px;
+ font-weight:900;
+ color:white;
+ letter-spacing:2px;
 }
 
-header p{color:#aaa}
+.logo span{color:var(--blue)}
+
+header p{
+ color:#aaa;
+ margin-bottom:0;
+}
 
 .container{
- width:min(1100px,94%);
+ width:min(1150px,94%);
  margin:auto;
 }
+
+.intro{
+ text-align:center;
+ padding:35px 10px 15px;
+}
+
+.intro h2{
+ font-size:27px;
+}
+
+.intro p{color:#999}
 
 .grid{
  display:grid;
@@ -41,111 +68,229 @@ header p{color:#aaa}
 }
 
 .card{
- background:#151515;
- border:1px solid #333;
- border-radius:15px;
+ background:linear-gradient(145deg,#17172b,#10101b);
+ border:1px solid #30304a;
+ border-radius:17px;
  padding:20px;
  text-align:center;
+ transition:.25s;
+}
+
+.card:hover{
+ transform:translateY(-5px);
+ border-color:var(--blue);
+ box-shadow:0 0 22px #00d9ff22;
+}
+
+.card h2{
+ font-size:17px;
 }
 
 .preview{
- width:150px;
+ width:145px;
  aspect-ratio:9/16;
- margin:15px auto;
- border:2px solid #ff5722;
- border-radius:12px;
- background:linear-gradient(160deg,#171717,#080808);
+ margin:18px auto;
+ border:1px solid #00D9FF;
+ border-radius:13px;
+ background:
+ radial-gradient(circle at 50% 30%,#A855F733,transparent 55%),
+ linear-gradient(160deg,#14142b,#080812);
  display:flex;
  flex-direction:column;
  justify-content:center;
  align-items:center;
  padding:12px;
- box-shadow:0 0 18px #ff572233;
+ box-shadow:0 0 20px #00d9ff22;
 }
 
-.preview h2{
- color:#ff5722;
- font-size:17px;
+.preview h3{
+ color:var(--blue);
+ font-size:15px;
 }
 
 .preview strong{
- font-size:24px;
+ font-size:25px;
 }
 
 .preview span{
  color:#aaa;
- font-size:12px;
- margin-top:8px;
+ font-size:10px;
+ margin-top:10px;
+}
+
+.buttons{
+ display:flex;
+ flex-direction:column;
+ gap:9px;
 }
 
 button{
- background:#ff5722;
- color:white;
  border:0;
- padding:12px 18px;
- border-radius:8px;
+ border-radius:9px;
+ padding:12px;
  font-weight:bold;
  cursor:pointer;
+ transition:.2s;
 }
 
-button:hover{background:#ff784d}
+.primary{
+ background:linear-gradient(100deg,var(--blue),var(--purple));
+ color:#080812;
+}
+
+.secondary{
+ background:#24243b;
+ border:1px solid #41415e;
+ color:white;
+}
+
+button:hover{
+ filter:brightness(1.15);
+ transform:scale(1.02);
+}
 
 .notice{
- color:#aaa;
+ color:#888;
  text-align:center;
- padding:20px;
- font-size:13px;
+ padding:20px 10px 35px;
+ font-size:12px;
+ line-height:1.7;
 }
+
+footer{
+ text-align:center;
+ padding:25px;
+ border-top:1px solid #25253b;
+ color:#777;
+ font-size:12px;
+}
+
+/* VISOR */
 
 #viewer{
  display:none;
  min-height:100vh;
  align-items:center;
  justify-content:center;
- text-align:center;
- padding:25px;
+ padding:20px;
+}
+
+.viewer-content{
+ width:100%;
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ gap:18px;
 }
 
 .overlay{
- width:100%;
- max-width:500px;
- aspect-ratio:9/16;
- max-height:95vh;
- border:3px solid #ff5722;
+ width:min(440px,95vw);
+ min-height:450px;
+ padding:30px 20px;
+ border:2px solid var(--blue);
  border-radius:25px;
- background:linear-gradient(160deg,#171717,#050505);
- box-shadow:0 0 35px #ff572255;
+ background:
+ radial-gradient(circle at 50% 20%,#A855F733,transparent 50%),
+ linear-gradient(145deg,#101020,#080812);
+ box-shadow:0 0 35px #00d9ff33, inset 0 0 25px #a855f711;
  display:flex;
  flex-direction:column;
- justify-content:center;
  align-items:center;
- padding:25px;
+ justify-content:center;
+ text-align:center;
+ animation:appear .6s ease;
+}
+
+@keyframes appear{
+ from{opacity:0;transform:translateY(15px) scale(.96)}
+ to{opacity:1;transform:translateY(0) scale(1)}
+}
+
+.overlay .symbol{
+ font-size:75px;
+ filter:drop-shadow(0 0 15px #00d9ff55);
 }
 
 .overlay h1{
- color:#ff5722;
- font-size:clamp(25px,6vw,48px);
+ color:var(--blue);
+ font-size:clamp(24px,6vw,42px);
+ margin:18px 0;
+ text-shadow:0 0 15px #00d9ff44;
 }
 
-.overlay .symbol{font-size:75px}
-
 .overlay .main{
- font-size:clamp(25px,7vw,55px);
- font-weight:bold;
- margin:20px 0;
+ font-size:clamp(28px,7vw,55px);
+ font-weight:900;
+ margin:15px 0;
 }
 
 .overlay .subtitle{
  color:#aaa;
- font-size:18px;
+ font-size:14px;
+ letter-spacing:2px;
 }
 
-#back{
- margin-top:20px;
+.brand{
+ color:var(--purple);
+ font-size:13px;
+ font-weight:bold;
+ letter-spacing:4px;
+ margin-top:35px;
+}
+
+.viewer-actions{
+ display:flex;
+ gap:10px;
+ flex-wrap:wrap;
+ justify-content:center;
+}
+
+.viewer-actions button{
+ min-width:125px;
+}
+
+.transparent-note{
+ color:#999;
+ font-size:12px;
+ text-align:center;
+ max-width:450px;
+}
+
+/* OVERLAY TRANSPARENTE PARA DIRECTO */
+
+body.live-mode{
+ background:transparent;
+}
+
+body.live-mode #viewer{
+ min-height:100vh;
+ padding:0;
+}
+
+body.live-mode .overlay{
+ background:transparent;
+ box-shadow:none;
+ border:0;
+ border-radius:0;
+}
+
+body.live-mode .viewer-actions,
+body.live-mode .transparent-note{
+ display:none;
+}
+
+body.live-mode .overlay h1,
+body.live-mode .overlay .main,
+body.live-mode .overlay .subtitle,
+body.live-mode .overlay .symbol,
+body.live-mode .brand{
+ text-shadow:0 2px 8px #000;
 }
 
 @media(max-width:600px){
- header h1{font-size:28px}
+ .logo{font-size:27px}
+ .intro h2{font-size:23px}
+ .grid{grid-template-columns:1fr}
 }
 </style>
 </head>
@@ -153,82 +298,118 @@ button:hover{background:#ff784d}
 <body>
 
 <div id="menu">
+
 <header>
- <h1>TIK-PRO OVERLAYS</h1>
- <p>Tus pantallas para directos</p>
+ <div class="logo">TIK<span>-PRO</span></div>
+ <p>OVERLAYS GAMING · NEXT LEVEL LIVE</p>
 </header>
 
 <main class="container">
+
+ <section class="intro">
+  <h2>🖥️ CENTRO DE OVERLAYS</h2>
+  <p>Elige tu diseño y prepara tu directo.</p>
+ </section>
+
  <div class="grid">
 
   <article class="card">
    <h2>🏆 TOP 3 JUGADORES</h2>
    <div class="preview">
-    <h2>TOP 3</h2>
+    <h3>TOP 3</h3>
     <strong>🥇 🥈 🥉</strong>
     <span>MEJORES JUGADORES</span>
    </div>
-   <button onclick="openOverlay('top3')">ABRIR OVERLAY</button>
+   <div class="buttons">
+    <button class="primary" onclick="openOverlay('top3')">VER OVERLAY</button>
+    <button class="secondary" onclick="copyOverlay('top3')">📋 COPIAR ENLACE</button>
+   </div>
   </article>
 
   <article class="card">
    <h2>❤️ TOP ME GUSTA</h2>
    <div class="preview">
-    <h2>TOP LIKES</h2>
+    <h3>TOP LIKES</h3>
     <strong>❤️</strong>
     <span>ME GUSTA</span>
    </div>
-   <button onclick="openOverlay('likes')">ABRIR OVERLAY</button>
+   <div class="buttons">
+    <button class="primary" onclick="openOverlay('likes')">VER OVERLAY</button>
+    <button class="secondary" onclick="copyOverlay('likes')">📋 COPIAR ENLACE</button>
+   </div>
   </article>
 
   <article class="card">
    <h2>🎁 TOP REGALOS</h2>
    <div class="preview">
-    <h2>TOP REGALOS</h2>
+    <h3>TOP REGALOS</h3>
     <strong>🎁</strong>
-    <span>REGALOS DE PRUEBA</span>
+    <span>REGALOS</span>
    </div>
-   <button onclick="openOverlay('gifts')">ABRIR OVERLAY</button>
+   <div class="buttons">
+    <button class="primary" onclick="openOverlay('gifts')">VER OVERLAY</button>
+    <button class="secondary" onclick="copyOverlay('gifts')">📋 COPIAR ENLACE</button>
+   </div>
   </article>
 
   <article class="card">
    <h2>👑 MVP DEL DIRECTO</h2>
    <div class="preview">
-    <h2>MVP</h2>
+    <h3>MVP</h3>
     <strong>👑</strong>
     <span>JUGADOR DESTACADO</span>
    </div>
-   <button onclick="openOverlay('mvp')">ABRIR OVERLAY</button>
+   <div class="buttons">
+    <button class="primary" onclick="openOverlay('mvp')">VER OVERLAY</button>
+    <button class="secondary" onclick="copyOverlay('mvp')">📋 COPIAR ENLACE</button>
+   </div>
   </article>
 
   <article class="card">
    <h2>⚡ MEJOR RACHA</h2>
    <div class="preview">
-    <h2>MEJOR RACHA</h2>
+    <h3>MEJOR RACHA</h3>
     <strong>⚡</strong>
     <span>RÉCORD DE PARTIDA</span>
    </div>
-   <button onclick="openOverlay('streak')">ABRIR OVERLAY</button>
+   <div class="buttons">
+    <button class="primary" onclick="openOverlay('streak')">VER OVERLAY</button>
+    <button class="secondary" onclick="copyOverlay('streak')">📋 COPIAR ENLACE</button>
+   </div>
   </article>
 
  </div>
 </main>
 
 <p class="notice">
- TIK-PRO · Panel de overlays en desarrollo.
- Los datos son de prueba local y todavía no proceden de TikTok LIVE.
+ TIK-PRO · NEXT LEVEL GAMING<br>
+ Los datos mostrados son de demostración. Todavía no están conectados a los datos reales de TikTok LIVE.
 </p>
+
+<footer>© 2026 TIK-PRO</footer>
+
 </div>
 
 <div id="viewer">
- <div>
+ <div class="viewer-content">
+
   <div class="overlay">
    <div class="symbol" id="symbol">🏆</div>
    <h1 id="overlayTitle">TOP 3 JUGADORES</h1>
    <div class="main" id="overlayMain">🥇 🥈 🥉</div>
-   <div class="subtitle" id="overlaySubtitle">CLASIFICACIÓN DE PRUEBA</div>
+   <div class="subtitle" id="overlaySubtitle">CLASIFICACIÓN</div>
+   <div class="brand">TIK-PRO</div>
   </div>
-  <button id="back" onclick="closeOverlay()">VOLVER</button>
+
+  <div class="viewer-actions">
+   <button class="primary" onclick="activateLiveMode()">🖥️ MODO DIRECTO</button>
+   <button class="secondary" onclick="closeOverlay()">VOLVER</button>
+  </div>
+
+  <p class="transparent-note">
+   El modo directo elimina el fondo del overlay para usarlo como fuente de navegador.
+  </p>
+
  </div>
 </div>
 
@@ -266,31 +447,67 @@ const designs={
  }
 };
 
+function getOverlayUrl(type,live=false){
+ const url=new URL(location.href);
+ url.search="";
+ url.searchParams.set("tipo",type);
+
+ if(live) url.searchParams.set("modo","directo");
+
+ return url.href;
+}
+
 function openOverlay(type){
  const design=designs[type];
  if(!design)return;
 
  document.getElementById("menu").style.display="none";
  document.getElementById("viewer").style.display="flex";
+ document.body.classList.remove("live-mode");
 
  document.getElementById("symbol").textContent=design.symbol;
  document.getElementById("overlayTitle").textContent=design.title;
  document.getElementById("overlayMain").textContent=design.main;
  document.getElementById("overlaySubtitle").textContent=design.subtitle;
 
- history.replaceState(null,"","?tipo="+type);
+ history.replaceState(null,"",getOverlayUrl(type));
+}
+
+async function copyOverlay(type){
+ const url=getOverlayUrl(type,true);
+
+ try{
+  await navigator.clipboard.writeText(url);
+  alert("¡Enlace copiado! Pégalo en TikTok LIVE Studio como fuente de navegador.");
+ }catch(error){
+  prompt("Copia este enlace:",url);
+ }
+}
+
+function activateLiveMode(){
+ const type=new URLSearchParams(location.search).get("tipo") || "top3";
+ location.href=getOverlayUrl(type,true);
 }
 
 function closeOverlay(){
  document.getElementById("viewer").style.display="none";
  document.getElementById("menu").style.display="block";
+ document.body.classList.remove("live-mode");
  history.replaceState(null,"",location.pathname);
 }
 
-const type=new URLSearchParams(location.search).get("tipo");
+const params=new URLSearchParams(location.search);
+const type=params.get("tipo");
+const mode=params.get("modo");
 
 if(type && designs[type]){
  openOverlay(type);
+
+ if(mode==="directo"){
+  document.body.classList.add("live-mode");
+  document.querySelector(".viewer-actions").style.display="none";
+  document.querySelector(".transparent-note").style.display="none";
+ }
 }
 </script>
 
