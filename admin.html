@@ -1,26 +1,32 @@
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#080812">
+<meta name="theme-color" content="#080512">
 <title>TIK-PRO | ADMIN</title>
 
 <style>
 :root{
- --bg:#080812;
- --panel:#111120;
- --card:#151526;
- --blue:#00D9FF;
- --purple:#A855F7;
+ --bg:#080512;
+ --panel:#120c25;
+ --card:#19112f;
+ --blue:#00eaff;
+ --purple:#a855f7;
+ --pink:#ff36c7;
  --white:#fff;
- --muted:#A3A3B5;
- --border:#292943;
+ --muted:#b8accd;
+ --border:#49306b;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 body{
- background:var(--bg);
+ background:
+  linear-gradient(#ffffff06 1px,transparent 1px),
+  linear-gradient(90deg,#ffffff06 1px,transparent 1px),
+  radial-gradient(ellipse at 12% 0%,#45105f66,transparent 42%),
+  radial-gradient(ellipse at 92% 18%,#006d9c33,transparent 40%),
+  var(--bg);
+ background-size:40px 40px,40px 40px,auto,auto,auto;
  color:var(--white);
  font-family:Arial,sans-serif;
  min-height:100vh;
@@ -28,36 +34,43 @@ body{
 header{
  min-height:75px;
  padding:15px 5%;
- background:#0D0D19;
- border-bottom:1px solid var(--border);
+ background:#0b0718ed;
+ border-bottom:1px solid #ff36c755;
  display:flex;
  justify-content:space-between;
  align-items:center;
  gap:15px;
+ box-shadow:0 0 24px #ff36c71c;
+ backdrop-filter:blur(14px);
 }
 header h1{
  color:var(--blue);
  font-size:25px;
  font-weight:900;
+ text-shadow:0 0 12px #00eaff66;
 }
-header h1 span{color:var(--purple)}
+header h1 span{
+ color:var(--pink);
+ text-shadow:0 0 12px #ff36c766;
+}
 header a{
  color:var(--muted);
  text-decoration:none;
  font-size:13px;
 }
+header a:hover{color:var(--blue)}
 .layout{
  display:grid;
  grid-template-columns:245px 1fr;
  min-height:calc(100vh - 75px);
 }
 .sidebar{
- background:#0D0D19;
+ background:#0b0718ed;
  border-right:1px solid var(--border);
  padding:25px 15px;
 }
 .sidebar-title{
- color:#77778D;
+ color:#a18ab9;
  font-size:11px;
  font-weight:bold;
  letter-spacing:2px;
@@ -71,18 +84,20 @@ header a{
 .menu button{
  background:transparent;
  border:1px solid transparent;
- color:#B8B8C9;
+ color:#c8bdd8;
  text-align:left;
  padding:14px;
- border-radius:9px;
+ border-radius:5px;
  cursor:pointer;
  font-size:14px;
+ transition:.22s;
 }
 .menu button:hover,
 .menu button.active{
  color:var(--blue);
- background:#101D2C;
- border-color:#17435A;
+ background:linear-gradient(100deg,#00eaff16,#a855f71c);
+ border-color:#00eaff66;
+ box-shadow:inset 3px 0 0 var(--pink),0 0 15px #00eaff12;
 }
 .menu button span{
  display:inline-block;
@@ -91,11 +106,16 @@ header a{
 .main{
  padding:32px;
  min-width:0;
+ background:radial-gradient(ellipse at 50% 0%,#35104a22,transparent 55%);
 }
 .welcome{margin-bottom:28px}
 .welcome h2{
  font-size:29px;
  margin-bottom:9px;
+ background:linear-gradient(90deg,var(--blue),var(--pink));
+ -webkit-background-clip:text;
+ background-clip:text;
+ color:transparent;
 }
 .welcome p{
  color:var(--muted);
@@ -111,10 +131,17 @@ header a{
  margin-bottom:25px;
 }
 .stat-card{
- background:linear-gradient(145deg,#17172B,#10101C);
+ background:linear-gradient(145deg,#211336,#100b20);
  border:1px solid var(--border);
- border-radius:13px;
+ border-radius:6px;
  padding:21px;
+ box-shadow:4px 4px 0 #0008;
+ transition:.22s;
+}
+.stat-card:hover{
+ border-color:var(--blue);
+ transform:translateY(-3px);
+ box-shadow:0 0 18px #00eaff20,4px 4px 0 #0008;
 }
 .stat-card .icon{
  font-size:23px;
@@ -123,7 +150,10 @@ header a{
 .stat-card .value{
  font-size:29px;
  font-weight:900;
- color:var(--blue);
+ background:linear-gradient(90deg,var(--blue),var(--pink));
+ -webkit-background-clip:text;
+ background-clip:text;
+ color:transparent;
  margin-bottom:7px;
 }
 .stat-card .label{
@@ -131,16 +161,18 @@ header a{
  font-size:12px;
 }
 .panel{
- background:var(--panel);
+ background:linear-gradient(145deg,#211336,#100b20);
  border:1px solid var(--border);
- border-radius:13px;
+ border-radius:6px;
  padding:23px;
  margin-bottom:20px;
+ box-shadow:4px 4px 0 #0008;
 }
 .panel h3{
  color:var(--blue);
  font-size:18px;
  margin-bottom:18px;
+ text-shadow:0 0 12px #00eaff30;
 }
 .panel p{
  color:var(--muted);
@@ -153,10 +185,17 @@ header a{
  gap:16px;
 }
 .module-card{
- background:var(--card);
+ background:linear-gradient(145deg,#211336,#100b20);
  border:1px solid var(--border);
- border-radius:12px;
+ border-radius:6px;
  padding:20px;
+ box-shadow:4px 4px 0 #0008;
+ transition:.22s;
+}
+.module-card:hover{
+ border-color:var(--blue);
+ transform:translateY(-3px);
+ box-shadow:0 0 18px #00eaff20,4px 4px 0 #0008;
 }
 .module-card h3{
  color:var(--blue);
@@ -169,63 +208,63 @@ header a{
  line-height:1.6;
 }
 button.primary{
- background:linear-gradient(100deg,#00AFCF,#5365E8);
+ background:linear-gradient(100deg,#00b9d8,#7650e8);
  color:white;
- border:0;
+ border:1px solid #00eaff66;
  padding:12px 17px;
- border-radius:8px;
+ border-radius:4px;
  font-weight:bold;
  cursor:pointer;
+ box-shadow:0 0 13px #00eaff20;
+ transition:.22s;
+}
+button.primary:hover{
+ transform:translateY(-2px);
+ box-shadow:0 0 22px #00eaff55;
 }
 button.secondary{
- background:#25253A;
+ background:linear-gradient(100deg,#54258c,#852fc0);
  color:white;
- border:1px solid var(--border);
+ border:1px solid #c084fc66;
  padding:12px 17px;
- border-radius:8px;
+ border-radius:4px;
  cursor:pointer;
+ transition:.22s;
+}
+button.secondary:hover{
+ transform:translateY(-2px);
+ box-shadow:0 0 18px #a855f755;
 }
 button.delete-user{
  background:#351820;
- color:#FF8585;
+ color:#ff8585;
  border:1px solid #783344;
  padding:9px 12px;
- border-radius:7px;
+ border-radius:4px;
  font-size:11px;
  font-weight:bold;
  cursor:pointer;
 }
-button.delete-user:hover{background:#55202D}
-button:disabled{
- opacity:.55;
- cursor:not-allowed;
-}
+button.delete-user:hover{background:#55202d}
+button:disabled{opacity:.55;cursor:not-allowed}
 input,select,textarea{
  width:100%;
  padding:13px;
- background:#090914;
+ background:#090614;
  color:white;
- border:1px solid #383850;
- border-radius:8px;
+ border:1px solid #49306b;
+ border-radius:4px;
  outline:none;
  margin:8px 0 15px;
  font:inherit;
 }
 input:focus,select:focus,textarea:focus{
  border-color:var(--blue);
+ box-shadow:0 0 0 2px #00eaff18,0 0 14px #00eaff22;
 }
-select option{
- background:#111120;
- color:white;
-}
-label{
- color:#ccc;
- font-size:13px;
-}
-textarea{
- min-height:100px;
- resize:vertical;
-}
+select option{background:#120c25;color:white}
+label{color:#e1d6ef;font-size:13px}
+textarea{min-height:100px;resize:vertical}
 .form-grid{
  display:grid;
  grid-template-columns:repeat(2,1fr);
@@ -243,44 +282,41 @@ th,td{
  border-bottom:1px solid var(--border);
  font-size:13px;
 }
-th{color:var(--blue)}
-td{color:#ccc}
+th{color:var(--blue);background:#00eaff08}
+td{color:#ddd}
 .status{
  display:inline-block;
  padding:6px 9px;
- border-radius:20px;
- background:#132D27;
- color:#62E5B0;
+ border-radius:4px;
+ background:#123b31;
+ color:#62f5b5;
+ border:1px solid #42ff9e44;
  font-size:11px;
 }
 .status.pending{
- background:#352C16;
- color:#FFD36A;
+ background:#40351c;
+ color:#ffe18a;
+ border:1px solid #ffe66d55;
 }
 .notice{
  padding:15px;
- border:1px solid #34436B;
- background:#111C32;
- border-radius:9px;
- color:#B8C6E5;
+ border:1px solid #34436b;
+ background:linear-gradient(110deg,#111c32,#17132b);
+ border-radius:4px;
+ color:#c5cde5;
  font-size:13px;
  line-height:1.7;
  margin-bottom:20px;
 }
-.notice strong{color:var(--blue)}
+.notice strong,.result{color:var(--blue)}
 .result{
  margin-top:15px;
- color:var(--blue);
  font-size:13px;
  line-height:1.7;
  overflow-wrap:anywhere;
 }
-.empty{
- color:var(--muted);
- padding:15px 0;
- font-size:14px;
-}
-.danger{color:#FF7777}
+.empty{color:var(--muted);padding:15px 0;font-size:14px}
+.danger{color:#ff7777}
 .user-toolbar{
  display:flex;
  gap:12px;
@@ -288,50 +324,43 @@ td{color:#ccc}
  margin-bottom:12px;
 }
 .user-toolbar input{margin:8px 0}
-.user-count{
- color:var(--muted);
- font-size:13px;
- margin:10px 0;
-}
+.user-count{color:var(--muted);font-size:13px;margin:10px 0}
 .plan-expiry{
  display:block;
  color:var(--muted);
  font-size:11px;
  margin-top:5px;
 }
-.gift-panel{border-color:#34436B}
-.gift-panel h3{color:var(--purple)}
+.gift-panel{border-color:#70439b}
+.gift-panel h3{color:var(--pink)}
 .plan-price{
  font-size:23px;
- color:var(--white);
+ color:var(--pink);
  font-weight:bold;
  margin:12px 0;
+ text-shadow:0 0 12px #ff36c733;
 }
-.plan-days{
- font-size:12px;
- color:var(--muted);
-}
+.plan-days{font-size:12px;color:var(--muted)}
 .action-grid{
  display:grid;
  grid-template-columns:repeat(3,1fr);
  gap:12px;
 }
 .protected-label{
- color:#D0A7FF;
+ color:#d0a7ff;
  font-size:11px;
  font-weight:bold;
 }
+a{transition:color .2s}
+a:hover{color:var(--pink)!important}
+
 @media(max-width:950px){
  .stats{grid-template-columns:repeat(2,1fr)}
  .layout{grid-template-columns:190px 1fr}
  .action-grid{grid-template-columns:1fr}
 }
 @media(max-width:650px){
- header{
-  height:auto;
-  padding:20px;
-  flex-wrap:wrap;
- }
+ header{height:auto;padding:20px;flex-wrap:wrap}
  .layout{grid-template-columns:1fr}
  .sidebar{
   border-right:0;
@@ -343,10 +372,7 @@ td{color:#ccc}
  .main{padding:20px}
  .stats{grid-template-columns:repeat(2,1fr)}
  .form-grid{grid-template-columns:1fr}
- .user-toolbar{
-  align-items:stretch;
-  flex-direction:column;
- }
+ .user-toolbar{align-items:stretch;flex-direction:column}
 }
 @media(max-width:380px){
  .stats{grid-template-columns:1fr}
@@ -365,7 +391,6 @@ td{color:#ccc}
 
 <aside class="sidebar">
  <div class="sidebar-title">ADMINISTRACIÓN</div>
-
  <nav class="menu">
   <button class="active" data-section="dashboard"><span>📊</span> Dashboard</button>
   <button data-section="users"><span>👥</span> Usuarios</button>
@@ -389,26 +414,22 @@ td{color:#ccc}
 
 <!-- DASHBOARD -->
 <section class="section active" id="dashboard">
-
  <div class="stats">
   <div class="stat-card">
    <div class="icon">👥</div>
    <div class="value" id="totalUsers">—</div>
    <div class="label">USUARIOS REGISTRADOS</div>
   </div>
-
   <div class="stat-card">
    <div class="icon">💎</div>
    <div class="value">4</div>
    <div class="label">PLANES DISPONIBLES</div>
   </div>
-
   <div class="stat-card">
    <div class="icon">🎮</div>
    <div class="value" id="totalGames">7</div>
    <div class="label">JUEGOS CONFIGURADOS</div>
   </div>
-
   <div class="stat-card">
    <div class="icon">📰</div>
    <div class="value" id="totalNews">0</div>
@@ -423,20 +444,17 @@ td{color:#ccc}
 
  <div class="panel">
   <h3>Accesos rápidos</h3>
-
   <div class="cards">
    <div class="module-card">
     <h3>👥 Usuarios</h3>
     <p>Consulta y administra las cuentas registradas.</p><br>
     <button class="primary" data-go="users">ABRIR</button>
    </div>
-
    <div class="module-card">
     <h3>💎 Planes</h3>
     <p>Regala, renueva y administra suscripciones.</p><br>
     <button class="primary" data-go="plans">ABRIR</button>
    </div>
-
    <div class="module-card">
     <h3>🎮 Juegos</h3>
     <p>Administra el catálogo local.</p><br>
@@ -448,10 +466,8 @@ td{color:#ccc}
 
 <!-- USUARIOS -->
 <section class="section" id="users">
-
  <div class="panel">
   <h3>👥 Gestión de usuarios</h3>
-
   <div class="notice">
    Esta sección consulta Supabase Auth mediante la función protegida
    <strong>super-processor</strong>.
@@ -482,24 +498,19 @@ td{color:#ccc}
      </tr>
     </thead>
     <tbody id="usersTable">
-     <tr>
-      <td colspan="6">Pulsa ACTUALIZAR para consultar los usuarios.</td>
-     </tr>
+     <tr><td colspan="6">Pulsa ACTUALIZAR para consultar los usuarios.</td></tr>
     </tbody>
    </table>
   </div>
-
   <p class="result" id="usersMessage" role="status"></p>
  </div>
 </section>
 
 <!-- SUSCRIPCIONES -->
 <section class="section" id="plans">
-
  <div class="panel">
   <h3>💎 Planes oficiales TIK-PRO</h3>
   <p>Estos son los planes disponibles en la plataforma.</p><br>
-
   <div class="cards">
    <div class="module-card">
     <h3>FREE</h3>
@@ -507,21 +518,18 @@ td{color:#ccc}
     <p>Acceso gratuito.</p>
     <div class="plan-days">Sin caducidad</div>
    </div>
-
    <div class="module-card">
     <h3>SEMANAL</h3>
     <div class="plan-price">5,99 €</div>
     <p>Acceso TIK-PRO.</p>
     <div class="plan-days">Duración: 7 días</div>
    </div>
-
    <div class="module-card">
     <h3>MENSUAL</h3>
     <div class="plan-price">13,99 €</div>
     <p>Acceso TIK-PRO.</p>
     <div class="plan-days">Duración: 30 días</div>
    </div>
-
    <div class="module-card">
     <h3>BIMENSUAL</h3>
     <div class="plan-price">23,99 €</div>
@@ -533,7 +541,6 @@ td{color:#ccc}
 
  <div class="panel gift-panel">
   <h3>🎁 Administración de suscripciones</h3>
-
   <div class="notice">
    Selecciona un usuario y el plan que quieres asignarle.
    Los cambios se enviarán a Supabase mediante la función protegida
@@ -561,20 +568,17 @@ td{color:#ccc}
     <p>Asigna una suscripción nueva al usuario.</p><br>
     <button class="primary" id="grantSubscription" type="button">REGALAR</button>
    </div>
-
    <div class="module-card">
     <h3>🔄 Renovar plan</h3>
     <p>Añade días al vencimiento vigente del usuario.</p><br>
     <button class="primary" id="renewSubscription" type="button">RENOVAR</button>
    </div>
-
    <div class="module-card">
     <h3>⬇️ Volver a FREE</h3>
     <p>Devuelve la cuenta al plan gratuito.</p><br>
     <button class="secondary" id="setFree" type="button">ASIGNAR FREE</button>
    </div>
   </div>
-
   <p class="result" id="giftResult" role="status"></p>
  </div>
 </section>
@@ -593,16 +597,12 @@ td{color:#ccc}
 
 <!-- JUEGOS -->
 <section class="section" id="games">
-
  <div class="panel">
   <h3>🎮 Gestión de juegos</h3>
   <p>Catálogo guardado en este navegador.</p><br>
-
   <div class="table-wrap">
    <table>
-    <thead>
-     <tr><th>Juego</th><th>Archivo</th><th>Estado</th></tr>
-    </thead>
+    <thead><tr><th>Juego</th><th>Archivo</th><th>Estado</th></tr></thead>
     <tbody id="gamesTable"></tbody>
    </table>
   </div>
@@ -645,7 +645,6 @@ td{color:#ccc}
   <button class="primary" id="publishNews">GUARDAR NOTICIA</button>
   <p class="result" id="newsResult"></p>
  </div>
-
  <div class="panel">
   <h3>Noticias guardadas</h3>
   <div id="newsList"><p class="empty">Todavía no hay noticias.</p></div>
@@ -658,7 +657,6 @@ td{color:#ccc}
   <h3>📅 Actividad y horarios locales</h3>
   <label for="activityTitle">Nombre de la actividad</label>
   <input id="activityTitle" placeholder="Ej. Directo especial">
-
   <div class="form-grid">
    <div>
     <label for="activityDate">Fecha</label>
@@ -669,11 +667,9 @@ td{color:#ccc}
     <input type="time" id="activityTime">
    </div>
   </div>
-
   <button class="primary" id="saveActivity">GUARDAR ACTIVIDAD</button>
   <p class="result" id="activityResult"></p>
  </div>
-
  <div class="panel">
   <h3>Actividades guardadas</h3>
   <div id="activityList"><p class="empty">No hay actividades guardadas.</p></div>
@@ -685,17 +681,13 @@ td{color:#ccc}
  <div class="panel">
   <h3>🎨 Gestión de imágenes</h3>
   <p>Añade direcciones de imágenes alojadas en tu web o en un servicio público.</p><br>
-
   <label for="imageName">Nombre de la imagen</label>
   <input id="imageName" placeholder="Imagen del juego">
-
   <label for="imageUrl">Dirección de la imagen</label>
   <input id="imageUrl" type="url" placeholder="https://...">
-
   <button class="primary" id="saveImage">GUARDAR IMAGEN</button>
   <p class="result" id="imageResult"></p>
  </div>
-
  <div class="panel">
   <h3>Imágenes guardadas</h3>
   <div id="imageList"><p class="empty">No hay imágenes guardadas.</p></div>
@@ -706,17 +698,13 @@ td{color:#ccc}
 <section class="section" id="settings">
  <div class="panel">
   <h3>⚙️ Configuración general local</h3>
-
   <label for="siteName">Nombre de la plataforma</label>
   <input id="siteName" value="TIK-PRO">
-
   <label for="siteDescription">Descripción</label>
   <textarea id="siteDescription">Juegos y herramientas para directos.</textarea>
-
   <button class="primary" id="saveSettings">GUARDAR CONFIGURACIÓN</button>
   <p class="result" id="settingsResult"></p>
  </div>
-
  <div class="panel">
   <h3 class="danger">Copia de seguridad</h3>
   <p>Exporta los datos locales de este navegador.</p><br>
@@ -1087,7 +1075,6 @@ async function deleteUser(userId){
 
   message.textContent="El servidor ha confirmado el borrado. Actualizando usuarios...";
 
-  // Volver a consultar la lista real del servidor.
   usersLoaded=false;
   const refreshed=await loadUsers();
 
