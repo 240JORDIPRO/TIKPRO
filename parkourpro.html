@@ -3,11 +3,12 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>PARKOURPRO | TIK-PRO</title>
 
 <style>
 *{box-sizing:border-box}
+
 body{
  margin:0;
  overflow:hidden;
@@ -15,136 +16,277 @@ body{
  font-family:Arial,sans-serif;
  color:white;
 }
+
 canvas{display:block}
-#hud{
- position:absolute;
- top:15px;
- left:15px;
- right:15px;
- display:flex;
- justify-content:space-between;
- gap:10px;
- pointer-events:none;
-}
+
 .panel{
- background:#10152ee8;
+ background:#10152eee;
  border:1px solid #00d9ff;
  border-radius:12px;
- padding:12px 16px;
- box-shadow:0 0 15px #00d9ff44;
+ padding:12px;
+ box-shadow:0 0 15px #00d9ff33;
 }
+
+#hud{
+ position:absolute;
+ top:12px;
+ left:12px;
+ right:12px;
+ display:flex;
+ justify-content:space-between;
+ gap:8px;
+ pointer-events:none;
+ z-index:5;
+}
+
 .logo{
  color:#00d9ff;
- font-size:23px;
+ font-size:22px;
  font-weight:900;
 }
-.stat{font-size:14px;margin-top:5px}
+
+.stat{
+ font-size:12px;
+ margin-top:5px;
+ color:#cbd5e1;
+}
+
 #progress{
  position:absolute;
  top:105px;
- left:15px;
- right:15px;
+ left:12px;
+ right:12px;
  height:9px;
  background:#292944;
  border-radius:20px;
  overflow:hidden;
+ z-index:5;
 }
+
 #bar{
  width:0%;
  height:100%;
  background:linear-gradient(90deg,#00d9ff,#a855f7);
+ transition:width .2s;
 }
+
 #message{
  position:absolute;
- top:135px;
+ top:130px;
  left:50%;
  transform:translateX(-50%);
- background:#11152eea;
- padding:12px 20px;
+ background:#11152eee;
+ border:1px solid #00d9ff66;
+ padding:12px 18px;
  border-radius:12px;
  text-align:center;
  font-weight:bold;
- white-space:nowrap;
+ font-size:13px;
+ z-index:5;
+ max-width:90%;
 }
-#controls{
- position:absolute;
- bottom:20px;
- left:20px;
- right:20px;
- display:flex;
- justify-content:space-between;
- align-items:end;
- pointer-events:none;
-}
-.group{display:grid;grid-template-columns:repeat(3,55px);gap:5px}
-.control{
- width:55px;
- height:55px;
- border-radius:14px;
- border:1px solid #00d9ff;
- background:#11152edc;
- color:white;
- font-size:22px;
- pointer-events:auto;
- touch-action:none;
-}
-.jump{
- width:85px;
- height:85px;
- border-radius:50%;
- background:#7928ca;
- border:2px solid #c084fc;
- font-weight:bold;
- pointer-events:auto;
- touch-action:none;
-}
+
 #restart{
  position:absolute;
- top:15px;
- right:50%;
- transform:translateX(50%);
- margin-top:100px;
+ top:190px;
+ left:50%;
+ transform:translateX(-50%);
  background:#7928ca;
  color:white;
  border:0;
  border-radius:9px;
- padding:9px 15px;
+ padding:12px 18px;
  display:none;
+ z-index:10;
+ font-weight:bold;
 }
-@media(min-width:800px){
- #controls{opacity:.7}
+
+#giftPanel{
+ position:absolute;
+ right:12px;
+ bottom:115px;
+ width:215px;
+ max-height:48vh;
+ overflow-y:auto;
+ z-index:8;
 }
+
+#giftPanel h3{
+ color:#00d9ff;
+ margin:0 0 8px;
+ font-size:15px;
+}
+
+#giftSelect,#giftName,#sendGift{
+ width:100%;
+ padding:10px;
+ margin-top:7px;
+ border-radius:8px;
+ border:1px solid #00d9ff;
+ background:#10152e;
+ color:white;
+}
+
+#sendGift{
+ background:#7928ca;
+ font-weight:bold;
+ cursor:pointer;
+}
+
+#giftHistory{
+ margin-top:10px;
+ font-size:11px;
+ color:#dbeafe;
+}
+
+.giftEntry{
+ padding:6px;
+ margin-top:5px;
+ background:#202743;
+ border-radius:6px;
+}
+
+#controls{
+ position:absolute;
+ bottom:15px;
+ left:15px;
+ right:15px;
+ display:flex;
+ justify-content:space-between;
+ align-items:end;
+ pointer-events:none;
+ z-index:6;
+}
+
+.group{
+ display:grid;
+ grid-template-columns:repeat(3,52px);
+ gap:5px;
+}
+
+.control{
+ width:52px;
+ height:52px;
+ border-radius:13px;
+ border:1px solid #00d9ff;
+ background:#11152edc;
+ color:white;
+ font-size:21px;
+ pointer-events:auto;
+ touch-action:none;
+}
+
+.jump{
+ width:82px;
+ height:82px;
+ border-radius:50%;
+ background:#7928ca;
+ border:2px solid #c084fc;
+ color:white;
+ font-weight:bold;
+ pointer-events:auto;
+ touch-action:none;
+}
+
+@media(max-width:600px){
+ .logo{font-size:17px}
+ .panel{padding:9px}
+ #giftPanel{
+  width:165px;
+  bottom:110px;
+  max-height:36vh;
+ }
+ #giftPanel h3{font-size:12px}
+ #giftSelect,#giftName,#sendGift{
+  padding:7px;
+  font-size:11px;
+ }
+ #message{top:120px;font-size:11px}
+ #progress{top:98px}
+ .group{grid-template-columns:repeat(3,45px)}
+ .control{width:45px;height:45px}
+ .jump{width:70px;height:70px;font-size:12px}
+}
+
 </style>
 </head>
 
 <body>
 
 <div id="hud">
+
  <div class="panel">
   <div class="logo">TIK-PRO</div>
   <div class="stat">PARKOURPRO 3D</div>
+  <div class="stat">PUNTOS</div>
+  <div class="logo" id="score">0</div>
  </div>
+
  <div class="panel">
   <div class="stat">ESCALÓN</div>
   <div class="logo" id="level">1 / 500</div>
   <div class="stat" id="checkpoint">CHECKPOINT: 1</div>
  </div>
+
 </div>
 
-<div id="progress"><div id="bar"></div></div>
-<div id="message">¡Llega hasta el escalón 500!</div>
+<div id="progress">
+ <div id="bar"></div>
+</div>
+
+<div id="message">
+ ¡Llega hasta el escalón 500!
+</div>
+
 <button id="restart">VOLVER A EMPEZAR</button>
 
+<div id="giftPanel" class="panel">
+
+ <h3>🎁 REGALOS LIVE</h3>
+
+ <input
+  id="giftName"
+  type="text"
+  placeholder="Nombre del espectador"
+  maxlength="30"
+ >
+
+ <select id="giftSelect">
+  <option value="rosa">🌹 Rosa (-3)</option>
+  <option value="emote">🤪 Emote Verde (-20)</option>
+  <option value="osos">🧸 Ositos (-30)</option>
+  <option value="capibara">🦫 Capibara (-150)</option>
+  <option value="gorra">🧢 Gorra (-300)</option>
+  <option value="gg">🔤 GG (+3)</option>
+  <option value="corazon">🫰 Corazón (+20)</option>
+  <option value="rosa_roja">🥀 Rosa Roja (+30)</option>
+  <option value="dona">🍩 Dona (+150)</option>
+  <option value="sombrero">🤠 Sombrero (+300)</option>
+ </select>
+
+ <button id="sendGift">ENVIAR REGALO</button>
+
+ <div id="giftHistory">
+  <b>ÚLTIMOS REGALOS</b>
+  <div id="giftList">Todavía no hay regalos.</div>
+ </div>
+
+</div>
+
 <div id="controls">
+
  <div class="group">
   <div></div>
   <button class="control" data-key="KeyW">▲</button>
   <div></div>
+
   <button class="control" data-key="KeyA">◀</button>
   <button class="control" data-key="KeyS">▼</button>
   <button class="control" data-key="KeyD">▶</button>
  </div>
+
  <button class="jump" data-key="Space">SALTAR</button>
+
 </div>
 
 <script type="importmap">
@@ -156,138 +298,263 @@ canvas{display:block}
 </script>
 
 <script type="module">
+
 import * as THREE from "three";
 
+// ===================================
 // ESCENA
-const scene = new THREE.Scene();
-scene.background = new THREE.Color(0x10172d);
-scene.fog = new THREE.Fog(0x10172d,35,150);
+// ===================================
 
-const camera = new THREE.PerspectiveCamera(
- 70,window.innerWidth/window.innerHeight,0.1,500
+const scene=new THREE.Scene();
+
+scene.background=new THREE.Color(0x10172d);
+scene.fog=new THREE.Fog(0x10172d,35,150);
+
+const camera=new THREE.PerspectiveCamera(
+ 70,
+ window.innerWidth/window.innerHeight,
+ 0.1,
+ 1000
 );
 
-const renderer = new THREE.WebGLRenderer({antialias:true});
+const renderer=new THREE.WebGLRenderer({
+ antialias:true
+});
+
 renderer.setSize(window.innerWidth,window.innerHeight);
 renderer.setPixelRatio(Math.min(window.devicePixelRatio,2));
 renderer.shadowMap.enabled=true;
+renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+renderer.outputColorSpace=THREE.SRGBColorSpace;
+
 document.body.appendChild(renderer.domElement);
 
+// ===================================
 // LUCES
-scene.add(new THREE.HemisphereLight(0xb9e8ff,0x18203c,2));
+// ===================================
 
-const light = new THREE.DirectionalLight(0xffffff,2);
-light.position.set(15,30,15);
+scene.add(
+ new THREE.HemisphereLight(0xb9e8ff,0x18203c,2)
+);
+
+const light=new THREE.DirectionalLight(0xffffff,2.5);
+
+light.position.set(15,35,15);
 light.castShadow=true;
+light.shadow.mapSize.set(2048,2048);
+
 scene.add(light);
 
+// ===================================
 // AGUA
-const water = new THREE.Mesh(
- new THREE.PlaneGeometry(200,200),
- new THREE.MeshStandardMaterial({
-  color:0x087ca5,
-  metalness:0.6,
-  roughness:0.2
- })
+// ===================================
+
+const waterMaterial=new THREE.MeshStandardMaterial({
+ color:0x087ca5,
+ metalness:0.65,
+ roughness:0.2
+});
+
+const water=new THREE.Mesh(
+ new THREE.PlaneGeometry(500,2000),
+ waterMaterial
 );
+
 water.rotation.x=-Math.PI/2;
-water.position.y=-4;
+water.position.set(0,-4,-850);
+
 scene.add(water);
 
+// ===================================
 // PLATAFORMAS
+// ===================================
+
 const platforms=[];
+
 const platformGeometry=new THREE.BoxGeometry(3.2,0.5,3.2);
 
 const materials=[
- new THREE.MeshStandardMaterial({color:0x00d9ff,metalness:0.3,roughness:0.3}),
- new THREE.MeshStandardMaterial({color:0x8b5cf6,metalness:0.3,roughness:0.3}),
- new THREE.MeshStandardMaterial({color:0x2563eb,metalness:0.3,roughness:0.3}),
- new THREE.MeshStandardMaterial({color:0xec4899,metalness:0.3,roughness:0.3})
+ new THREE.MeshStandardMaterial({
+  color:0x00d9ff,
+  metalness:0.4,
+  roughness:0.25,
+  emissive:0x003344
+ }),
+ new THREE.MeshStandardMaterial({
+  color:0x8b5cf6,
+  metalness:0.4,
+  roughness:0.25,
+  emissive:0x160033
+ }),
+ new THREE.MeshStandardMaterial({
+  color:0x2563eb,
+  metalness:0.4,
+  roughness:0.25,
+  emissive:0x001133
+ }),
+ new THREE.MeshStandardMaterial({
+  color:0xec4899,
+  metalness:0.4,
+  roughness:0.25,
+  emissive:0x330011
+ })
 ];
 
 for(let i=0;i<500;i++){
- const x=(i%2===0?0:2.1);
- const y=i*0.58;
- const z=-i*3.4;
+
+ const px=i%2===0?0:2.1;
+ const py=i*0.58;
+ const pz=-i*3.4;
 
  const mesh=new THREE.Mesh(
   platformGeometry,
   materials[Math.floor(i/10)%materials.length]
  );
 
- mesh.position.set(x,y,z);
- mesh.receiveShadow=true;
+ mesh.position.set(px,py,pz);
  mesh.castShadow=true;
+ mesh.receiveShadow=true;
+
  scene.add(mesh);
 
- platforms.push({mesh,x,y:y+0.25,z,i});
+ platforms.push({
+  mesh,
+  x:px,
+  y:py+0.25,
+  z:pz,
+  i
+ });
+
 }
 
+// ===================================
 // JUGADOR
+// ===================================
+
 const player=new THREE.Group();
 
 const body=new THREE.Mesh(
- new THREE.CapsuleGeometry(0.42,0.75,4,8),
- new THREE.MeshStandardMaterial({color:0x00d9ff})
+ new THREE.CapsuleGeometry(0.42,0.75,4,12),
+ new THREE.MeshStandardMaterial({
+  color:0x00d9ff,
+  metalness:0.3,
+  roughness:0.4
+ })
 );
+
 body.position.y=0.8;
 body.castShadow=true;
 player.add(body);
 
 const head=new THREE.Mesh(
- new THREE.SphereGeometry(0.3,20,20),
- new THREE.MeshStandardMaterial({color:0xffd5a5})
+ new THREE.SphereGeometry(0.3,24,24),
+ new THREE.MeshStandardMaterial({
+  color:0xffd5a5
+ })
 );
+
 head.position.y=1.55;
 player.add(head);
 
 const visor=new THREE.Mesh(
  new THREE.BoxGeometry(0.38,0.12,0.08),
- new THREE.MeshStandardMaterial({color:0x111111})
+ new THREE.MeshStandardMaterial({
+  color:0x111111
+ })
 );
+
 visor.position.set(0,1.58,-0.27);
 player.add(visor);
 
 scene.add(player);
 
+// ===================================
 // ESTADO
-let x=0,y=0,z=0;
+// ===================================
+
+let x=0;
+let y=0;
+let z=0;
+
 let vy=0;
+
 let grounded=true;
 let current=0;
 let checkpoint=0;
+
 let dead=false;
 let won=false;
+
+let score=0;
+
+let speedMultiplier=1;
+let speedTimer=0;
+
+let jumpMultiplier=1;
+let jumpTimer=0;
+
+let trapTimer=0;
+let extraJumpAvailable=false;
 
 const speed=8;
 const jumpPower=10;
 const gravity=24;
+
 const keys={};
 
+// ===================================
+// APARICIÓN
+// ===================================
+
 function spawn(index){
+
  const p=platforms[index];
+
  x=p.x;
  y=p.y;
  z=p.z;
+
  vy=0;
  grounded=true;
+
  current=index;
+
  dead=false;
+ extraJumpAvailable=false;
+
  player.position.set(x,y-0.25,z);
+
+ updateHUD();
 }
 
 spawn(0);
 
+// ===================================
 // CONTROLES
+// ===================================
+
 window.addEventListener("keydown",e=>{
+
  keys[e.code]=true;
- if(["Space","ArrowUp","ArrowDown","ArrowLeft","ArrowRight"].includes(e.code))
- e.preventDefault();
+
+ if([
+  "Space",
+  "ArrowUp",
+  "ArrowDown",
+  "ArrowLeft",
+  "ArrowRight"
+ ].includes(e.code)){
+  e.preventDefault();
+ }
+
 });
 
-window.addEventListener("keyup",e=>keys[e.code]=false);
+window.addEventListener("keyup",e=>{
+ keys[e.code]=false;
+});
 
 document.querySelectorAll("[data-key]").forEach(button=>{
+
  const k=button.dataset.key;
 
  button.addEventListener("pointerdown",e=>{
@@ -296,133 +563,512 @@ document.querySelectorAll("[data-key]").forEach(button=>{
  });
 
  ["pointerup","pointerleave","pointercancel"].forEach(event=>{
-  button.addEventListener(event,()=>keys[k]=false);
+  button.addEventListener(event,()=>{
+   keys[k]=false;
+  });
  });
+
 });
 
+// ===================================
 // SALTAR
+// ===================================
+
 function jump(){
- if(grounded&&!dead&&!won){
+
+ if(dead||won)return;
+
+ if(grounded){
+
+  vy=jumpPower*jumpMultiplier;
+  grounded=false;
+
+ }else if(extraJumpAvailable){
+
   vy=jumpPower;
   grounded=false;
+  extraJumpAvailable=false;
+
+  showMessage("¡SALTO EXTRA!");
+
  }
+
 }
 
 window.addEventListener("keydown",e=>{
- if(e.code==="Space"&&!e.repeat)jump();
+
+ if(e.code==="Space"&&!e.repeat){
+  jump();
+ }
+
 });
 
 document.querySelector(".jump").addEventListener("click",jump);
 
+// ===================================
+// MENSAJES
+// ===================================
+
+function showMessage(message){
+
+ document.getElementById("message").textContent=message;
+
+}
+
+// ===================================
+// SISTEMA DE REGALOS
+// ===================================
+
+const gifts={
+
+ rosa:{
+  name:"🌹 Rosa",
+  points:-3
+ },
+
+ emote:{
+  name:"🤪 Emote Verde",
+  points:-20
+ },
+
+ osos:{
+  name:"🧸 Ositos",
+  points:-30
+ },
+
+ capibara:{
+  name:"🦫 Capibara",
+  points:-150
+ },
+
+ gorra:{
+  name:"🧢 Gorra",
+  points:-300
+ },
+
+ gg:{
+  name:"🔤 GG",
+  points:3
+ },
+
+ corazon:{
+  name:"🫰 Corazón",
+  points:20
+ },
+
+ rosa_roja:{
+  name:"🥀 Rosa Roja",
+  points:30
+ },
+
+ dona:{
+  name:"🍩 Dona",
+  points:150
+ },
+
+ sombrero:{
+  name:"🤠 Sombrero",
+  points:300
+ }
+
+};
+
+const giftList=document.getElementById("giftList");
+
+function applyGift(gift,username="Espectador"){
+
+ if(dead||won)return;
+
+ const g=gifts[gift];
+
+ if(!g)return;
+
+ // PUNTOS
+ score+=g.points;
+
+ // EFECTOS
+ switch(gift){
+
+  case "rosa":
+
+   vy=-3;
+   grounded=false;
+
+   break;
+
+  case "emote":
+
+   speedMultiplier=0.55;
+   speedTimer=5;
+
+   break;
+
+  case "osos":
+
+   trapTimer=2.5;
+
+   break;
+
+  case "capibara":
+
+   z+=2.5;
+   vy=5;
+   grounded=false;
+
+   break;
+
+  case "gorra":
+
+   spawn(checkpoint);
+
+   break;
+
+  case "gg":
+
+   vy=5;
+   grounded=false;
+
+   break;
+
+  case "corazon":
+
+   extraJumpAvailable=true;
+
+   break;
+
+  case "rosa_roja":
+
+   speedMultiplier=1.7;
+   speedTimer=6;
+
+   break;
+
+  case "dona":
+
+   jumpMultiplier=1.8;
+   jumpTimer=8;
+
+   break;
+
+  case "sombrero":
+
+   vy=jumpPower*2;
+   grounded=false;
+
+   speedMultiplier=1.5;
+   speedTimer=5;
+
+   break;
+
+ }
+
+ updateHUD();
+
+ showMessage(g.name+" de "+username+"!");
+
+ // HISTORIAL
+ const entry=document.createElement("div");
+
+ entry.className="giftEntry";
+ entry.textContent=
+  g.name+" · "+username+" · "+
+  (g.points>0?"+":"")+g.points+" puntos";
+
+ giftList.prepend(entry);
+
+ while(giftList.children.length>5){
+  giftList.lastElementChild.remove();
+ }
+
+}
+
+// BOTÓN DE PRUEBA
+
+document.getElementById("sendGift").addEventListener("click",()=>{
+
+ const gift=document.getElementById("giftSelect").value;
+
+ const username=
+  document.getElementById("giftName").value.trim()
+  ||"Espectador";
+
+ applyGift(gift,username);
+
+});
+
+// ===================================
+// INTERFAZ PARA CONEXIÓN EXTERNA
+// ===================================
+
+// Un servicio externo podrá llamar a:
+// window.PARKOURPRO_GIFT("rosa","Nombre")
+
+window.PARKOURPRO_GIFT=applyGift;
+
+// También acepta eventos personalizados:
+
+window.addEventListener("parkourpro:gift",event=>{
+
+ const data=event.detail;
+
+ if(data&&data.gift){
+
+  applyGift(
+   data.gift,
+   data.username||"Espectador"
+  );
+
+ }
+
+});
+
+// ===================================
 // REINICIO
+// ===================================
+
 function reset(){
+
  won=false;
+
  spawn(checkpoint);
+
  document.getElementById("restart").style.display="none";
- document.getElementById("message").textContent="¡Sigue avanzando!";
+
+ showMessage("¡Sigue avanzando!");
+
 }
 
 document.getElementById("restart").onclick=reset;
 
-// ACTUALIZAR INTERFAZ
+// ===================================
+// HUD
+// ===================================
+
 function updateHUD(){
- document.getElementById("level").textContent=(current+1)+" / 500";
- document.getElementById("checkpoint").textContent="CHECKPOINT: "+(checkpoint+1);
- document.getElementById("bar").style.width=((current+1)/500*100)+"%";
+
+ document.getElementById("level").textContent=
+  (current+1)+" / 500";
+
+ document.getElementById("checkpoint").textContent=
+  "CHECKPOINT: "+(checkpoint+1);
+
+ document.getElementById("score").textContent=score;
+
+ document.getElementById("bar").style.width=
+  ((current+1)/500*100)+"%";
+
 }
 
+// ===================================
 // CAÍDA
+// ===================================
+
 function fall(){
+
  if(dead||won)return;
+
  dead=true;
- document.getElementById("message").textContent="¡Has caído! Volviendo al checkpoint...";
+
+ showMessage("¡HAS CAÍDO! VOLVIENDO AL CHECKPOINT...");
+
  setTimeout(()=>{
+
   spawn(checkpoint);
-  document.getElementById("message").textContent="¡Continúa el parkour!";
+
+  showMessage("¡Continúa el parkour!");
+
  },900);
+
 }
 
+// ===================================
 // CÁMARA
+// ===================================
+
 function updateCamera(){
- const target=new THREE.Vector3(x+9,y+8,z+12);
+
+ const target=new THREE.Vector3(
+  x+9,
+  y+8,
+  z+12
+ );
+
  camera.position.lerp(target,0.08);
+
  camera.lookAt(x,y+1,z-2);
+
 }
 
-// MOVIMIENTO
+// ===================================
+// ANIMACIÓN
+// ===================================
+
 let previous=performance.now();
 
 function animate(now){
+
  requestAnimationFrame(animate);
 
  const dt=Math.min((now-previous)/1000,0.035);
+
  previous=now;
 
+ // TEMPORIZADORES
+
+ if(speedTimer>0){
+
+  speedTimer-=dt;
+
+  if(speedTimer<=0){
+   speedMultiplier=1;
+  }
+
+ }
+
+ if(jumpTimer>0){
+
+  jumpTimer-=dt;
+
+  if(jumpTimer<=0){
+   jumpMultiplier=1;
+  }
+
+ }
+
+ if(trapTimer>0){
+  trapTimer-=dt;
+ }
+
  if(!dead&&!won){
-  let dx=0,dz=0;
+
+  let dx=0;
+  let dz=0;
 
   if(keys.KeyA||keys.ArrowLeft)dx-=1;
   if(keys.KeyD||keys.ArrowRight)dx+=1;
+
   if(keys.KeyW||keys.ArrowUp)dz-=1;
   if(keys.KeyS||keys.ArrowDown)dz+=1;
 
   const length=Math.hypot(dx,dz)||1;
-  x+=dx/length*speed*dt;
-  z+=dz/length*speed*dt;
+
+  if(trapTimer<=0){
+
+   x+=dx/length*speed*speedMultiplier*dt;
+   z+=dz/length*speed*speedMultiplier*dt;
+
+  }
 
   const oldY=y;
+
   vy-=gravity*dt;
   y+=vy*dt;
+
   grounded=false;
 
-  // COLISIONES CON PLATAFORMAS
+  // COLISIONES
+
   for(const p of platforms){
+
    const inside=
     Math.abs(x-p.x)<1.65&&
     Math.abs(z-p.z)<1.65;
 
-   if(inside&&vy<=0&&oldY>=p.y&&y<=p.y){
+   if(
+    inside&&
+    vy<=0&&
+    oldY>=p.y&&
+    y<=p.y
+   ){
+
     y=p.y;
     vy=0;
     grounded=true;
 
     if(p.i>current){
+
      current=p.i;
 
      if(current%10===0){
+
       checkpoint=current;
-      document.getElementById("message").textContent=
-       "¡CHECKPOINT "+(checkpoint+1)+" CONSEGUIDO!";
+
+      showMessage(
+       "¡CHECKPOINT "+(checkpoint+1)+" CONSEGUIDO!"
+      );
+
      }
+
      updateHUD();
+
     }
+
    }
+
   }
 
   player.position.set(x,y-0.25,z);
 
-  if(y<-4||Math.abs(x)>100||z>10)fall();
+  // ORIENTACIÓN DEL PERSONAJE
+
+  if(dx!==0||dz!==0){
+
+   player.rotation.y=Math.atan2(dx,-dz);
+
+  }
+
+  // CAÍDA
+
+  if(y<-4||Math.abs(x)>100||z>10){
+
+   fall();
+
+  }
+
+  // META
 
   if(current===499&&grounded){
+
    won=true;
-   document.getElementById("message").textContent="¡FELICIDADES! ¡HAS COMPLETADO PARKOURPRO!";
+
+   showMessage(
+    "¡FELICIDADES! ¡HAS COMPLETADO PARKOURPRO!"
+   );
+
    document.getElementById("restart").style.display="block";
+
   }
+
  }
 
  updateCamera();
+
  renderer.render(scene,camera);
+
 }
 
 updateHUD();
+
 requestAnimationFrame(animate);
 
-// TAMAÑO
+// ===================================
+// REDIMENSIONAR
+// ===================================
+
 window.addEventListener("resize",()=>{
+
  camera.aspect=window.innerWidth/window.innerHeight;
+
  camera.updateProjectionMatrix();
- renderer.setSize(window.innerWidth,window.innerHeight);
+
+ renderer.setSize(
+  window.innerWidth,
+  window.innerHeight
+ );
+
 });
+
 </script>
+
 </body>
 </html>
