@@ -8,17 +8,18 @@
 
 <style>
 :root{
- --bg:#080812;
- --panel:#111120;
- --card:#151526;
- --blue:#00D9FF;
- --purple:#A855F7;
+ --bg:#080512;
+ --panel:#120c25;
+ --card:#19112f;
+ --pink:#ff36c7;
+ --blue:#00eaff;
+ --purple:#9b4dff;
+ --green:#42ff9e;
+ --red:#ff5577;
+ --yellow:#ffe66d;
  --white:#fff;
- --muted:#A3A3B5;
- --border:#292943;
- --green:#35D69A;
- --red:#FF5577;
- --yellow:#FFC857;
+ --muted:#b8accd;
+ --border:#49306b;
 }
 
 *{box-sizing:border-box;margin:0;padding:0}
@@ -27,9 +28,12 @@ html{scroll-behavior:smooth}
 
 body{
  background:
- radial-gradient(ellipse at 10% 0%,#07344a33,transparent 35%),
- radial-gradient(ellipse at 90% 15%,#501b7133,transparent 35%),
- var(--bg);
+  linear-gradient(#ffffff05 1px,transparent 1px),
+  linear-gradient(90deg,#ffffff05 1px,transparent 1px),
+  radial-gradient(ellipse at 10% 0%,#38105b 0%,transparent 40%),
+  radial-gradient(ellipse at 90% 15%,#007cba33,transparent 40%),
+  var(--bg);
+ background-size:40px 40px,40px 40px,auto,auto,auto;
  color:var(--white);
  font-family:Arial,sans-serif;
  min-height:100vh;
@@ -37,10 +41,54 @@ body{
 
 button,input,select{font:inherit}
 
+button{
+ border:0;
+ background:linear-gradient(100deg,#00b9d8,#7650e8);
+ color:white;
+ padding:13px 18px;
+ border-radius:4px;
+ font-weight:900;
+ font-size:11px;
+ letter-spacing:1px;
+ cursor:pointer;
+ transition:.25s;
+ box-shadow:0 0 12px #00eaff22;
+}
+
+button:hover{
+ transform:translateY(-3px);
+ box-shadow:0 0 22px #00eaff66;
+}
+
+button:disabled{
+ opacity:.4;
+ cursor:not-allowed;
+ transform:none;
+ box-shadow:none;
+}
+
+input,select{
+ width:100%;
+ padding:14px;
+ background:#090614;
+ color:white;
+ border:1px solid #49306b;
+ border-radius:4px;
+ outline:none;
+ font-size:14px;
+}
+
+input:focus,select:focus{
+ border-color:var(--blue);
+ box-shadow:0 0 14px #00eaff33;
+}
+
+select option{background:#120c25;color:white}
+
 header{
- background:#0D0D19;
- padding:17px 6%;
- border-bottom:1px solid var(--border);
+ background:#0b0718ed;
+ padding:16px 6%;
+ border-bottom:1px solid #ff36c755;
  display:flex;
  justify-content:space-between;
  align-items:center;
@@ -49,29 +97,37 @@ header{
  position:sticky;
  top:0;
  z-index:20;
+ backdrop-filter:blur(15px);
+ box-shadow:0 0 22px #ff36c722;
 }
 
 .logo{
  font-size:29px;
- font-weight:900;
+ font-weight:1000;
  color:var(--blue);
- text-shadow:0 0 15px #00D9FF66;
- letter-spacing:1px;
+ text-shadow:0 0 10px var(--blue),0 0 25px #00eaff66;
+ letter-spacing:2px;
 }
 
-.logo span{color:white}
+.logo span{
+ color:var(--pink);
+ text-shadow:0 0 10px var(--pink),0 0 25px #ff36c766;
+}
 
 .header-right{
  display:flex;
  align-items:center;
- gap:18px;
+ gap:22px;
+ flex-wrap:wrap;
 }
 
 header a{
  color:white;
  text-decoration:none;
- font-size:13px;
- font-weight:bold;
+ font-size:11px;
+ font-weight:900;
+ letter-spacing:1px;
+ transition:.2s;
 }
 
 header a:hover{color:var(--blue)}
@@ -79,10 +135,12 @@ header a:hover{color:var(--blue)}
 .live-indicator{
  display:flex;
  align-items:center;
- gap:8px;
+ gap:9px;
  color:var(--green);
- font-size:12px;
+ font-family:monospace;
+ font-size:11px;
  font-weight:bold;
+ letter-spacing:1px;
 }
 
 .live-dot{
@@ -94,8 +152,8 @@ header a:hover{color:var(--blue)}
 }
 
 .container{
- max-width:1200px;
- margin:35px auto;
+ max-width:1250px;
+ margin:40px auto;
  padding:0 22px;
 }
 
@@ -105,332 +163,384 @@ header a:hover{color:var(--blue)}
  align-items:flex-end;
  gap:20px;
  flex-wrap:wrap;
- margin-bottom:28px;
+ margin-bottom:30px;
+}
+
+.tag{
+ color:var(--blue);
+ font-family:monospace;
+ font-size:11px;
+ font-weight:bold;
+ letter-spacing:3px;
+ text-shadow:0 0 10px #00eaff66;
+ margin-bottom:13px;
 }
 
 h1{
- font-size:clamp(29px,5vw,43px);
- background:linear-gradient(90deg,var(--blue),var(--purple));
+ font-size:clamp(29px,5vw,47px);
+ font-weight:1000;
+ background:linear-gradient(90deg,var(--blue),var(--pink));
  -webkit-background-clip:text;
  background-clip:text;
  color:transparent;
- margin-bottom:9px;
+ margin-bottom:12px;
+ letter-spacing:1px;
 }
 
 .subtitle{
  color:var(--muted);
- font-size:14px;
- line-height:1.6;
+ font-size:13px;
+ line-height:1.8;
 }
 
 .date-label{
- color:var(--muted);
- font-size:12px;
- background:#111120;
- border:1px solid var(--border);
- padding:10px 14px;
- border-radius:9px;
+ color:var(--blue);
+ font-family:monospace;
+ font-size:11px;
+ background:#111020;
+ border:1px solid #49306b;
+ padding:12px 16px;
+ border-radius:4px;
+ box-shadow:0 0 12px #00eaff15;
 }
 
+/* SECCIONES */
+
 .section{
- background:linear-gradient(145deg,#151526,#10101C);
+ background:linear-gradient(145deg,#211336,#100b20);
  border:1px solid var(--border);
- border-radius:16px;
- padding:24px;
- margin-bottom:22px;
- box-shadow:0 8px 25px #0003;
+ border-radius:5px;
+ padding:25px;
+ margin-bottom:23px;
+ box-shadow:5px 5px 0 #0008;
+ transition:.25s;
+}
+
+.section:hover{
+ border-color:#69438e;
 }
 
 .section h2{
  color:var(--blue);
- font-size:17px;
- margin-bottom:19px;
- letter-spacing:.5px;
+ font-size:15px;
+ margin-bottom:21px;
+ letter-spacing:1px;
+ text-shadow:0 0 12px #00eaff44;
 }
+
+/* ESTADÍSTICAS */
 
 .top-grid{
  display:grid;
  grid-template-columns:repeat(4,1fr);
- gap:15px;
- margin-bottom:22px;
+ gap:17px;
+ margin-bottom:25px;
 }
 
 .stat{
- background:linear-gradient(145deg,#151526,#090914);
+ background:linear-gradient(145deg,#211336,#100b20);
  border:1px solid var(--border);
- border-radius:14px;
- padding:21px 13px;
- transition:.2s;
+ border-radius:5px;
+ padding:23px 17px;
+ transition:.25s;
+ box-shadow:4px 4px 0 #0008;
+ position:relative;
+ overflow:hidden;
+}
+
+.stat::after{
+ content:"";
+ position:absolute;
+ width:100px;
+ height:100px;
+ right:-45px;
+ bottom:-55px;
+ border:1px solid #00eaff55;
+ border-radius:50%;
+ box-shadow:0 0 0 15px #00eaff08,0 0 0 30px #00eaff05;
 }
 
 .stat:hover{
  border-color:var(--blue);
- transform:translateY(-3px);
+ transform:translateY(-5px);
+ box-shadow:0 0 18px #00eaff22,4px 4px 0 #000;
 }
 
-.stat-icon{font-size:23px;margin-bottom:12px}
+.stat-icon{
+ font-size:25px;
+ margin-bottom:15px;
+}
 
 .number{
- font-size:31px;
- font-weight:900;
- margin-bottom:7px;
- background:linear-gradient(90deg,var(--blue),var(--purple));
+ font-size:34px;
+ font-weight:1000;
+ margin-bottom:8px;
+ background:linear-gradient(90deg,var(--blue),var(--pink));
  -webkit-background-clip:text;
  background-clip:text;
  color:transparent;
 }
 
 .stat-name{
- color:var(--muted);
- font-size:11px;
- letter-spacing:1px;
+ color:#ded3ed;
+ font-size:10px;
+ letter-spacing:2px;
+ font-weight:bold;
 }
 
 .stat small{
  display:block;
- color:#77778e;
- font-size:11px;
- margin-top:8px;
+ color:#9485a9;
+ font-size:10px;
+ margin-top:10px;
 }
+
+/* COLUMNAS */
 
 .content-grid{
  display:grid;
  grid-template-columns:1fr 1fr;
- gap:22px;
+ gap:23px;
 }
 
-.field{margin-bottom:15px}
+.field{margin-bottom:17px}
 
 label{
  display:block;
- color:#ccc;
- margin-bottom:8px;
- font-size:13px;
-}
-
-input,select{
- width:100%;
- padding:13px;
- background:#090914;
- color:white;
- border:1px solid #383850;
- border-radius:9px;
- outline:none;
- font-size:14px;
-}
-
-input:focus,select:focus{
- border-color:var(--blue);
- box-shadow:0 0 12px #00D9FF22;
-}
-
-select option{background:#111120;color:white}
-
-button{
- border:0;
- background:linear-gradient(100deg,#00AFCF,#5365E8);
- color:white;
- padding:12px 17px;
- border-radius:8px;
- font-weight:bold;
+ color:#ddd1ed;
+ margin-bottom:9px;
  font-size:12px;
- cursor:pointer;
- transition:.2s;
+ font-weight:bold;
+ letter-spacing:.4px;
 }
-
-button:hover{
- transform:translateY(-2px);
- box-shadow:0 0 17px #00D9FF44;
-}
-
-button:disabled{
- opacity:.4;
- cursor:not-allowed;
- transform:none;
- box-shadow:none;
-}
-
-.secondary{
- background:linear-gradient(100deg,#6933B9,#A855F7);
-}
-
-.danger{
- background:linear-gradient(100deg,#A92D51,#E64D6D);
-}
-
-.success{
- background:linear-gradient(100deg,#138B69,#27C994);
-}
-
-.neutral{
- background:#292943;
-}
-
-.full{width:100%}
 
 .button-row{
  display:flex;
  flex-wrap:wrap;
- gap:10px;
+ gap:11px;
 }
 
 .button-row button{flex:1}
 
+.secondary{
+ background:linear-gradient(100deg,#6933B9,#a855f7);
+}
+
+.danger{
+ background:linear-gradient(100deg,#a92d51,#ed416e);
+}
+
+.success{
+ background:linear-gradient(100deg,#138b69,#27c994);
+}
+
+.neutral{
+ background:#29203b;
+ border:1px solid #49306b;
+}
+
+.full{width:100%}
+
 .info-line{
  color:var(--muted);
- font-size:13px;
- margin-top:13px;
- line-height:1.6;
+ font-size:12px;
+ margin-top:15px;
+ line-height:1.8;
 }
 
 .info-line strong{color:var(--blue)}
 
+/* ESTADO */
+
 .status-card{
- background:#090914;
- border:1px solid var(--border);
- border-radius:12px;
- padding:18px;
+ background:#090614;
+ border:1px solid #49306b;
+ border-radius:4px;
+ padding:20px;
  display:flex;
  justify-content:space-between;
  align-items:center;
  gap:15px;
- margin-bottom:17px;
+ margin-bottom:20px;
 }
 
-.status-title{font-size:14px;font-weight:bold}
+.status-title{
+ font-size:14px;
+ font-weight:bold;
+}
 
 .status-description{
  color:var(--muted);
  font-size:12px;
- margin-top:6px;
+ margin-top:7px;
+ line-height:1.5;
 }
 
 .status-badge{
- border-radius:30px;
- padding:8px 12px;
- font-size:11px;
+ border-radius:3px;
+ padding:9px 13px;
+ font-family:monospace;
+ font-size:10px;
  font-weight:bold;
+ letter-spacing:1px;
  white-space:nowrap;
- background:#27243B;
+ background:#40351c;
  color:var(--yellow);
+ border:1px solid #ffe66d66;
 }
 
 .status-badge.running{
- background:#123B31;
+ background:#123b31;
  color:var(--green);
+ border-color:var(--green);
+ box-shadow:0 0 12px #42ff9e22;
 }
 
 .status-badge.paused{
- background:#40351C;
+ background:#40351c;
  color:var(--yellow);
+ border-color:var(--yellow);
 }
 
 .status-badge.stopped{
- background:#3B202B;
+ background:#3b202b;
  color:var(--red);
+ border-color:var(--red);
 }
+
+/* JUEGO */
 
 .game-preview{
  background:
- radial-gradient(circle at 85% 20%,#A855F733,transparent 35%),
- linear-gradient(135deg,#0A1B2A,#151526);
- border:1px solid #34436B;
- border-radius:12px;
- padding:20px;
- margin-top:15px;
+  radial-gradient(circle at 85% 20%,#a855f733,transparent 35%),
+  linear-gradient(135deg,#0a1b2a,#15112a);
+ border:1px solid #34436b;
+ border-radius:4px;
+ padding:22px;
+ margin-top:18px;
+ box-shadow:inset 0 0 25px #00eaff08;
 }
 
 .game-preview .game-label{
  color:var(--blue);
+ font-family:monospace;
  font-size:10px;
  font-weight:bold;
  letter-spacing:2px;
- margin-bottom:10px;
+ margin-bottom:13px;
 }
 
 .game-preview h3{
- font-size:23px;
- margin-bottom:7px;
+ font-size:24px;
+ margin-bottom:9px;
+ text-shadow:0 0 15px #a855f766;
 }
 
 .game-preview p{
  color:var(--muted);
  font-size:12px;
- line-height:1.6;
+ line-height:1.7;
 }
+
+/* INTERACCIONES */
 
 .actions-grid{
  display:grid;
  grid-template-columns:repeat(3,1fr);
- gap:12px;
+ gap:14px;
 }
 
 .action-button{
- min-height:75px;
- font-size:13px;
+ min-height:105px;
+ font-size:11px;
+ letter-spacing:1px;
 }
 
 .action-button span{
  display:block;
- font-size:23px;
- margin-bottom:7px;
+ font-size:26px;
+ margin-bottom:11px;
 }
 
+/* ACTIVIDAD */
+
 .activity{
- background:#090914;
- border:1px solid var(--border);
- border-radius:11px;
- padding:8px 15px;
+ background:#090614;
+ border:1px solid #49306b;
+ border-radius:4px;
+ padding:9px 16px;
  min-height:110px;
  max-height:330px;
  overflow-y:auto;
+}
+
+.activity::-webkit-scrollbar{width:6px}
+.activity::-webkit-scrollbar-thumb{
+ background:#69438e;
+ border-radius:10px;
 }
 
 .activity-item{
  display:flex;
  justify-content:space-between;
  gap:15px;
- padding:13px 0;
- border-bottom:1px solid #222238;
- font-size:13px;
- color:#ddd;
+ padding:14px 0;
+ border-bottom:1px solid #29203b;
+ font-size:12px;
+ color:#e4d9f0;
 }
 
 .activity-item:last-child{border-bottom:0}
 
 .activity-time{
- color:#77778e;
- font-size:11px;
+ color:#9586a9;
+ font-family:monospace;
+ font-size:10px;
  white-space:nowrap;
 }
 
 .empty{
  color:var(--muted);
- padding:20px 0;
+ padding:25px 0;
  text-align:center;
- font-size:13px;
+ font-size:12px;
 }
 
+/* INFORMACIÓN */
+
 .notice{
- border:1px solid #34436B;
- background:linear-gradient(110deg,#111C32,#17132B);
- color:#B8C6E5;
- padding:17px;
- border-radius:11px;
+ border:1px solid #34436b;
+ background:linear-gradient(110deg,#111c32,#17132b);
+ color:#b8c6e5;
+ padding:19px;
+ border-radius:4px;
  font-size:12px;
- line-height:1.8;
- margin-top:22px;
+ line-height:1.9;
+ margin-top:23px;
 }
 
 .notice strong{color:var(--blue)}
 
 footer{
  text-align:center;
- padding:27px;
- color:#777;
- border-top:1px solid var(--border);
- font-size:12px;
+ padding:32px 20px;
+ color:#998aaa;
+ border-top:1px solid #49306b;
+ background:#080512;
+ font-family:monospace;
+ font-size:11px;
+ letter-spacing:1px;
 }
+
+.footer-logo{
+ color:var(--blue);
+ font-size:21px;
+ font-weight:1000;
+ margin-bottom:10px;
+ text-shadow:0 0 12px #00eaff66;
+}
+
+.footer-logo span{color:var(--pink)}
 
 @media(max-width:850px){
  .top-grid{grid-template-columns:repeat(2,1fr)}
@@ -439,12 +549,22 @@ footer{
 
 @media(max-width:550px){
  header{padding:15px 5%}
- .container{padding:0 14px;margin:25px auto}
- .section{padding:18px}
+ .container{padding:0 14px;margin:27px auto}
+ .section{padding:19px}
  .actions-grid{grid-template-columns:1fr}
  .button-row{flex-direction:column}
  .button-row button{width:100%}
  .date-label{width:100%}
+ .header-right{gap:13px}
+ .status-card{align-items:flex-start;flex-direction:column}
+ .activity-item{flex-direction:column;gap:6px}
+}
+
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{
+  scroll-behavior:auto!important;
+  transition:none!important;
+ }
 }
 </style>
 </head>
@@ -452,7 +572,7 @@ footer{
 <body>
 
 <header>
- <div class="logo">TIK<span>-PRO</span></div>
+ <a href="index.html" class="logo">TIK<span>-PRO</span></a>
 
  <div class="header-right">
   <div class="live-indicator">
@@ -467,6 +587,7 @@ footer{
 
  <div class="heading">
   <div>
+   <div class="tag">★ NEXT LEVEL GAMING ★</div>
    <h1>CENTRO DE CONTROL LIVE</h1>
    <p class="subtitle">
     Gestiona tus partidas, configura tus juegos y controla las interacciones.
@@ -514,6 +635,7 @@ footer{
   <!-- PERFIL -->
 
   <section class="section">
+   <div class="tag">01 · CONFIGURACIÓN</div>
    <h2>👤 PERFIL DEL DIRECTO</h2>
 
    <div class="field">
@@ -536,6 +658,7 @@ footer{
   <!-- SELECCIÓN DE JUEGO -->
 
   <section class="section">
+   <div class="tag">02 · JUEGOS</div>
    <h2>🎮 SELECCIÓN DE JUEGO</h2>
 
    <div class="field">
@@ -569,6 +692,7 @@ footer{
  <!-- CONTROL DE PARTIDA -->
 
  <section class="section">
+  <div class="tag">03 · CONTROL</div>
   <h2>⚡ CONTROL DE PARTIDA</h2>
 
   <div class="status-card">
@@ -599,9 +723,10 @@ footer{
  <!-- INTERACCIONES -->
 
  <section class="section">
+  <div class="tag">04 · EVENTOS</div>
   <h2>🎁 SIMULADOR DE INTERACCIONES</h2>
 
-  <p class="subtitle" style="margin-bottom:18px">
+  <p class="subtitle" style="margin-bottom:20px">
    Prueba los eventos y comprueba cómo llegan al juego.
   </p>
 
@@ -632,6 +757,7 @@ footer{
  <!-- ESPECTADORES -->
 
  <section class="section">
+  <div class="tag">05 · AUDIENCIA</div>
   <h2>👀 ESPECTADORES DE PRUEBA</h2>
 
   <div class="field">
@@ -646,6 +772,7 @@ footer{
  <!-- ACTIVIDAD -->
 
  <section class="section">
+  <div class="tag">06 · REGISTRO</div>
   <h2>📡 REGISTRO DE ACTIVIDAD</h2>
 
   <div class="activity" id="activity">
@@ -663,6 +790,7 @@ footer{
  <!-- ACCESOS -->
 
  <section class="section">
+  <div class="tag">07 · NAVEGACIÓN</div>
   <h2>🔗 ACCESOS RÁPIDOS</h2>
 
   <div class="button-row">
@@ -684,14 +812,14 @@ footer{
   <strong>INFORMACIÓN DEL SISTEMA</strong><br>
   Este centro de control guarda la configuración en este navegador.
   Las estadísticas y las interacciones son simuladas.
-  Para recibir datos reales de TikTok LIVE hace falta conectar una fuente
-  de eventos compatible y autorizada. Los juegos también deben implementar
-  la recepción de las órdenes enviadas desde este panel.
+  Para recibir datos reales de TikTok LIVE hace falta conectar una fuente de eventos compatible y autorizada.
+  Los juegos también deben implementar la recepción de las órdenes enviadas desde este panel.
  </div>
 
 </main>
 
 <footer>
+ <div class="footer-logo">TIK<span>-PRO</span></div>
  © 2026 TIK-PRO · CENTRO DE CONTROL LIVE
 </footer>
 
