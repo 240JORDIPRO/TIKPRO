@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Neon Pulse LIVE · TIK-PRO</title>
+<style>
+  :root {
+    --bg: #080914;
+    --panel: rgba(16, 20, 38, 0.9);
+    --cyan: #00d9ff;
+    --purple: #a855f7;
+    --pink: #ff36c7;
+    --green: #42ff9e;
+    --gold: #ffd166;
+    --text: #eef4ff;
+    --border: #293653;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    height: 100%;
+    background: var(--bg);
+    color: var(--text);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    overflow: hidden;
+    touch-action: none;
+    user-select: none;
+  }
+  canvas { display: block; width: 100%; height: 100%; }
+
+  .hud {
+    position: fixed;
+    top: 12px;
+    left: 12px;
+    right: 12px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 8px;
+    pointer-events: none;
+    z-index: 3;
+  }
+  .hud-group { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 8px 12px;
+    font-weight: 800;
+    font-size: 13px;
+  }
+  .chip.live { border-color: var(--green); color: var(--green); }
+
+  .like-bar-wrap {
+    position: fixed;
+    top: 58px;
+    left: 12px;
+    width: min(320px, calc(100vw - 24px));
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 8px 10px;
+    z-index: 3;
+    pointer-events: none;
+  }
+  .like-meta {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    font-weight: 800;
+    margin-bottom: 5px;
+    color: #cbd5f5;
+  }
+  .like-track {
+    height: 8px;
+    border-radius: 999px;
+    background: #1c2440;
+    overflow: hidden;
+  }
+  .like-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, var(--pink), var(--cyan));
+    transition: width 0.2s ease;
+  }
+
+  .feed {
+    position: fixed;
+    top: 114px;
+    left: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    max-width: min(340px, 85vw);
+    pointer-events: none;
+    z-index: 3;
+  }
+  .feed-item {
+    background: rgba(16, 20, 38, 0.92);
+    border-left: 3px solid var(--cyan);
+    border-radius: 8px;
+    padding: 6px 10px;
+    font-size: 12px;
+    font-weight: 700;
+  }
+  .feed-item.gift { border-left-color: var(--gold); }
+  .feed-item.like { border-left-color: var(--pink); }
+
+  .sim-panel {
+    position: fixed;
+    bottom: 12px;
+    left: 12px;
+    right: 12px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 8px;
+    z-index: 4;
+  }
+  .sim-panel input {
+    flex: 1 1 150px;
+    min-width: 120px;
+    background: #0b0f1f;
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 8px 10px;
+    font-size: 13px;
+  }
+  button {
+    border: 0;
+    border-radius: 9px;
+    padding: 8px 12px;
+    font-size: 12px;
+    font-weight: 800;
+    cursor: pointer;
+    color: #080914;
+    background: linear-gradient(90deg, var(--cyan), var(--purple));
+  }
+  button.ghost {
+    background: #1a223d;
+    color: var(--text);
+    border: 1px solid var(--border);
+  }
+  .banner {
+    position: fixed;
+    top: 22%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: rgba(8, 9, 20, 0.92);
+    border: 1px solid var(--gold);
+    color: var(--gold);
+    padding: 10px 18px;
+    border-radius: 999px;
+    font-weight: 900;
+    font-size: 15px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s ease;
+    z-index: 5;
+    white-space: nowrap;
+  }
+  .banner.show { opacity: 1; }
+
+  .overlay {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    background: rgba(8, 9, 20, 0.86);
+    text-align: center;
+    padding: 24px;
+    z-index: 6;
+  }
+  .overlay h1 { font-size: clamp(32px, 6vw, 54px); color: var(--cyan); }
+  .overlay p { max-width: 440px; color: #b8c4e0; line-height: 1.5; font-size: 14px; }
+</style>
+</head>
+<body>
+  <div class="hud">
+    <div class="hud-group">
+      <div class="chip live" id="bridgeStatus">BRIDGE: LISTO</div>
+      <div class="chip" id="score">Puntos: 0</div>
+      <div class="chip" id="wave">Oleada: 1</div>
+      <div class="chip" id="best">Récord: 0</div>
+    </div>
+    <div class="hud-group">
+      <div class="chip" id="shieldChip">🛡️ Escudo: 0s</div>
+      <div class="chip" id="turboChip">⚡ x1.0</div>
+    </div>
+  </div>
+
+  <div class="like-bar-wrap">
+    <div class="like-meta">
+      <span>❤️ META DE LIKES</span>
+      <span id="likeText">0 / 100</span>
+    </div>
+    <div class="like-track"><div class="like-fill" id="likeFill"></div></div>
+  </div>
+
+  <div class="feed" id="feed"></div>
+  <div class="banner" id="banner"></div>
+
+  <div class="sim-panel">
+    <button type="button" data-sim="gift-rose">🌹 Regalo (Pulso)</button>
+    <button type="button" data-sim="gift-galaxy">🌌 Regalo Boss (Escudo + Turbo)</button>
+    <button type="button" data-sim="likes-25">+25 Likes</button>
+    <input id="chatInput" type="text" placeholder="Simular chat: !izq, !der, !pulso, !turbo">
+    <button type="button" id="sendChat">Enviar</button>
+    <button type="button" class="ghost" id="toggleBridge">WS: OFF</button>
+  </div>
+
+  <div class="overlay" id="overlay">
+    <h1>NEON PULSE LIVE</h1>
+    <p>Versión interactiva para TikTok LIVE. El chat controla el pulso (<code>!pulso</code>), el turbo (<code>!turbo</code>), los regalos apartan drones y los likes cargan eventos.</p>
+    <button id="startBtn" type="button">Iniciar partida</button>
+  </div>
+
+  <canvas id="game"></canvas>
+
+<script>
+(() => {
+  const canvas = document.getElementById("game");
+  const ctx = canvas.getContext("2d");
+  const scoreEl = document.getElementById("score");
+  const waveEl = document.getElementById("wave");
+  const bestEl = document.getElementById("best");
+  const shieldChip = document.getElementById("shieldChip");
+  const turboChip = document.getElementById("turboChip");
+  const likeText = document.getElementById("likeText");
+  const likeFill = document.getElementById("likeFill");
+  const feedEl = document.getElementById("feed");
+  const bannerEl = document.getElementById("banner");
+  const bridgeStatus = document.getElementById("bridgeStatus");
+  const overlay = document.getElementById("overlay");
+  const startBtn = document.getElementById("startBtn");
+  const chatInput = document.getElementById("chatInput");
+  const sendChat = document.getElementById("sendChat");
+  const toggleBridge = document.getElementById("toggleBridge");
+
+  // Configuración editable para regalos y comandos
+  const LIVE_CONFIG = {
+    channel: "tikpro_live_events",
+    likeGoal: 100,
+    giftActions: {
+      rose: "pulse",
+      rosa: "pulse",
+      gg: "turbo",
+      galaxy: "boss_wave",
+      universo: "shield_pulse"
+    }
+  };
+
+  let w = 0, h = 0, dpr = 1;
+  let running = false;
+  let score = 0, wave = 1;
+  let best = Number(localStorage.getItem("neon_pulse_live_best") || 0);
+  let likes = 0;
+  let shieldTimer = 0;
+  let turboTimer = 0;
+  let shockwave = null;
+  let bannerTimeout = null;
+  let forcedDir = { x: 0, y: 0, timer: 0 };
+
+  const keys = new Set();
+  const pointer = { active: false, x: 0, y: 0 };
+  const player = { x: 0, y: 0, r: 15, baseSpeed: 310 };
+  let orb = { x: 0, y: 0, r: 10 };
+  let enemies = [];
+
+  function pushFeed(text, kind = "chat") {
+    const div = document.createElement("div");
+    div.className = `feed-item ${kind}`;
+    div.textContent = text;
+    feedEl.prepend(div);
+    if (feedEl.children.length > 5) feedEl.lastElementChild.remove();
+    setTimeout(() => div.remove(), 3500);
+  }
+
+  function showBanner(text) {
+    bannerEl.textContent = text;
+    bannerEl.classList.add("show");
+    clearTimeout(bannerTimeout);
+    bannerTimeout = setTimeout(() => bannerEl.classList.remove("show"), 1800);
+  }
+
+  function updateBest() {
+    if (score > best) {
+      best = score;
+      localStorage.setItem("neon_pulse_live_best", String(best));
+    }
+    bestEl.textContent = `Récord: ${best}`;
+  }
+
+  function resize() {
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    w = window.innerWidth;
+    h = window.innerHeight;
+    canvas.width = Math.floor(w * dpr);
+    canvas.height = Math.floor(h * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+
+  function spawnOrb() {
+    orb.x = 50 + Math.random() * Math.max(100, w - 100);
+    orb.y = 130 + Math.random() * Math.max(100, h - 240);
+  }
+
+  function spawnEnemies(count, extraSpeed = 0) {
+    enemies = [];
+    for (let i = 0; i < count; i++) {
+      const edge = Math.floor(Math.random() * 4);
+      let x = 0, y = 0;
+      if (edge === 0) { x = Math.random() * w; y = -20; }
+      if (edge === 1) { x = w + 20; y = Math.random() * h; }
+      if (edge === 2) { x = Math.random() * w; y = h + 20; }
+      if (edge === 3) { x = -20; y = Math.random() * h; }
+      enemies.push({ x, y, r: 12, speed: 92 + wave * 12 + extraSpeed + Math.random() * 30 });
+    }
+  }
+
+  function triggerPulse(radius = 250) {
+    shockwave = { x: player.x, y: player.y, r: 14, maxR: radius, alpha: 1 };
+    for (const e of enemies) {
+      const dx = e.x - player.x;
+      const dy = e.y - player.y;
+      const dist = Math.hypot(dx, dy) || 1;
+      if (dist < radius) {
+        e.x += (dx / dist) * 180;
+        e.y += (dy / dist) * 180;
+      }
+    }
+  }
+
+  // API pública para conectar con Control LIVE o un puente de TikTok LIVE
+  function handleLiveEvent(evt) {
+    if (!evt || typeof evt !== "object") return;
+    const type = evt.type;
+    const user = evt.user || "Espectador";
+
+    if (type === "gift") {
+      const giftKey = String(evt.giftName || "rose").toLowerCase();
+      const count = Math.max(1, Number(evt.repeatCount || 1));
+      const action = LIVE_CONFIG.giftActions[giftKey] || "pulse";
+      pushFeed(`🎁 ${user} envió ${giftKey} x${count}`, "gift");
+
+      if (action === "pulse") {
+        triggerPulse(260 + count * 25);
+        showBanner(`⚡ PULSO DE ${user.toUpperCase()}`);
+      } else if (action === "turbo") {
+        turboTimer = Math.max(turboTimer, 6);
+        showBanner(`🚀 TURBO x1.6 (${user.toUpperCase()})`);
+      } else if (action === "shield_pulse") {
+        shieldTimer = Math.max(shieldTimer, 10);
+        triggerPulse(340);
+        showBanner(`🛡️ ESCUDO + PULSO`);
+      } else if (action === "boss_wave") {
+        shieldTimer = Math.max(shieldTimer, 8);
+        turboTimer = Math.max(turboTimer, 8);
+        wave++;
+        waveEl.textContent = `Oleada: ${wave}`;
+        spawnEnemies(6 + wave * 2, 35);
+        showBanner(`🌌 OLEADA EXTRA DE ${user.toUpperCase()}`);
+      }
+      score += 25 * count;
+      scoreEl.textContent = `Puntos: ${score}`;
+      updateBest();
+    }
+
+    if (type === "like") {
+      const delta = Math.max(1, Number(evt.count || 1));
+      likes += delta;
+      pushFeed(`❤️ ${user} +${delta} likes`, "like");
+      while (likes >= LIVE_CONFIG.likeGoal) {
+        likes -= LIVE_CONFIG.likeGoal;
+        shieldTimer = Math.max(shieldTimer, 7);
+        triggerPulse(240);
+        showBanner("❤️ META DE LIKES: ESCUDO ACTIVADO");
+      }
+      likeText.textContent = `${likes} / ${LIVE_CONFIG.likeGoal}`;
+      likeFill.style.width = `${Math.min(100, (likes / LIVE_CONFIG.likeGoal) * 100)}%`;
+    }
+
+    if (type === "chat") {
+      const msg = String(evt.message || "").trim();
+      const cmd = msg.toLowerCase();
+      pushFeed(`💬 ${user}: ${msg}`, "chat");
+
+      if (cmd === "!pulso" || cmd === "pulso") {
+        triggerPulse(220);
+      } else if (cmd === "!turbo" || cmd === "turbo") {
+        turboTimer = Math.max(turboTimer, 4);
+      } else if (cmd === "!izq" || cmd === "izq") {
+        forcedDir = { x: -1, y: 0, timer: 0.7 };
+      } else if (cmd === "!der" || cmd === "der") {
+        forcedDir = { x: 1, y: 0, timer: 0.7 };
+      } else if (cmd === "!arriba") {
+        forcedDir = { x: 0, y: -1, timer: 0.7 };
+      } else if (cmd === "!abajo") {
+        forcedDir = { x: 0, y: 1, timer: 0.7 };
+      }
+    }
+  }
+
+  window.TikProLiveBridge = { send: handleLiveEvent };
+
+  // Escucha entre pestañas (útil si abres Control LIVE en otra pestaña)
+  const channel = "BroadcastChannel" in window ? new BroadcastChannel(LIVE_CONFIG.channel) : null;
+  if (channel) {
+    channel.onmessage = (e) => handleLiveEvent(e.data);
+  }
+  window.addEventListener("message", (e) => {
+    if (e.data && e.data.source === "tikpro_live") handleLiveEvent(e.data.payload);
+  });
+
+  // WebSocket opcional hacia tu puente local (ej. ws://localhost:21213)
+  let ws = null;
+  function toggleWs() {
+    if (ws && ws.readyState === WebSocket.OPEN) {
+      ws.close();
+      return;
+    }
+    try {
+      ws = new WebSocket("ws://localhost:21213");
+      bridgeStatus.textContent = "BRIDGE: CONECTANDO...";
+      ws.onopen = () => {
+        bridgeStatus.textContent = "BRIDGE: WS ONLINE";
+        toggleBridge.textContent = "WS: ON";
+      };
+      ws.onmessage = (ev) => {
+        try { handleLiveEvent(JSON.parse(ev.data)); } catch (_) {}
+      };
+      ws.onclose = () => {
+        bridgeStatus.textContent = "BRIDGE: LISTO";
+        toggleBridge.textContent = "WS: OFF";
+      };
+    } catch (_) {
+      bridgeStatus.textContent = "BRIDGE: ERROR WS";
+    }
+  }
+  toggleBridge.addEventListener("click", toggleWs);
+
+  // Simulador integrado para pruebas
+  document.querySelectorAll("[data-sim]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const mode = btn.dataset.sim;
+      if (mode === "gift-rose") handleLiveEvent({ type: "gift", user: "Viewer99", giftName: "rose", repeatCount: 1 });
+      if (mode === "gift-galaxy") handleLiveEvent({ type: "gift", user: "TopGifter", giftName: "galaxy", repeatCount: 1 });
+      if (mode === "likes-25") handleLiveEvent({ type: "like", user: "Chat", count: 25 });
+    });
+  });
+
+  function submitChat() {
+    const val = chatInput.value.trim();
+    if (!val) return;
+    chatInput.value = "";
+    handleLiveEvent({ type: "chat", user: "Prueba", message: val });
+  }
+  sendChat.addEventListener("click", submitChat);
+  chatInput.addEventListener("keydown", (e) => { if (e.key === "Enter") submitChat(); });
+
+  function startGame() {
+    score = 0; wave = 1; likes = 0;
+    shieldTimer = 0; turboTimer = 0;
+    shockwave = null;
+    player.x = w / 2; player.y = h / 2;
+    scoreEl.textContent = "Puntos: 0";
+    waveEl.textContent = "Oleada: 1";
+    likeText.textContent = `0 / ${LIVE_CONFIG.likeGoal}`;
+    likeFill.style.width = "0%";
+    spawnOrb();
+    spawnEnemies(4);
+    updateBest();
+    overlay.style.display = "none";
+    running = true;
+  }
+
+  startBtn.addEventListener("click", startGame);
+  window.addEventListener("resize", resize);
+  window.addEventListener("keydown", (e) => {
+    keys.add(e.key.toLowerCase());
+    if (e.code === "Space" && running) { e.preventDefault(); triggerPulse(220); }
+  });
+  window.addEventListener("keyup", (e) => keys.delete(e.key.toLowerCase()));
+  canvas.addEventListener("pointerdown", (e) => { pointer.active = true; pointer.x = e.clientX; pointer.y = e.clientY; });
+  canvas.addEventListener("pointermove", (e) => { if (pointer.active) { pointer.x = e.clientX; pointer.y = e.clientY; } });
+  window.addEventListener("pointerup", () => { pointer.active = false; });
+
+  let last = performance.now();
+  function loop(now) {
+    const dt = Math.min(0.05, (now - last) / 1000);
+    last = now;
+
+    ctx.fillStyle = "rgba(8, 9, 20, 0.28)";
+    ctx.fillRect(0, 0, w, h);
+
+    if (running) {
+      shieldTimer = Math.max(0, shieldTimer - dt);
+      turboTimer = Math.max(0, turboTimer - dt);
+      shieldChip.textContent = `🛡️ Escudo: ${shieldTimer.toFixed(1)}s`;
+      turboChip.textContent = `⚡ x${turboTimer > 0 ? "1.6" : "1.0"}`;
+
+      const speed = player.baseSpeed * (turboTimer > 0 ? 1.6 : 1);
+      let vx = 0, vy = 0;
+      if (keys.has("arrowleft") || keys.has("a")) vx -= 1;
+      if (keys.has("arrowright") || keys.has("d")) vx += 1;
+      if (keys.has("arrowup") || keys.has("w")) vy -= 1;
+      if (keys.has("arrowdown") || keys.has("s")) vy += 1;
+
+      if (forcedDir.timer > 0) {
+        forcedDir.timer -= dt;
+        player.x += forcedDir.x * speed * dt;
+        player.y += forcedDir.y * speed * dt;
+      } else if (vx || vy) {
+        const len = Math.hypot(vx, vy);
+        player.x += (vx / len) * speed * dt;
+        player.y += (vy / len) * speed * dt;
+      } else if (pointer.active) {
+        const dx = pointer.x - player.x;
+        const dy = pointer.y - player.y;
+        const dist = Math.hypot(dx, dy);
+        if (dist > 4) {
+          player.x += (dx / dist) * speed * dt;
+          player.y += (dy / dist) * speed * dt;
+        }
+      }
+
+      player.x = Math.max(player.r, Math.min(w - player.r, player.x));
+      player.y = Math.max(120 + player.r, Math.min(h - 72 - player.r, player.y));
+
+      if (Math.hypot(player.x - orb.x, player.y - orb.y) < player.r + orb.r) {
+        score += turboTimer > 0 ? 20 : 10;
+        scoreEl.textContent = `Puntos: ${score}`;
+        updateBest();
+        spawnOrb();
+        if (score % 60 === 0) {
+          wave++;
+          waveEl.textContent = `Oleada: ${wave}`;
+          spawnEnemies(4 + wave * 2);
+        }
+      }
+
+      for (const e of enemies) {
+        const dx = player.x - e.x;
+        const dy = player.y - e.y;
+        const dist = Math.hypot(dx, dy) || 1;
+        e.x += (dx / dist) * e.speed * dt;
+        e.y += (dy / dist) * e.speed * dt;
+
+        if (dist < player.r + e.r) {
+          if (shieldTimer > 0) {
+            e.x -= (dx / dist) * 160;
+            e.y -= (dy / dist) * 160;
+          } else {
+            running = false;
+            overlay.querySelector("h1").textContent = "FIN DE PARTIDA";
+            overlay.querySelector("p").textContent = `Puntuación: ${score} · Oleada ${wave}.`;
+            startBtn.textContent = "Reintentar";
+            overlay.style.display = "flex";
+          }
+        }
+      }
+    }
+
+    ctx.beginPath();
+    ctx.arc(orb.x, orb.y, orb.r, 0, Math.PI * 2);
+    ctx.fillStyle = "#42ff9e";
+    ctx.fill();
+
+    ctx.fillStyle = "#ff36c7";
+    for (const e of enemies) {
+      ctx.beginPath();
+      ctx.arc(e.x, e.y, e.r, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    if (shieldTimer > 0) {
+      ctx.beginPath();
+      ctx.arc(player.x, player.y, player.r + 8, 0, Math.PI * 2);
+      ctx.strokeStyle = "#42ff9e";
+      ctx.lineWidth = 3;
+      ctx.stroke();
+    }
+
+    ctx.beginPath();
+    ctx.arc(player.x, player.y, player.r, 0, Math.PI * 2);
+    ctx.fillStyle = turboTimer > 0 ? "#ffd166" : "#00d9ff";
+    ctx.fill();
+
+    if (shockwave) {
+      shockwave.r += 580 * dt;
+      shockwave.alpha -= 1.6 * dt;
+      if (shockwave.alpha <= 0) shockwave = null;
+      else {
+        ctx.beginPath();
+        ctx.arc(shockwave.x, shockwave.y, shockwave.r, 0, Math.PI * 2);
+        ctx.strokeStyle = `rgba(255, 209, 102, ${shockwave.alpha})`;
+        ctx.lineWidth = 4;
+        ctx.stroke();
+      }
+    }
+
+    requestAnimationFrame(loop);
+  }
+
+  resize();
+  updateBest();
+  spawnOrb();
+  requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>
