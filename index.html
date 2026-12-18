@@ -5,9 +5,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>TIK-PRO | Juegos interactivos para TikTok LIVE</title>
-<meta name="description" content="TIK-PRO: juegos interactivos para TikTok LIVE. Haz que tus espectadores participen con regalos, likes y comentarios.">
-
+<title>TIK-PRO | Next Level Gaming</title>
+<meta name="description" content="TIK-PRO: juegos interactivos, experiencias gaming y herramientas para tus directos.">
 <meta name="theme-color" content="#080914">
 
 <style>
@@ -26,7 +25,7 @@
 }
 
 *{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:90px}
+html{scroll-behavior:smooth;scroll-padding-top:100px}
 body{
  background:var(--bg);
  color:var(--white);
@@ -50,7 +49,7 @@ header{
  align-items:center;
  gap:20px;
  background:#080914ed;
- border-bottom:1px solid #293653;
+ border-bottom:1px solid var(--border);
  backdrop-filter:blur(16px);
 }
 
@@ -62,7 +61,7 @@ header{
  color:var(--blue);
  text-shadow:0 0 15px #00d9ff66;
 }
-.logo span{color:var(--purple)}
+.logo span,.footer-logo span{color:var(--purple)}
 
 nav{
  display:flex;
@@ -75,8 +74,8 @@ nav a{
  font-weight:800;
  text-transform:uppercase;
  letter-spacing:.7px;
- transition:.2s;
  white-space:nowrap;
+ transition:.2s;
 }
 nav a:hover{color:var(--blue)}
 
@@ -160,6 +159,7 @@ nav a:hover{color:var(--blue)}
  box-shadow:0 0 0 45px #a855f708,0 0 0 90px #00d9ff08;
 }
 .hero-content{position:relative;z-index:2}
+
 .eyebrow{
  display:inline-flex;
  align-items:center;
@@ -171,11 +171,17 @@ nav a:hover{color:var(--blue)}
  text-transform:uppercase;
 }
 .live-dot{
- width:8px;height:8px;
+ width:8px;
+ height:8px;
  border-radius:50%;
  background:#ff4141;
  box-shadow:0 0 12px #ff4141;
+ animation:pulse 1.5s infinite;
 }
+@keyframes pulse{
+ 50%{opacity:.35}
+}
+
 .hero h1{
  margin:24px 0;
  font-size:clamp(43px,6.5vw,79px);
@@ -217,7 +223,7 @@ nav a:hover{color:var(--blue)}
 }
 .hero-points span{color:var(--green)}
 
-/* ESCENA VISUAL */
+/* ESCENA */
 
 .hero-visual{
  position:relative;
@@ -253,7 +259,8 @@ nav a:hover{color:var(--blue)}
 }
 .screen-dots{display:flex;gap:5px}
 .screen-dots i{
- width:7px;height:7px;
+ width:7px;
+ height:7px;
  border-radius:50%;
  background:#ff597b;
 }
@@ -284,7 +291,8 @@ nav a:hover{color:var(--blue)}
  z-index:3;
  top:29%;
  left:47%;
- width:45px;height:55px;
+ width:45px;
+ height:55px;
  border-radius:12px 12px 7px 7px;
  background:linear-gradient(140deg,var(--blue),var(--purple));
  box-shadow:0 0 30px #00d9ff99;
@@ -293,19 +301,23 @@ nav a:hover{color:var(--blue)}
 .player:before{
  content:"";
  position:absolute;
- width:27px;height:27px;
- top:-24px;left:9px;
+ width:27px;
+ height:27px;
+ top:-24px;
+ left:9px;
  border-radius:50%;
  background:#f2c6a0;
  box-shadow:0 0 12px #ffffff55;
 }
 .game-orb{
  position:absolute;
- width:20px;height:20px;
+ width:20px;
+ height:20px;
  border-radius:50%;
  background:var(--pink);
  box-shadow:0 0 25px var(--pink);
- top:45%;right:19%;
+ top:45%;
+ right:19%;
 }
 .screen-label{
  position:absolute;
@@ -320,14 +332,18 @@ nav a:hover{color:var(--blue)}
  position:absolute;
  z-index:5;
  padding:12px 15px;
- background:#10182beF;
+ background:#10182bef;
  border:1px solid #46557b;
  border-radius:8px;
  box-shadow:0 10px 30px #0008;
  font-size:11px;
  animation:float 4s ease-in-out infinite;
 }
-.float-card strong{display:block;color:var(--blue);margin-bottom:5px}
+.float-card strong{
+ display:block;
+ color:var(--blue);
+ margin-bottom:5px;
+}
 .float-one{top:16%;right:-5%}
 .float-two{bottom:13%;left:-6%;animation-delay:-2s}
 @keyframes float{
@@ -335,7 +351,7 @@ nav a:hover{color:var(--blue)}
  50%{transform:translateY(-12px)}
 }
 
-/* BARRA DE INFORMACIÓN */
+/* ESTADÍSTICAS */
 
 .stats{
  display:grid;
@@ -363,7 +379,7 @@ nav a:hover{color:var(--blue)}
  letter-spacing:1px;
 }
 
-/* CUENTA */
+/* ACCESO */
 
 .access-panel{
  margin:25px auto 0;
@@ -380,7 +396,12 @@ nav a:hover{color:var(--blue)}
  border-radius:7px;
 }
 .access-panel strong{color:var(--blue);font-family:monospace}
-.access-message{color:var(--muted);font-size:12px;line-height:1.6;margin-top:5px}
+.access-message{
+ color:var(--muted);
+ font-size:12px;
+ line-height:1.6;
+ margin-top:5px;
+}
 .access-badge{
  padding:8px 12px;
  font-size:10px;
@@ -417,7 +438,7 @@ section.content-section{padding:85px 7%}
 .section-heading.center{text-align:center}
 .section-heading.center p{margin:auto}
 
-/* JUEGO DESTACADO */
+/* DESTACADO */
 
 .featured-game{
  display:grid;
@@ -446,7 +467,8 @@ section.content-section{padding:85px 7%}
 .featured-art:before{
  content:"";
  position:absolute;
- width:180px;height:180px;
+ width:180px;
+ height:180px;
  border:2px solid #00d9ff99;
  transform:rotate(45deg);
  box-shadow:0 0 40px #00d9ff44,0 0 0 25px #00d9ff0d;
@@ -472,7 +494,7 @@ section.content-section{padding:85px 7%}
 }
 .featured-info .btn{margin-top:22px}
 
-/* CATÁLOGO */
+/* JUEGOS */
 
 .games-grid{
  display:grid;
@@ -502,7 +524,8 @@ section.content-section{padding:85px 7%}
 .game-art:before{
  content:"";
  position:absolute;
- width:120px;height:120px;
+ width:120px;
+ height:120px;
  border:1px solid #ffffff55;
  transform:rotate(45deg);
  box-shadow:0 0 0 20px #ffffff08;
@@ -528,7 +551,7 @@ section.content-section{padding:85px 7%}
 }
 .game-category{
  color:var(--blue);
- font: bold 10px monospace;
+ font:bold 10px monospace;
  letter-spacing:1px;
 }
 .status{
@@ -604,9 +627,7 @@ section.content-section{padding:85px 7%}
 
 /* INTERACCIONES */
 
-.interaction-section{
- background:#0b1020;
-}
+.interaction-section{background:#0b1020}
 .interaction-grid{
  display:grid;
  grid-template-columns:repeat(3,1fr);
@@ -617,11 +638,13 @@ section.content-section{padding:85px 7%}
  border:1px solid var(--border);
  background:linear-gradient(145deg,#18223d,#111426);
  border-radius:8px;
+ transition:.25s;
 }
-.interaction-icon{
- font-size:32px;
- margin-bottom:17px;
+.interaction:hover{
+ border-color:var(--purple);
+ transform:translateY(-5px);
 }
+.interaction-icon{font-size:32px;margin-bottom:17px}
 .interaction h3{margin-bottom:10px;color:var(--blue)}
 .interaction p{font-size:13px;line-height:1.8;color:var(--muted)}
 
@@ -629,23 +652,48 @@ section.content-section{padding:85px 7%}
 
 .tools-grid{
  display:grid;
- grid-template-columns:repeat(2,1fr);
+ grid-template-columns:repeat(3,1fr);
  gap:17px;
 }
 .tool{
+ position:relative;
  padding:25px;
  border:1px solid var(--border);
  border-radius:8px;
- background:#12192b;
+ background:linear-gradient(145deg,#151d34,#101426);
+ transition:.25s;
 }
-.tool h3{color:var(--blue);margin-bottom:10px}
-.tool p{color:var(--muted);font-size:13px;line-height:1.8}
+.tool:hover{
+ transform:translateY(-5px);
+ border-color:var(--blue);
+ box-shadow:0 12px 30px #00d9ff12;
+}
+.tool-icon{font-size:27px;margin-bottom:16px}
+.tool h3{color:var(--blue);margin-bottom:10px;font-size:16px}
+.tool p{color:var(--muted);font-size:13px;line-height:1.8;min-height:70px}
 .tool a{
  display:inline-block;
  margin-top:16px;
  color:var(--blue);
  font-size:11px;
  font-weight:bold;
+}
+.tool.studio{
+ border-color:#a855f766;
+ background:
+ radial-gradient(ellipse at top right,#a855f722,transparent 65%),
+ linear-gradient(145deg,#1b1835,#101426);
+}
+.tool.studio h3{color:#c69aff}
+.tool.studio a{color:#d2aaff}
+.tool-label{
+ display:inline-block;
+ margin-bottom:13px;
+ padding:6px 9px;
+ color:var(--green);
+ border:1px solid #42ff9e66;
+ font:10px monospace;
+ border-radius:3px;
 }
 
 /* PLANES */
@@ -673,7 +721,7 @@ section.content-section{padding:85px 7%}
 }
 .plan-label{
  color:var(--blue);
- font: bold 10px monospace;
+ font:bold 10px monospace;
  letter-spacing:1px;
  margin-bottom:15px;
 }
@@ -692,11 +740,7 @@ section.content-section{padding:85px 7%}
  min-height:55px;
  margin:10px 0;
 }
-.price-features{
- list-style:none;
- flex:1;
- margin:10px 0 20px;
-}
+.price-features{list-style:none;flex:1;margin:10px 0 20px}
 .price-features li{
  font-size:12px;
  color:#d5dced;
@@ -730,7 +774,7 @@ section.content-section{padding:85px 7%}
  margin-top:25px;
 }
 
-/* LLAMADA FINAL */
+/* FINAL */
 
 .final-cta{
  text-align:center;
@@ -762,7 +806,6 @@ footer{
  font-weight:1000;
  letter-spacing:2px;
 }
-.footer-logo span{color:var(--purple)}
 .footer-links{
  display:flex;
  justify-content:center;
@@ -780,7 +823,7 @@ footer p{font:10px monospace;color:#71809d;line-height:1.8}
  nav{gap:11px}
  nav a{font-size:10px}
  .pricing-grid{grid-template-columns:repeat(2,1fr)}
- .games-grid{grid-template-columns:repeat(2,1fr)}
+ .games-grid,.tools-grid{grid-template-columns:repeat(2,1fr)}
 }
 @media(max-width:800px){
  header{flex-wrap:wrap}
@@ -829,7 +872,7 @@ footer p{font:10px monospace;color:#71809d;line-height:1.8}
   <a href="#interacciones">TikTok LIVE</a>
   <a href="control.html">Control LIVE</a>
   <a href="overlays.html">Overlays</a>
-  <a href="#studio">Studio</a>
+  <a href="studio.html">Studio</a>
   <a href="#precios">Planes</a>
  </nav>
 
@@ -844,7 +887,7 @@ footer p{font:10px monospace;color:#71809d;line-height:1.8}
  <div class="hero-content">
   <div class="eyebrow">
    <span class="live-dot"></span>
-   JUEGOS INTERACTIVOS PARA TIKTOK LIVE
+   NEXT LEVEL GAMING
   </div>
 
   <h1>
@@ -890,11 +933,11 @@ footer p{font:10px monospace;color:#71809d;line-height:1.8}
 
   <div class="float-card float-one">
    <strong>🎁 REGALO RECIBIDO</strong>
-   La partida puede reaccionar
+   EVENTO DE DEMOSTRACIÓN
   </div>
   <div class="float-card float-two">
    <strong>❤️ COMUNIDAD LIVE</strong>
-   El chat forma parte del juego
+   EL CHAT FORMA PARTE DEL JUEGO
   </div>
  </div>
 </section>
@@ -902,22 +945,10 @@ footer p{font:10px monospace;color:#71809d;line-height:1.8}
 <!-- ESTADÍSTICAS -->
 
 <div class="stats">
- <div class="stat">
-  <strong>3D</strong>
-  <span>EXPERIENCIAS DE JUEGO</span>
- </div>
- <div class="stat">
-  <strong>LIVE</strong>
-  <span>PARTICIPACIÓN DEL CHAT</span>
- </div>
- <div class="stat">
-  <strong>GIFT</strong>
-  <span>INTERACCIONES</span>
- </div>
- <div class="stat">
-  <strong>PRO</strong>
-  <span>PLATAFORMA GAMING</span>
- </div>
+ <div class="stat"><strong>3D</strong><span>EXPERIENCIAS DE JUEGO</span></div>
+ <div class="stat"><strong>LIVE</strong><span>PARTICIPACIÓN DEL CHAT</span></div>
+ <div class="stat"><strong>GIFT</strong><span>INTERACCIONES</span></div>
+ <div class="stat"><strong>PRO</strong><span>PLATAFORMA GAMING</span></div>
 </div>
 
 <!-- CUENTA -->
@@ -970,10 +1001,7 @@ footer p{font:10px monospace;color:#71809d;line-height:1.8}
  <div class="section-heading">
   <span class="section-tag">TIK-PRO GAME CENTER</span>
   <h2>JUEGOS PARA TU DIRECTO</h2>
-  <p>
-   Elige la experiencia que quieres compartir con tus espectadores.
-   Cada juego tendrá su propia forma de interacción.
-  </p>
+  <p>Elige la experiencia que quieres compartir con tus espectadores.</p>
  </div>
 
  <div class="games-grid">
@@ -1099,85 +1127,80 @@ footer p{font:10px monospace;color:#71809d;line-height:1.8}
  <div class="section-heading">
   <span class="section-tag">TU COMUNIDAD ES PROTAGONISTA</span>
   <h2>EL CHAT TAMBIÉN JUEGA</h2>
-  <p>
-   Diseña experiencias en las que los espectadores puedan
-   influir en lo que sucede durante la partida.
-  </p>
+  <p>Prepara experiencias en las que los espectadores puedan influir en lo que sucede durante la partida.</p>
  </div>
 
  <div class="interaction-grid">
   <article class="interaction">
    <div class="interaction-icon">🎁</div>
    <h3>REGALOS</h3>
-   <p>
-    Configura eventos para que determinados regalos puedan
-    activar efectos y acciones dentro de los juegos.
-   </p>
+   <p>Prepara eventos para que determinados regalos puedan activar efectos y acciones dentro de los juegos.</p>
   </article>
 
   <article class="interaction">
    <div class="interaction-icon">❤️</div>
    <h3>LIKES</h3>
-   <p>
-    Utiliza objetivos de likes para crear retos,
-    recompensas y momentos especiales.
-   </p>
+   <p>Utiliza objetivos de likes para crear retos, recompensas y momentos especiales.</p>
   </article>
 
   <article class="interaction">
    <div class="interaction-icon">💬</div>
    <h3>COMENTARIOS</h3>
-   <p>
-    Prepara interacciones mediante palabras y comandos
-    que hagan participar al chat.
-   </p>
+   <p>Prepara interacciones mediante palabras y comandos que hagan participar al chat.</p>
   </article>
  </div>
 </section>
 
-<!-- CONTROL Y HERRAMIENTAS -->
+<!-- HERRAMIENTAS -->
 
-<section class="content-section" id="studio">
+<section class="content-section" id="herramientas">
  <div class="section-heading">
-  <span class="section-tag">TUS HERRAMIENTAS</span>
-  <h2>CONTROLA TU EXPERIENCIA</h2>
-  <p>Organiza tus juegos, prepara tus directos y personaliza la experiencia de tu comunidad.</p>
+  <span class="section-tag">TIK-PRO CONTROL CENTER</span>
+  <h2>TUS HERRAMIENTAS</h2>
+  <p>Todo lo que necesitas para organizar y personalizar tus experiencias gaming.</p>
  </div>
 
  <div class="tools-grid">
 
   <article class="tool">
-   <h3>🎮 BIBLIOTECA DE JUEGOS</h3>
+   <div class="tool-icon">🎮</div>
+   <h3>BIBLIOTECA DE JUEGOS</h3>
    <p>Descubre las experiencias disponibles y accede a tus juegos desde TIK-PRO.</p>
    <a href="#juegos">EXPLORAR JUEGOS →</a>
   </article>
 
   <article class="tool">
-   <h3>🎛️ CONTROL LIVE</h3>
+   <div class="tool-icon">🎛️</div>
+   <h3>CONTROL LIVE</h3>
    <p>Prepara las acciones de regalos, likes y comentarios para tus partidas.</p>
    <a href="control.html">ABRIR CONTROL LIVE →</a>
   </article>
 
   <article class="tool">
-   <h3>🖥️ OVERLAYS</h3>
+   <div class="tool-icon">🖥️</div>
+   <h3>OVERLAYS</h3>
    <p>Personaliza rankings, objetivos, estadísticas y elementos visuales para tus directos.</p>
    <a href="overlays.html">CREAR OVERLAYS →</a>
   </article>
 
-  <article class="tool">
-   <h3>⚙️ STUDIO</h3>
-   <p>Organiza tus futuras automatizaciones y prepara las acciones de tus retransmisiones.</p>
-   <a href="control.html">VER HERRAMIENTAS →</a>
+  <article class="tool studio">
+   <span class="tool-label">NUEVO ESPACIO</span>
+   <div class="tool-icon">⚙️</div>
+   <h3>TIK-PRO STUDIO</h3>
+   <p>Organiza tus futuras automatizaciones, eventos y acciones para tus retransmisiones.</p>
+   <a href="studio.html">ABRIR STUDIO →</a>
   </article>
 
   <article class="tool">
-   <h3>✨ ACCIONES Y EVENTOS</h3>
+   <div class="tool-icon">✨</div>
+   <h3>ACCIONES Y EVENTOS</h3>
    <p>Diseña cómo quieres que reaccionen tus experiencias ante los eventos del directo.</p>
    <a href="control.html">CONFIGURAR EVENTOS →</a>
   </article>
 
   <article class="tool">
-   <h3>🧩 MODS</h3>
+   <div class="tool-icon">🧩</div>
+   <h3>MODS</h3>
    <p>Un espacio para futuras extensiones, complementos y nuevas experiencias.</p>
    <a href="#juegos">DESCUBRIR EXPERIENCIAS →</a>
   </article>
@@ -1227,7 +1250,7 @@ footer p{font:10px monospace;color:#71809d;line-height:1.8}
    <div class="plan-label">ACCESO 30 DÍAS</div>
    <h3>MENSUAL</h3>
    <div class="price">13,99 € <small>/ 30 días</small></div>
-   <p class="price-description">Disfruta de todas las funciones disponibles.</p>
+   <p class="price-description">Disfruta de las funciones disponibles.</p>
    <ul class="price-features">
     <li>Juegos publicados incluidos</li>
     <li>Overlays disponibles</li>
@@ -1271,6 +1294,8 @@ footer p{font:10px monospace;color:#71809d;line-height:1.8}
 
 </main>
 
+<!-- FOOTER -->
+
 <footer>
  <div class="footer-logo">TIK<span>-PRO</span></div>
  <div class="footer-links">
@@ -1278,6 +1303,7 @@ footer p{font:10px monospace;color:#71809d;line-height:1.8}
   <a href="#juegos">Juegos</a>
   <a href="control.html">Control LIVE</a>
   <a href="overlays.html">Overlays</a>
+  <a href="studio.html">Studio</a>
   <a href="cuenta.html">Mi cuenta</a>
  </div>
  <p>
