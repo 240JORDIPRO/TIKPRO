@@ -5,7 +5,6 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>TIK-PRO | Overlay Studio</title>
-
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <style>
@@ -190,12 +189,7 @@ body.live-mode .overlay-symbol{filter:drop-shadow(0 2px 5px #000)}
 <footer>© 2026 TIK-PRO · NEXT LEVEL GAMING</footer>
 
 <script>
-/* =========================================
-   CONFIGURACIÓN SUPABASE
-   La clave publishable es apta para el navegador.
-   Nunca pongas aquí una clave sb_secret.
-========================================= */
-
+/* CONFIGURACIÓN SUPABASE */
 const SUPABASE_URL = "https://etyruszkrrdsqadenuxp.supabase.co";
 const SUPABASE_KEY = "sb_publishable_lOnZ7Zy8vJKjSzsAqUIkKw_q4hnUzRR";
 
@@ -205,22 +199,19 @@ let realtimeChannel = null;
 
 const $ = id => document.getElementById(id);
 
-function setConnectionStatus(message, type=""){
+function setConnectionStatus(message,type=""){
  const el=$("connectionStatus");
  el.textContent=message;
  el.className="connection-status "+type;
 }
 
 function escapeHTML(value){
- return String(value ?? "").replace(/[&<>"']/g,char=>({
+ return String(value??"").replace(/[&<>"']/g,char=>({
   "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
  })[char]);
 }
 
-/* =========================================
-   DISEÑOS
-========================================= */
-
+/* DISEÑOS */
 const designs={
  gifter:{
   icon:"♔",title:"TOP GIFTER",
@@ -302,10 +293,6 @@ const designs={
 
 let currentType="gifter";
 
-/* =========================================
-   ESTILOS Y VISTA PREVIA
-========================================= */
-
 function getSettings(type){
  try{return JSON.parse(localStorage.getItem("tikpro_style_"+type))||{}}
  catch(e){return {}}
@@ -334,8 +321,6 @@ function render(type){
  $("brandInput").value=s.brand||"yes";
 
  applyStyle();
-
- // Si hay datos reales, reemplazan los ejemplos de esta pestaña.
  updateTikproOverlay();
 }
 
@@ -388,12 +373,9 @@ async function copyOverlay(){
  }catch(e){prompt("Copia este enlace:",url)}
 }
 
-function openDirect(){location.href=getOverlayUrl()}
+function openDirect(){location.href=getOverlayUrl();}
 
-/* =========================================
-   SUPABASE: RANKINGS
-========================================= */
-
+/* SUPABASE: RANKINGS */
 function updateTikproOverlay(){
  if(!tikproEvents.length)return;
 
@@ -407,7 +389,6 @@ function updateTikproOverlay(){
   return;
  }
 
- // Si no hay registros para esta categoría, conservamos el ejemplo.
  if(!relevant.length)return;
 
  const grouped={};
@@ -481,9 +462,7 @@ function connectTikproRealtime(){
    table:"tikpro_events"
   },payload=>{
    tikproEvents.push(payload.new);
-
    if(tikproEvents.length>500)tikproEvents.shift();
-
    updateTikproOverlay();
    setConnectionStatus("Conectado · Evento nuevo recibido","ok");
   })
@@ -498,10 +477,7 @@ function connectTikproRealtime(){
   });
 }
 
-/* =========================================
-   INICIO
-========================================= */
-
+/* INICIO */
 document.querySelectorAll(".overlay-tab").forEach(btn=>{
  btn.addEventListener("click",()=>render(btn.dataset.type));
 });
@@ -524,8 +500,9 @@ if(mode==="directo"){
  document.body.classList.add("live-mode");
 }
 
-/* La clave debe ser la publishable, nunca una sb_secret. */
-if(SUPABASE_KEY==="sb_publishable_lOnZ7Zy8vJKjSzsAqUIkKw_q4hnUzRR"){
+/* CONEXIÓN: la publishable se usa en el navegador.
+   No se compara con su propio valor: eso causaba el error anterior. */
+if(!SUPABASE_KEY || SUPABASE_KEY.includes("PEGA_AQUI")){
  setConnectionStatus("Falta configurar la clave publishable de Supabase.","error");
 }else if(window.supabase){
  tikproDB=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
