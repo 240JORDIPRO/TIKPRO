@@ -4,754 +4,674 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#080410">
+<meta name="theme-color" content="#080812">
 <title>Mi cuenta | TIK-PRO</title>
 
 <style>
-:root {
- --bg:#080410;
- --panel:#130b20;
- --card:#1b102c;
- --blue:#00eaff;
- --purple:#a855ff;
- --pink:#ff36bd;
- --white:#fff8ff;
- --muted:#b7a4c9;
- --border:#54266d;
+:root{
+ --bg:#080812;
+ --panel:#121222;
+ --card:#19192c;
+ --blue:#00d9ff;
+ --purple:#a855f7;
+ --pink:#ff36c7;
+ --white:#fff;
+ --muted:#aaa6c1;
+ --border:#393052;
  --red:#ff547c;
 }
 
-* {
- margin:0;
- padding:0;
- box-sizing:border-box;
-}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
 
-html { scroll-behavior:smooth; }
-
-body {
- background:
-  linear-gradient(#ffffff05 1px,transparent 1px),
-  linear-gradient(90deg,#ffffff05 1px,transparent 1px),
-  radial-gradient(ellipse at 10% 5%,#8c00ff30,transparent 35%),
-  radial-gradient(ellipse at 90% 15%,#ff00a51c,transparent 35%),
-  #080410;
- background-size:32px 32px,32px 32px,auto,auto,auto;
+body{
+ min-height:100vh;
  color:var(--white);
  font-family:Arial,sans-serif;
- min-height:100vh;
+ background:
+ radial-gradient(ellipse at 10% 0%,#44207155,transparent 38%),
+ radial-gradient(ellipse at 90% 15%,#103d5750,transparent 35%),
+ linear-gradient(90deg,#ffffff05 1px,transparent 1px),
+ linear-gradient(#ffffff05 1px,transparent 1px),
+ var(--bg);
+ background-size:auto,auto,32px 32px,32px 32px,auto;
 }
 
-a {
- color:inherit;
- text-decoration:none;
-}
+a{color:inherit;text-decoration:none}
+button,input{font-family:inherit}
 
-button,input { font-family:inherit; }
-
-header {
- min-height:78px;
- padding:15px 6%;
- display:flex;
- align-items:center;
- justify-content:space-between;
- background:#10091bef;
- border-bottom:2px solid var(--pink);
- gap:18px;
- flex-wrap:wrap;
+header{
  position:sticky;
  top:0;
  z-index:20;
+ background:#0b0b19f2;
+ border-bottom:1px solid #ffffff20;
  backdrop-filter:blur(15px);
- box-shadow:0 5px 25px #ff36bd20;
 }
 
-.logo {
- font-size:30px;
+.nav-inner{
+ width:min(1250px,96%);
+ margin:auto;
+ padding:17px 0;
+ display:flex;
+ align-items:center;
+ gap:24px;
+ overflow-x:auto;
+ white-space:nowrap;
+ scrollbar-width:none;
+}
+.nav-inner::-webkit-scrollbar{display:none}
+
+.logo{
+ font-size:24px;
  font-weight:1000;
  letter-spacing:2px;
- color:var(--blue);
- text-shadow:0 0 8px var(--blue),0 0 25px var(--blue);
- animation:neonPulse 3s infinite;
+ flex-shrink:0;
+ text-shadow:0 0 15px #00d9ff66;
 }
+.logo span{color:var(--blue)}
 
-.logo span {
- color:var(--pink);
- text-shadow:0 0 8px var(--pink),0 0 25px var(--pink);
-}
-
-.header-links {
+.nav-links{
  display:flex;
- gap:24px;
  align-items:center;
- flex-wrap:wrap;
+ gap:23px;
 }
 
-.header-links a {
- color:#d5c1e8;
+.nav-links a{
+ color:#aaa6bd;
  font-size:11px;
  font-weight:900;
- letter-spacing:1px;
  transition:.2s;
 }
 
-.header-links a:hover {
+.nav-links a:hover,
+.nav-links a.active{
  color:var(--blue);
- text-shadow:0 0 12px var(--blue);
+ text-shadow:0 0 12px #00d9ff88;
 }
 
-.container {
- width:90%;
- max-width:1250px;
- margin:42px auto;
+.container{
+ width:min(1200px,94%);
+ margin:35px auto;
 }
 
-.welcome {
+.welcome{
  position:relative;
  overflow:hidden;
- margin-bottom:30px;
- padding:42px 35px;
- border:1px solid var(--pink);
- border-radius:5px;
- background:linear-gradient(110deg,#270d3d,#100c26 60%,#30102d);
- box-shadow:0 0 18px #ff36bd35,inset 0 0 30px #a855ff15;
+ padding:38px;
+ border:1px solid #a855f766;
+ border-radius:17px;
+ background:
+ radial-gradient(circle at 90% 20%,#00d9ff22,transparent 30%),
+ linear-gradient(120deg,#24113e,#111124 65%,#24123d);
+ box-shadow:0 0 30px #a855f718;
+ margin-bottom:25px;
 }
 
-.welcome:after {
- content:"";
- position:absolute;
- width:260px;
- height:260px;
- right:-75px;
- top:-110px;
- border-radius:50%;
- border:2px solid #00eaff55;
- box-shadow:0 0 30px var(--blue),inset 0 0 30px var(--pink);
- background:#00eaff0b;
-}
-
-.welcome small {
+.welcome small{
  color:var(--blue);
  font-weight:900;
  letter-spacing:4px;
  font-size:11px;
- text-shadow:0 0 10px var(--blue);
 }
 
-.welcome h1 {
- font-size:clamp(28px,4vw,43px);
- margin:15px 0;
- letter-spacing:1px;
- text-transform:uppercase;
- text-shadow:3px 3px 0 #a855ff,0 0 20px #ff36bd80;
+.welcome h1{
+ margin:14px 0;
+ font-size:clamp(26px,4vw,40px);
+ text-shadow:0 0 20px #a855f766;
 }
 
-.welcome p {
- color:#d2c2e4;
+.welcome h1 span{color:var(--blue)}
+
+.welcome p{
+ color:#c5bdd7;
+ font-size:13px;
  line-height:1.7;
- font-size:14px;
 }
 
-.panel,
-.auth-panel {
- background:linear-gradient(145deg,#1b102c,#100a1c);
- border:1px solid #713c91;
- border-radius:5px;
- padding:25px;
- box-shadow:0 0 18px #a855ff12,inset 0 0 20px #a855ff08;
+.welcome-decoration{
+ position:absolute;
+ right:40px;
+ top:15px;
+ font-size:100px;
+ opacity:.12;
 }
 
-.auth-panel {
- max-width:480px;
- margin:0 auto 35px;
- padding:32px;
- border:1px solid var(--blue);
- box-shadow:0 0 25px #00eaff18;
+.panel,.auth-panel{
+ background:linear-gradient(145deg,#19192c,#10101d);
+ border:1px solid #393052;
+ border-radius:15px;
+ padding:23px;
+ box-shadow:0 10px 30px #0003;
 }
 
-.auth-panel h2 {
- font-size:23px;
- margin-bottom:10px;
+.auth-panel{
+ max-width:460px;
+ margin:35px auto;
+ border-color:#00d9ff66;
+ box-shadow:0 0 25px #00d9ff13;
+}
+
+.auth-panel h2{
  color:var(--blue);
- text-shadow:0 0 12px var(--blue);
+ font-size:22px;
+ margin-bottom:10px;
 }
 
-.auth-panel p {
+.auth-panel p{
  color:var(--muted);
  font-size:13px;
  line-height:1.7;
  margin-bottom:20px;
 }
 
-.auth-panel label {
+.auth-panel label{
  display:block;
+ color:#d5cde5;
  font-size:12px;
- color:#e4d3f3;
- margin:17px 0 8px;
+ margin:16px 0 8px;
 }
 
-.auth-panel input {
+.auth-panel input{
  width:100%;
- padding:15px;
- border-radius:3px;
- border:1px solid #663a83;
- background:#090513;
+ padding:14px;
+ border:1px solid #393052;
+ border-radius:9px;
+ background:#090915;
  color:white;
  outline:none;
- transition:.2s;
 }
 
-.auth-panel input:focus {
+.auth-panel input:focus{
  border-color:var(--blue);
- box-shadow:0 0 15px #00eaff35;
+ box-shadow:0 0 12px #00d9ff30;
 }
 
-.auth-actions {
+.auth-actions{
  display:flex;
- gap:12px;
- margin-top:23px;
+ gap:10px;
+ margin-top:22px;
 }
 
-.auth-actions button {
+.auth-actions button{
  flex:1;
- padding:14px 10px;
- border:1px solid var(--blue);
- border-radius:3px;
- cursor:pointer;
- font-weight:900;
+ padding:14px 8px;
+ border:0;
+ border-radius:9px;
+ background:linear-gradient(100deg,var(--blue),var(--purple));
+ color:#080812;
  font-size:11px;
- letter-spacing:1px;
- background:var(--blue);
- color:#090513;
- box-shadow:0 0 15px #00eaff55;
- transition:.2s;
+ font-weight:1000;
+ cursor:pointer;
 }
 
-.auth-actions button.secondary {
- background:#241332;
+.auth-actions button.secondary{
+ background:#211b35;
  color:var(--pink);
  border:1px solid var(--pink);
- box-shadow:0 0 12px #ff36bd25;
 }
 
-.auth-actions button:hover {
- transform:translateY(-3px);
- filter:brightness(1.2);
- box-shadow:0 0 22px currentColor;
-}
-
-.auth-actions button:disabled {
+.auth-actions button:disabled{
  opacity:.6;
  cursor:wait;
 }
 
-.auth-message {
- margin-top:16px;
- font-size:13px;
+.auth-message{
+ color:var(--blue);
+ margin-top:15px;
+ font-size:12px;
  line-height:1.6;
  overflow-wrap:anywhere;
- color:var(--blue);
 }
 
-.layout {
+.layout{
  display:grid;
- grid-template-columns:290px minmax(0,1fr);
- gap:24px;
+ grid-template-columns:280px minmax(0,1fr);
+ gap:22px;
  align-items:start;
 }
 
-.profile {
+.profile{
  text-align:center;
  position:sticky;
- top:105px;
- border-color:var(--pink);
- box-shadow:0 0 20px #ff36bd18;
+ top:90px;
+ border-color:#a855f766;
 }
 
-.avatar {
- width:120px;
- height:120px;
- border-radius:5px;
+.avatar{
+ width:115px;
+ height:115px;
+ margin:0 auto 17px;
+ border-radius:20px;
  border:2px solid var(--blue);
- margin:0 auto 18px;
+ background:linear-gradient(135deg,#302052,#172b4b);
  display:flex;
  align-items:center;
  justify-content:center;
- background:linear-gradient(135deg,#24104a,#48103c);
- font-size:44px;
- font-weight:bold;
  overflow:hidden;
- box-shadow:0 0 20px #00eaff55;
+ font-size:42px;
+ font-weight:1000;
+ box-shadow:0 0 22px #00d9ff35;
 }
 
-.avatar img {
+.avatar img{
  width:100%;
  height:100%;
  object-fit:cover;
 }
 
-.profile h2 {
- font-size:22px;
+.profile h2{
+ font-size:21px;
  margin-bottom:8px;
- text-shadow:0 0 10px var(--pink);
-}
-
-.email {
- color:var(--muted);
- font-size:12px;
  overflow-wrap:anywhere;
 }
 
-.member {
+.email{
+ font-size:11px;
+ color:var(--muted);
+ overflow-wrap:anywhere;
+}
+
+.member{
  display:inline-block;
- margin-top:16px;
- padding:8px 14px;
- border-radius:3px;
+ padding:8px 13px;
+ margin-top:15px;
+ border-radius:30px;
+ background:#00d9ff13;
+ border:1px solid #00d9ff77;
  color:var(--blue);
- background:#00eaff12;
- border:1px solid var(--blue);
  font-size:10px;
  font-weight:900;
  letter-spacing:1px;
- box-shadow:0 0 12px #00eaff22;
 }
 
-.upload {
+.upload{
  display:inline-block;
- margin-top:18px;
- padding:11px 16px;
- border-radius:3px;
- background:#251335;
+ margin-top:17px;
+ padding:11px 15px;
  border:1px solid var(--purple);
+ border-radius:8px;
+ background:#a855f714;
  color:white;
  font-size:11px;
  font-weight:bold;
  cursor:pointer;
- transition:.2s;
 }
 
-.upload:hover {
+.upload:hover{
  border-color:var(--blue);
  color:var(--blue);
- box-shadow:0 0 15px #00eaff35;
 }
 
-.upload input { display:none; }
+.upload input{display:none}
 
-.profile-info {
+.profile-info{
  border-top:1px solid var(--border);
- margin-top:25px;
- padding-top:20px;
+ margin-top:22px;
+ padding-top:12px;
  text-align:left;
 }
 
-.info-line {
+.info-line{
  display:flex;
  justify-content:space-between;
  gap:10px;
- margin:17px 0;
- font-size:12px;
+ margin:16px 0;
+ font-size:11px;
 }
 
-.info-line span:first-child { color:var(--muted); }
-
-.info-line span:last-child {
+.info-line span:first-child{color:var(--muted)}
+.info-line span:last-child{
+ color:var(--blue);
  font-weight:bold;
  text-align:right;
  overflow-wrap:anywhere;
- color:var(--blue);
 }
 
-.plan-value { color:var(--blue); }
-.plan-value.pro { color:var(--blue); }
-.plan-value.premium { color:var(--pink); }
-
-.logout,
-.delete-account {
+.logout,.delete-account{
  width:100%;
- margin-top:20px;
- padding:14px;
- border-radius:3px;
- cursor:pointer;
- font-weight:900;
+ padding:13px;
+ border-radius:9px;
+ margin-top:15px;
  font-size:11px;
+ font-weight:900;
+ cursor:pointer;
  transition:.2s;
 }
 
-.logout {
+.logout{
  border:1px solid var(--pink);
- background:#ff36bd12;
+ background:#ff36c710;
  color:var(--pink);
 }
 
-.logout:hover {
- background:#ff36bd25;
- box-shadow:0 0 15px #ff36bd35;
+.logout:hover{background:#ff36c725}
+
+.delete-account{
+ border:1px solid var(--red);
+ background:#ff547c10;
+ color:var(--red);
 }
 
-.delete-account {
- margin-top:12px;
- border:1px solid #ff3434;
- background:#ff343410;
- color:#ff6464;
-}
+.delete-account:hover{background:#ff547c25}
+.delete-account:disabled{opacity:.6;cursor:wait}
 
-.delete-account:hover { background:#ff343425; }
-
-.delete-account:disabled {
- opacity:.6;
- cursor:wait;
-}
-
-.delete-help {
- color:var(--muted);
+.delete-help{
+ margin-top:9px;
  font-size:10px;
  line-height:1.6;
- margin-top:10px;
- text-align:center;
+ color:var(--muted);
 }
 
-.main {
+.main{
  display:flex;
  flex-direction:column;
- gap:22px;
+ gap:20px;
  min-width:0;
 }
 
-.section-title {
- font-size:18px;
- margin-bottom:23px;
- letter-spacing:1px;
+.section-title{
  color:var(--blue);
- text-shadow:0 0 12px #00eaff55;
+ font-size:16px;
+ font-weight:1000;
+ letter-spacing:1px;
+ margin-bottom:20px;
 }
 
-.stats {
+.stats{
  display:grid;
  grid-template-columns:repeat(3,minmax(0,1fr));
- gap:15px;
+ gap:13px;
 }
 
-.stat {
- background:linear-gradient(145deg,#241333,#130b20);
- border:1px solid #713c91;
- border-radius:4px;
- padding:21px;
- transition:.25s;
+.stat{
  min-width:0;
  position:relative;
  overflow:hidden;
+ padding:20px;
+ border:1px solid #393052;
+ border-radius:12px;
+ background:linear-gradient(145deg,#211a36,#131322);
+ transition:.2s;
 }
 
-.stat:before {
+.stat:before{
  content:"";
  position:absolute;
- left:0;
  top:0;
+ left:0;
  width:100%;
- height:2px;
- background:linear-gradient(90deg,var(--blue),var(--pink));
+ height:3px;
+ background:linear-gradient(90deg,var(--blue),var(--purple),var(--pink));
 }
 
-.stat:hover {
- transform:translateY(-5px);
+.stat:hover{
+ transform:translateY(-4px);
  border-color:var(--blue);
- box-shadow:0 0 22px #00eaff25;
+ box-shadow:0 0 20px #00d9ff20;
 }
 
-.stat-icon {
- font-size:27px;
- margin-bottom:14px;
- filter:drop-shadow(0 0 7px #ff36bd);
+.stat-icon{
+ font-size:25px;
+ margin-bottom:12px;
 }
 
-.stat-number {
- font-size:32px;
+.stat-number{
+ color:var(--blue);
+ font-size:30px;
  font-weight:1000;
- color:var(--pink);
- letter-spacing:1px;
- text-shadow:0 0 15px #ff36bd65;
+ text-shadow:0 0 15px #00d9ff55;
+ overflow-wrap:anywhere;
 }
 
-.stat-label {
+.stat-label{
  color:var(--muted);
- font-size:10px;
- font-weight:bold;
+ font-size:9px;
+ font-weight:900;
  letter-spacing:1px;
  margin-top:7px;
 }
 
-.level-top {
+.level-top{
  display:flex;
  justify-content:space-between;
  align-items:center;
  gap:10px;
- margin-bottom:20px;
+ margin-bottom:18px;
 }
 
-.level-number {
- font-size:30px;
- font-weight:900;
+.level-number{
  color:var(--pink);
- text-shadow:0 0 15px #ff36bd70;
+ font-size:28px;
+ font-weight:1000;
 }
 
-.xp-text {
+.xp-text{
  color:var(--muted);
- font-size:12px;
+ font-size:11px;
 }
 
-.progress-bg {
- height:15px;
- border-radius:2px;
- background:#2b1a3b;
+.progress-bg{
+ height:14px;
+ border-radius:30px;
+ background:#29223c;
+ border:1px solid #393052;
  overflow:hidden;
- border:1px solid #663a83;
 }
 
-.progress {
+.progress{
  width:0%;
  height:100%;
+ border-radius:30px;
  background:linear-gradient(90deg,var(--blue),var(--purple),var(--pink));
- border-radius:2px;
- transition:width .5s ease;
- box-shadow:0 0 18px var(--blue);
+ box-shadow:0 0 15px var(--blue);
+ transition:width .5s;
 }
 
-.progress-label {
+.progress-label{
  display:flex;
  justify-content:space-between;
+ gap:10px;
  margin-top:12px;
  color:var(--muted);
  font-size:10px;
  font-weight:bold;
- letter-spacing:.6px;
 }
 
-.history-empty {
- padding:28px 20px;
+.history-empty{
+ padding:25px;
  text-align:center;
- background:#150d24;
- border:1px dashed #713c91;
- border-radius:4px;
+ background:#111120;
+ border:1px dashed #69428c;
+ border-radius:12px;
  color:var(--muted);
- font-size:13px;
+ font-size:12px;
  line-height:1.8;
 }
 
-.history-item {
+.history-item{
  display:flex;
  justify-content:space-between;
  align-items:center;
  gap:12px;
- padding:17px 5px;
+ padding:15px 3px;
  border-bottom:1px solid var(--border);
- font-size:13px;
+ font-size:12px;
 }
 
-.history-item:last-child { border-bottom:0; }
-
-.history-item small {
+.history-item:last-child{border-bottom:0}
+.history-item strong{color:var(--blue)}
+.history-item small{
  display:block;
+ margin-top:5px;
  color:var(--muted);
- margin-top:6px;
- font-size:11px;
+ font-size:10px;
 }
 
-.history-item strong { color:var(--blue); }
-
-.history-item > span {
+.history-item>span{
  color:var(--pink);
  font-weight:bold;
  text-align:right;
 }
 
-.plans {
- display:grid;
- grid-template-columns:repeat(4,minmax(0,1fr));
- gap:14px;
+.tool-link{
+ display:inline-block;
+ margin-top:12px;
+ color:var(--blue);
+ font-size:11px;
+ font-weight:900;
 }
 
-.plan {
- background:linear-gradient(145deg,#241333,#130b20);
- border:1px solid #713c91;
- border-radius:4px;
- padding:21px;
+.tool-link:hover{color:var(--pink)}
+
+.plans{
+ display:grid;
+ grid-template-columns:repeat(4,minmax(0,1fr));
+ gap:12px;
+}
+
+.plan{
  display:flex;
  flex-direction:column;
  min-width:0;
- transition:.25s;
+ padding:18px;
+ border:1px solid #393052;
+ border-radius:12px;
+ background:linear-gradient(145deg,#211a36,#11111f);
+ transition:.2s;
 }
 
-.plan:hover {
- transform:translateY(-5px);
+.plan:hover{
+ transform:translateY(-4px);
  border-color:var(--blue);
- box-shadow:0 0 20px #00eaff25;
 }
 
-.plan.tikpro { border-color:var(--blue); }
-
-.plan.recommended {
+.plan.tikpro{border-color:#00d9ff66}
+.plan.recommended{
  border-color:var(--pink);
- box-shadow:0 0 20px #ff36bd20;
+ box-shadow:0 0 20px #ff36c71a;
 }
 
-.plan-tag {
- display:inline-block;
+.plan-tag{
  align-self:flex-start;
- margin:-3px 0 13px;
- padding:6px 10px;
- border-radius:3px;
- background:#ff36bd25;
- color:#ff8cdb;
- font-size:9px;
- font-weight:900;
- letter-spacing:.5px;
+ margin-bottom:12px;
+ padding:6px 9px;
+ background:#ff36c725;
+ color:#ff9de1;
+ border-radius:5px;
+ font-size:8px;
+ font-weight:1000;
 }
 
-.plan-duration {
- color:var(--muted);
- font-size:11px;
- margin-top:-7px;
- margin-bottom:16px;
+.plan h3{
+ font-size:13px;
+ line-height:1.5;
+ margin-bottom:12px;
 }
 
-.plan h3 {
- font-size:15px;
- margin-bottom:14px;
- line-height:1.4;
-}
-
-.price {
- font-size:29px;
- font-weight:900;
- margin-bottom:15px;
+.price{
  color:var(--blue);
- letter-spacing:-1px;
- text-shadow:0 0 12px #00eaff45;
+ font-size:28px;
+ font-weight:1000;
+ margin-bottom:10px;
 }
 
-.price small {
- font-size:11px;
+.price small{
  color:var(--muted);
+ font-size:10px;
  font-weight:normal;
 }
 
-.plan ul {
- list-style:none;
- color:#d0bedf;
- font-size:11px;
- line-height:2.2;
- flex:1;
+.plan-duration{
+ color:var(--muted);
+ font-size:10px;
+ margin-bottom:14px;
 }
 
-.plan button {
- margin-top:20px;
- padding:12px 8px;
- border:1px solid var(--border);
- background:#291639;
- color:white;
- border-radius:3px;
+.plan ul{
+ list-style:none;
+ flex:1;
+ color:#d2c9e2;
  font-size:10px;
+ line-height:2.1;
+}
+
+.plan button{
+ margin-top:17px;
+ padding:11px 5px;
+ border:1px solid #393052;
+ border-radius:8px;
+ background:#242039;
+ color:white;
+ font-size:9px;
  font-weight:900;
  cursor:not-allowed;
 }
 
-.plan.tikpro button {
+.plan.tikpro button{
  background:var(--blue);
- color:#080410;
+ color:#080812;
  border:0;
- box-shadow:0 0 12px #00eaff35;
 }
 
-.plan.recommended button {
+.plan.recommended button{
  background:var(--pink);
  color:white;
  border:0;
- box-shadow:0 0 12px #ff36bd35;
 }
 
-.plan button:disabled { opacity:.8; }
+.plan button:disabled{opacity:.8}
 
-.notice {
- color:var(--muted);
- font-size:11px;
- line-height:1.7;
- margin-top:16px;
-}
-
-.subscription-message {
- margin-top:14px;
- padding:15px;
- border-radius:3px;
- background:#00eaff0d;
+.subscription-message{
+ margin-top:15px;
+ padding:14px;
  border:1px solid var(--blue);
+ border-radius:9px;
+ background:#00d9ff0c;
  color:var(--blue);
- font-size:12px;
- line-height:1.7;
- box-shadow:0 0 12px #00eaff15;
-}
-
-footer {
- text-align:center;
- padding:32px 10px;
- color:#9b83b0;
  font-size:11px;
- border-top:1px solid var(--pink);
- margin-top:55px;
+ line-height:1.7;
 }
 
-[hidden] { display:none !important; }
-
-@keyframes neonPulse {
- 0%,100% {
-  text-shadow:0 0 8px var(--blue),0 0 20px var(--pink);
- }
- 50% {
-  text-shadow:0 0 15px var(--pink),0 0 30px var(--blue);
- }
+.notice{
+ color:var(--muted);
+ font-size:10px;
+ line-height:1.7;
+ margin-top:14px;
 }
 
-@media(max-width:1100px) {
- .plans { grid-template-columns:repeat(2,minmax(0,1fr)); }
- .layout { grid-template-columns:250px minmax(0,1fr); }
+footer{
+ margin-top:50px;
+ padding:25px 10px;
+ border-top:1px solid #ffffff15;
+ text-align:center;
+ color:#77738e;
+ font-size:10px;
 }
 
-@media(max-width:850px) {
- .layout { grid-template-columns:1fr; }
- .profile { position:static; }
- .stats { grid-template-columns:repeat(3,minmax(0,1fr)); }
+[hidden]{display:none!important}
+
+@media(max-width:1050px){
+ .plans{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 
-@media(max-width:600px) {
- header {
-  padding:16px 5%;
-  position:relative;
- }
+@media(max-width:800px){
+ .layout{grid-template-columns:1fr}
+ .profile{position:static}
+}
 
- .header-links {
-  width:100%;
-  justify-content:space-between;
-  gap:8px;
- }
-
- .header-links a { font-size:9px; }
-
- .container {
-  width:92%;
-  margin:25px auto;
- }
-
- .welcome { padding:25px 20px; }
- .welcome h1 { font-size:27px; }
- .panel { padding:19px; }
- .auth-panel { padding:23px; }
- .auth-actions { flex-direction:column; }
- .stats { grid-template-columns:1fr; }
- .plans { grid-template-columns:1fr; }
- .section-title { font-size:16px; }
- .level-top { align-items:flex-start; }
- .history-item { font-size:12px; }
+@media(max-width:600px){
+ .container{width:92%;margin:23px auto}
+ .welcome{padding:26px 20px}
+ .welcome-decoration{right:12px;font-size:70px}
+ .panel{padding:17px}
+ .stats{grid-template-columns:1fr}
+ .plans{grid-template-columns:1fr}
+ .auth-actions{flex-direction:column}
+ .level-top{align-items:flex-start}
+ .nav-inner{gap:17px}
+ .nav-links{gap:15px}
+ .nav-links a{font-size:10px}
 }
 </style>
 </head>
@@ -759,26 +679,31 @@ footer {
 <body>
 
 <header>
- <a href="index.html" class="logo">TIK<span>-PRO</span></a>
-
- <nav class="header-links">
-  <a href="index.html">INICIO</a>
-  <a href="index.html#juegos">JUEGOS</a>
-  <a href="control.html">CONTROL LIVE</a>
-  <a href="overlays.html">OVERLAYS</a>
- </nav>
+ <div class="nav-inner">
+  <a href="index.html" class="logo">TIK<span>-PRO</span></a>
+  <nav class="nav-links">
+   <a href="index.html">INICIO</a>
+   <a href="index.html#juegos">JUEGOS</a>
+   <a href="index.html#interacciones">TIKTOK LIVE</a>
+   <a href="control.html">CONTROL LIVE</a>
+   <a href="overlays.html">OVERLAYS</a>
+   <a href="index.html#studio">STUDIO</a>
+   <a href="index.html#precios">PLANES</a>
+  </nav>
+ </div>
 </header>
 
 <div class="container">
 
- <div class="welcome">
-  <small>MI ESPACIO PERSONAL</small>
-  <h1>¡BIENVENIDO A TIK-PRO!</h1>
-  <p>Gestiona tu perfil, consulta tu progreso y descubre tus herramientas.</p>
- </div>
+ <section class="welcome">
+  <div class="welcome-decoration">👾</div>
+  <small>PLAYER ACCOUNT // TIK-PRO</small>
+  <h1>MI <span>CUENTA</span></h1>
+  <p>Tu espacio personal. Controla tu perfil, consulta tus estadísticas y descubre todo tu progreso.</p>
+ </section>
 
  <section class="auth-panel" id="authPanel">
-  <h2>ACCEDE A TIK-PRO</h2>
+  <h2>👾 ACCEDE A TIK-PRO</h2>
   <p>Crea tu cuenta o inicia sesión para entrar en tu espacio personal.</p>
 
   <label for="authUsername">Nombre de usuario (solo para registrarte)</label>
@@ -801,21 +726,19 @@ footer {
  <div class="layout" id="accountDashboard" hidden>
 
   <aside class="panel profile">
-
    <div class="avatar" id="avatar">T</div>
 
    <h2 id="username">Usuario</h2>
    <div class="email" id="useremail">Cuenta de TIK-PRO</div>
 
-   <div class="member">MIEMBRO DE TIK-PRO</div>
+   <div class="member">✦ MIEMBRO TIK-PRO</div>
 
    <label class="upload">
-    CAMBIAR FOTO
+    📷 CAMBIAR FOTO
     <input type="file" id="avatarInput" accept="image/*">
    </label>
 
    <div class="profile-info">
-
     <div class="info-line">
      <span>Usuario</span>
      <span id="profileName">Usuario</span>
@@ -835,21 +758,12 @@ footer {
      <span>Nivel</span>
      <span id="profileLevel">1</span>
     </div>
-
    </div>
 
-   <button class="logout" id="logoutButton">
-    CERRAR SESIÓN
-   </button>
+   <button class="logout" id="logoutButton">↪ CERRAR SESIÓN</button>
+   <button class="delete-account" id="deleteAccountButton">ELIMINAR MI CUENTA</button>
 
-   <button class="delete-account" id="deleteAccountButton">
-    ELIMINAR MI CUENTA
-   </button>
-
-   <p class="delete-help">
-    Esta acción es permanente. Se eliminará tu cuenta de TIK-PRO.
-   </p>
-
+   <p class="delete-help">Esta acción es permanente. Se eliminará tu cuenta de TIK-PRO.</p>
   </aside>
 
   <main class="main">
@@ -911,19 +825,19 @@ footer {
      <div class="stat">
       <div class="stat-icon">🎮</div>
       <div class="stat-label">JUEGOS</div>
-      <a href="index.html#juegos" style="color:var(--blue);font-size:13px;display:inline-block;margin-top:12px">EXPLORAR →</a>
+      <a class="tool-link" href="index.html#juegos">EXPLORAR →</a>
      </div>
 
      <div class="stat">
       <div class="stat-icon">🎛️</div>
       <div class="stat-label">CONTROL LIVE</div>
-      <a href="control.html" style="color:var(--blue);font-size:13px;display:inline-block;margin-top:12px">ABRIR →</a>
+      <a class="tool-link" href="control.html">ABRIR →</a>
      </div>
 
      <div class="stat">
       <div class="stat-icon">🖥️</div>
       <div class="stat-label">OVERLAYS</div>
-      <a href="overlays.html" style="color:var(--blue);font-size:13px;display:inline-block;margin-top:12px">VER →</a>
+      <a class="tool-link" href="overlays.html">VER →</a>
      </div>
     </div>
    </section>
@@ -998,9 +912,7 @@ footer {
  </div>
 </div>
 
-<footer>
- © 2026 TIK-PRO · NEXT LEVEL GAMING
-</footer>
+<footer>© 2026 TIK-PRO · NEXT LEVEL GAMING</footer>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="supabase.js"></script>
@@ -1009,275 +921,250 @@ footer {
 const FUNCTION_URL =
  "https://etyruszkrrdsqadenuxp.supabase.co/functions/v1/super-processor";
 
-const authPanel = document.getElementById("authPanel");
-const dashboard = document.getElementById("accountDashboard");
-const message = document.getElementById("authMessage");
+const authPanel=document.getElementById("authPanel");
+const dashboard=document.getElementById("accountDashboard");
+const message=document.getElementById("authMessage");
 
-let currentUser = null;
+let currentUser=null;
 
-function showMessage(text, isError = false) {
- message.textContent = text;
- message.style.color = isError ? "#ff7186" : "#00eaff";
+function showMessage(text,isError=false){
+ message.textContent=text;
+ message.style.color=isError?"#ff7186":"#00d9ff";
 }
 
-function showLogin() {
- currentUser = null;
- dashboard.hidden = true;
- authPanel.hidden = false;
- message.textContent = "";
+function showLogin(){
+ currentUser=null;
+ dashboard.hidden=true;
+ authPanel.hidden=false;
+ message.textContent="";
 }
 
-/* REGISTRO */
+async function register(){
+ const username=document.getElementById("authUsername").value.trim();
+ const email=document.getElementById("authEmail").value.trim();
+ const password=document.getElementById("authPassword").value;
 
-async function register() {
- const username = document.getElementById("authUsername").value.trim();
- const email = document.getElementById("authEmail").value.trim();
- const password = document.getElementById("authPassword").value;
-
- if (!username || !email || !password) {
-  showMessage("Completa todos los campos para registrarte.", true);
+ if(!username||!email||!password){
+  showMessage("Completa todos los campos para registrarte.",true);
   return;
  }
 
- if (password.length < 6) {
-  showMessage("La contraseña debe tener al menos 6 caracteres.", true);
+ if(password.length<6){
+  showMessage("La contraseña debe tener al menos 6 caracteres.",true);
   return;
  }
 
- const button = document.getElementById("registerButton");
- button.disabled = true;
- button.textContent = "CREANDO CUENTA...";
+ const button=document.getElementById("registerButton");
+ button.disabled=true;
+ button.textContent="CREANDO CUENTA...";
 
- try {
-  const { data, error } = await supabaseClient.auth.signUp({
-   email,
-   password,
-   options: { data: { username } }
+ try{
+  const {data,error}=await supabaseClient.auth.signUp({
+   email,password,
+   options:{data:{username}}
   });
 
-  if (error) throw error;
+  if(error)throw error;
 
-  if (data.session) {
+  if(data.session){
    await loadAccount();
-  } else {
+  }else{
    showMessage("¡Registro realizado! Revisa tu correo para confirmar la cuenta y después inicia sesión.");
   }
- } catch (error) {
-  showMessage(error.message || "No se pudo crear la cuenta.", true);
- } finally {
-  button.disabled = false;
-  button.textContent = "CREAR CUENTA";
+ }catch(error){
+  showMessage(error.message||"No se pudo crear la cuenta.",true);
+ }finally{
+  button.disabled=false;
+  button.textContent="CREAR CUENTA";
  }
 }
 
-/* INICIO DE SESIÓN */
+async function login(){
+ const email=document.getElementById("authEmail").value.trim();
+ const password=document.getElementById("authPassword").value;
 
-async function login() {
- const email = document.getElementById("authEmail").value.trim();
- const password = document.getElementById("authPassword").value;
-
- if (!email || !password) {
-  showMessage("Escribe tu correo y contraseña.", true);
+ if(!email||!password){
+  showMessage("Escribe tu correo y contraseña.",true);
   return;
  }
 
- const button = document.getElementById("loginButton");
- button.disabled = true;
- button.textContent = "ENTRANDO...";
+ const button=document.getElementById("loginButton");
+ button.disabled=true;
+ button.textContent="ENTRANDO...";
 
- try {
-  const { error } = await supabaseClient.auth.signInWithPassword({
-   email,
-   password
-  });
-
-  if (error) throw error;
+ try{
+  const {error}=await supabaseClient.auth.signInWithPassword({email,password});
+  if(error)throw error;
   await loadAccount();
- } catch (error) {
-  showMessage(error.message || "No se pudo iniciar sesión.", true);
- } finally {
-  button.disabled = false;
-  button.textContent = "INICIAR SESIÓN";
+ }catch(error){
+  showMessage(error.message||"No se pudo iniciar sesión.",true);
+ }finally{
+  button.disabled=false;
+  button.textContent="INICIAR SESIÓN";
  }
 }
 
-/* ALMACENAMIENTO */
-
-function readStorage(key, fallback) {
- try {
-  const value = localStorage.getItem(key);
-  return value ? JSON.parse(value) : fallback;
- } catch {
+function readStorage(key,fallback){
+ try{
+  const value=localStorage.getItem(key);
+  return value?JSON.parse(value):fallback;
+ }catch{
   return fallback;
  }
 }
 
-function showAvatar(src) {
- const avatar = document.getElementById("avatar");
- avatar.innerHTML = "";
-
- const img = document.createElement("img");
- img.src = src;
- img.alt = "Foto de perfil";
+function showAvatar(src){
+ const avatar=document.getElementById("avatar");
+ avatar.innerHTML="";
+ const img=document.createElement("img");
+ img.src=src;
+ img.alt="Foto de perfil";
  avatar.appendChild(img);
 }
 
-/* SUSCRIPCIÓN */
+async function loadUserSubscription(){
+ const planElement=document.getElementById("currentPlan");
+ const expiryElement=document.getElementById("subscriptionExpiry");
+ const subscriptionMessage=document.getElementById("subscriptionMessage");
 
-async function loadUserSubscription() {
- const planElement = document.getElementById("currentPlan");
- const expiryElement = document.getElementById("subscriptionExpiry");
- const subscriptionMessage = document.getElementById("subscriptionMessage");
+ planElement.textContent="CARGANDO...";
+ expiryElement.textContent="Consultando...";
+ subscriptionMessage.hidden=true;
 
- planElement.textContent = "CARGANDO...";
- expiryElement.textContent = "Consultando...";
- subscriptionMessage.hidden = true;
-
- try {
-  const { data, error } = await supabaseClient
+ try{
+  const {data,error}=await supabaseClient
    .from("user_subscriptions")
    .select("plan, starts_at, expires_at")
-   .eq("user_id", currentUser.id)
+   .eq("user_id",currentUser.id)
    .maybeSingle();
 
-  if (error) throw error;
+  if(error)throw error;
 
-  if (!data) {
-   planElement.textContent = "FREE";
-   planElement.className = "plan-value";
-   expiryElement.textContent = "Sin caducidad";
+  if(!data){
+   planElement.textContent="FREE";
+   planElement.className="plan-value";
+   expiryElement.textContent="Sin caducidad";
    return;
   }
 
-  const now = new Date();
-  const startDate = data.starts_at ? new Date(data.starts_at) : null;
-  const expiration = data.expires_at ? new Date(data.expires_at) : null;
-  const storedPlan = (data.plan || "FREE").toUpperCase();
+  const now=new Date();
+  const startDate=data.starts_at?new Date(data.starts_at):null;
+  const expiration=data.expires_at?new Date(data.expires_at):null;
+  const storedPlan=(data.plan||"FREE").toUpperCase();
 
-  const planNames = {
-   SEMANAL: "TIK-PRO SEMANAL",
-   MENSUAL: "TIK-PRO MENSUAL",
-   BIMENSUAL: "TIK-PRO BIMENSUAL",
-   "TIK-PRO": "TIK-PRO",
-   TIKPRO: "TIK-PRO",
-   PRO: "TIK-PRO (PLAN ANTIGUO)",
-   PREMIUM: "TIK-PRO (PLAN ANTIGUO)"
+  const planNames={
+   SEMANAL:"TIK-PRO SEMANAL",
+   MENSUAL:"TIK-PRO MENSUAL",
+   BIMENSUAL:"TIK-PRO BIMENSUAL",
+   "TIK-PRO":"TIK-PRO",
+   TIKPRO:"TIK-PRO",
+   PRO:"TIK-PRO (PLAN ANTIGUO)",
+   PREMIUM:"TIK-PRO (PLAN ANTIGUO)"
   };
 
-  let activePlan = planNames[storedPlan] || "FREE";
+  let activePlan=planNames[storedPlan]||"FREE";
 
-  if (startDate && startDate > now) activePlan = "FREE";
-  if (expiration && expiration <= now) activePlan = "FREE";
+  if(startDate&&startDate>now)activePlan="FREE";
+  if(expiration&&expiration<=now)activePlan="FREE";
 
-  planElement.textContent = activePlan;
-  planElement.className = "plan-value";
+  planElement.textContent=activePlan;
+  planElement.className="plan-value";
 
-  if (activePlan !== "FREE") {
+  if(activePlan!=="FREE"){
    planElement.classList.add("pro");
-   if (storedPlan === "BIMENSUAL") {
-    planElement.classList.add("premium");
-   }
+   if(storedPlan==="BIMENSUAL")planElement.classList.add("premium");
   }
 
-  if (activePlan === "FREE") {
-   expiryElement.textContent = "Sin caducidad";
+  if(activePlan==="FREE"){
+   expiryElement.textContent="Sin caducidad";
 
-   if (storedPlan !== "FREE" && expiration && expiration <= now) {
-    subscriptionMessage.textContent =
-     "Tu suscripción TIK-PRO ha caducado. Tu cuenta ha vuelto al plan FREE.";
-    subscriptionMessage.hidden = false;
+   if(storedPlan!=="FREE"&&expiration&&expiration<=now){
+    subscriptionMessage.textContent="Tu suscripción TIK-PRO ha caducado. Tu cuenta ha vuelto al plan FREE.";
+    subscriptionMessage.hidden=false;
    }
-  } else if (expiration) {
-   expiryElement.textContent = expiration.toLocaleDateString("es-ES");
-   subscriptionMessage.textContent =
-    "¡Tu " + activePlan + " está activo hasta el " +
-    expiration.toLocaleDateString("es-ES") + "!";
-   subscriptionMessage.hidden = false;
-  } else {
-   expiryElement.textContent = "Sin fecha de caducidad";
-   subscriptionMessage.textContent = "Tu " + activePlan + " está activo.";
-   subscriptionMessage.hidden = false;
+  }else if(expiration){
+   expiryElement.textContent=expiration.toLocaleDateString("es-ES");
+   subscriptionMessage.textContent="¡Tu "+activePlan+" está activo hasta el "+expiration.toLocaleDateString("es-ES")+"!";
+   subscriptionMessage.hidden=false;
+  }else{
+   expiryElement.textContent="Sin fecha de caducidad";
+   subscriptionMessage.textContent="Tu "+activePlan+" está activo.";
+   subscriptionMessage.hidden=false;
   }
- } catch (error) {
-  console.error("Error consultando la suscripción:", error);
-  planElement.textContent = "NO DISPONIBLE";
-  expiryElement.textContent = "Error al consultar";
-  subscriptionMessage.textContent =
-   "No se pudo consultar tu suscripción. Comprueba los permisos de Supabase.";
-  subscriptionMessage.hidden = false;
+ }catch(error){
+  console.error("Error consultando la suscripción:",error);
+  planElement.textContent="NO DISPONIBLE";
+  expiryElement.textContent="Error al consultar";
+  subscriptionMessage.textContent="No se pudo consultar tu suscripción. Comprueba los permisos de Supabase.";
+  subscriptionMessage.hidden=false;
  }
 }
 
-/* CARGAR CUENTA */
+async function loadAccount(){
+ const {data,error}=await supabaseClient.auth.getUser();
 
-async function loadAccount() {
- const { data, error } = await supabaseClient.auth.getUser();
-
- if (error || !data.user) {
+ if(error||!data.user){
   showLogin();
   return;
  }
 
- currentUser = data.user;
+ currentUser=data.user;
 
- const { data: profile, error: profileError } = await supabaseClient
+ const {data:profile,error:profileError}=await supabaseClient
   .from("profiles")
   .select("username")
-  .eq("id", currentUser.id)
+  .eq("id",currentUser.id)
   .maybeSingle();
 
- if (profileError) {
-  console.error("Error cargando el perfil:", profileError);
- }
+ if(profileError)console.error("Error cargando el perfil:",profileError);
 
- const username =
-  profile?.username ||
-  currentUser.user_metadata?.username ||
-  (currentUser.email || "usuario").split("@")[0];
+ const username=
+  profile?.username||
+  currentUser.user_metadata?.username||
+  (currentUser.email||"usuario").split("@")[0];
 
- authPanel.hidden = true;
- dashboard.hidden = false;
+ authPanel.hidden=true;
+ dashboard.hidden=false;
 
- document.getElementById("username").textContent = username;
- document.getElementById("profileName").textContent = username;
- document.getElementById("useremail").textContent = currentUser.email || "";
+ document.getElementById("username").textContent=username;
+ document.getElementById("profileName").textContent=username;
+ document.getElementById("useremail").textContent=currentUser.email||"";
 
  await loadUserSubscription();
 
- const avatarKey = "tikpro_avatar_" + currentUser.id;
- const xpKey = "tikpro_xp_" + currentUser.id;
- const historyKey = "tikpro_history_" + currentUser.id;
+ const avatarKey="tikpro_avatar_"+currentUser.id;
+ const xpKey="tikpro_xp_"+currentUser.id;
+ const historyKey="tikpro_history_"+currentUser.id;
 
- const savedAvatar = localStorage.getItem(avatarKey);
+ const savedAvatar=localStorage.getItem(avatarKey);
 
- if (savedAvatar) {
+ if(savedAvatar){
   showAvatar(savedAvatar);
- } else {
-  document.getElementById("avatar").textContent =
-   username.charAt(0).toUpperCase();
+ }else{
+  document.getElementById("avatar").textContent=username.charAt(0).toUpperCase();
  }
 
- document.getElementById("avatarInput").onchange = function() {
-  const file = this.files[0];
-  if (!file) return;
+ document.getElementById("avatarInput").onchange=function(){
+  const file=this.files[0];
+  if(!file)return;
 
-  if (!file.type.startsWith("image/")) {
+  if(!file.type.startsWith("image/")){
    alert("Selecciona una imagen válida.");
    return;
   }
 
-  if (file.size > 2 * 1024 * 1024) {
+  if(file.size>2*1024*1024){
    alert("La imagen debe pesar menos de 2 MB.");
    return;
   }
 
-  const reader = new FileReader();
+  const reader=new FileReader();
 
-  reader.onload = event => {
-   try {
-    localStorage.setItem(avatarKey, event.target.result);
+  reader.onload=event=>{
+   try{
+    localStorage.setItem(avatarKey,event.target.result);
     showAvatar(event.target.result);
-   } catch {
+   }catch{
     alert("No se pudo guardar la foto.");
    }
   };
@@ -1285,50 +1172,49 @@ async function loadAccount() {
   reader.readAsDataURL(file);
  };
 
- const xp = Math.max(0, Number(localStorage.getItem(xpKey)) || 0);
- const level = Math.floor(xp / 100) + 1;
- const xpInLevel = xp % 100;
+ const xp=Math.max(0,Number(localStorage.getItem(xpKey))||0);
+ const level=Math.floor(xp/100)+1;
+ const xpInLevel=xp%100;
 
- document.getElementById("xpCount").textContent = xp;
- document.getElementById("levelCount").textContent = level;
- document.getElementById("profileLevel").textContent = level;
- document.getElementById("levelBig").textContent = "NIVEL " + level;
- document.getElementById("xpLabel").textContent = xpInLevel + " / 100 XP";
- document.getElementById("xpProgress").style.width = xpInLevel + "%";
- document.getElementById("progressPercent").textContent = xpInLevel + "%";
+ document.getElementById("xpCount").textContent=xp;
+ document.getElementById("levelCount").textContent=level;
+ document.getElementById("profileLevel").textContent=level;
+ document.getElementById("levelBig").textContent="NIVEL "+level;
+ document.getElementById("xpLabel").textContent=xpInLevel+" / 100 XP";
+ document.getElementById("xpProgress").style.width=xpInLevel+"%";
+ document.getElementById("progressPercent").textContent=xpInLevel+"%";
 
- const history = readStorage(historyKey, []);
- const historyList = document.getElementById("historyList");
+ const history=readStorage(historyKey,[]);
+ const historyList=document.getElementById("historyList");
 
- document.getElementById("gamesCount").textContent =
-  Array.isArray(history) ? history.length : 0;
+ document.getElementById("gamesCount").textContent=
+  Array.isArray(history)?history.length:0;
 
- historyList.innerHTML = "";
+ historyList.innerHTML="";
 
- if (!Array.isArray(history) || history.length === 0) {
-  historyList.innerHTML = `
+ if(!Array.isArray(history)||history.length===0){
+  historyList.innerHTML=`
    <div class="history-empty">
     Todavía no tienes juegos registrados.<br>
     ¡Entra en un juego de TIK-PRO para empezar!
-   </div>
-  `;
- } else {
-  history.slice().reverse().slice(0, 10).forEach(item => {
-   const row = document.createElement("div");
-   row.className = "history-item";
+   </div>`;
+ }else{
+  history.slice().reverse().slice(0,10).forEach(item=>{
+   const row=document.createElement("div");
+   row.className="history-item";
 
-   const left = document.createElement("div");
-   const title = document.createElement("strong");
-   const date = document.createElement("small");
+   const left=document.createElement("div");
+   const title=document.createElement("strong");
+   const date=document.createElement("small");
 
-   title.textContent = item.game || "Juego";
-   date.textContent = item.date || "";
-   left.append(title, date);
+   title.textContent=item.game||"Juego";
+   date.textContent=item.date||"";
+   left.append(title,date);
 
-   const right = document.createElement("span");
-   right.textContent = item.score ? item.score + " puntos" : "Abierto";
+   const right=document.createElement("span");
+   right.textContent=item.score?item.score+" puntos":"Abierto";
 
-   row.append(left, right);
+   row.append(left,right);
    historyList.appendChild(row);
   });
  }
@@ -1336,150 +1222,131 @@ async function loadAccount() {
  await loadPlans();
 }
 
-/* PLANES */
-
-async function loadPlans() {
- document.getElementById("plansNotice").textContent =
+async function loadPlans(){
+ document.getElementById("plansNotice").textContent=
   "Precios oficiales de TIK-PRO. Las compras online todavía no están activadas.";
 }
 
-/* ELIMINAR MI CUENTA */
-
-async function deleteMyAccount() {
- if (!currentUser) {
+async function deleteMyAccount(){
+ if(!currentUser){
   alert("No se ha encontrado una sesión activa.");
   return;
  }
 
- const firstConfirm = confirm(
+ const firstConfirm=confirm(
   "¿Estás seguro de que quieres eliminar tu cuenta de TIK-PRO? Esta acción es permanente."
  );
 
- if (!firstConfirm) return;
+ if(!firstConfirm)return;
 
- const confirmation = prompt(
+ const confirmation=prompt(
   'Para confirmar la eliminación, escribe exactamente: ELIMINAR'
  );
 
- if (confirmation !== "ELIMINAR") {
+ if(confirmation!=="ELIMINAR"){
   alert("La eliminación se ha cancelado.");
   return;
  }
 
- const button = document.getElementById("deleteAccountButton");
- button.disabled = true;
- button.textContent = "ELIMINANDO CUENTA...";
+ const button=document.getElementById("deleteAccountButton");
+ button.disabled=true;
+ button.textContent="ELIMINANDO CUENTA...";
 
- try {
-  const { data: sessionData, error: sessionError } =
+ try{
+  const {data:sessionData,error:sessionError}=
    await supabaseClient.auth.getSession();
 
-  if (sessionError) throw sessionError;
+  if(sessionError)throw sessionError;
 
-  const session = sessionData.session;
+  const session=sessionData.session;
 
-  if (!session?.access_token) {
+  if(!session?.access_token){
    throw new Error("Tu sesión ha caducado. Vuelve a iniciar sesión.");
   }
 
-  if (typeof SUPABASE_PUBLIC_KEY === "undefined") {
+  if(typeof SUPABASE_PUBLIC_KEY==="undefined"){
    throw new Error("No se encuentra la clave pública de Supabase en supabase.js.");
   }
 
-  const response = await fetch(FUNCTION_URL, {
-   method: "POST",
-   headers: {
-    "Authorization": "Bearer " + session.access_token,
-    "apikey": SUPABASE_PUBLIC_KEY,
-    "Content-Type": "application/json"
+  const response=await fetch(FUNCTION_URL,{
+   method:"POST",
+   headers:{
+    "Authorization":"Bearer "+session.access_token,
+    "apikey":SUPABASE_PUBLIC_KEY,
+    "Content-Type":"application/json"
    },
-   body: JSON.stringify({
-    action: "delete_self"
-   })
+   body:JSON.stringify({action:"delete_self"})
   });
 
   let result;
 
-  try {
-   result = await response.json();
-  } catch {
+  try{
+   result=await response.json();
+  }catch{
    throw new Error("El servidor devolvió una respuesta no válida.");
   }
 
-  if (!response.ok || !result.success) {
-   throw new Error(result.error || "No se pudo eliminar la cuenta.");
+  if(!response.ok||!result.success){
+   throw new Error(result.error||"No se pudo eliminar la cuenta.");
   }
 
-  const userId = currentUser.id;
+  const userId=currentUser.id;
 
-  localStorage.removeItem("tikpro_avatar_" + userId);
-  localStorage.removeItem("tikpro_xp_" + userId);
-  localStorage.removeItem("tikpro_history_" + userId);
+  localStorage.removeItem("tikpro_avatar_"+userId);
+  localStorage.removeItem("tikpro_xp_"+userId);
+  localStorage.removeItem("tikpro_history_"+userId);
 
   alert("Tu cuenta de TIK-PRO se ha eliminado correctamente.");
 
   await supabaseClient.auth.signOut();
-  currentUser = null;
-  window.location.href = "index.html";
+  currentUser=null;
+  window.location.href="index.html";
 
- } catch (error) {
-  console.error("Error eliminando cuenta:", error);
-  alert(error.message || "No se pudo eliminar tu cuenta.");
-  button.disabled = false;
-  button.textContent = "ELIMINAR MI CUENTA";
+ }catch(error){
+  console.error("Error eliminando cuenta:",error);
+  alert(error.message||"No se pudo eliminar tu cuenta.");
+  button.disabled=false;
+  button.textContent="ELIMINAR MI CUENTA";
  }
 }
 
-/* CERRAR SESIÓN */
+async function logout(){
+ if(!confirm("¿Seguro que quieres cerrar sesión?"))return;
 
-async function logout() {
- if (!confirm("¿Seguro que quieres cerrar sesión?")) return;
+ const {error}=await supabaseClient.auth.signOut();
 
- const { error } = await supabaseClient.auth.signOut();
-
- if (error) {
-  alert("No se pudo cerrar sesión: " + error.message);
+ if(error){
+  alert("No se pudo cerrar sesión: "+error.message);
   return;
  }
 
  showLogin();
 }
 
-/* EVENTOS */
+document.getElementById("registerButton").addEventListener("click",register);
+document.getElementById("loginButton").addEventListener("click",login);
+document.getElementById("logoutButton").addEventListener("click",logout);
+document.getElementById("deleteAccountButton").addEventListener("click",deleteMyAccount);
 
-document.getElementById("registerButton")
- .addEventListener("click", register);
-
-document.getElementById("loginButton")
- .addEventListener("click", login);
-
-document.getElementById("logoutButton")
- .addEventListener("click", logout);
-
-document.getElementById("deleteAccountButton")
- .addEventListener("click", deleteMyAccount);
-
-/* INICIAR PÁGINA */
-
-async function start() {
- if (typeof supabaseClient === "undefined") {
-  showMessage("No se encuentra la conexión con Supabase. Revisa supabase.js.", true);
+async function start(){
+ if(typeof supabaseClient==="undefined"){
+  showMessage("No se encuentra la conexión con Supabase. Revisa supabase.js.",true);
   return;
  }
 
  showLogin();
 
- try {
-  const { data, error } = await supabaseClient.auth.getSession();
+ try{
+  const {data,error}=await supabaseClient.auth.getSession();
 
-  if (error) throw error;
+  if(error)throw error;
 
-  if (data.session) {
+  if(data.session){
    await loadAccount();
   }
- } catch (error) {
+ }catch(error){
   console.error(error);
-  showMessage("No se pudo comprobar la sesión. Recarga la página.", true);
+  showMessage("No se pudo comprobar la sesión. Recarga la página.",true);
  }
 }
 
