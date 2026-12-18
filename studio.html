@@ -4,1111 +4,1107 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>TIK-PRO STUDIO | Automatizaciones</title>
-<meta name="theme-color" content="#090812">
+<meta name="theme-color" content="#080914">
+<title>TIK-PRO STUDIO | Creator Center</title>
 
 <style>
 :root{
- --bg:#090812;
- --panel:#121020;
- --card:#19152b;
- --purple:#a855f7;
+ --bg:#080914;
+ --sidebar:#0c1020;
+ --panel:#11182b;
+ --card:#151e35;
+ --card2:#0d1426;
  --blue:#00d9ff;
- --pink:#ff3cac;
- --text:#f6f2ff;
- --muted:#a9a2bd;
- --border:rgba(168,85,247,.22);
- --green:#42f5a1;
- --red:#ff647c;
+ --purple:#a855f7;
+ --pink:#ff36c7;
+ --green:#42ff9e;
+ --yellow:#ffe66d;
+ --red:#ff667e;
+ --white:#fff;
+ --muted:#99a8c4;
+ --border:#293653;
 }
-
-*{box-sizing:border-box}
-
+*{box-sizing:border-box;margin:0;padding:0}
 body{
- margin:0;
- background:
- radial-gradient(ellipse at 15% 0%,rgba(168,85,247,.16),transparent 35%),
- radial-gradient(ellipse at 90% 15%,rgba(0,217,255,.10),transparent 30%),
- var(--bg);
- color:var(--text);
+ background:var(--bg);
+ color:var(--white);
  font-family:Arial,Helvetica,sans-serif;
  min-height:100vh;
 }
-
 button,input,select,textarea{font:inherit}
-
-header{
- min-height:72px;
- padding:14px 5%;
- display:flex;
- justify-content:space-between;
- align-items:center;
- gap:20px;
+button{cursor:pointer}
+a{color:inherit;text-decoration:none}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{
+ outline:2px solid var(--blue);
+ outline-offset:3px;
+}
+.app{min-height:100vh;display:flex}
+.sidebar{
+ width:245px;
+ background:var(--sidebar);
+ border-right:1px solid var(--border);
+ position:fixed;
+ top:0;bottom:0;left:0;
+ display:flex;flex-direction:column;
+ z-index:30;
+}
+.brand{
+ padding:25px 22px;
  border-bottom:1px solid var(--border);
- background:rgba(9,8,18,.92);
- position:sticky;
- top:0;
- z-index:20;
+}
+.brand-logo{
+ font-size:27px;font-weight:1000;
+ letter-spacing:2px;color:var(--blue);
+ text-shadow:0 0 18px #00d9ff55;
+}
+.brand-logo span{color:var(--purple)}
+.brand small{
+ display:block;color:var(--muted);
+ font:10px monospace;letter-spacing:2px;margin-top:5px;
+}
+.side-label{
+ color:#62718e;font: bold 9px monospace;
+ letter-spacing:2px;padding:24px 20px 10px;
+}
+.side-nav{padding:0 11px;display:grid;gap:5px}
+.side-link{
+ width:100%;border:1px solid transparent;
+ background:transparent;color:#aab6d0;
+ padding:13px 12px;border-radius:6px;
+ text-align:left;display:flex;align-items:center;
+ gap:12px;font-size:12px;font-weight:bold;
+}
+.side-link span{font-size:17px;width:22px;text-align:center}
+.side-link:hover,.side-link.active{
+ background:#00d9ff10;color:var(--blue);
+ border-color:#00d9ff33;
+}
+.side-bottom{margin-top:auto;padding:17px;border-top:1px solid var(--border)}
+.connection{
+ display:flex;align-items:center;gap:9px;
+ font-size:10px;color:var(--green);
+}
+.connection-dot{
+ width:8px;height:8px;border-radius:50%;
+ background:var(--green);box-shadow:0 0 10px var(--green);
+}
+.side-bottom p{
+ color:#7786a1;font-size:10px;line-height:1.6;margin-top:10px;
+}
+.side-bottom a{
+ display:block;color:var(--blue);font-size:10px;
+ font-weight:bold;margin-top:13px;
+}
+.main{margin-left:245px;width:calc(100% - 245px);min-width:0}
+.topbar{
+ min-height:68px;padding:13px 28px;
+ display:flex;justify-content:space-between;align-items:center;
+ gap:15px;background:#080914ed;
+ border-bottom:1px solid var(--border);
+ position:sticky;top:0;z-index:20;
  backdrop-filter:blur(15px);
 }
-
-.logo{
- font-size:25px;
- font-weight:1000;
- color:white;
- text-decoration:none;
- letter-spacing:1px;
+.top-title{font-size:12px;color:#cbd6eb;font-weight:bold}
+.top-title span{color:var(--blue)}
+.top-actions{display:flex;align-items:center;gap:10px}
+.mode-label{
+ border:1px solid #a855f755;color:var(--purple);
+ padding:8px 11px;border-radius:4px;
+ font:10px monospace;
 }
-.logo span{color:var(--blue)}
-
-nav{
- display:flex;
- align-items:center;
- gap:20px;
- flex-wrap:wrap;
+.account-btn{
+ border:1px solid var(--blue);color:var(--blue);
+ padding:9px 13px;border-radius:4px;
+ font-size:10px;font-weight:bold;
 }
-
-nav a{
- color:var(--muted);
- text-decoration:none;
- font-size:12px;
- font-weight:800;
- transition:.2s;
+.mobile-menu{
+ display:none;background:transparent;color:white;
+ border:1px solid var(--border);padding:8px 11px;border-radius:4px;
 }
-
-nav a:hover,nav a.active{color:var(--blue)}
-
-.container{
- width:min(1450px,94%);
- margin:auto;
- padding:35px 0 70px;
+.content{padding:28px;max-width:1550px;margin:auto}
+.page{display:none;animation:appear .25s ease}
+.page.active{display:block}
+@keyframes appear{
+ from{opacity:0;transform:translateY(7px)}
+ to{opacity:1;transform:translateY(0)}
 }
-
 .hero{
  padding:30px;
- border:1px solid var(--border);
- border-radius:22px;
- background:linear-gradient(120deg,rgba(168,85,247,.15),rgba(0,217,255,.06));
- margin-bottom:25px;
- position:relative;
- overflow:hidden;
+ border:1px solid #34466b;
+ border-radius:10px;
+ background:
+ radial-gradient(ellipse at 85% 20%,#a855f733,transparent 45%),
+ radial-gradient(ellipse at 10% 100%,#00d9ff1a,transparent 45%),
+ linear-gradient(135deg,#141d38,#0d1122);
+ position:relative;overflow:hidden;
 }
-
-.hero:after{
- content:"STUDIO";
- position:absolute;
- right:20px;
- bottom:-25px;
- font-size:100px;
- font-weight:1000;
- color:rgba(255,255,255,.025);
- pointer-events:none;
-}
-
 .eyebrow{
- color:var(--blue);
- font-size:11px;
- font-weight:900;
- letter-spacing:3px;
+ color:var(--blue);font: bold 10px monospace;
+ letter-spacing:2px;
 }
-
-h1{
- font-size:clamp(30px,5vw,48px);
- margin:12px 0;
- letter-spacing:-1.5px;
+.hero h1{
+ font-size:clamp(29px,4vw,47px);
+ letter-spacing:-2px;margin:15px 0 10px;
 }
-
+.hero h1 span{color:var(--blue)}
 .hero p{
- color:var(--muted);
- max-width:650px;
- line-height:1.6;
- margin:0;
+ color:var(--muted);font-size:13px;
+ line-height:1.8;max-width:680px;
 }
-
-.status-row{
- display:flex;
- flex-wrap:wrap;
- gap:10px;
- margin-top:20px;
-}
-
-.status{
- padding:9px 13px;
- border:1px solid var(--border);
- border-radius:30px;
- background:rgba(0,0,0,.2);
- font-size:11px;
- font-weight:800;
-}
-
-.status span{color:var(--green)}
-
-.notice{
- margin-bottom:22px;
- padding:15px 18px;
- border-radius:12px;
- background:rgba(0,217,255,.07);
- border:1px solid rgba(0,217,255,.2);
- color:#b9f4ff;
- font-size:13px;
- line-height:1.6;
-}
-
-.section-heading{
- display:flex;
- justify-content:space-between;
- align-items:center;
- gap:15px;
- margin:28px 0 15px;
-}
-
-.section-heading h2{
- font-size:17px;
- margin:0;
- letter-spacing:.5px;
-}
-
-.muted{color:var(--muted);font-size:12px}
-
-.workspace{
- display:grid;
- grid-template-columns:minmax(0,1.3fr) minmax(290px,.7fr);
- gap:20px;
- align-items:start;
-}
-
-.panel{
- background:rgba(18,16,32,.94);
- border:1px solid var(--border);
- border-radius:18px;
- padding:22px;
- box-shadow:0 12px 40px rgba(0,0,0,.18);
-}
-
-.panel h2{
- font-size:16px;
- margin:0 0 20px;
-}
-
-.field{margin-bottom:17px}
-
-label{
- display:block;
- color:#dcd4ed;
- font-size:11px;
- font-weight:900;
- margin-bottom:8px;
- letter-spacing:.6px;
-}
-
-input,select,textarea{
- width:100%;
- background:#0b0a15;
- color:white;
- border:1px solid rgba(168,85,247,.25);
- border-radius:10px;
- padding:13px;
- outline:none;
-}
-
-input:focus,select:focus,textarea:focus{
- border-color:var(--blue);
- box-shadow:0 0 0 3px rgba(0,217,255,.08);
-}
-
-textarea{resize:vertical;min-height:85px}
-
-.field-hint{
- color:var(--muted);
- font-size:11px;
- margin-top:7px;
- line-height:1.5;
-}
-
-.two-columns{
- display:grid;
- grid-template-columns:1fr 1fr;
- gap:13px;
-}
-
+.hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
 .btn{
- border:0;
- border-radius:10px;
- padding:12px 17px;
- font-weight:900;
- font-size:11px;
- cursor:pointer;
+ padding:12px 16px;border:0;border-radius:4px;
+ font-size:10px;font-weight:900;letter-spacing:.5px;
+ display:inline-flex;align-items:center;justify-content:center;gap:8px;
  transition:.2s;
 }
-
-.btn:hover{transform:translateY(-2px);filter:brightness(1.12)}
-
-.primary{
- background:linear-gradient(100deg,var(--purple),#7544e8);
- color:white;
- box-shadow:0 5px 20px rgba(168,85,247,.2);
+.btn:hover{transform:translateY(-2px)}
+.btn-primary{
+ background:linear-gradient(100deg,var(--blue),#9270ff);
+ color:#080914;
 }
-
-.cyan{
- background:linear-gradient(100deg,#00a9d2,var(--blue));
- color:#061018;
+.btn-secondary{
+ background:#ffffff08;border:1px solid #52617e;color:white;
 }
-
-.secondary{
- background:#242039;
- color:white;
+.btn-danger{
+ background:#ff667e12;border:1px solid #ff667e55;color:#ff8798;
+}
+.btn-green{
+ background:#42ff9e14;border:1px solid #42ff9e55;color:var(--green);
+}
+.btn-small{padding:8px 10px;font-size:9px}
+.grid-stats{
+ display:grid;grid-template-columns:repeat(4,1fr);
+ gap:14px;margin:20px 0;
+}
+.stat-card{
+ padding:19px;background:var(--panel);
+ border:1px solid var(--border);border-radius:7px;
+}
+.stat-top{
+ display:flex;justify-content:space-between;align-items:center;
+ color:var(--muted);font-size:10px;font-weight:bold;
+}
+.stat-icon{font-size:20px}
+.stat-number{
+ font-size:28px;font-weight:1000;margin:13px 0 5px;
+ color:var(--blue);
+}
+.stat-caption{font-size:10px;color:#8291ad}
+.section-head{
+ display:flex;justify-content:space-between;
+ align-items:center;gap:12px;flex-wrap:wrap;
+ margin:27px 0 16px;
+}
+.section-head h2{font-size:17px}
+.section-head p{font-size:11px;color:var(--muted);margin-top:5px}
+.panel{
+ background:linear-gradient(145deg,#141c32,#0e1426);
  border:1px solid var(--border);
+ border-radius:8px;padding:20px;
 }
-
-.danger{
- background:rgba(255,100,124,.12);
- color:#ff9aaa;
- border:1px solid rgba(255,100,124,.25);
+.panel h3{font-size:14px;margin-bottom:8px}
+.panel-desc{
+ color:var(--muted);font-size:11px;line-height:1.7;margin-bottom:19px;
 }
-
-.button-row{
- display:flex;
- flex-wrap:wrap;
- gap:10px;
- margin-top:20px;
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+.three-col{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.field{margin-bottom:14px}
+.field.full-width{grid-column:1/-1}
+.field label{
+ display:block;color:#cbd6e9;
+ font-size:10px;font-weight:bold;letter-spacing:.5px;
+ margin-bottom:8px;
 }
-
+.field input,.field select,.field textarea{
+ width:100%;background:#090e1d;color:white;
+ border:1px solid #344563;border-radius:4px;
+ padding:12px;font-size:12px;outline:none;
+}
+.field textarea{min-height:85px;resize:vertical;line-height:1.6}
+.field input:focus,.field select:focus,.field textarea:focus{
+ border-color:var(--blue);
+ box-shadow:0 0 0 2px #00d9ff12;
+}
+.field small{display:block;color:#75849f;font-size:9px;margin-top:7px;line-height:1.6}
+.event-grid{
+ display:grid;grid-template-columns:repeat(3,1fr);gap:9px;
+}
+.event-choice{
+ padding:13px 9px;background:#0a1020;
+ border:1px solid #344563;border-radius:5px;
+ color:#d5e0f3;text-align:left;
+}
+.event-choice span{display:block;font-size:22px;margin-bottom:8px}
+.event-choice b{font-size:10px}
+.event-choice small{display:block;color:var(--muted);font-size:9px;margin-top:5px}
+.event-choice:hover,.event-choice.selected{
+ border-color:var(--blue);background:#00d9ff10;color:var(--blue);
+}
+.builder-layout{
+ display:grid;grid-template-columns:1.1fr .9fr;
+ gap:16px;align-items:start;
+}
+.steps{
+ display:flex;gap:7px;flex-wrap:wrap;margin:15px 0 20px;
+}
+.step{
+ padding:8px 10px;border-radius:4px;
+ border:1px solid var(--border);
+ color:var(--muted);font:10px monospace;
+}
+.step.active{border-color:var(--blue);color:var(--blue)}
 .preview{
- min-height:230px;
- border:1px dashed rgba(0,217,255,.35);
- border-radius:15px;
- background:
- linear-gradient(45deg,rgba(255,255,255,.025) 25%,transparent 25%),
- linear-gradient(-45deg,rgba(255,255,255,.025) 25%,transparent 25%),
- #0b0a14;
- background-size:20px 20px;
- padding:20px;
- display:flex;
- align-items:center;
- justify-content:center;
- text-align:center;
+ padding:17px;background:#080d1a;
+ border:1px solid #344563;border-radius:5px;
+ margin:15px 0;
 }
-
-.preview-card{
- width:100%;
- max-width:360px;
- padding:22px;
- border:1px solid rgba(0,217,255,.4);
- border-radius:15px;
- background:linear-gradient(120deg,rgba(168,85,247,.24),rgba(0,217,255,.12));
- box-shadow:0 0 30px rgba(0,217,255,.08);
- animation:appear .35s ease;
+.preview-label{font:10px monospace;color:var(--green)}
+.preview p{font-size:12px;color:#cbd6e9;line-height:1.8;margin-top:9px;overflow-wrap:anywhere}
+.rules{display:grid;gap:11px}
+.rule-card{
+ padding:16px;background:#0a1020;
+ border:1px solid var(--border);border-radius:6px;
 }
-
-@keyframes appear{
- from{opacity:0;transform:scale(.94)}
- to{opacity:1;transform:scale(1)}
+.rule-card.paused{opacity:.6}
+.rule-row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.rule-name{font-size:12px;font-weight:bold;overflow-wrap:anywhere}
+.rule-type{font:9px monospace;color:var(--blue);margin-top:8px}
+.rule-description{font-size:10px;color:var(--muted);line-height:1.7;margin-top:9px;overflow-wrap:anywhere}
+.rule-buttons{display:flex;gap:7px;flex-wrap:wrap;margin-top:13px}
+.toggle{
+ display:flex;gap:7px;align-items:center;
+ font-size:9px;color:var(--green);white-space:nowrap;
 }
-
-.preview-icon{font-size:35px}
-.preview-title{
- color:var(--blue);
- font-size:11px;
- font-weight:900;
- letter-spacing:2px;
- margin:12px 0;
-}
-.preview-message{
- font-size:17px;
- font-weight:900;
- overflow-wrap:anywhere;
-}
-.preview-user{
- margin-top:12px;
- color:var(--muted);
- font-size:11px;
-}
-
-.empty-preview{color:var(--muted);font-size:13px;line-height:1.6}
-
-.stats{
- display:grid;
- grid-template-columns:repeat(3,1fr);
- gap:12px;
- margin:22px 0;
-}
-
-.stat{
- background:#100e1d;
- border:1px solid var(--border);
- border-radius:13px;
- padding:16px;
-}
-.stat strong{
- display:block;
- font-size:25px;
- color:var(--blue);
-}
-.stat span{
- display:block;
- color:var(--muted);
- font-size:10px;
- font-weight:800;
- margin-top:6px;
-}
-
-.rules-list{display:grid;gap:12px}
-
-.rule{
- background:#100e1d;
- border:1px solid var(--border);
- border-radius:13px;
- padding:15px;
- display:flex;
- justify-content:space-between;
- gap:12px;
- align-items:center;
-}
-
-.rule-info{min-width:0}
-.rule-name{
- font-size:13px;
- font-weight:900;
- overflow-wrap:anywhere;
-}
-.rule-description{
- color:var(--muted);
- font-size:11px;
- margin-top:6px;
- line-height:1.5;
-}
-
-.rule-actions{
- display:flex;
- flex-wrap:wrap;
- gap:7px;
- justify-content:flex-end;
-}
-
-.rule-actions button{
- padding:9px 10px;
- font-size:10px;
-}
-
-.switch{
- display:flex;
- align-items:center;
- gap:8px;
- color:var(--muted);
- font-size:11px;
-}
-.switch input{width:auto;accent-color:var(--green)}
-
-.log{
- display:grid;
- gap:9px;
- max-height:310px;
- overflow:auto;
-}
-
-.log-item{
- padding:11px 12px;
- border-left:3px solid var(--blue);
- background:#100e1d;
- border-radius:7px;
- font-size:11px;
- line-height:1.5;
-}
-.log-item time{color:var(--muted);display:block;margin-bottom:3px}
-
+.toggle input{accent-color:var(--green)}
 .empty{
- color:var(--muted);
- font-size:12px;
- text-align:center;
- padding:25px 10px;
- line-height:1.6;
+ padding:32px 12px;text-align:center;
+ border:1px dashed #465574;border-radius:6px;
+ color:var(--muted);font-size:11px;line-height:1.8;
 }
-
-footer{
- text-align:center;
- color:#77718a;
- border-top:1px solid var(--border);
- padding:25px;
- font-size:11px;
+.empty span{font-size:28px;display:block;margin-bottom:10px}
+.simulator-grid{
+ display:grid;grid-template-columns:1fr 1fr;gap:15px;
 }
-
+.sim-button{
+ padding:16px;background:#0a1020;
+ border:1px solid var(--border);border-radius:6px;
+ text-align:left;color:white;
+}
+.sim-button:hover{border-color:var(--blue);background:#00d9ff0b}
+.sim-button span{display:block;font-size:24px;margin-bottom:9px}
+.sim-button b{font-size:11px}
+.sim-button small{display:block;color:var(--muted);font-size:9px;margin-top:5px}
+.log-list{display:grid;gap:8px}
+.log-item{
+ display:flex;gap:12px;align-items:flex-start;
+ padding:12px;background:#090e1d;border:1px solid #26334c;
+ border-radius:4px;
+}
+.log-time{color:#71809d;font:9px monospace;white-space:nowrap}
+.log-message{font-size:10px;color:#c6d1e5;line-height:1.6;overflow-wrap:anywhere}
+.log-message b{color:var(--green)}
+.pill{
+ display:inline-block;padding:5px 8px;
+ border:1px solid #465574;border-radius:3px;
+ color:var(--muted);font:9px monospace;
+}
+.pill.green{color:var(--green);border-color:#42ff9e55}
+.pill.purple{color:var(--purple);border-color:#a855f755}
+.pill.yellow{color:var(--yellow);border-color:#ffe66d55}
+.feature-card{
+ padding:17px;background:#0a1020;
+ border:1px solid var(--border);border-radius:6px;
+}
+.feature-card h3{font-size:12px;color:var(--blue);margin:10px 0}
+.feature-card p{color:var(--muted);font-size:10px;line-height:1.7}
+.feature-icon{font-size:25px}
+.notice{
+ padding:15px;border-left:3px solid var(--yellow);
+ background:#ffe66d0c;color:#cbd6e9;
+ font-size:10px;line-height:1.8;margin-top:18px;
+}
+.notice strong{color:var(--yellow)}
 .toast{
- position:fixed;
- bottom:20px;
- right:20px;
- z-index:50;
- background:#211b37;
+ position:fixed;right:22px;bottom:22px;
+ z-index:100;background:#142039;
  border:1px solid var(--blue);
- border-radius:10px;
- padding:14px 18px;
- color:white;
- font-size:12px;
- box-shadow:0 10px 35px #0008;
- display:none;
- max-width:90%;
+ color:white;padding:13px 17px;border-radius:5px;
+ font-size:11px;box-shadow:0 10px 35px #0008;
+ opacity:0;transform:translateY(10px);
+ pointer-events:none;transition:.25s;
+ max-width:min(360px,calc(100vw - 35px));
 }
-
-.toast.show{display:block;animation:appear .2s ease}
-
-@media(max-width:850px){
- header{align-items:flex-start;flex-direction:column}
- nav{gap:15px}
- .workspace{grid-template-columns:1fr}
+.toast.show{opacity:1;transform:translateY(0)}
+.mobile-overlay{
+ display:none;position:fixed;inset:0;background:#0009;z-index:25;
 }
-
+footer{
+ padding:20px;text-align:center;color:#65738d;
+ font:9px monospace;border-top:1px solid var(--border);
+}
+@media(max-width:1050px){
+ .grid-stats{grid-template-columns:repeat(2,1fr)}
+ .builder-layout{grid-template-columns:1fr}
+}
+@media(max-width:760px){
+ .sidebar{transform:translateX(-100%);transition:.25s}
+ .sidebar.open{transform:translateX(0)}
+ .mobile-overlay.show{display:block}
+ .main{margin-left:0;width:100%}
+ .mobile-menu{display:block}
+ .topbar{padding:12px 15px}
+ .content{padding:17px}
+ .top-title{font-size:10px}
+ .mode-label{display:none}
+}
 @media(max-width:520px){
- .container{width:92%;padding-top:20px}
- .hero,.panel{padding:17px}
- .two-columns{grid-template-columns:1fr}
- .stats{grid-template-columns:1fr 1fr}
- .rule{align-items:flex-start;flex-direction:column}
- .rule-actions{justify-content:flex-start}
- .hero:after{font-size:60px}
+ .grid-stats{gap:9px}
+ .stat-card{padding:13px}
+ .stat-number{font-size:23px}
+ .two-col,.three-col,.form-grid,.simulator-grid{grid-template-columns:1fr}
+ .event-grid{grid-template-columns:repeat(2,1fr)}
+ .hero{padding:21px}
+ .hero h1{font-size:32px}
+ .account-btn{font-size:9px;padding:8px}
+ .field.full-width{grid-column:auto}
 }
 </style>
 </head>
 
 <body>
+<div class="app">
 
-<header>
- <a href="index.html" class="logo">TIK<span>-PRO</span></a>
+<aside class="sidebar" id="sidebar">
+ <div class="brand">
+  <div class="brand-logo">TIK<span>-PRO</span></div>
+  <small>CREATOR STUDIO / 2.0</small>
+ </div>
 
- <nav>
-  <a href="index.html">INICIO</a>
-  <a href="index.html#juegos">JUEGOS</a>
-  <a href="index.html#interacciones">TIKTOK LIVE</a>
-  <a href="control.html">CONTROL LIVE</a>
-  <a href="overlays.html">OVERLAYS</a>
-  <a href="studio.html" class="active">STUDIO</a>
-  <a href="index.html#precios">PLANES</a>
+ <div class="side-label">WORKSPACE</div>
+ <nav class="side-nav">
+  <button class="side-link active" data-page="dashboard"><span>▦</span>Dashboard</button>
+  <button class="side-link" data-page="automations"><span>⚡</span>Automatizaciones</button>
+  <button class="side-link" data-page="events"><span>◈</span>Eventos</button>
+  <button class="side-link" data-page="simulator"><span>▶</span>Simulador LIVE</button>
+  <button class="side-link" data-page="history"><span>◷</span>Historial</button>
  </nav>
-</header>
 
-<main class="container">
+ <div class="side-label">TIK-PRO TOOLS</div>
+ <nav class="side-nav">
+  <a class="side-link" href="control.html"><span>🎛️</span>Control LIVE</a>
+  <a class="side-link" href="overlays.html"><span>▣</span>Overlays</a>
+  <a class="side-link" href="index.html#juegos"><span>🎮</span>Biblioteca</a>
+  <a class="side-link" href="cuenta.html"><span>👤</span>Mi cuenta</a>
+ </nav>
 
- <section class="hero">
-  <div class="eyebrow">TIK-PRO / CREATOR TOOLS</div>
-  <h1>STUDIO <span style="color:var(--blue)">PRO</span></h1>
-  <p>
-   Construye tus propias automatizaciones para tus directos.
-   Decide qué ocurre cuando se activa un evento y prueba tus acciones
-   desde un único panel.
-  </p>
-
-  <div class="status-row">
-   <div class="status"><span>●</span> EDITOR DISPONIBLE</div>
-   <div class="status">MODO DE PRUEBA</div>
-   <div class="status">AUTOMATIZACIONES LOCALES</div>
-  </div>
- </section>
-
- <div class="notice">
-  <strong>IMPORTANTE:</strong> Este Studio funciona inicialmente en modo de prueba.
-  Los eventos son simulados y las reglas se guardan en este navegador.
-  Todavía no recibe eventos reales de TikTok ni controla OBS.
+ <div class="side-bottom">
+  <div class="connection"><span class="connection-dot"></span> MOTOR LOCAL ACTIVO</div>
+  <p>Editor de automatizaciones y simulador de eventos.</p>
+  <a href="index.html">← VOLVER A TIK-PRO</a>
  </div>
+</aside>
 
- <div class="section-heading">
-  <h2>⚡ CENTRO DE AUTOMATIZACIONES</h2>
-  <span class="muted">TIK-PRO STUDIO</span>
- </div>
+<div class="mobile-overlay" id="mobileOverlay"></div>
 
- <div class="stats">
-  <div class="stat">
-   <strong id="totalRules">0</strong>
-   <span>AUTOMATIZACIONES</span>
+<div class="main">
+ <header class="topbar">
+  <div class="top-actions">
+   <button class="mobile-menu" id="menuButton">☰</button>
+   <div class="top-title">TIK-PRO <span>/ STUDIO</span> <span id="breadcrumb">/ DASHBOARD</span></div>
   </div>
-  <div class="stat">
-   <strong id="activeRules">0</strong>
-   <span>ACTIVAS</span>
+  <div class="top-actions">
+   <span class="mode-label">LOCAL WORKSPACE</span>
+   <a class="account-btn" href="cuenta.html">MI CUENTA ↗</a>
   </div>
-  <div class="stat">
-   <strong id="totalTests">0</strong>
-   <span>PRUEBAS REALIZADAS</span>
-  </div>
- </div>
+ </header>
 
- <div class="workspace">
+ <main class="content">
 
-  <section class="panel">
-   <h2>🛠️ CREAR AUTOMATIZACIÓN</h2>
-
-   <form id="ruleForm">
-
-    <div class="field">
-     <label for="ruleName">NOMBRE DE LA AUTOMATIZACIÓN</label>
-     <input id="ruleName" maxlength="45" placeholder="Ej. Regalo especial" required>
+  <!-- DASHBOARD -->
+  <section class="page active" id="page-dashboard">
+   <div class="hero">
+    <div class="eyebrow">TIK-PRO CREATOR CENTER // 2026</div>
+    <h1>WELCOME TO <span>STUDIO.</span></h1>
+    <p>
+     Tu centro de control para diseñar experiencias interactivas.
+     Crea reglas, prepara eventos y organiza las acciones de tu comunidad.
+    </p>
+    <div class="hero-actions">
+     <button class="btn btn-primary" data-go="automations">＋ CREAR AUTOMATIZACIÓN</button>
+     <button class="btn btn-secondary" data-go="simulator">▶ ABRIR SIMULADOR</button>
     </div>
+   </div>
 
-    <div class="two-columns">
-     <div class="field">
-      <label for="trigger">CUANDO OCURRA...</label>
-      <select id="trigger">
-       <option value="gift">🎁 Llega un regalo</option>
-       <option value="like">❤️ Recibe likes</option>
-       <option value="follow">⭐ Nuevo seguidor</option>
-       <option value="comment">💬 Nuevo comentario</option>
-       <option value="share">🔁 Compartir directo</option>
-      </select>
-     </div>
+   <div class="grid-stats">
+    <article class="stat-card">
+     <div class="stat-top">AUTOMATIZACIONES <span class="stat-icon">⚡</span></div>
+     <div class="stat-number" id="statTotal">0</div>
+     <div class="stat-caption">Reglas guardadas</div>
+    </article>
+    <article class="stat-card">
+     <div class="stat-top">REGLAS ACTIVAS <span class="stat-icon">🟢</span></div>
+     <div class="stat-number" id="statActive">0</div>
+     <div class="stat-caption">Preparadas en el editor local</div>
+    </article>
+    <article class="stat-card">
+     <div class="stat-top">PRUEBAS REALIZADAS <span class="stat-icon">▶</span></div>
+     <div class="stat-number" id="statTests">0</div>
+     <div class="stat-caption">Simulaciones de esta instalación</div>
+    </article>
+    <article class="stat-card">
+     <div class="stat-top">EVENTOS REGISTRADOS <span class="stat-icon">◷</span></div>
+     <div class="stat-number" id="statEvents">0</div>
+     <div class="stat-caption">Actividad de demostración</div>
+    </article>
+   </div>
 
-     <div class="field">
-      <label for="action">REALIZAR ACCIÓN</label>
-      <select id="action">
-       <option value="message">💬 Mostrar mensaje</option>
-       <option value="sound">🔊 Reproducir sonido de prueba</option>
-       <option value="effect">✨ Efecto visual</option>
-       <option value="score">🏆 Sumar puntos de prueba</option>
-       <option value="scene">🎬 Simular cambio de escena</option>
-      </select>
-     </div>
-    </div>
+   <div class="section-head">
+    <div><h2>ACCESO RÁPIDO</h2><p>Continúa preparando tu directo.</p></div>
+   </div>
 
-    <div class="field" id="giftField">
-     <label for="giftName">REGALO QUE ACTIVA LA REGLA</label>
-     <input id="giftName" maxlength="40" placeholder="Ej. Rosa">
-     <div class="field-hint">En esta versión puedes escribir un nombre para identificar la prueba.</div>
-    </div>
+   <div class="three-col">
+    <article class="feature-card">
+     <div class="feature-icon">⚡</div>
+     <h3>AUTOMATIZACIONES</h3>
+     <p>Define qué acción debería producirse cuando ocurre un evento.</p>
+     <button class="btn btn-secondary btn-small" data-go="automations" style="margin-top:14px">ABRIR EDITOR →</button>
+    </article>
+    <article class="feature-card">
+     <div class="feature-icon">🎁</div>
+     <h3>EVENTOS</h3>
+     <p>Consulta los tipos de eventos que puedes preparar para tu comunidad.</p>
+     <button class="btn btn-secondary btn-small" data-go="events" style="margin-top:14px">VER EVENTOS →</button>
+    </article>
+    <article class="feature-card">
+     <div class="feature-icon">🧪</div>
+     <h3>SIMULADOR LIVE</h3>
+     <p>Prueba tus reglas con usuarios y eventos ficticios.</p>
+     <button class="btn btn-secondary btn-small" data-go="simulator" style="margin-top:14px">PROBAR →</button>
+    </article>
+   </div>
 
-    <div class="field">
-     <label for="actionMessage">MENSAJE O TEXTO DE LA ACCIÓN</label>
-     <textarea id="actionMessage" maxlength="180" placeholder="¡Gracias {usuario} por participar!"></textarea>
-     <div class="field-hint">Puedes utilizar {usuario} como nombre de ejemplo en los mensajes.</div>
-    </div>
+   <div class="section-head">
+    <div><h2>ÚLTIMA ACTIVIDAD</h2><p>Los últimos movimientos de tu Studio.</p></div>
+    <button class="btn btn-secondary btn-small" data-go="history">VER HISTORIAL</button>
+   </div>
+   <div class="panel">
+    <div class="log-list" id="dashboardLog"></div>
+   </div>
 
-    <div class="two-columns">
-     <div class="field">
-      <label for="actionIcon">ICONO</label>
-      <select id="actionIcon">
-       <option>🎁</option>
-       <option>❤️</option>
-       <option>⭐</option>
-       <option>🔥</option>
-       <option>⚡</option>
-       <option>🏆</option>
-       <option>🎮</option>
-       <option>🚀</option>
-      </select>
-     </div>
-
-     <div class="field">
-      <label for="actionDuration">DURACIÓN DEL MENSAJE</label>
-      <select id="actionDuration">
-       <option value="3">3 segundos</option>
-       <option value="5" selected>5 segundos</option>
-       <option value="8">8 segundos</option>
-       <option value="10">10 segundos</option>
-      </select>
-     </div>
-    </div>
-
-    <div class="field">
-     <label class="switch">
-      <input type="checkbox" id="ruleEnabled" checked>
-      AUTOMATIZACIÓN ACTIVADA
-     </label>
-    </div>
-
-    <div class="button-row">
-     <button class="btn primary" type="submit" id="saveButton">＋ GUARDAR AUTOMATIZACIÓN</button>
-     <button class="btn secondary" type="button" id="previewButton">VER VISTA PREVIA</button>
-     <button class="btn secondary" type="button" id="clearButton">LIMPIAR</button>
-    </div>
-
-   </form>
+   <div class="notice">
+    <strong>MODO LOCAL:</strong> Este Studio ya permite guardar y probar automatizaciones
+    en el navegador. La recepción de eventos reales de TikTok y el control externo
+    de OBS todavía necesitan una integración autorizada.
+   </div>
   </section>
 
-  <aside class="panel">
-   <h2>👁️ VISTA PREVIA</h2>
+  <!-- AUTOMATIZACIONES -->
+  <section class="page" id="page-automations">
+   <div class="section-head">
+    <div><h2>⚡ AUTOMATIZACIONES</h2><p>Construye las reglas de tu experiencia interactiva.</p></div>
+    <span class="pill green">GUARDADO LOCAL</span>
+   </div>
 
-   <div class="preview" id="preview">
-    <div class="empty-preview">
-     <div style="font-size:38px;margin-bottom:12px">⚡</div>
-     Configura una automatización y pulsa VER VISTA PREVIA.
+   <div class="builder-layout">
+    <div class="panel">
+     <h3>CREAR NUEVA REGLA</h3>
+     <p class="panel-desc">Configura un evento, una condición y una acción.</p>
+
+     <div class="steps">
+      <span class="step active">01 / EVENTO</span>
+      <span class="step active">02 / CONDICIÓN</span>
+      <span class="step active">03 / ACCIÓN</span>
+     </div>
+
+     <div class="field">
+      <label>NOMBRE DE LA AUTOMATIZACIÓN</label>
+      <input id="ruleName" maxlength="55" placeholder="Ej. Rosa especial">
+     </div>
+
+     <div class="field">
+      <label>1. SELECCIONA UN EVENTO</label>
+      <div class="event-grid" id="builderEvents">
+       <button class="event-choice selected" data-event="gift"><span>🎁</span><b>REGALO</b><small>Regalo recibido</small></button>
+       <button class="event-choice" data-event="follow"><span>➕</span><b>FOLLOW</b><small>Nuevo seguidor</small></button>
+       <button class="event-choice" data-event="comment"><span>💬</span><b>COMENTARIO</b><small>Mensaje del chat</small></button>
+       <button class="event-choice" data-event="like"><span>❤️</span><b>LIKES</b><small>Objetivo de likes</small></button>
+       <button class="event-choice" data-event="share"><span>🔗</span><b>SHARE</b><small>Compartir directo</small></button>
+       <button class="event-choice" data-event="goal"><span>🏆</span><b>OBJETIVO</b><small>Objetivo alcanzado</small></button>
+      </div>
+     </div>
+
+     <div class="field">
+      <label id="conditionLabel">CONDICIÓN / NOMBRE DEL REGALO</label>
+      <input id="ruleCondition" placeholder="Ej. Rosa">
+      <small id="conditionHelp">Escribe el nombre del regalo que quieres detectar.</small>
+     </div>
+
+     <div class="field">
+      <label>2. ACCIÓN</label>
+      <select id="ruleAction">
+       <option value="message">💬 Mostrar mensaje</option>
+       <option value="alert">🔔 Mostrar alerta</option>
+       <option value="game">🎮 Efecto de juego</option>
+       <option value="overlay">🖥️ Actualizar overlay</option>
+       <option value="sound">🔊 Reproducir sonido</option>
+       <option value="scene">🎬 Cambiar escena OBS</option>
+      </select>
+     </div>
+
+     <div class="field">
+      <label>3. CONTENIDO DE LA ACCIÓN</label>
+      <textarea id="ruleMessage" maxlength="200" placeholder="Ej. ¡Gracias {user} por el regalo!"></textarea>
+      <small>Marcador disponible para futuras conexiones: {user}</small>
+     </div>
+
+     <div class="preview">
+      <div class="preview-label">▸ VISTA PREVIA</div>
+      <p id="rulePreview">Cuando llegue un regalo, se mostrará un mensaje.</p>
+     </div>
+
+     <div style="display:flex;gap:9px;flex-wrap:wrap">
+      <button class="btn btn-primary" id="saveRule">GUARDAR REGLA →</button>
+      <button class="btn btn-secondary" id="resetBuilder">LIMPIAR</button>
+     </div>
+    </div>
+
+    <div class="panel">
+     <div class="section-head" style="margin-top:0">
+      <div><h2>REGLAS GUARDADAS</h2><p id="rulesCount">0 automatizaciones</p></div>
+     </div>
+     <div class="rules" id="rulesList">
+      <div class="empty"><span>⚡</span>Todavía no hay reglas.<br>Crea tu primera automatización.</div>
+     </div>
     </div>
    </div>
+  </section>
 
-   <div class="section-heading">
-    <h2>🧪 PROBAR EVENTOS</h2>
+  <!-- EVENTOS -->
+  <section class="page" id="page-events">
+   <div class="section-head">
+    <div><h2>◈ EVENT CENTER</h2><p>Eventos que podrás utilizar como activadores de automatizaciones.</p></div>
+   </div>
+   <div class="three-col">
+    <article class="feature-card"><div class="feature-icon">🎁</div><h3>REGALOS</h3><p>Prepara reglas para nombres de regalos y sus condiciones.</p><span class="pill green">DISPONIBLE EN SIMULADOR</span></article>
+    <article class="feature-card"><div class="feature-icon">➕</div><h3>NUEVOS FOLLOWS</h3><p>Prepara una respuesta para nuevos seguidores.</p><span class="pill green">DISPONIBLE EN SIMULADOR</span></article>
+    <article class="feature-card"><div class="feature-icon">💬</div><h3>COMENTARIOS</h3><p>Define palabras o frases que deberían activar una acción.</p><span class="pill green">DISPONIBLE EN SIMULADOR</span></article>
+    <article class="feature-card"><div class="feature-icon">❤️</div><h3>LIKES</h3><p>Configura objetivos y acciones relacionadas con likes.</p><span class="pill green">DISPONIBLE EN SIMULADOR</span></article>
+    <article class="feature-card"><div class="feature-icon">🔗</div><h3>COMPARTIDOS</h3><p>Prepara respuestas cuando se comparte tu directo.</p><span class="pill green">DISPONIBLE EN SIMULADOR</span></article>
+    <article class="feature-card"><div class="feature-icon">🏆</div><h3>OBJETIVOS</h3><p>Diseña reacciones para cuando se alcanza una meta.</p><span class="pill green">DISPONIBLE EN SIMULADOR</span></article>
+   </div>
+   <div class="notice"><strong>CONEXIÓN PENDIENTE:</strong> estos eventos se pueden simular en esta versión. No se reciben todavía desde una retransmisión real.</div>
+  </section>
+
+  <!-- SIMULADOR -->
+  <section class="page" id="page-simulator">
+   <div class="section-head">
+    <div><h2>▶ SIMULADOR LIVE</h2><p>Genera eventos ficticios para comprobar tus automatizaciones.</p></div>
+    <span class="pill yellow">DEMO</span>
    </div>
 
-   <p class="muted" style="line-height:1.6">
-    Pulsa un evento para comprobar cómo responde una regla activa.
-   </p>
+   <div class="two-col">
+    <div class="panel">
+     <h3>SIMULAR EVENTO</h3>
+     <p class="panel-desc">Selecciona un evento para comprobar qué reglas activas coinciden.</p>
+     <div class="simulator-grid">
+      <button class="sim-button" data-sim="gift"><span>🎁</span><b>REGALO</b><small>Simular una rosa</small></button>
+      <button class="sim-button" data-sim="follow"><span>➕</span><b>FOLLOW</b><small>Nuevo seguidor</small></button>
+      <button class="sim-button" data-sim="comment"><span>💬</span><b>COMENTARIO</b><small>Mensaje PARKOUR</small></button>
+      <button class="sim-button" data-sim="like"><span>❤️</span><b>LIKES</b><small>100 likes</small></button>
+      <button class="sim-button" data-sim="share"><span>🔗</span><b>SHARE</b><small>Compartir directo</small></button>
+      <button class="sim-button" data-sim="goal"><span>🏆</span><b>OBJETIVO</b><small>Meta alcanzada</small></button>
+     </div>
+    </div>
 
-   <div class="button-row">
-    <button class="btn secondary test-event" data-event="gift">🎁 REGALO</button>
-    <button class="btn secondary test-event" data-event="like">❤️ LIKE</button>
-    <button class="btn secondary test-event" data-event="follow">⭐ FOLLOW</button>
-    <button class="btn secondary test-event" data-event="comment">💬 COMENTARIO</button>
-    <button class="btn secondary test-event" data-event="share">🔁 SHARE</button>
+    <div class="panel">
+     <h3>RESULTADO DE LA SIMULACIÓN</h3>
+     <p class="panel-desc">Aquí verás las reglas que han coincidido con el evento.</p>
+     <div class="empty" id="simResult"><span>🧪</span>Esperando un evento de prueba.</div>
+    </div>
    </div>
+  </section>
 
-   <div class="field" style="margin-top:20px">
-    <label for="testUser">USUARIO DE PRUEBA</label>
-    <input id="testUser" value="JugadorDemo" maxlength="30">
+  <!-- HISTORIAL -->
+  <section class="page" id="page-history">
+   <div class="section-head">
+    <div><h2>◷ HISTORIAL DE ACTIVIDAD</h2><p>Registro local de tus pruebas y cambios.</p></div>
+    <button class="btn btn-danger btn-small" id="clearHistory">BORRAR HISTORIAL</button>
    </div>
-
-   <div class="field">
-    <label for="testGift">REGALO DE PRUEBA</label>
-    <input id="testGift" value="Rosa" maxlength="40">
+   <div class="panel">
+    <div class="log-list" id="historyList">
+     <div class="empty"><span>◷</span>No hay actividad registrada.</div>
+    </div>
    </div>
+  </section>
 
-   <div class="field">
-    <label for="testComment">COMENTARIO DE PRUEBA</label>
-    <input id="testComment" value="¡Vamos!" maxlength="100">
-   </div>
+ </main>
 
-   <div class="button-row">
-    <button class="btn cyan" id="testAllButton" type="button">▶ PROBAR TODAS LAS REGLAS</button>
-   </div>
-  </aside>
+ <footer>TIK-PRO STUDIO · CREATOR CENTER · NEXT LEVEL GAMING</footer>
+</div>
+</div>
 
- </div>
-
- <section class="panel" style="margin-top:22px">
-  <div class="section-heading" style="margin-top:0">
-   <h2>📋 MIS AUTOMATIZACIONES</h2>
-   <span class="muted">GUARDADAS EN ESTE NAVEGADOR</span>
-  </div>
-
-  <div class="rules-list" id="rulesList">
-   <div class="empty">Todavía no tienes automatizaciones.<br>¡Crea la primera desde el editor!</div>
-  </div>
- </section>
-
- <section class="panel" style="margin-top:22px">
-  <div class="section-heading" style="margin-top:0">
-   <h2>📡 REGISTRO DE ACTIVIDAD</h2>
-   <button class="btn secondary" id="clearLog" type="button">BORRAR REGISTRO</button>
-  </div>
-
-  <div class="log" id="activityLog">
-   <div class="empty">Aquí aparecerán los resultados de tus pruebas.</div>
-  </div>
- </section>
-
-</main>
-
-<footer>
- © 2026 TIK-PRO · NEXT LEVEL GAMING · STUDIO
-</footer>
-
-<div class="toast" id="toast"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
-const STORAGE_KEY = "tikpro_studio_rules_v1";
-const TEST_KEY = "tikpro_studio_tests_v1";
-
-const triggerNames = {
- gift:"Regalo",
- like:"Like",
- follow:"Nuevo seguidor",
- comment:"Comentario",
- share:"Compartir"
+const STORE="tikpro_studio_v2";
+const EVENT_INFO={
+ gift:{name:"Regalo",icon:"🎁",label:"Nombre del regalo",placeholder:"Ej. Rosa",help:"Escribe el nombre del regalo."},
+ follow:{name:"Follow",icon:"➕",label:"Condición del follow",placeholder:"Cualquier follow",help:"Déjalo vacío para cualquier nuevo follow."},
+ comment:{name:"Comentario",icon:"💬",label:"Palabra o frase",placeholder:"Ej. PARKOUR",help:"Se buscará esta palabra dentro del comentario."},
+ like:{name:"Likes",icon:"❤️",label:"Cantidad de likes",placeholder:"Ej. 100",help:"Indica el objetivo de likes."},
+ share:{name:"Compartido",icon:"🔗",label:"Condición",placeholder:"Cualquier compartido",help:"Déjalo vacío para cualquier compartido."},
+ goal:{name:"Objetivo",icon:"🏆",label:"Nombre del objetivo",placeholder:"Ej. Meta completada",help:"Escribe el objetivo que quieres detectar."}
 };
-
-const actionNames = {
+const ACTION_INFO={
  message:"Mostrar mensaje",
- sound:"Sonido de prueba",
- effect:"Efecto visual",
- score:"Sumar puntos",
- scene:"Cambio de escena simulado"
+ alert:"Mostrar alerta",
+ game:"Efecto de juego",
+ overlay:"Actualizar overlay",
+ sound:"Reproducir sonido",
+ scene:"Cambiar escena OBS"
+};
+const SIM_EVENTS={
+ gift:{type:"gift",condition:"Rosa",user:"Usuario de prueba"},
+ follow:{type:"follow",condition:"",user:"Nuevo seguidor"},
+ comment:{type:"comment",condition:"PARKOUR",user:"Usuario de prueba"},
+ like:{type:"like",condition:"100",user:"Usuario de prueba"},
+ share:{type:"share",condition:"",user:"Usuario de prueba"},
+ goal:{type:"goal",condition:"Meta completada",user:"Usuario de prueba"}
 };
 
-const actionIcons = {
- message:"💬",
- sound:"🔊",
- effect:"✨",
- score:"🏆",
- scene:"🎬"
-};
+let state={rules:[],history:[],tests:0};
+let selectedEvent="gift";
+let editingId=null;
+let toastTimer=null;
 
-let rules = loadRules();
-let totalTests = Number(localStorage.getItem(TEST_KEY) || 0);
-let editingId = null;
+const $=id=>document.getElementById(id);
 
-const $ = id => document.getElementById(id);
-
-function loadRules(){
+function persist(){
  try{
-  const data = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
-  return Array.isArray(data) ? data : [];
- }catch{
-  return [];
+  localStorage.setItem(STORE,JSON.stringify(state));
+ }catch(e){
+  showToast("No se pudo guardar en el navegador.");
  }
 }
 
-function saveRules(){
- localStorage.setItem(STORAGE_KEY,JSON.stringify(rules));
+function load(){
+ try{
+  const data=JSON.parse(localStorage.getItem(STORE)||"null");
+  if(data && typeof data==="object"){
+   state.rules=Array.isArray(data.rules)?data.rules:[];
+   state.history=Array.isArray(data.history)?data.history:[];
+   state.tests=Number(data.tests)||0;
+  }
+ }catch(e){
+  state={rules:[],history:[],tests:0};
+ }
 }
 
 function showToast(message){
- const toast = $("toast");
- toast.textContent = message;
- toast.classList.add("show");
- clearTimeout(showToast.timer);
- showToast.timer = setTimeout(()=>toast.classList.remove("show"),2800);
+ const box=$("toast");
+ box.textContent=message;
+ box.classList.add("show");
+ clearTimeout(toastTimer);
+ toastTimer=setTimeout(()=>box.classList.remove("show"),2600);
 }
 
-function getFormData(){
- return {
-  id:editingId || (crypto.randomUUID ? crypto.randomUUID() : String(Date.now())),
-  name:$("ruleName").value.trim(),
-  trigger:$("trigger").value,
-  action:$("action").value,
-  gift:$("giftName").value.trim(),
-  message:$("actionMessage").value.trim(),
-  icon:$("actionIcon").value,
-  duration:Number($("actionDuration").value),
-  enabled:$("ruleEnabled").checked
+function log(message,type="INFO"){
+ state.history.unshift({
+  id:Date.now()+Math.random(),
+  time:new Date().toISOString(),
+  message,
+  type
+ });
+ state.history=state.history.slice(0,100);
+ persist();
+ renderLogs();
+ updateStats();
+}
+
+function go(page){
+ document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+ const target=$("page-"+page);
+ if(target) target.classList.add("active");
+
+ document.querySelectorAll(".side-link[data-page]").forEach(b=>{
+  b.classList.toggle("active",b.dataset.page===page);
+ });
+
+ const names={
+  dashboard:"DASHBOARD",
+  automations:"AUTOMATIZACIONES",
+  events:"EVENTOS",
+  simulator:"SIMULADOR LIVE",
+  history:"HISTORIAL"
  };
+ $("breadcrumb").textContent="/ "+(names[page]||"STUDIO");
+ closeMenu();
+ window.scrollTo({top:0,behavior:"smooth"});
 }
 
-function validData(data){
- if(!data.name){
-  showToast("Escribe un nombre para la automatización.");
-  return false;
+document.querySelectorAll("[data-page]").forEach(b=>{
+ b.addEventListener("click",()=>go(b.dataset.page));
+});
+document.querySelectorAll("[data-go]").forEach(b=>{
+ b.addEventListener("click",()=>go(b.dataset.go));
+});
+
+function openMenu(){
+ $("sidebar").classList.add("open");
+ $("mobileOverlay").classList.add("show");
+}
+function closeMenu(){
+ $("sidebar").classList.remove("open");
+ $("mobileOverlay").classList.remove("show");
+}
+$("menuButton").addEventListener("click",openMenu);
+$("mobileOverlay").addEventListener("click",closeMenu);
+
+function selectEvent(type){
+ selectedEvent=type;
+ document.querySelectorAll(".event-choice").forEach(b=>{
+  b.classList.toggle("selected",b.dataset.event===type);
+ });
+ const info=EVENT_INFO[type];
+ $("conditionLabel").textContent="CONDICIÓN / "+info.label.toUpperCase();
+ $("ruleCondition").placeholder=info.placeholder;
+ $("conditionHelp").textContent=info.help;
+ updatePreview();
+}
+document.querySelectorAll(".event-choice").forEach(b=>{
+ b.addEventListener("click",()=>selectEvent(b.dataset.event));
+});
+
+function updatePreview(){
+ const info=EVENT_INFO[selectedEvent];
+ const condition=$("ruleCondition").value.trim();
+ const action=$("ruleAction").value;
+ const message=$("ruleMessage").value.trim();
+ const eventText=info.name+(condition?" ("+condition+")":"");
+ $("rulePreview").textContent=
+  "Cuando ocurra "+eventText+", ejecutar: "+ACTION_INFO[action]+
+  (message?". Contenido: "+message:".");
+}
+["ruleCondition","ruleAction","ruleMessage"].forEach(id=>{
+ $(id).addEventListener("input",updatePreview);
+ $(id).addEventListener("change",updatePreview);
+});
+
+function resetBuilder(){
+ editingId=null;
+ $("ruleName").value="";
+ $("ruleCondition").value="";
+ $("ruleMessage").value="";
+ $("ruleAction").value="message";
+ $("saveRule").textContent="GUARDAR REGLA →";
+ selectEvent("gift");
+ updatePreview();
+}
+
+function saveRule(){
+ const name=$("ruleName").value.trim();
+ const condition=$("ruleCondition").value.trim();
+ const message=$("ruleMessage").value.trim();
+ const action=$("ruleAction").value;
+
+ if(!name){showToast("Escribe un nombre para tu automatización.");$("ruleName").focus();return;}
+ if(!message){showToast("Escribe el contenido de la acción.");$("ruleMessage").focus();return;}
+
+ const existing=editingId?state.rules.find(r=>r.id===editingId):null;
+
+ const rule={
+  id:editingId||("rule_"+Date.now()),
+  name,
+  event:selectedEvent,
+  condition,
+  action,
+  message,
+  enabled:existing?existing.enabled:true,
+  createdAt:existing?existing.createdAt:new Date().toISOString(),
+  updatedAt:new Date().toISOString()
+ };
+
+ if(existing){
+  state.rules=state.rules.map(r=>r.id===editingId?rule:r);
+  log("Automatización editada: "+name,"EDIT");
+  showToast("Automatización actualizada.");
+ }else{
+  state.rules.unshift(rule);
+  log("Automatización creada: "+name,"CREATE");
+  showToast("Automatización guardada.");
  }
- return true;
+ resetBuilder();
+ persist();
+ renderRules();
 }
 
-function renderPreview(data){
- const preview = $("preview");
- const text = data.message || "¡Gracias {usuario} por participar!";
- const safeMessage = text.replaceAll("{usuario}","JugadorDemo");
-
- preview.innerHTML = "";
-
- const card = document.createElement("div");
- card.className = "preview-card";
-
- const icon = document.createElement("div");
- icon.className = "preview-icon";
- icon.textContent = data.icon || "⚡";
-
- const title = document.createElement("div");
- title.className = "preview-title";
- title.textContent = (data.name || "TIK-PRO STUDIO").toUpperCase();
-
- const message = document.createElement("div");
- message.className = "preview-message";
- message.textContent = safeMessage;
-
- const user = document.createElement("div");
- user.className = "preview-user";
- user.textContent = triggerNames[data.trigger] + " · " + actionNames[data.action];
-
- card.append(icon,title,message,user);
- preview.appendChild(card);
-}
-
-function clearForm(){
- editingId = null;
- $("ruleForm").reset();
- $("ruleEnabled").checked = true;
- $("saveButton").textContent = "＋ GUARDAR AUTOMATIZACIÓN";
- $("preview").innerHTML = `
-  <div class="empty-preview">
-   <div style="font-size:38px;margin-bottom:12px">⚡</div>
-   Configura una automatización y pulsa VER VISTA PREVIA.
-  </div>`;
-}
+$("saveRule").addEventListener("click",saveRule);
+$("resetBuilder").addEventListener("click",resetBuilder);
 
 function renderRules(){
- const list = $("rulesList");
- list.innerHTML = "";
+ const list=$("rulesList");
+ list.replaceChildren();
+ $("rulesCount").textContent=state.rules.length+" automatizaciones";
 
- if(!rules.length){
-  list.innerHTML = '<div class="empty">Todavía no tienes automatizaciones.<br>¡Crea la primera desde el editor!</div>';
- }else{
-  rules.forEach(rule=>{
-   const item = document.createElement("div");
-   item.className = "rule";
-
-   const info = document.createElement("div");
-   info.className = "rule-info";
-
-   const name = document.createElement("div");
-   name.className = "rule-name";
-   name.textContent = rule.icon + " " + rule.name;
-
-   const description = document.createElement("div");
-   description.className = "rule-description";
-   description.textContent =
-    "CUANDO: " + triggerNames[rule.trigger] +
-    (rule.trigger === "gift" && rule.gift ? " (" + rule.gift + ")" : "") +
-    " · ACCIÓN: " + actionNames[rule.action];
-
-   const status = document.createElement("div");
-   status.className = "rule-description";
-   status.style.color = rule.enabled ? "var(--green)" : "var(--muted)";
-   status.textContent = rule.enabled ? "● ACTIVADA" : "○ DESACTIVADA";
-
-   info.append(name,description,status);
-
-   const actions = document.createElement("div");
-   actions.className = "rule-actions";
-
-   const test = makeButton("PROBAR","secondary",()=>runRule(rule,{
-    user:$("testUser").value.trim() || "JugadorDemo",
-    gift:$("testGift").value.trim(),
-    comment:$("testComment").value.trim()
-   }));
-
-   const edit = makeButton("EDITAR","secondary",()=>editRule(rule.id));
-   const toggle = makeButton(rule.enabled ? "PAUSAR" : "ACTIVAR","secondary",()=>toggleRule(rule.id));
-   const remove = makeButton("BORRAR","danger",()=>deleteRule(rule.id));
-
-   actions.append(test,edit,toggle,remove);
-   item.append(info,actions);
-   list.appendChild(item);
-  });
+ if(!state.rules.length){
+  const empty=document.createElement("div");
+  empty.className="empty";
+  const icon=document.createElement("span");
+  icon.textContent="⚡";
+  empty.append(icon,"Todavía no hay reglas. Crea tu primera automatización.");
+  list.append(empty);
+  return;
  }
 
- $("totalRules").textContent = rules.length;
- $("activeRules").textContent = rules.filter(r=>r.enabled).length;
- $("totalTests").textContent = totalTests;
+ state.rules.forEach(rule=>{
+  const card=document.createElement("article");
+  card.className="rule-card"+(rule.enabled?"":" paused");
+
+  const row=document.createElement("div");
+  row.className="rule-row";
+  const name=document.createElement("div");
+  name.className="rule-name";
+  name.textContent=rule.name;
+
+  const label=document.createElement("label");
+  label.className="toggle";
+  const check=document.createElement("input");
+  check.type="checkbox";
+  check.checked=!!rule.enabled;
+  check.addEventListener("change",()=>{
+   rule.enabled=check.checked;
+   persist();
+   log(rule.name+(rule.enabled?" activada":" pausada"),"STATUS");
+   renderRules();
+  });
+  label.append(check,document.createTextNode(rule.enabled?"ACTIVA":"PAUSADA"));
+  row.append(name,label);
+
+  const type=document.createElement("div");
+  type.className="rule-type";
+  type.textContent=(EVENT_INFO[rule.event]?.icon||"◈")+" EVENTO: "+(EVENT_INFO[rule.event]?.name||rule.event).toUpperCase();
+
+  const desc=document.createElement("p");
+  desc.className="rule-description";
+  desc.textContent="Condición: "+(rule.condition||"Sin condición específica")+" · Acción: "+(ACTION_INFO[rule.action]||rule.action)+" · "+rule.message;
+
+  const buttons=document.createElement("div");
+  buttons.className="rule-buttons";
+
+  const test=makeButton("▶ PROBAR","btn btn-green btn-small",()=>runRuleTest(rule.id));
+  const edit=makeButton("✎ EDITAR","btn btn-secondary btn-small",()=>editRule(rule.id));
+  const duplicate=makeButton("▣ DUPLICAR","btn btn-secondary btn-small",()=>duplicateRule(rule.id));
+  const remove=makeButton("ELIMINAR","btn btn-danger btn-small",()=>deleteRule(rule.id));
+
+  buttons.append(test,edit,duplicate,remove);
+  card.append(row,type,desc,buttons);
+  list.append(card);
+ });
 }
 
-function makeButton(label,style,callback){
- const button = document.createElement("button");
- button.type = "button";
- button.className = "btn " + style;
- button.textContent = label;
+function makeButton(text,className,callback){
+ const button=document.createElement("button");
+ button.className=className;
+ button.textContent=text;
  button.addEventListener("click",callback);
  return button;
 }
 
 function editRule(id){
- const rule = rules.find(r=>r.id===id);
- if(!rule) return;
-
- editingId = id;
- $("ruleName").value = rule.name;
- $("trigger").value = rule.trigger;
- $("action").value = rule.action;
- $("giftName").value = rule.gift || "";
- $("actionMessage").value = rule.message || "";
- $("actionIcon").value = rule.icon || "⚡";
- $("actionDuration").value = String(rule.duration || 5);
- $("ruleEnabled").checked = rule.enabled;
-
- $("saveButton").textContent = "GUARDAR CAMBIOS";
- renderPreview(rule);
-
- window.scrollTo({top:0,behavior:"smooth"});
- showToast("Automatización cargada en el editor.");
+ const rule=state.rules.find(r=>r.id===id);
+ if(!rule)return;
+ editingId=id;
+ $("ruleName").value=rule.name;
+ $("ruleCondition").value=rule.condition||"";
+ $("ruleAction").value=rule.action;
+ $("ruleMessage").value=rule.message;
+ selectEvent(rule.event);
+ $("saveRule").textContent="GUARDAR CAMBIOS →";
+ go("automations");
+ showToast("Editando "+rule.name);
 }
 
-function toggleRule(id){
- const rule = rules.find(r=>r.id===id);
- if(!rule) return;
- rule.enabled = !rule.enabled;
- saveRules();
+function duplicateRule(id){
+ const rule=state.rules.find(r=>r.id===id);
+ if(!rule)return;
+ const copy={...rule,id:"rule_"+Date.now(),name:rule.name+" (copia)",createdAt:new Date().toISOString()};
+ state.rules.unshift(copy);
+ persist();
  renderRules();
- showToast(rule.enabled ? "Automatización activada." : "Automatización pausada.");
+ log("Automatización duplicada: "+copy.name,"CREATE");
+ showToast("Copia creada.");
 }
 
 function deleteRule(id){
- const rule = rules.find(r=>r.id===id);
- if(!rule) return;
- if(!confirm("¿Quieres borrar esta automatización?")) return;
-
- rules = rules.filter(r=>r.id!==id);
- saveRules();
+ const rule=state.rules.find(r=>r.id===id);
+ if(!rule)return;
+ if(!confirm("¿Eliminar la automatización "+rule.name+"?"))return;
+ state.rules=state.rules.filter(r=>r.id!==id);
+ persist();
  renderRules();
- if(editingId===id) clearForm();
- showToast("Automatización eliminada.");
+ log("Automatización eliminada: "+rule.name,"DELETE");
+ showToast("Regla eliminada.");
 }
 
-function addLog(message){
- const log = $("activityLog");
- const empty = log.querySelector(".empty");
- if(empty) empty.remove();
+function matches(rule,event){
+ if(!rule.enabled||rule.event!==event.type)return false;
+ const condition=(rule.condition||"").trim().toLowerCase();
+ const received=(event.condition||"").trim().toLowerCase();
 
- const item = document.createElement("div");
- item.className = "log-item";
+ if(!condition)return true;
 
- const time = document.createElement("time");
- time.textContent = new Date().toLocaleTimeString("es-ES");
-
- const text = document.createElement("div");
- text.textContent = message;
-
- item.append(time,text);
- log.prepend(item);
-
- while(log.children.length>30){
-  log.lastElementChild.remove();
- }
+ if(rule.event==="comment")return received.includes(condition);
+ if(rule.event==="like")return Number(received)>=Number(condition);
+ return received===condition;
 }
 
-function runRule(rule,data){
- if(!rule.enabled){
-  showToast("Esta automatización está pausada.");
-  return;
- }
-
- const user = data.user || "JugadorDemo";
- const message = (rule.message || "¡Gracias {usuario}!").replaceAll("{usuario}",user);
-
- totalTests++;
- localStorage.setItem(TEST_KEY,String(totalTests));
-
- if(rule.action==="message"){
-  renderPreview({...rule,message});
-  addLog("💬 " + rule.name + ": " + message);
-  showToast("Mensaje de prueba mostrado.");
- }
-
- if(rule.action==="sound"){
-  playTestSound();
-  addLog("🔊 Sonido de prueba: " + rule.name);
-  showToast("Sonido de prueba ejecutado.");
- }
-
- if(rule.action==="effect"){
-  renderPreview({...rule,message:message || "¡EFECTO ACTIVADO!"});
-  const card = $("preview").querySelector(".preview-card");
-  if(card){
-   card.animate([
-    {transform:"scale(.8) rotate(-3deg)",opacity:.4},
-    {transform:"scale(1.06) rotate(2deg)",opacity:1},
-    {transform:"scale(1)",opacity:1}
-   ],{duration:600});
-  }
-  addLog("✨ Efecto visual: " + rule.name);
-  showToast("Efecto visual ejecutado.");
- }
-
- if(rule.action==="score"){
-  addLog("🏆 Puntos de prueba añadidos por: " + rule.name);
-  showToast("¡Acción de puntos simulada!");
- }
-
- if(rule.action==="scene"){
-  addLog("🎬 Cambio de escena simulado: " + rule.name);
-  showToast("Cambio de escena simulado. OBS no está conectado.");
- }
-
- renderRules();
-}
-
-function playTestSound(){
- try{
-  const AudioContext = window.AudioContext || window.webkitAudioContext;
-  if(!AudioContext) throw new Error("Audio no disponible");
-
-  const context = new AudioContext();
-  const oscillator = context.createOscillator();
-  const gain = context.createGain();
-
-  oscillator.type = "sine";
-  oscillator.frequency.setValueAtTime(660,context.currentTime);
-  oscillator.frequency.setValueAtTime(880,context.currentTime+.12);
-
-  gain.gain.setValueAtTime(.12,context.currentTime);
-  gain.gain.exponentialRampToValueAtTime(.001,context.currentTime+.35);
-
-  oscillator.connect(gain);
-  gain.connect(context.destination);
-  oscillator.start();
-  oscillator.stop(context.currentTime+.36);
-  oscillator.onended = ()=>context.close();
- }catch(error){
-  console.warn("No se pudo reproducir el sonido:",error);
- }
-}
-
-$("ruleForm").addEventListener("submit",event=>{
- event.preventDefault();
-
- const data = getFormData();
- if(!validData(data)) return;
-
- if(editingId){
-  const index = rules.findIndex(r=>r.id===editingId);
-  if(index!==-1) rules[index] = data;
-  showToast("Cambios guardados.");
- }else{
-  rules.push(data);
-  showToast("¡Automatización creada!");
- }
-
- saveRules();
- renderRules();
- clearForm();
-});
-
-$("previewButton").addEventListener("click",()=>{
- const data = getFormData();
- if(!validData(data)) return;
- renderPreview(data);
-});
-
-$("clearButton").addEventListener("click",clearForm);
-
-document.querySelectorAll(".test-event").forEach(button=>{
- button.addEventListener("click",()=>{
-  const eventType = button.dataset.event;
-  const data = {
-   user:$("testUser").value.trim() || "JugadorDemo",
-   gift:$("testGift").value.trim(),
-   comment:$("testComment").value.trim()
-  };
-
-  const matching = rules.filter(rule=>
-   rule.enabled &&
-   rule.trigger===eventType &&
-   (
-    eventType!=="gift" ||
-    !rule.gift ||
-    rule.gift.toLowerCase()===data.gift.toLowerCase()
-   )
-  );
-
-  if(!matching.length){
-   addLog("No hay automatizaciones activas para: " + triggerNames[eventType]);
-   showToast("No hay reglas activas para este evento.");
-   return;
-  }
-
-  matching.forEach(rule=>runRule(rule,data));
- });
-});
-
-$("testAllButton").addEventListener("click",()=>{
- const active = rules.filter(rule=>rule.enabled);
-
- if(!active.length){
-  showToast("Primero crea y activa una automatización.");
-  return;
- }
-
- const data = {
-  user:$("testUser").value.trim() || "JugadorDemo",
-  gift:$("testGift").value.trim(),
-  comment:$("testComment").value.trim()
+function executeDemo(rule,event){
+ const message=(rule.message||"").replaceAll("{user}",event.user||"Usuario");
+ const result={
+  rule:rule.name,
+  action:ACTION_INFO[rule.action],
+  message,
+  simulated:true
  };
 
- active.forEach(rule=>{
-  if(rule.trigger==="gift" && rule.gift &&
-     rule.gift.toLowerCase()!==data.gift.toLowerCase()) return;
+ if(rule.action==="message"||rule.action==="alert"){
+  showToast("PRUEBA: "+message);
+ }else{
+  showToast("Coincidencia: "+rule.name+" · Acción preparada");
+ }
+ return result;
+}
 
-  runRule(rule,data);
+function runRuleTest(id){
+ const rule=state.rules.find(r=>r.id===id);
+ if(!rule)return;
+ if(!rule.enabled){showToast("Esta regla está pausada.");return;}
+ const event=SIM_EVENTS[rule.event];
+ if(!matches(rule,event)){showToast("La regla no coincide con el evento de prueba.");return;}
+ state.tests++;
+ persist();
+ const result=executeDemo(rule,event);
+ log("Prueba manual: "+result.rule,"TEST");
+ updateStats();
+}
+
+function simulate(type){
+ const event=SIM_EVENTS[type];
+ const matched=state.rules.filter(rule=>matches(rule,event));
+ state.tests++;
+ persist();
+
+ const result=$("simResult");
+ result.replaceChildren();
+
+ const title=document.createElement("div");
+ title.className="preview-label";
+ title.textContent=event.icon+" EVENTO: "+eventNamesFor(type).toUpperCase();
+ result.append(title);
+
+ const user=document.createElement("p");
+ user.className="rule-description";
+ user.textContent="Usuario ficticio: "+event.user+" · Valor: "+(event.condition||"Sin condición");
+ result.append(user);
+
+ if(!matched.length){
+  const empty=document.createElement("p");
+  empty.className="rule-description";
+  empty.style.marginTop="15px";
+  empty.textContent="No se ha encontrado ninguna automatización activa que coincida con este evento.";
+  result.append(empty);
+ }else{
+  const heading=document.createElement("p");
+  heading.className="preview-label";
+  heading.style.marginTop="15px";
+  heading.textContent=matched.length+" REGLA(S) COINCIDENTE(S)";
+  result.append(heading);
+
+  matched.forEach(rule=>{
+   const box=document.createElement("div");
+   box.className="rule-card";
+   box.style.marginTop="10px";
+
+   const name=document.createElement("div");
+   name.className="rule-name";
+   name.textContent=rule.name;
+
+   const action=document.createElement("p");
+   action.className="rule-description";
+   action.textContent=ACTION_INFO[rule.action]+": "+rule.message.replaceAll("{user}",event.user);
+
+   box.append(name,action);
+   result.append(box);
+   executeDemo(rule,event);
+  });
+ }
+
+ log("Simulación de "+eventNamesFor(type)+": "+matched.length+" coincidencias","SIM");
+ updateStats();
+}
+
+function eventNamesFor(type){
+ return EVENT_INFO[type]?.name||type;
+}
+
+document.querySelectorAll("[data-sim]").forEach(button=>{
+ button.addEventListener("click",()=>simulate(button.dataset.sim));
+});
+
+function updateStats(){
+ $("statTotal").textContent=state.rules.length;
+ $("statActive").textContent=state.rules.filter(r=>r.enabled).length;
+ $("statTests").textContent=state.tests;
+ $("statEvents").textContent=state.history.length;
+}
+
+function renderLogs(){
+ const targets=[$("dashboardLog"),$("historyList")];
+ targets.forEach(target=>{
+  target.replaceChildren();
+  if(!state.history.length){
+   const empty=document.createElement("div");
+   empty.className="empty";
+   empty.textContent="Todavía no hay actividad registrada.";
+   target.append(empty);
+   return;
+  }
+  state.history.slice(0,target.id==="dashboardLog"?5:100).forEach(item=>{
+   const row=document.createElement("div");
+   row.className="log-item";
+
+   const time=document.createElement("div");
+   time.className="log-time";
+   const date=new Date(item.time);
+   time.textContent=date.toLocaleDateString("es-ES")+" "+date.toLocaleTimeString("es-ES");
+
+   const message=document.createElement("div");
+   message.className="log-message";
+   message.textContent="["+item.type+"] "+item.message;
+
+   row.append(time,message);
+   target.append(row);
+  });
  });
+}
 
- addLog("Prueba general finalizada.");
+$("clearHistory").addEventListener("click",()=>{
+ if(!state.history.length)return;
+ if(!confirm("¿Borrar todo el historial?"))return;
+ state.history=[];
+ persist();
+ renderLogs();
+ updateStats();
+ showToast("Historial borrado.");
 });
 
-$("clearLog").addEventListener("click",()=>{
- $("activityLog").innerHTML =
-  '<div class="empty">Aquí aparecerán los resultados de tus pruebas.</div>';
- showToast("Registro limpiado.");
-});
-
+load();
 renderRules();
+renderLogs();
+updateStats();
+selectEvent("gift");
 </script>
 
 </body>
