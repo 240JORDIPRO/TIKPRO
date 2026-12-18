@@ -197,7 +197,7 @@ body.live-mode .overlay-symbol{filter:drop-shadow(0 2px 5px #000)}
 ========================================= */
 
 const SUPABASE_URL = "https://etyruszkrrdsqadenuxp.supabase.co";
-const SUPABASE_KEY = "sb_secret_AsCBRSogfeMn05XfkwoN9Q_ygqYQ-h1";
+const SUPABASE_KEY = "sb_publishable_lOnZ7Zy8vJKjSzsAqUIkKw_q4hnUzRR";
 
 let tikproDB = null;
 let tikproEvents = [];
@@ -525,7 +525,7 @@ if(mode==="directo"){
 }
 
 /* La clave debe ser la publishable, nunca una sb_secret. */
-if(SUPABASE_KEY==="PEGA_AQUI_TU_CLAVE_SB_PUBLISHABLE"){
+if(SUPABASE_KEY==="sb_publishable_lOnZ7Zy8vJKjSzsAqUIkKw_q4hnUzRR"){
  setConnectionStatus("Falta configurar la clave publishable de Supabase.","error");
 }else if(window.supabase){
  tikproDB=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
