@@ -42,6 +42,7 @@ a{text-decoration:none;color:inherit}
 .editor-grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(260px,.7fr);gap:20px}
 .preview-box{min-height:440px;border:1px solid #ffffff20;border-radius:16px;display:flex;justify-content:center;align-items:center;padding:20px;background-color:#10101c;background-image:linear-gradient(45deg,#ffffff09 25%,transparent 25%),linear-gradient(-45deg,#ffffff09 25%,transparent 25%),linear-gradient(45deg,transparent 75%,#ffffff09 75%),linear-gradient(-45deg,transparent 75%,#ffffff09 75%);background-size:20px 20px;background-position:0 0,0 10px,10px -10px,-10px 0}
 .overlay{width:min(420px,100%);padding:25px;border:1px solid #00eaff77;border-radius:20px;background:radial-gradient(circle at 50% 10%,#a855f744,transparent 60%),linear-gradient(145deg,#17172c,#090914);box-shadow:0 0 35px #00eaff22;text-align:center}
+.overlay.combined{width:min(760px,100%)}
 .overlay-symbol{font-size:55px;filter:drop-shadow(0 0 12px var(--purple))}
 .overlay h2{color:var(--blue);font-size:25px;text-shadow:0 0 15px #00eaff66;margin:15px 0}
 .overlay-subtitle{color:#b9b6ce;font-size:11px;letter-spacing:2px}
@@ -73,6 +74,62 @@ footer{text-align:center;padding:25px;border-top:1px solid #ffffff12;color:#777;
 .connection-status{font-size:11px;color:#aaa;margin-top:12px;line-height:1.5}
 .connection-status.ok{color:#7dffb0}
 .connection-status.error{color:#ff8585}
+
+.combined-grid{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:16px;
+ margin-top:22px;
+ text-align:left;
+}
+.combined-panel{
+ padding:15px;
+ border:1px solid #ffffff20;
+ border-radius:14px;
+ background:#ffffff08;
+ min-width:0;
+}
+.combined-panel.likes{border-color:#00eaff55}
+.combined-panel.gifter{border-color:#a855f755}
+.panel-title{
+ font-size:17px;
+ font-weight:1000;
+ text-align:center;
+ margin-bottom:5px;
+}
+.likes .panel-title{color:var(--blue)}
+.gifter .panel-title{color:var(--purple)}
+.panel-subtitle{
+ text-align:center;
+ font-size:9px;
+ letter-spacing:2px;
+ color:#aaa;
+}
+.combined-panel .ranking{gap:7px;margin-top:15px}
+.combined-panel .rank-row{
+ font-size:11px;
+ padding:10px 8px;
+}
+.combined-panel .score{white-space:nowrap}
+.empty-ranking{
+ text-align:center;
+ color:#aaa;
+ font-size:11px;
+ padding:18px 5px;
+}
+.live-badge{
+ display:inline-block;
+ padding:5px 10px;
+ background:#ff28551b;
+ border:1px solid #ff285566;
+ color:#ff809c;
+ border-radius:30px;
+ font-size:9px;
+ font-weight:900;
+ letter-spacing:2px;
+ margin-top:8px;
+}
+
 html.live-mode,body.live-mode{background:transparent!important;background-color:transparent!important;margin:0!important;padding:0!important;width:100%;min-height:100vh;overflow:hidden}
 body.live-mode .navbar,body.live-mode .intro,body.live-mode .overlay-menu,body.live-mode .editor-head,body.live-mode .settings,body.live-mode .notice,body.live-mode footer{display:none!important}
 body.live-mode .container{width:100%;max-width:none;margin:0;padding:0}
@@ -80,11 +137,23 @@ body.live-mode .editor{display:block;margin:0;padding:0;width:100%;min-height:10
 body.live-mode .editor-grid{display:block;width:100%}
 body.live-mode .preview-box{display:flex;width:100%;min-height:100vh;padding:10px;align-items:center;justify-content:center;border:0;border-radius:0;background:transparent!important;background-image:none!important}
 body.live-mode .overlay{width:100%;max-width:420px;padding:20px;border:0!important;border-radius:0!important;background:transparent!important;background-image:none!important;box-shadow:none!important}
+body.live-mode .overlay.combined{width:100%;max-width:850px}
 body.live-mode .overlay::before{display:none!important}
 body.live-mode .rank-row,body.live-mode .player{background:transparent!important;border:0!important;border-radius:0!important}
 body.live-mode .overlay h2,body.live-mode .overlay-subtitle,body.live-mode .score,body.live-mode .brand,body.live-mode .rank-row,body.live-mode .player,body.live-mode .vs{text-shadow:0 2px 5px #000}
 body.live-mode .overlay-symbol{filter:drop-shadow(0 2px 5px #000)}
-@media(max-width:750px){.editor-grid{grid-template-columns:1fr}.preview-box{min-height:380px}.editor{padding:14px}.nav-inner{gap:17px}}
+body.live-mode .combined-panel{background:transparent!important}
+body.live-mode .combined-panel.likes{border-color:#00eaff55}
+body.live-mode .combined-panel.gifter{border-color:#a855f755}
+body.live-mode .panel-subtitle{color:#ddd;text-shadow:0 2px 5px #000}
+
+@media(max-width:750px){
+ .editor-grid{grid-template-columns:1fr}
+ .preview-box{min-height:380px}
+ .editor{padding:14px}
+ .nav-inner{gap:17px}
+ .combined-grid{grid-template-columns:1fr}
+}
 </style>
 </head>
 
@@ -110,7 +179,8 @@ body.live-mode .overlay-symbol{filter:drop-shadow(0 2px 5px #000)}
 </section>
 
 <div class="overlay-menu" id="overlayMenu">
- <button class="overlay-tab active" data-type="gifter"><span class="tab-icon">♔</span>TOP GIFTER</button>
+ <button class="overlay-tab active" data-type="live"><span class="tab-icon">🏆</span>TOP LIVE</button>
+ <button class="overlay-tab" data-type="gifter"><span class="tab-icon">♔</span>TOP GIFTER</button>
  <button class="overlay-tab" data-type="gifts"><span class="tab-icon">🎁</span>TOP REGALOS</button>
  <button class="overlay-tab" data-type="streak"><span class="tab-icon">⚡</span>TOP RACHAS</button>
  <button class="overlay-tab" data-type="likes"><span class="tab-icon">❤️</span>TOP LIKES</button>
@@ -123,18 +193,18 @@ body.live-mode .overlay-symbol{filter:drop-shadow(0 2px 5px #000)}
 <section class="editor">
  <div class="editor-head">
   <div>
-   <h2 id="editorTitle">♔ TOP GIFTER</h2>
-   <p id="editorDescription">Clasificación de los mayores contribuidores.</p>
+   <h2 id="editorTitle">🏆 TOP LIVE</h2>
+   <p id="editorDescription">Ranking conjunto de likes y monedas de regalos.</p>
   </div>
   <span class="status">EDITOR DISPONIBLE</span>
  </div>
 
  <div class="editor-grid">
   <div class="preview-box">
-   <div class="overlay" id="preview">
-    <div class="overlay-symbol" id="symbol">♔</div>
-    <h2 id="previewTitle">TOP GIFTER</h2>
-    <div class="overlay-subtitle" id="previewSubtitle">TOP CONTRIBUIDORES</div>
+   <div class="overlay combined" id="preview">
+    <div class="overlay-symbol" id="symbol">🏆</div>
+    <h2 id="previewTitle">TOP LIVE</h2>
+    <div class="overlay-subtitle" id="previewSubtitle">LOS MEJORES DEL DIRECTO</div>
     <div id="previewContent"></div>
     <div class="brand">TIK-PRO</div>
    </div>
@@ -182,7 +252,7 @@ body.live-mode .overlay-symbol{filter:drop-shadow(0 2px 5px #000)}
 </section>
 
 <div class="notice">
- <strong>IMPORTANTE:</strong> Los datos de ejemplo se muestran cuando todavía no hay eventos guardados. Supabase actualizará los rankings al recibir nuevos registros. La conexión Realtime no recibe por sí sola los regalos de TikTok: hace falta una fuente de eventos autorizada que los envíe a Supabase.
+ <strong>IMPORTANTE:</strong> TOP LIVE suma los eventos guardados en Supabase. Para TOP LIKES, like_count debe contener los likes nuevos de cada evento. Para TOP GIFTER, gift_count debe contener el valor de las monedas del regalo, no solamente el número de regalos. Los eventos reales de TikTok necesitan una fuente autorizada.
 </div>
 </main>
 
@@ -213,6 +283,12 @@ function escapeHTML(value){
 
 /* DISEÑOS */
 const designs={
+ live:{
+  icon:"🏆",title:"TOP LIVE",
+  description:"Ranking conjunto de likes y monedas de regalos.",
+  subtitle:"LOS MEJORES DEL DIRECTO",
+  combined:true
+ },
  gifter:{
   icon:"♔",title:"TOP GIFTER",
   description:"Clasificación por monedas de regalos recibidos.",
@@ -291,7 +367,7 @@ const designs={
  }
 };
 
-let currentType="gifter";
+let currentType="live";
 
 function getSettings(type){
  try{return JSON.parse(localStorage.getItem("tikpro_style_"+type))||{}}
@@ -308,12 +384,13 @@ function render(type){
   btn.classList.toggle("active",btn.dataset.type===type);
  });
 
+ $("preview").classList.toggle("combined",!!d.combined);
  $("editorTitle").textContent=d.icon+" "+d.title;
  $("editorDescription").textContent=d.description;
  $("symbol").textContent=d.icon;
  $("previewTitle").textContent=s.title||d.title;
  $("previewSubtitle").textContent=d.subtitle;
- $("previewContent").innerHTML=d.content;
+ $("previewContent").innerHTML=d.combined?"":d.content;
  $("titleInput").value=s.title||d.title;
  $("colorInput").value=s.color||"#00eaff";
  $("secondaryInput").value=s.secondary||"#a855f7";
@@ -375,9 +452,87 @@ async function copyOverlay(){
 
 function openDirect(){location.href=getOverlayUrl();}
 
-/* SUPABASE: RANKINGS */
+/* CÁLCULO DE LOS RANKINGS */
+function buildRanking(eventType){
+ const grouped={};
+
+ tikproEvents.forEach(event=>{
+  if(event.event_type!==eventType)return;
+
+  const name=String(event.username||"Usuario").trim();
+  if(!name)return;
+
+  let amount=0;
+
+  if(eventType==="gift"){
+   // gift_count contiene el valor de monedas del regalo.
+   amount=Number(event.gift_count||0);
+  }
+
+  if(eventType==="like"){
+   // like_count contiene los likes nuevos de ese evento.
+   amount=Number(event.like_count||0);
+  }
+
+  if(!Number.isFinite(amount)||amount<=0)return;
+
+  grouped[name]=(grouped[name]||0)+amount;
+ });
+
+ return Object.entries(grouped)
+  .sort((a,b)=>b[1]-a[1])
+  .slice(0,10);
+}
+
+function rankingHTML(ranking,kind){
+ const medals=["🥇","🥈","🥉"];
+ if(!ranking.length){
+  return `<div class="empty-ranking">Esperando eventos...</div>`;
+ }
+
+ return `<div class="ranking">
+  ${ranking.map(([name,amount],index)=>`
+   <div class="rank-row">
+    <span>${medals[index]||("#"+(index+1))} ${escapeHTML(name)}</span>
+    <span class="score">
+     ${kind==="likes"?"❤️ ":"💎 "}
+     ${amount.toLocaleString("es-ES")}
+    </span>
+   </div>
+  `).join("")}
+ </div>`;
+}
+
+function renderCombinedRanking(){
+ const likes=buildRanking("like");
+ const gifter=buildRanking("gift");
+
+ $("previewContent").innerHTML=`
+  <div class="live-badge">● LIVE RANKING</div>
+  <div class="combined-grid">
+   <section class="combined-panel likes">
+    <div class="panel-title">❤️ TOP LIKES</div>
+    <div class="panel-subtitle">LIKES DEL DIRECTO</div>
+    ${rankingHTML(likes,"likes")}
+   </section>
+   <section class="combined-panel gifter">
+    <div class="panel-title">🎁 TOP GIFTER</div>
+    <div class="panel-subtitle">MONEDAS DE REGALOS</div>
+    ${rankingHTML(gifter,"gifter")}
+   </section>
+  </div>
+ `;
+ applyStyle();
+}
+
+/* ACTUALIZAR EL OVERLAY */
 function updateTikproOverlay(){
  if(!tikproEvents.length)return;
+
+ if(currentType==="live"){
+  renderCombinedRanking();
+  return;
+ }
 
  let relevant=[];
 
@@ -400,11 +555,12 @@ function updateTikproOverlay(){
   if(currentType==="gifts"){
    name=event.gift_name||"Regalo";
    amount=Number(event.gift_count||1);
+  }else if(currentType==="gifter"){
+   name=event.username||"Usuario";
+   amount=Number(event.gift_count||0);
   }else{
    name=event.username||"Usuario";
-   amount=currentType==="gifter"
-    ?Number(event.gift_count||1)
-    :Number(event.like_count||0);
+   amount=Number(event.like_count||0);
   }
 
   if(!Number.isFinite(amount)||amount<=0)return;
@@ -413,24 +569,19 @@ function updateTikproOverlay(){
 
  const ranking=Object.entries(grouped)
   .sort((a,b)=>b[1]-a[1])
-  .slice(0,3);
+  .slice(0,10);
 
  if(!ranking.length)return;
 
- const medals=["🥇","🥈","🥉"];
- $("previewContent").innerHTML=`
-  <div class="ranking">
-   ${ranking.map(([name,amount],index)=>`
-    <div class="rank-row">
-     <span>${medals[index]} ${escapeHTML(name)}</span>
-     <span class="score">${currentType==="likes"?"❤️ ":"💎 "}${amount.toLocaleString("es-ES")}</span>
-    </div>
-   `).join("")}
-  </div>
- `;
+ $("previewContent").innerHTML=rankingHTML(
+  ranking,
+  currentType==="likes"?"likes":"gifter"
+ );
+
  applyStyle();
 }
 
+/* LEER SUPABASE */
 async function loadTikproEvents(){
  if(!tikproDB)return;
 
@@ -448,9 +599,14 @@ async function loadTikproEvents(){
 
  tikproEvents=(data||[]).reverse();
  updateTikproOverlay();
- setConnectionStatus("Conectado · "+tikproEvents.length+" eventos cargados","ok");
+
+ setConnectionStatus(
+  "Conectado · "+tikproEvents.length+" eventos cargados",
+  "ok"
+ );
 }
 
+/* RECIBIR EVENTOS EN TIEMPO REAL */
 function connectTikproRealtime(){
  if(!tikproDB)return;
 
@@ -461,8 +617,16 @@ function connectTikproRealtime(){
    schema:"public",
    table:"tikpro_events"
   },payload=>{
-   tikproEvents.push(payload.new);
-   if(tikproEvents.length>500)tikproEvents.shift();
+   // Cada INSERT se añade una sola vez por su ID.
+   const incoming=payload.new;
+   if(tikproEvents.some(e=>String(e.id)===String(incoming.id)))return;
+
+   tikproEvents.push(incoming);
+
+   if(tikproEvents.length>500){
+    tikproEvents.shift();
+   }
+
    updateTikproOverlay();
    setConnectionStatus("Conectado · Evento nuevo recibido","ok");
   })
@@ -493,15 +657,13 @@ const params=new URLSearchParams(location.search);
 const requested=params.get("tipo");
 const mode=params.get("modo");
 
-render(designs[requested]?requested:"gifter");
+render(designs[requested]?requested:"live");
 
 if(mode==="directo"){
  document.documentElement.classList.add("live-mode");
  document.body.classList.add("live-mode");
 }
 
-/* CONEXIÓN: la publishable se usa en el navegador.
-   No se compara con su propio valor: eso causaba el error anterior. */
 if(!SUPABASE_KEY || SUPABASE_KEY.includes("PEGA_AQUI")){
  setConnectionStatus("Falta configurar la clave publishable de Supabase.","error");
 }else if(window.supabase){
