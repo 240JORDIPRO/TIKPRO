@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -535,6 +534,7 @@ section.content-section{padding:85px 7%}
  font-size:68px;
  filter:drop-shadow(0 0 18px #00d9ff88);
 }
+.art-pulse{background:radial-gradient(circle,#7c3aed,#091326 70%)}
 .art-balls{background:radial-gradient(circle,#692a9b,#17142e 70%)}
 .art-tower{background:radial-gradient(circle,#006f94,#101b35 70%)}
 .art-neon{background:radial-gradient(circle,#087e9d,#11152d 70%)}
@@ -1007,6 +1007,19 @@ footer p{font:10px monospace;color:#71809d;line-height:1.8}
  <div class="games-grid">
 
   <article class="game-card">
+   <div class="game-art art-pulse"><span>⚡</span></div>
+   <div class="game-info">
+    <div class="game-meta">
+     <span class="game-category">INTERACTIVO LIVE</span>
+     <span class="status ready">DISPONIBLE</span>
+    </div>
+    <h3>NEON PULSE LIVE</h3>
+    <p>Supera oleadas esquivando drones con comandos del chat, metas de likes y regalos.</p>
+    <a href="neon-pulse-live.html" class="game-link active">⚡ JUGAR AHORA →</a>
+   </div>
+  </article>
+
+  <article class="game-card">
    <div class="game-art art-balls"><span>⚽</span></div>
    <div class="game-info">
     <div class="game-meta">
@@ -1323,80 +1336,30 @@ const accessMessage = document.getElementById("access-message");
 const accessBadge = document.getElementById("access-badge");
 
 function showAccess(title,message,badge,allowed){
- accessTitle.textContent=title;
- accessMessage.textContent=message;
- accessBadge.textContent=badge;
- accessBadge.className="access-badge "+(allowed?"allowed":"denied");
+ accessTitle.textContent = title;
+ accessMessage.textContent = message;
+ accessBadge.textContent = badge;
+ accessBadge.className = "access-badge " + (allowed ? "allowed" : "denied");
 }
 
-async function checkTikproAccess(){
+async function checkAccess(){
  try{
-  if(typeof supabaseClient==="undefined"){
-   throw new Error("No se ha cargado Supabase.");
-  }
-
-  const {data:sessionData,error:sessionError} =
-   await supabaseClient.auth.getSession();
-
-  if(sessionError) throw sessionError;
-
-  if(!sessionData.session){
-   showAccess(
-    "NO HAS INICIADO SESIÓN",
-    "Entra en tu cuenta para consultar tus permisos y tu acceso.",
-    "🔒 SIN SESIÓN",
-    false
-   );
+  if(typeof window.supabaseClient === "undefined"){
+   showAccess("MODO INVITADO","Inicia sesión en Mi Cuenta para verificar tu suscripción.","SIN SESIÓN",false);
    return;
   }
-
-  const {data:allowed,error} =
-   await supabaseClient.rpc("can_play_tikpro");
-
-  if(error) throw error;
-
-  if(allowed===true){
-   showAccess(
-    "ACCESO ACTIVO",
-    "Tu cuenta tiene permiso para acceder a los juegos publicados.",
-    "✓ PLAN ACTIVO",
-    true
-   );
-  }else{
-   showAccess(
-    "ACCESO LIMITADO",
-    "Consulta los planes disponibles desde tu cuenta.",
-    "🔒 SIN PLAN",
-    false
-   );
+  const { data: { session } } = await window.supabaseClient.auth.getSession();
+  if(!session){
+   showAccess("SESIÓN NO INICIADA","Inicia sesión en Mi Cuenta para acceder a todas las funciones de TIK-PRO.","INVITADO",false);
+   return;
   }
-
- }catch(error){
-  console.error("Error comprobando el acceso:",error);
-  showAccess(
-   "VERIFICACIÓN NO DISPONIBLE",
-   "No hemos podido comprobar tu suscripción. Puedes volver a intentarlo desde tu cuenta.",
-   "VERIFICAR",
-   false
-  );
+  showAccess("SESIÓN ACTIVA","Bienvenido de nuevo, " + (session.user.email || "usuario") + ".","CONECTADO",true);
+ }catch(e){
+  showAccess("ERROR DE VERIFICACIÓN","No se pudo comprobar tu sesión en este momento.","REVISAR",false);
  }
 }
 
-if(typeof supabaseClient!=="undefined"){
- checkTikproAccess();
-
- supabaseClient.auth.onAuthStateChange(()=>{
-  checkTikproAccess();
- });
-}else{
- showAccess(
-  "CONEXIÓN NO DISPONIBLE",
-  "No se ha podido cargar el servicio de cuentas.",
-  "SIN CONEXIÓN",
-  false
- );
-}
+checkAccess();
 </script>
-
 </body>
 </html>
