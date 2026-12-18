@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Procleam 3D</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+  --bg:#cfe9ff;
+  --card:rgba(255,255,255,.88);
+  --fg:#0b2a44;
+  --acc:#1e90ff;
+  --acc2:#00c2a8;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0b1b2b;
+    --card:rgba(19,48,74,.88);
+    --fg:#e8f4ff;
+    --acc:#4aa8ff;
+    --acc2:#2fd9c0;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0b1b2b;
+  --card:rgba(19,48,74,.88);
+  --fg:#e8f4ff;
+  --acc:#4aa8ff;
+  --acc2:#2fd9c0;
+}
+html,body{height:100%;margin:0}
+*,*::before,*::after{box-sizing:border-box}
+body{
+  background:var(--bg);
+  color:var(--fg);
+  font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  overflow:hidden;
+  touch-action:none;
+  user-select:none;
+  -webkit-user-select:none;
+}
+#gl{position:fixed;inset:0;width:100%;height:100%;display:block}
+#hud{
+  position:fixed;
+  left:0;right:0;
+  top:env(safe-area-inset-top,0px);
+  display:flex;gap:8px;padding:10px 12px;
+  align-items:center;pointer-events:none;z-index:3;
+}
+.logo{
+  font-weight:800;color:var(--acc);
+  background:var(--card);border-radius:12px;
+  padding:6px 10px;font-size:16px;
+}
+.stat{
+  background:var(--card);border-radius:12px;
+  padding:6px 10px;font-size:14px;font-weight:700;
+}
+#barw{
+  position:fixed;left:12px;right:12px;
+  top:calc(env(safe-area-inset-top,0px) + 54px);
+  height:10px;background:var(--card);
+  border-radius:6px;overflow:hidden;z-index:3;pointer-events:none;
+}
+#bar{
+  height:100%;width:0;
+  background:linear-gradient(90deg,var(--acc),var(--acc2));
+  transition:width .2s;
+}
+#ov{
+  position:fixed;inset:0;
+  display:flex;flex-direction:column;align-items:center;justify-content:safe center;
+  text-align:center;background:rgba(8,30,50,.82);color:#fff;
+  padding:24px;gap:12px;z-index:5;overflow:auto;
+}
+#ov h1{margin:0;font-size:38px}
+#ov p{margin:0;max-width:340px;line-height:1.45;opacity:.92}
+button{
+  font:inherit;font-weight:700;font-size:18px;
+  background:linear-gradient(90deg,var(--acc),var(--acc2));
+  color:#fff;border:0;border-radius:14px;padding:12px 28px;
+  margin-top:8px;cursor:pointer;
+}
+#ring,#knob{position:fixed;border-radius:50%;pointer-events:none;display:none;z-index:4}
+#ring{width:110px;height:110px;margin:-55px 0 0 -55px;border:3px solid rgba(255,255,255,.7);background:rgba(255,255,255,.12)}
+#knob{width:46px;height:46px;margin:-23px 0 0 -23px;background:rgba(255,255,255,.85)}
+#hint{
+  position:fixed;bottom:calc(env(safe-area-inset-bottom,0px) + 64px);
+  left:0;right:0;text-align:center;font-size:13px;font-weight:600;
+  color:var(--fg);opacity:.85;pointer-events:none;z-index:3;
+}
+#feed{
+  position:fixed;left:12px;top:calc(env(safe-area-inset-top,0px) + 74px);
+  display:flex;flex-direction:column;gap:4px;z-index:3;pointer-events:none;max-width:80%;
+}
+#feed div{
+  background:var(--card);border-radius:10px;
+  padding:5px 9px;font-size:13px;font-weight:700;width:fit-content;
+}
+#ev{
+  position:fixed;left:0;right:0;
+  bottom:calc(env(safe-area-inset-bottom,0px) + 12px);
+  display:flex;gap:6px;justify-content:center;z-index:4;flex-wrap:wrap;padding:0 12px;
+}
+#ev button{font-size:14px;padding:8px 12px;margin:0;border-radius:12px}
+</style>
+</head>
+<body>
+<canvas id="gl"></canvas>
+
+<div id="hud">
+  <div class="logo">🧼 Procleam</div>
+  <div class="stat" id="pc">0%</div>
+  <div class="stat" id="tm">0:00</div>
+  <div class="stat" id="dr">9.999.999</div>
+</div>
+
+<div id="barw"><div id="bar"></div></div>
+<div id="ring"></div>
+<div id="knob"></div>
+<div id="feed"></div>
+<div id="hint">Arrastra o usa el joystick para limpiar la superficie</div>
+
+<div id="ev">
+  <button type="button" data-boost="foam">🫧 Espuma</button>
+  <button type="button" data-boost="turbo">⚡ Turbo</button>
+  <button type="button" data-action="reset">🔄 Reiniciar</button>
+</div>
+
+<div id="ov">
+  <h1>🧼 Procleam 3D</h1>
+  <p>Limpia toda la superficie antes de que se agote el tiempo. Arrastra con el dedo o ratón para frotar.</p>
+  <button type="button" id="startBtn">Jugar</button>
+</div>
+
+<script>
+(() => {
+  const canvas = document.getElementById('gl');
+  const ctx = canvas.getContext('2d');
+  const ov = document.getElementById('ov');
+  const startBtn = document.getElementById('startBtn');
+  const pcEl = document.getElementById('pc');
+  const tmEl = document.getElementById('tm');
+  const drEl = document.getElementById('dr');
+  const barEl = document.getElementById('bar');
+  const feedEl = document.getElementById('feed');
+  const ring = document.getElementById('ring');
+  const knob = document.getElementById('knob');
+
+  // Capa de suciedad offscreen (fácil de integrar en cualquier web sin dependencias)
+  const dirtCanvas = document.createElement('canvas');
+  const dirtCtx = dirtCanvas.getContext('2d');
+
+  const GRID_W = 320;
+  const GRID_H = 180;
+  dirtCanvas.width = GRID_W;
+  dirtCanvas.height = GRID_H;
+
+  let running = false;
+  let startTime = 0;
+  let elapsed = 0;
+  let radius = 22;
+  let boostTimer = 0;
+  let pointerActive = false;
+  let originX = 0, originY = 0;
+
+  function resize() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = Math.floor(window.innerWidth * dpr);
+    canvas.height = Math.floor(window.innerHeight * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  window.addEventListener('resize', resize);
+  resize();
+
+  function pushFeed(text) {
+    const item = document.createElement('div');
+    item.textContent = text;
+    feedEl.prepend(item);
+    if (feedEl.children.length > 4) feedEl.lastElementChild.remove();
+    setTimeout(() => item.remove(), 2400);
+  }
+
+  function resetDirt() {
+    dirtCtx.globalCompositeOperation = 'source-over';
+    const grad = dirtCtx.createLinearGradient(0, 0, GRID_W, GRID_H);
+    grad.addColorStop(0, '#495a69');
+    grad.addColorStop(0.5, '#6b5344');
+    grad.addColorStop(1, '#334155');
+    dirtCtx.fillStyle = grad;
+    dirtCtx.fillRect(0, 0, GRID_W, GRID_H);
+
+    // Manchas decorativas
+    for (let i = 0; i < 45; i++) {
+      dirtCtx.fillStyle = i % 2 === 0 ? 'rgba(30,41,59,.45)' : 'rgba(120,83,56,.35)';
+      dirtCtx.beginPath();
+      dirtCtx.arc(
+        Math.random() * GRID_W,
+        Math.random() * GRID_H,
+        8 + Math.random() * 26,
+        0,
+        Math.PI * 2
+      );
+      dirtCtx.fill();
+    }
+    elapsed = 0;
+    updateHud(0);
+  }
+
+  function cleanAt(clientX, clientY) {
+    if (!running) return;
+    const x = (clientX / window.innerWidth) * GRID_W;
+    const y = (clientY / window.innerHeight) * GRID_H;
+    const r = (boostTimer > 0 ? radius * 1.65 : radius) * (GRID_W / Math.max(window.innerWidth, 1));
+
+    dirtCtx.globalCompositeOperation = 'destination-out';
+    const g = dirtCtx.createRadialGradient(x, y, r * 0.15, x, y, r);
+    g.addColorStop(0, 'rgba(0,0,0,1)');
+    g.addColorStop(1, 'rgba(0,0,0,0)');
+    dirtCtx.fillStyle = g;
+    dirtCtx.beginPath();
+    dirtCtx.arc(x, y, r, 0, Math.PI * 2);
+    dirtCtx.fill();
+  }
+
+  function calcProgress() {
+    const data = dirtCtx.getImageData(0, 0, GRID_W, GRID_H).data;
+    let transparent = 0;
+    let total = 0;
+    for (let i = 3; i < data.length; i += 16) {
+      total++;
+      if (data[i] < 40) transparent++;
+    }
+    return total ? transparent / total : 0;
+  }
+
+  function formatTime(sec) {
+    const s = Math.floor(sec);
+    const m = Math.floor(s / 60);
+    const r = s % 60;
+    return `${m}:${String(r).padStart(2, '0')}`;
+  }
+
+  function updateHud(progress) {
+    const pct = Math.min(100, Math.round(progress * 100));
+    pcEl.textContent = `${pct}%`;
+    barEl.style.width = `${pct}%`;
+    tmEl.textContent = formatTime(elapsed);
+    const remaining = Math.max(0, Math.round((1 - progress) * 9999999));
+    drEl.textContent = remaining.toLocaleString('es-ES');
+  }
+
+  canvas.addEventListener('pointerdown', (e) => {
+    pointerActive = true;
+    originX = e.clientX;
+    originY = e.clientY;
+    ring.style.display = knob.style.display = 'block';
+    ring.style.left = knob.style.left = `${originX}px`;
+    ring.style.top = knob.style.top = `${originY}px`;
+    cleanAt(e.clientX, e.clientY);
+  });
+
+  window.addEventListener('pointermove', (e) => {
+    if (!pointerActive) return;
+    const dx = e.clientX - originX;
+    const dy = e.clientY - originY;
+    const dist = Math.hypot(dx, dy);
+    const maxR = 32;
+    const clamped = Math.min(dist, maxR);
+    const angle = Math.atan2(dy, dx);
+    knob.style.left = `${originX + Math.cos(angle) * clamped}px`;
+    knob.style.top = `${originY + Math.sin(angle) * clamped}px`;
+    cleanAt(e.clientX, e.clientY);
+  });
+
+  window.addEventListener('pointerup', () => {
+    pointerActive = false;
+    ring.style.display = knob.style.display = 'none';
+  });
+
+  document.getElementById('ev').addEventListener('click', (e) => {
+    const btn = e.target.closest('button');
+    if (!btn) return;
+    if (btn.dataset.boost === 'foam') {
+      boostTimer = 5;
+      pushFeed('🫧 Espuma activa (5s)');
+    } else if (btn.dataset.boost === 'turbo') {
+      boostTimer = 8;
+      pushFeed('⚡ Turbo de limpieza (8s)');
+    } else if (btn.dataset.action === 'reset') {
+      resetDirt();
+      pushFeed('🔄 Superficie reiniciada');
+    }
+  });
+
+  startBtn.addEventListener('click', () => {
+    ov.style.display = 'none';
+    running = true;
+    startTime = performance.now();
+    pushFeed('¡A limpiar!');
+  });
+
+  resetDirt();
+
+  let lastProgressCheck = 0;
+  function loop(now) {
+    const w = window.innerWidth;
+    const h = window.innerHeight;
+
+    // Fondo limpio con brillo tipo cristal/azulejo
+    const bg = ctx.createLinearGradient(0, 0, w, h);
+    bg.addColorStop(0, '#e0f2fe');
+    bg.addColorStop(0.5, '#bae6fd');
+    bg.addColorStop(1, '#99f6e4');
+    ctx.fillStyle = bg;
+    ctx.fillRect(0, 0, w, h);
+
+    // Capa de suciedad encima
+    ctx.drawImage(dirtCanvas, 0, 0, w, h);
+
+    if (running) {
+      elapsed = (now - startTime) / 1000;
+      if (boostTimer > 0) boostTimer = Math.max(0, boostTimer - 1 / 60);
+      if (now - lastProgressCheck > 250) {
+        lastProgressCheck = now;
+        const p = calcProgress();
+        updateHud(p);
+        if (p >= 0.98) {
+          running = false;
+          ov.style.display = 'flex';
+          ov.querySelector('h1').textContent = '✨ ¡Completado!';
+          ov.querySelector('p').textContent = `Has limpiado el 100% en ${formatTime(elapsed)}.`;
+          startBtn.textContent = 'Jugar de nuevo';
+        }
+      }
+    }
+
+    requestAnimationFrame(loop);
+  }
+  requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>
