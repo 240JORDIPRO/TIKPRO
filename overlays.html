@@ -6,536 +6,90 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>TIK-PRO | Overlay Studio</title>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <style>
 *{box-sizing:border-box}
-
-:root{
- --blue:#00eaff;
- --purple:#a855f7;
- --pink:#ff36c7;
- --bg:#080812;
- --muted:#aaa6c1;
-}
-
-html,body{
- margin:0;
- min-height:100%;
- font-family:Arial,sans-serif;
- background:var(--bg);
- color:white;
-}
-
-body{
- background:
- radial-gradient(ellipse at 15% 0%,#252052,transparent 40%),
- radial-gradient(ellipse at 90% 30%,#152c48,transparent 38%),
- var(--bg);
-}
-
+:root{--blue:#00eaff;--purple:#a855f7;--pink:#ff36c7;--bg:#080812;--muted:#aaa6c1}
+html,body{margin:0;min-height:100%;font-family:Arial,sans-serif;background:var(--bg);color:white}
+body{background:radial-gradient(ellipse at 15% 0%,#252052,transparent 40%),radial-gradient(ellipse at 90% 30%,#152c48,transparent 38%),var(--bg)}
 button,input,select{font-family:inherit}
 button{cursor:pointer}
 a{text-decoration:none;color:inherit}
-
-/* NAVEGACIÓN */
-
-.navbar{
- position:sticky;
- top:0;
- z-index:20;
- background:#0b0b19f2;
- border-bottom:1px solid #ffffff18;
- backdrop-filter:blur(15px);
-}
-
-.nav-inner{
- width:min(1250px,96%);
- margin:auto;
- display:flex;
- align-items:center;
- gap:24px;
- padding:17px 0;
- overflow-x:auto;
- white-space:nowrap;
- scrollbar-width:none;
-}
-
+.navbar{position:sticky;top:0;z-index:20;background:#0b0b19f2;border-bottom:1px solid #ffffff18;backdrop-filter:blur(15px)}
+.nav-inner{width:min(1250px,96%);margin:auto;display:flex;align-items:center;gap:24px;padding:17px 0;overflow-x:auto;white-space:nowrap;scrollbar-width:none}
 .nav-inner::-webkit-scrollbar{display:none}
-
-.logo{
- font-size:23px;
- font-weight:1000;
- letter-spacing:2px;
- flex-shrink:0;
- margin-right:12px;
-}
-
+.logo{font-size:23px;font-weight:1000;letter-spacing:2px;flex-shrink:0;margin-right:12px}
 .logo span{color:var(--blue)}
-
-.nav-link{
- font-size:12px;
- font-weight:800;
- color:#aaa6bd;
- transition:.2s;
-}
-
+.nav-link{font-size:12px;font-weight:800;color:#aaa6bd;transition:.2s}
 .nav-link:hover,.nav-link.active{color:var(--blue)}
-
-.nav-link.active{
- text-shadow:0 0 12px #00eaff88;
-}
-
-/* CONTENIDO */
-
-.container{
- width:min(1200px,94%);
- margin:auto;
-}
-
-.intro{
- text-align:center;
- padding:43px 10px 25px;
-}
-
-.tag{
- display:inline-block;
- padding:7px 13px;
- border:1px solid #00eaff66;
- border-radius:30px;
- color:var(--blue);
- background:#00eaff0c;
- font-size:11px;
- font-weight:bold;
- letter-spacing:2px;
-}
-
-.intro h1{
- font-size:clamp(28px,5vw,43px);
- margin:17px 0 10px;
-}
-
+.nav-link.active{text-shadow:0 0 12px #00eaff88}
+.container{width:min(1200px,94%);margin:auto}
+.intro{text-align:center;padding:43px 10px 25px}
+.tag{display:inline-block;padding:7px 13px;border:1px solid #00eaff66;border-radius:30px;color:var(--blue);background:#00eaff0c;font-size:11px;font-weight:bold;letter-spacing:2px}
+.intro h1{font-size:clamp(28px,5vw,43px);margin:17px 0 10px}
 .intro h1 span{color:var(--blue)}
-
-.intro p{
- color:var(--muted);
- line-height:1.6;
- max-width:650px;
- margin:auto;
-}
-
-/* APARTADOS HORIZONTALES */
-
-.overlay-menu{
- display:flex;
- align-items:center;
- gap:10px;
- overflow-x:auto;
- padding:12px 2px 18px;
- scrollbar-width:thin;
- scrollbar-color:#7044a5 transparent;
-}
-
-.overlay-tab{
- flex:0 0 auto;
- min-width:125px;
- padding:14px 15px;
- border-radius:13px;
- background:#171528;
- border:1px solid #ffffff20;
- color:#c7c1d9;
- font-size:12px;
- font-weight:900;
- transition:.2s;
-}
-
-.overlay-tab:hover{
- border-color:var(--blue);
- color:white;
- transform:translateY(-2px);
-}
-
-.overlay-tab.active{
- color:white;
- border-color:var(--purple);
- background:linear-gradient(130deg,#54218c,#172d48);
- box-shadow:0 0 20px #a855f733;
-}
-
-.tab-icon{
- display:block;
- font-size:22px;
- margin-bottom:7px;
-}
-
-/* EDITOR */
-
-.editor{
- margin:10px 0 35px;
- background:linear-gradient(145deg,#19172d,#10101b);
- border:1px solid #ffffff20;
- border-radius:20px;
- padding:22px;
- box-shadow:0 15px 40px #0005;
-}
-
-.editor-head{
- display:flex;
- align-items:center;
- justify-content:space-between;
- gap:15px;
- flex-wrap:wrap;
- margin-bottom:20px;
-}
-
-.editor-head h2{
- margin:0;
- font-size:23px;
-}
-
-.editor-head p{
- color:var(--muted);
- font-size:12px;
-}
-
-.status{
- color:#a5ffcf;
- background:#1b493222;
- border:1px solid #39dc8a55;
- padding:7px 11px;
- border-radius:20px;
- font-size:10px;
- font-weight:bold;
-}
-
-.editor-grid{
- display:grid;
- grid-template-columns:minmax(0,1.3fr) minmax(260px,.7fr);
- gap:20px;
-}
-
-/* VISTA PREVIA */
-
-.preview-box{
- min-height:440px;
- border:1px solid #ffffff20;
- border-radius:16px;
- display:flex;
- justify-content:center;
- align-items:center;
- padding:20px;
- background-color:#10101c;
- background-image:
- linear-gradient(45deg,#ffffff09 25%,transparent 25%),
- linear-gradient(-45deg,#ffffff09 25%,transparent 25%),
- linear-gradient(45deg,transparent 75%,#ffffff09 75%),
- linear-gradient(-45deg,transparent 75%,#ffffff09 75%);
- background-size:20px 20px;
- background-position:0 0,0 10px,10px -10px,-10px 0;
-}
-
-.overlay{
- width:min(420px,100%);
- padding:25px;
- border:1px solid #00eaff77;
- border-radius:20px;
- background:
- radial-gradient(circle at 50% 10%,#a855f744,transparent 60%),
- linear-gradient(145deg,#17172c,#090914);
- box-shadow:0 0 35px #00eaff22;
- text-align:center;
-}
-
-.overlay-symbol{
- font-size:55px;
- filter:drop-shadow(0 0 12px var(--purple));
-}
-
-.overlay h2{
- color:var(--blue);
- font-size:25px;
- text-shadow:0 0 15px #00eaff66;
- margin:15px 0;
-}
-
-.overlay-subtitle{
- color:#b9b6ce;
- font-size:11px;
- letter-spacing:2px;
-}
-
-.brand{
- color:var(--purple);
- font-size:11px;
- font-weight:1000;
- letter-spacing:4px;
- margin-top:22px;
-}
-
-.ranking{
- display:flex;
- flex-direction:column;
- gap:9px;
- margin-top:20px;
-}
-
-.rank-row{
- display:flex;
- align-items:center;
- justify-content:space-between;
- gap:8px;
- padding:12px;
- border-radius:10px;
- background:#ffffff0d;
- border:1px solid #ffffff18;
- font-size:13px;
- font-weight:bold;
-}
-
-.rank-row:first-child{
- border-color:#ffd65c88;
- background:#ffd65c12;
-}
-
-.score{
- color:var(--blue);
- font-weight:1000;
-}
-
-.vs-grid{
- display:grid;
- grid-template-columns:1fr auto 1fr;
- gap:8px;
- align-items:center;
- margin-top:25px;
-}
-
-.player{
- padding:15px 5px;
- background:#ffffff0c;
- border:1px solid #a855f766;
- border-radius:12px;
-}
-
-.player strong{
- display:block;
- margin:10px 0;
-}
-
-.player b{
- font-size:24px;
- color:var(--blue);
-}
-
-.vs{
- font-size:23px;
- color:var(--pink);
- font-weight:1000;
-}
-
-.countdown{
- font-size:65px;
- color:var(--blue);
- font-weight:1000;
- text-shadow:0 0 25px #00eaff77;
- margin:20px 0;
-}
-
-/* CONFIGURACIÓN */
-
-.settings{
- background:#0d0d1b;
- border:1px solid #ffffff15;
- border-radius:15px;
- padding:18px;
-}
-
+.intro p{color:var(--muted);line-height:1.6;max-width:650px;margin:auto}
+.overlay-menu{display:flex;align-items:center;gap:10px;overflow-x:auto;padding:12px 2px 18px;scrollbar-width:thin;scrollbar-color:#7044a5 transparent}
+.overlay-tab{flex:0 0 auto;min-width:125px;padding:14px 15px;border-radius:13px;background:#171528;border:1px solid #ffffff20;color:#c7c1d9;font-size:12px;font-weight:900;transition:.2s}
+.overlay-tab:hover{border-color:var(--blue);color:white;transform:translateY(-2px)}
+.overlay-tab.active{color:white;border-color:var(--purple);background:linear-gradient(130deg,#54218c,#172d48);box-shadow:0 0 20px #a855f733}
+.tab-icon{display:block;font-size:22px;margin-bottom:7px}
+.editor{margin:10px 0 35px;background:linear-gradient(145deg,#19172d,#10101b);border:1px solid #ffffff20;border-radius:20px;padding:22px;box-shadow:0 15px 40px #0005}
+.editor-head{display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap;margin-bottom:20px}
+.editor-head h2{margin:0;font-size:23px}
+.editor-head p{color:var(--muted);font-size:12px}
+.status{color:#a5ffcf;background:#1b493222;border:1px solid #39dc8a55;padding:7px 11px;border-radius:20px;font-size:10px;font-weight:bold}
+.editor-grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(260px,.7fr);gap:20px}
+.preview-box{min-height:440px;border:1px solid #ffffff20;border-radius:16px;display:flex;justify-content:center;align-items:center;padding:20px;background-color:#10101c;background-image:linear-gradient(45deg,#ffffff09 25%,transparent 25%),linear-gradient(-45deg,#ffffff09 25%,transparent 25%),linear-gradient(45deg,transparent 75%,#ffffff09 75%),linear-gradient(-45deg,transparent 75%,#ffffff09 75%);background-size:20px 20px;background-position:0 0,0 10px,10px -10px,-10px 0}
+.overlay{width:min(420px,100%);padding:25px;border:1px solid #00eaff77;border-radius:20px;background:radial-gradient(circle at 50% 10%,#a855f744,transparent 60%),linear-gradient(145deg,#17172c,#090914);box-shadow:0 0 35px #00eaff22;text-align:center}
+.overlay-symbol{font-size:55px;filter:drop-shadow(0 0 12px var(--purple))}
+.overlay h2{color:var(--blue);font-size:25px;text-shadow:0 0 15px #00eaff66;margin:15px 0}
+.overlay-subtitle{color:#b9b6ce;font-size:11px;letter-spacing:2px}
+.brand{color:var(--purple);font-size:11px;font-weight:1000;letter-spacing:4px;margin-top:22px}
+.ranking{display:flex;flex-direction:column;gap:9px;margin-top:20px}
+.rank-row{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px;border-radius:10px;background:#ffffff0d;border:1px solid #ffffff18;font-size:13px;font-weight:bold}
+.rank-row:first-child{border-color:#ffd65c88;background:#ffd65c12}
+.score{color:var(--blue);font-weight:1000}
+.vs-grid{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:center;margin-top:25px}
+.player{padding:15px 5px;background:#ffffff0c;border:1px solid #a855f766;border-radius:12px}
+.player strong{display:block;margin:10px 0}
+.player b{font-size:24px;color:var(--blue)}
+.vs{font-size:23px;color:var(--pink);font-weight:1000}
+.countdown{font-size:65px;color:var(--blue);font-weight:1000;text-shadow:0 0 25px #00eaff77;margin:20px 0}
+.settings{background:#0d0d1b;border:1px solid #ffffff15;border-radius:15px;padding:18px}
 .settings h3{margin:0 0 18px}
-
 .setting{margin-bottom:17px}
-
-.setting label{
- display:block;
- font-size:12px;
- color:#c8c4d9;
- margin-bottom:8px;
- font-weight:bold;
-}
-
-.setting input,.setting select{
- width:100%;
- padding:11px;
- border-radius:9px;
- border:1px solid #ffffff25;
- background:#19182a;
- color:white;
- outline:none;
-}
-
-.setting input[type=color]{
- height:43px;
- padding:4px;
-}
-
-.actions{
- display:flex;
- flex-direction:column;
- gap:9px;
- margin-top:20px;
-}
-
-.btn{
- padding:13px;
- border:0;
- border-radius:10px;
- font-weight:900;
- font-size:12px;
-}
-
-.primary{
- background:linear-gradient(100deg,var(--blue),var(--purple));
- color:#080812;
-}
-
-.secondary{
- background:#28253d;
- color:white;
- border:1px solid #ffffff20;
-}
-
-.btn:hover{
- filter:brightness(1.15);
- transform:translateY(-2px);
-}
-
-.notice{
- margin:20px 0 35px;
- padding:18px;
- border:1px solid #a855f744;
- background:#a855f70c;
- border-radius:13px;
- color:#c7c7d9;
- font-size:12px;
- line-height:1.7;
-}
-
+.setting label{display:block;font-size:12px;color:#c8c4d9;margin-bottom:8px;font-weight:bold}
+.setting input,.setting select{width:100%;padding:11px;border-radius:9px;border:1px solid #ffffff25;background:#19182a;color:white;outline:none}
+.setting input[type=color]{height:43px;padding:4px}
+.actions{display:flex;flex-direction:column;gap:9px;margin-top:20px}
+.btn{padding:13px;border:0;border-radius:10px;font-weight:900;font-size:12px}
+.primary{background:linear-gradient(100deg,var(--blue),var(--purple));color:#080812}
+.secondary{background:#28253d;color:white;border:1px solid #ffffff20}
+.btn:hover{filter:brightness(1.15);transform:translateY(-2px)}
+.notice{margin:20px 0 35px;padding:18px;border:1px solid #a855f744;background:#a855f70c;border-radius:13px;color:#c7c7d9;font-size:12px;line-height:1.7}
 .notice strong{color:#d5a5ff}
-
-footer{
- text-align:center;
- padding:25px;
- border-top:1px solid #ffffff12;
- color:#777;
- font-size:12px;
-}
-
-/* =================================
-   MODO DIRECTO: TRANSPARENCIA TOTAL
-   ================================= */
-
-html.live-mode,
-body.live-mode{
- background:transparent!important;
- background-color:transparent!important;
- margin:0!important;
- padding:0!important;
- width:100%;
- min-height:100vh;
- overflow:hidden;
-}
-
-body.live-mode .navbar,
-body.live-mode .intro,
-body.live-mode .overlay-menu,
-body.live-mode .editor-head,
-body.live-mode .settings,
-body.live-mode .notice,
-body.live-mode footer{
- display:none!important;
-}
-
-body.live-mode .container{
- width:100%;
- max-width:none;
- margin:0;
- padding:0;
-}
-
-body.live-mode .editor{
- display:block;
- margin:0;
- padding:0;
- width:100%;
- min-height:100vh;
- border:0;
- border-radius:0;
- background:transparent!important;
- box-shadow:none;
-}
-
-body.live-mode .editor-grid{
- display:block;
- width:100%;
-}
-
-body.live-mode .preview-box{
- display:flex;
- width:100%;
- min-height:100vh;
- padding:10px;
- align-items:center;
- justify-content:center;
- border:0;
- border-radius:0;
- background:transparent!important;
- background-image:none!important;
-}
-
-body.live-mode .overlay{
- width:100%;
- max-width:420px;
- padding:20px;
- border:0!important;
- border-radius:0!important;
- background:transparent!important;
- background-image:none!important;
- box-shadow:none!important;
-}
-
-body.live-mode .overlay::before{
- display:none!important;
-}
-
-body.live-mode .rank-row,
-body.live-mode .player{
- background:transparent!important;
- border:0!important;
- border-radius:0!important;
-}
-
-body.live-mode .overlay h2,
-body.live-mode .overlay-subtitle,
-body.live-mode .score,
-body.live-mode .brand,
-body.live-mode .rank-row,
-body.live-mode .player,
-body.live-mode .vs{
- text-shadow:0 2px 5px #000;
-}
-
-body.live-mode .overlay-symbol{
- filter:drop-shadow(0 2px 5px #000);
-}
-
-@media(max-width:750px){
- .editor-grid{grid-template-columns:1fr}
- .preview-box{min-height:380px}
- .editor{padding:14px}
- .nav-inner{gap:17px}
-}
+footer{text-align:center;padding:25px;border-top:1px solid #ffffff12;color:#777;font-size:12px}
+.connection-status{font-size:11px;color:#aaa;margin-top:12px;line-height:1.5}
+.connection-status.ok{color:#7dffb0}
+.connection-status.error{color:#ff8585}
+html.live-mode,body.live-mode{background:transparent!important;background-color:transparent!important;margin:0!important;padding:0!important;width:100%;min-height:100vh;overflow:hidden}
+body.live-mode .navbar,body.live-mode .intro,body.live-mode .overlay-menu,body.live-mode .editor-head,body.live-mode .settings,body.live-mode .notice,body.live-mode footer{display:none!important}
+body.live-mode .container{width:100%;max-width:none;margin:0;padding:0}
+body.live-mode .editor{display:block;margin:0;padding:0;width:100%;min-height:100vh;border:0;border-radius:0;background:transparent!important;box-shadow:none}
+body.live-mode .editor-grid{display:block;width:100%}
+body.live-mode .preview-box{display:flex;width:100%;min-height:100vh;padding:10px;align-items:center;justify-content:center;border:0;border-radius:0;background:transparent!important;background-image:none!important}
+body.live-mode .overlay{width:100%;max-width:420px;padding:20px;border:0!important;border-radius:0!important;background:transparent!important;background-image:none!important;box-shadow:none!important}
+body.live-mode .overlay::before{display:none!important}
+body.live-mode .rank-row,body.live-mode .player{background:transparent!important;border:0!important;border-radius:0!important}
+body.live-mode .overlay h2,body.live-mode .overlay-subtitle,body.live-mode .score,body.live-mode .brand,body.live-mode .rank-row,body.live-mode .player,body.live-mode .vs{text-shadow:0 2px 5px #000}
+body.live-mode .overlay-symbol{filter:drop-shadow(0 2px 5px #000)}
+@media(max-width:750px){.editor-grid{grid-template-columns:1fr}.preview-box{min-height:380px}.editor{padding:14px}.nav-inner{gap:17px}}
 </style>
 </head>
 
 <body>
-
 <nav class="navbar">
  <div class="nav-inner">
   <div class="logo">TIK<span>-PRO</span></div>
@@ -550,7 +104,6 @@ body.live-mode .overlay-symbol{
 </nav>
 
 <main class="container">
-
 <section class="intro">
  <span class="tag">TIK-PRO OVERLAY STUDIO</span>
  <h1>TUS DIRECTOS, <span>TU ESTILO</span></h1>
@@ -558,43 +111,17 @@ body.live-mode .overlay-symbol{
 </section>
 
 <div class="overlay-menu" id="overlayMenu">
-
- <button class="overlay-tab active" data-type="gifter">
-  <span class="tab-icon">♔</span>TOP GIFTER
- </button>
-
- <button class="overlay-tab" data-type="gifts">
-  <span class="tab-icon">🎁</span>TOP REGALOS
- </button>
-
- <button class="overlay-tab" data-type="streak">
-  <span class="tab-icon">⚡</span>TOP RACHAS
- </button>
-
- <button class="overlay-tab" data-type="likes">
-  <span class="tab-icon">❤️</span>TOP LIKES
- </button>
-
- <button class="overlay-tab" data-type="wins">
-  <span class="tab-icon">🏆</span>WINS
- </button>
-
- <button class="overlay-tab" data-type="timer">
-  <span class="tab-icon">⏱️</span>CUENTA ATRÁS
- </button>
-
- <button class="overlay-tab" data-type="versus">
-  <span class="tab-icon">⚔️</span>VS BATTLE
- </button>
-
- <button class="overlay-tab" data-type="games">
-  <span class="tab-icon">🎮</span>GAME OVERLAYS
- </button>
-
+ <button class="overlay-tab active" data-type="gifter"><span class="tab-icon">♔</span>TOP GIFTER</button>
+ <button class="overlay-tab" data-type="gifts"><span class="tab-icon">🎁</span>TOP REGALOS</button>
+ <button class="overlay-tab" data-type="streak"><span class="tab-icon">⚡</span>TOP RACHAS</button>
+ <button class="overlay-tab" data-type="likes"><span class="tab-icon">❤️</span>TOP LIKES</button>
+ <button class="overlay-tab" data-type="wins"><span class="tab-icon">🏆</span>WINS</button>
+ <button class="overlay-tab" data-type="timer"><span class="tab-icon">⏱️</span>CUENTA ATRÁS</button>
+ <button class="overlay-tab" data-type="versus"><span class="tab-icon">⚔️</span>VS BATTLE</button>
+ <button class="overlay-tab" data-type="games"><span class="tab-icon">🎮</span>GAME OVERLAYS</button>
 </div>
 
 <section class="editor">
-
  <div class="editor-head">
   <div>
    <h2 id="editorTitle">♔ TOP GIFTER</h2>
@@ -604,7 +131,6 @@ body.live-mode .overlay-symbol{
  </div>
 
  <div class="editor-grid">
-
   <div class="preview-box">
    <div class="overlay" id="preview">
     <div class="overlay-symbol" id="symbol">♔</div>
@@ -617,22 +143,18 @@ body.live-mode .overlay-symbol{
 
   <aside class="settings">
    <h3>⚙️ PERSONALIZAR</h3>
-
    <div class="setting">
     <label>Título del overlay</label>
     <input id="titleInput" maxlength="35">
    </div>
-
    <div class="setting">
     <label>Color principal</label>
     <input type="color" id="colorInput" value="#00eaff">
    </div>
-
    <div class="setting">
     <label>Color secundario</label>
     <input type="color" id="secondaryInput" value="#a855f7">
    </div>
-
    <div class="setting">
     <label>Tamaño del título</label>
     <select id="sizeInput">
@@ -642,7 +164,6 @@ body.live-mode .overlay-symbol{
      <option value="38">Extra grande</option>
     </select>
    </div>
-
    <div class="setting">
     <label>Mostrar marca TIK-PRO</label>
     <select id="brandInput">
@@ -650,156 +171,149 @@ body.live-mode .overlay-symbol{
      <option value="no">No</option>
     </select>
    </div>
-
    <div class="actions">
     <button class="btn primary" onclick="saveStyle()">💾 GUARDAR ESTILO</button>
     <button class="btn secondary" onclick="copyOverlay()">📋 COPIAR ENLACE TRANSPARENTE</button>
     <button class="btn secondary" onclick="openDirect()">🖥️ ABRIR MODO DIRECTO</button>
     <button class="btn secondary" onclick="resetStyle()">↺ RESTABLECER</button>
    </div>
+   <div id="connectionStatus" class="connection-status">Conectando con Supabase...</div>
   </aside>
-
  </div>
 </section>
 
 <div class="notice">
- <strong>IMPORTANTE:</strong> Los nombres y puntuaciones actuales son ejemplos visuales. Los datos reales de TikTok LIVE todavía necesitan una integración compatible. El modo transparente elimina los fondos del overlay para utilizarlo sobre tu directo.
+ <strong>IMPORTANTE:</strong> Los datos de ejemplo se muestran cuando todavía no hay eventos guardados. Supabase actualizará los rankings al recibir nuevos registros. La conexión Realtime no recibe por sí sola los regalos de TikTok: hace falta una fuente de eventos autorizada que los envíe a Supabase.
 </div>
-
 </main>
 
 <footer>© 2026 TIK-PRO · NEXT LEVEL GAMING</footer>
 
 <script>
-const designs={
+/* =========================================
+   CONFIGURACIÓN SUPABASE
+   La clave publishable es apta para el navegador.
+   Nunca pongas aquí una clave sb_secret.
+========================================= */
 
+const SUPABASE_URL = "https://etyruszkrrdsqadenuxp.supabase.co";
+const SUPABASE_KEY = "PEGA_AQUI_TU_CLAVE_SB_PUBLISHABLE";
+
+let tikproDB = null;
+let tikproEvents = [];
+let realtimeChannel = null;
+
+const $ = id => document.getElementById(id);
+
+function setConnectionStatus(message, type=""){
+ const el=$("connectionStatus");
+ el.textContent=message;
+ el.className="connection-status "+type;
+}
+
+function escapeHTML(value){
+ return String(value ?? "").replace(/[&<>"']/g,char=>({
+  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+ })[char]);
+}
+
+/* =========================================
+   DISEÑOS
+========================================= */
+
+const designs={
  gifter:{
-  icon:"♔",
-  title:"TOP GIFTER",
+  icon:"♔",title:"TOP GIFTER",
   description:"Clasificación por monedas de regalos recibidos.",
   subtitle:"TOP CONTRIBUIDORES",
-  content:`
-   <div class="ranking">
-    <div class="rank-row"><span>🥇 JUGADOR 1</span><span class="score">💎 500</span></div>
-    <div class="rank-row"><span>🥈 JUGADOR 2</span><span class="score">💎 300</span></div>
-    <div class="rank-row"><span>🥉 JUGADOR 3</span><span class="score">💎 150</span></div>
-   </div>`
+  content:`<div class="ranking">
+   <div class="rank-row"><span>🥇 JUGADOR 1</span><span class="score">💎 500</span></div>
+   <div class="rank-row"><span>🥈 JUGADOR 2</span><span class="score">💎 300</span></div>
+   <div class="rank-row"><span>🥉 JUGADOR 3</span><span class="score">💎 150</span></div>
+  </div>`
  },
-
  gifts:{
-  icon:"🎁",
-  title:"TOP REGALOS",
+  icon:"🎁",title:"TOP REGALOS",
   description:"Ranking de los regalos recibidos.",
   subtitle:"REGALOS DESTACADOS",
-  content:`
-   <div class="ranking">
-    <div class="rank-row"><span>🎁 JUGADOR 1</span><span class="score">10 REGALOS</span></div>
-    <div class="rank-row"><span>🌹 JUGADOR 2</span><span class="score">8 REGALOS</span></div>
-    <div class="rank-row"><span>❤️ JUGADOR 3</span><span class="score">5 REGALOS</span></div>
-   </div>`
+  content:`<div class="ranking">
+   <div class="rank-row"><span>🎁 JUGADOR 1</span><span class="score">10 REGALOS</span></div>
+   <div class="rank-row"><span>🌹 JUGADOR 2</span><span class="score">8 REGALOS</span></div>
+   <div class="rank-row"><span>❤️ JUGADOR 3</span><span class="score">5 REGALOS</span></div>
+  </div>`
  },
-
  streak:{
-  icon:"⚡",
-  title:"TOP RACHAS",
+  icon:"⚡",title:"TOP RACHAS",
   description:"Las mejores rachas de los participantes.",
   subtitle:"BEST STREAK",
-  content:`
-   <div class="ranking">
-    <div class="rank-row"><span>🥇 JUGADOR 1</span><span class="score">25 X</span></div>
-    <div class="rank-row"><span>🥈 JUGADOR 2</span><span class="score">18 X</span></div>
-    <div class="rank-row"><span>🥉 JUGADOR 3</span><span class="score">12 X</span></div>
-   </div>`
+  content:`<div class="ranking">
+   <div class="rank-row"><span>🥇 JUGADOR 1</span><span class="score">25 X</span></div>
+   <div class="rank-row"><span>🥈 JUGADOR 2</span><span class="score">18 X</span></div>
+   <div class="rank-row"><span>🥉 JUGADOR 3</span><span class="score">12 X</span></div>
+  </div>`
  },
-
  likes:{
-  icon:"❤️",
-  title:"TOP LIKES",
+  icon:"❤️",title:"TOP LIKES",
   description:"Clasificación de likes enviados.",
   subtitle:"LIKES DEL DIRECTO",
-  content:`
-   <div class="ranking">
-    <div class="rank-row"><span>🥇 JUGADOR 1</span><span class="score">850</span></div>
-    <div class="rank-row"><span>🥈 JUGADOR 2</span><span class="score">620</span></div>
-    <div class="rank-row"><span>🥉 JUGADOR 3</span><span class="score">410</span></div>
-   </div>`
+  content:`<div class="ranking">
+   <div class="rank-row"><span>🥇 JUGADOR 1</span><span class="score">850</span></div>
+   <div class="rank-row"><span>🥈 JUGADOR 2</span><span class="score">620</span></div>
+   <div class="rank-row"><span>🥉 JUGADOR 3</span><span class="score">410</span></div>
+  </div>`
  },
-
  wins:{
-  icon:"🏆",
-  title:"WINS",
+  icon:"🏆",title:"WINS",
   description:"Victorias y récords de los participantes.",
   subtitle:"VICTORIAS DE LA PARTIDA",
-  content:`
-   <div class="ranking">
-    <div class="rank-row"><span>🥇 JUGADOR 1</span><span class="score">12 WINS</span></div>
-    <div class="rank-row"><span>🥈 JUGADOR 2</span><span class="score">8 WINS</span></div>
-    <div class="rank-row"><span>🥉 JUGADOR 3</span><span class="score">5 WINS</span></div>
-   </div>`
+  content:`<div class="ranking">
+   <div class="rank-row"><span>🥇 JUGADOR 1</span><span class="score">12 WINS</span></div>
+   <div class="rank-row"><span>🥈 JUGADOR 2</span><span class="score">8 WINS</span></div>
+   <div class="rank-row"><span>🥉 JUGADOR 3</span><span class="score">5 WINS</span></div>
+  </div>`
  },
-
  timer:{
-  icon:"⏱️",
-  title:"CUENTA ATRÁS",
+  icon:"⏱️",title:"CUENTA ATRÁS",
   description:"Temporizador visual para tu directo.",
   subtitle:"EL RETO TERMINA EN",
-  content:`
-   <div class="countdown">05:00</div>
-   <div class="rank-row" style="justify-content:center">¡QUE EMPIECE EL RETO!</div>`
+  content:`<div class="countdown">05:00</div><div class="rank-row" style="justify-content:center">¡QUE EMPIECE EL RETO!</div>`
  },
-
  versus:{
-  icon:"⚔️",
-  title:"VS BATTLE",
+  icon:"⚔️",title:"VS BATTLE",
   description:"Dos participantes enfrentados.",
   subtitle:"DUELO DEL DIRECTO",
-  content:`
-   <div class="vs-grid">
-    <div class="player">
-     <div>👑</div>
-     <strong>JUGADOR 1</strong>
-     <b>500</b>
-    </div>
-    <div class="vs">VS</div>
-    <div class="player">
-     <div>👑</div>
-     <strong>JUGADOR 2</strong>
-     <b>350</b>
-    </div>
-   </div>`
+  content:`<div class="vs-grid">
+   <div class="player"><div>👑</div><strong>JUGADOR 1</strong><b>500</b></div>
+   <div class="vs">VS</div>
+   <div class="player"><div>👑</div><strong>JUGADOR 2</strong><b>350</b></div>
+  </div>`
  },
-
  games:{
-  icon:"🎮",
-  title:"GAME OVERLAYS",
+  icon:"🎮",title:"GAME OVERLAYS",
   description:"Elementos visuales para los juegos TIK-PRO.",
   subtitle:"GAMING MODE",
-  content:`
-   <div class="ranking">
-    <div class="rank-row"><span>🎮 JUGADOR</span><span class="score">NIVEL 5</span></div>
-    <div class="rank-row"><span>⭐ PUNTUACIÓN</span><span class="score">1250</span></div>
-    <div class="rank-row"><span>🏆 RÉCORD</span><span class="score">NUEVO</span></div>
-   </div>`
+  content:`<div class="ranking">
+   <div class="rank-row"><span>🎮 JUGADOR</span><span class="score">NIVEL 5</span></div>
+   <div class="rank-row"><span>⭐ PUNTUACIÓN</span><span class="score">1250</span></div>
+   <div class="rank-row"><span>🏆 RÉCORD</span><span class="score">NUEVO</span></div>
+  </div>`
  }
 };
 
 let currentType="gifter";
 
-const $=id=>document.getElementById(id);
+/* =========================================
+   ESTILOS Y VISTA PREVIA
+========================================= */
 
 function getSettings(type){
- try{
-  return JSON.parse(localStorage.getItem("tikpro_style_"+type))||{};
- }catch(e){
-  return {};
- }
+ try{return JSON.parse(localStorage.getItem("tikpro_style_"+type))||{}}
+ catch(e){return {}}
 }
 
 function render(type){
  if(!designs[type])return;
-
  currentType=type;
-
  const d=designs[type];
  const s=getSettings(type);
 
@@ -813,7 +327,6 @@ function render(type){
  $("previewTitle").textContent=s.title||d.title;
  $("previewSubtitle").textContent=d.subtitle;
  $("previewContent").innerHTML=d.content;
-
  $("titleInput").value=s.title||d.title;
  $("colorInput").value=s.color||"#00eaff";
  $("secondaryInput").value=s.secondary||"#a855f7";
@@ -821,26 +334,21 @@ function render(type){
  $("brandInput").value=s.brand||"yes";
 
  applyStyle();
+
+ // Si hay datos reales, reemplazan los ejemplos de esta pestaña.
+ updateTikproOverlay();
 }
 
 function applyStyle(){
  const color=$("colorInput").value;
  const secondary=$("secondaryInput").value;
-
  $("previewTitle").style.color=color;
  $("previewTitle").style.fontSize=$("sizeInput").value+"px";
  $("previewTitle").style.textShadow="0 0 15px "+color+"66";
-
  $("symbol").style.filter="drop-shadow(0 0 12px "+secondary+")";
-
- document.querySelector(".brand").style.display=
-  $("brandInput").value==="yes"?"block":"none";
-
+ document.querySelector(".brand").style.display=$("brandInput").value==="yes"?"block":"none";
  document.querySelector(".brand").style.color=secondary;
-
- document.querySelectorAll(".score").forEach(el=>{
-  el.style.color=color;
- });
+ document.querySelectorAll(".score").forEach(el=>el.style.color=color);
 }
 
 function saveStyle(){
@@ -851,21 +359,12 @@ function saveStyle(){
   size:$("sizeInput").value,
   brand:$("brandInput").value
  };
-
  try{
-  localStorage.setItem(
-   "tikpro_style_"+currentType,
-   JSON.stringify(settings)
-  );
-
-  $("previewTitle").textContent=
-   settings.title||designs[currentType].title;
-
+  localStorage.setItem("tikpro_style_"+currentType,JSON.stringify(settings));
+  $("previewTitle").textContent=settings.title||designs[currentType].title;
   applyStyle();
   alert("¡Estilo guardado correctamente!");
- }catch(e){
-  alert("No se pudo guardar el estilo en este navegador.");
- }
+ }catch(e){alert("No se pudo guardar el estilo en este navegador.")}
 }
 
 function resetStyle(){
@@ -883,23 +382,128 @@ function getOverlayUrl(){
 
 async function copyOverlay(){
  const url=getOverlayUrl();
-
  try{
   await navigator.clipboard.writeText(url);
   alert("¡Enlace transparente copiado! Añádelo como fuente de navegador.");
- }catch(e){
-  prompt("Copia este enlace:",url);
- }
+ }catch(e){prompt("Copia este enlace:",url)}
 }
 
-function openDirect(){
- location.href=getOverlayUrl();
+function openDirect(){location.href=getOverlayUrl()}
+
+/* =========================================
+   SUPABASE: RANKINGS
+========================================= */
+
+function updateTikproOverlay(){
+ if(!tikproEvents.length)return;
+
+ let relevant=[];
+
+ if(currentType==="gifter"||currentType==="gifts"){
+  relevant=tikproEvents.filter(e=>e.event_type==="gift");
+ }else if(currentType==="likes"){
+  relevant=tikproEvents.filter(e=>e.event_type==="like");
+ }else{
+  return;
+ }
+
+ // Si no hay registros para esta categoría, conservamos el ejemplo.
+ if(!relevant.length)return;
+
+ const grouped={};
+
+ relevant.forEach(event=>{
+  let name;
+  let amount;
+
+  if(currentType==="gifts"){
+   name=event.gift_name||"Regalo";
+   amount=Number(event.gift_count||1);
+  }else{
+   name=event.username||"Usuario";
+   amount=currentType==="gifter"
+    ?Number(event.gift_count||1)
+    :Number(event.like_count||0);
+  }
+
+  if(!Number.isFinite(amount)||amount<=0)return;
+  grouped[name]=(grouped[name]||0)+amount;
+ });
+
+ const ranking=Object.entries(grouped)
+  .sort((a,b)=>b[1]-a[1])
+  .slice(0,3);
+
+ if(!ranking.length)return;
+
+ const medals=["🥇","🥈","🥉"];
+ $("previewContent").innerHTML=`
+  <div class="ranking">
+   ${ranking.map(([name,amount],index)=>`
+    <div class="rank-row">
+     <span>${medals[index]} ${escapeHTML(name)}</span>
+     <span class="score">${currentType==="likes"?"❤️ ":"💎 "}${amount.toLocaleString("es-ES")}</span>
+    </div>
+   `).join("")}
+  </div>
+ `;
+ applyStyle();
 }
+
+async function loadTikproEvents(){
+ if(!tikproDB)return;
+
+ const {data,error}=await tikproDB
+  .from("tikpro_events")
+  .select("id,event_type,username,gift_name,gift_count,like_count,created_at")
+  .order("created_at",{ascending:false})
+  .limit(500);
+
+ if(error){
+  console.error("TIK-PRO Supabase:",error.message);
+  setConnectionStatus("Error leyendo eventos: "+error.message,"error");
+  return;
+ }
+
+ tikproEvents=(data||[]).reverse();
+ updateTikproOverlay();
+ setConnectionStatus("Conectado · "+tikproEvents.length+" eventos cargados","ok");
+}
+
+function connectTikproRealtime(){
+ if(!tikproDB)return;
+
+ realtimeChannel=tikproDB
+  .channel("tikpro-live-events")
+  .on("postgres_changes",{
+   event:"INSERT",
+   schema:"public",
+   table:"tikpro_events"
+  },payload=>{
+   tikproEvents.push(payload.new);
+
+   if(tikproEvents.length>500)tikproEvents.shift();
+
+   updateTikproOverlay();
+   setConnectionStatus("Conectado · Evento nuevo recibido","ok");
+  })
+  .subscribe(status=>{
+   console.log("TIK-PRO Realtime:",status);
+
+   if(status==="SUBSCRIBED"){
+    setConnectionStatus("Conectado · Realtime activo","ok");
+   }else if(status==="CHANNEL_ERROR"||status==="TIMED_OUT"){
+    setConnectionStatus("No se pudo conectar a Realtime. Revisa Supabase.","error");
+   }
+  });
+}
+
+/* =========================================
+   INICIO
+========================================= */
 
 document.querySelectorAll(".overlay-tab").forEach(btn=>{
- btn.addEventListener("click",()=>{
-  render(btn.dataset.type);
- });
+ btn.addEventListener("click",()=>render(btn.dataset.type));
 });
 
 ["titleInput","colorInput","secondaryInput","sizeInput","brandInput"].forEach(id=>{
@@ -919,7 +523,17 @@ if(mode==="directo"){
  document.documentElement.classList.add("live-mode");
  document.body.classList.add("live-mode");
 }
-</script>
 
+/* La clave debe ser la publishable, nunca una sb_secret. */
+if(SUPABASE_KEY==="PEGA_AQUI_TU_CLAVE_SB_PUBLISHABLE"){
+ setConnectionStatus("Falta configurar la clave publishable de Supabase.","error");
+}else if(window.supabase){
+ tikproDB=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+ loadTikproEvents();
+ connectTikproRealtime();
+}else{
+ setConnectionStatus("No se pudo cargar la librería de Supabase.","error");
+}
+</script>
 </body>
 </html>
