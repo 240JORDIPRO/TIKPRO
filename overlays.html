@@ -74,62 +74,20 @@ footer{text-align:center;padding:25px;border-top:1px solid #ffffff12;color:#777;
 .connection-status{font-size:11px;color:#aaa;margin-top:12px;line-height:1.5}
 .connection-status.ok{color:#7dffb0}
 .connection-status.error{color:#ff8585}
-
-.combined-grid{
- display:grid;
- grid-template-columns:1fr 1fr;
- gap:16px;
- margin-top:22px;
- text-align:left;
-}
-.combined-panel{
- padding:15px;
- border:1px solid #ffffff20;
- border-radius:14px;
- background:#ffffff08;
- min-width:0;
-}
+.combined-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:22px;text-align:left}
+.combined-panel{padding:15px;border:1px solid #ffffff20;border-radius:14px;background:#ffffff08;min-width:0}
 .combined-panel.likes{border-color:#00eaff55}
 .combined-panel.gifter{border-color:#a855f755}
-.panel-title{
- font-size:17px;
- font-weight:1000;
- text-align:center;
- margin-bottom:5px;
-}
+.panel-title{font-size:17px;font-weight:1000;text-align:center;margin-bottom:5px}
 .likes .panel-title{color:var(--blue)}
 .gifter .panel-title{color:var(--purple)}
-.panel-subtitle{
- text-align:center;
- font-size:9px;
- letter-spacing:2px;
- color:#aaa;
-}
+.panel-subtitle{text-align:center;font-size:9px;letter-spacing:2px;color:#aaa}
 .combined-panel .ranking{gap:7px;margin-top:15px}
-.combined-panel .rank-row{
- font-size:11px;
- padding:10px 8px;
-}
+.combined-panel .rank-row{font-size:11px;padding:10px 8px}
 .combined-panel .score{white-space:nowrap}
-.empty-ranking{
- text-align:center;
- color:#aaa;
- font-size:11px;
- padding:18px 5px;
-}
-.live-badge{
- display:inline-block;
- padding:5px 10px;
- background:#ff28551b;
- border:1px solid #ff285566;
- color:#ff809c;
- border-radius:30px;
- font-size:9px;
- font-weight:900;
- letter-spacing:2px;
- margin-top:8px;
-}
-
+.empty-ranking{text-align:center;color:#aaa;font-size:11px;padding:18px 5px}
+.live-badge{display:inline-block;padding:5px 10px;background:#ff28551b;border:1px solid #ff285566;color:#ff809c;border-radius:30px;font-size:9px;font-weight:900;letter-spacing:2px;margin-top:8px}
+.session-info{font-size:10px;color:#b9b6ce;margin-top:10px;letter-spacing:1px}
 html.live-mode,body.live-mode{background:transparent!important;background-color:transparent!important;margin:0!important;padding:0!important;width:100%;min-height:100vh;overflow:hidden}
 body.live-mode .navbar,body.live-mode .intro,body.live-mode .overlay-menu,body.live-mode .editor-head,body.live-mode .settings,body.live-mode .notice,body.live-mode footer{display:none!important}
 body.live-mode .container{width:100%;max-width:none;margin:0;padding:0}
@@ -146,7 +104,6 @@ body.live-mode .combined-panel{background:transparent!important}
 body.live-mode .combined-panel.likes{border-color:#00eaff55}
 body.live-mode .combined-panel.gifter{border-color:#a855f755}
 body.live-mode .panel-subtitle{color:#ddd;text-shadow:0 2px 5px #000}
-
 @media(max-width:750px){
  .editor-grid{grid-template-columns:1fr}
  .preview-box{min-height:380px}
@@ -206,6 +163,7 @@ body.live-mode .panel-subtitle{color:#ddd;text-shadow:0 2px 5px #000}
     <h2 id="previewTitle">TOP LIVE</h2>
     <div class="overlay-subtitle" id="previewSubtitle">LOS MEJORES DEL DIRECTO</div>
     <div id="previewContent"></div>
+    <div class="session-info" id="sessionInfo"></div>
     <div class="brand">TIK-PRO</div>
    </div>
   </div>
@@ -252,7 +210,7 @@ body.live-mode .panel-subtitle{color:#ddd;text-shadow:0 2px 5px #000}
 </section>
 
 <div class="notice">
- <strong>IMPORTANTE:</strong> TOP LIVE suma los eventos guardados en Supabase. Para TOP LIKES, like_count debe contener los likes nuevos de cada evento. Para TOP GIFTER, gift_count debe contener el valor de las monedas del regalo, no solamente el número de regalos. Los eventos reales de TikTok necesitan una fuente autorizada.
+ <strong>SESIONES TIK-PRO:</strong> Los rankings TOP LIVE, TOP LIKES, TOP GIFTER y TOP REGALOS solo muestran eventos de la sesión activa. Los eventos antiguos permanecen guardados en Supabase. Los datos reales de TikTok necesitan una fuente autorizada.
 </div>
 </main>
 
@@ -263,11 +221,13 @@ body.live-mode .panel-subtitle{color:#ddd;text-shadow:0 2px 5px #000}
 const SUPABASE_URL = "https://etyruszkrrdsqadenuxp.supabase.co";
 const SUPABASE_KEY = "sb_publishable_lOnZ7Zy8vJKjSzsAqUIkKw_q4hnUzRR";
 
-let tikproDB = null;
-let tikproEvents = [];
-let realtimeChannel = null;
+let tikproDB=null;
+let tikproEvents=[];
+let realtimeChannel=null;
+let activeSessionId=null;
+let activeSessionName="";
 
-const $ = id => document.getElementById(id);
+const $=id=>document.getElementById(id);
 
 function setConnectionStatus(message,type=""){
  const el=$("connectionStatus");
@@ -286,58 +246,34 @@ const designs={
  live:{
   icon:"🏆",title:"TOP LIVE",
   description:"Ranking conjunto de likes y monedas de regalos.",
-  subtitle:"LOS MEJORES DEL DIRECTO",
-  combined:true
+  subtitle:"LOS MEJORES DEL DIRECTO",combined:true
  },
  gifter:{
   icon:"♔",title:"TOP GIFTER",
-  description:"Clasificación por monedas de regalos recibidos.",
-  subtitle:"TOP CONTRIBUIDORES",
-  content:`<div class="ranking">
-   <div class="rank-row"><span>🥇 JUGADOR 1</span><span class="score">💎 500</span></div>
-   <div class="rank-row"><span>🥈 JUGADOR 2</span><span class="score">💎 300</span></div>
-   <div class="rank-row"><span>🥉 JUGADOR 3</span><span class="score">💎 150</span></div>
-  </div>`
+  description:"Clasificación por monedas de regalos.",
+  subtitle:"TOP CONTRIBUIDORES",content:""
  },
  gifts:{
   icon:"🎁",title:"TOP REGALOS",
   description:"Ranking de los regalos recibidos.",
-  subtitle:"REGALOS DESTACADOS",
-  content:`<div class="ranking">
-   <div class="rank-row"><span>🎁 JUGADOR 1</span><span class="score">10 REGALOS</span></div>
-   <div class="rank-row"><span>🌹 JUGADOR 2</span><span class="score">8 REGALOS</span></div>
-   <div class="rank-row"><span>❤️ JUGADOR 3</span><span class="score">5 REGALOS</span></div>
-  </div>`
+  subtitle:"REGALOS DESTACADOS",content:""
  },
  streak:{
   icon:"⚡",title:"TOP RACHAS",
   description:"Las mejores rachas de los participantes.",
   subtitle:"BEST STREAK",
-  content:`<div class="ranking">
-   <div class="rank-row"><span>🥇 JUGADOR 1</span><span class="score">25 X</span></div>
-   <div class="rank-row"><span>🥈 JUGADOR 2</span><span class="score">18 X</span></div>
-   <div class="rank-row"><span>🥉 JUGADOR 3</span><span class="score">12 X</span></div>
-  </div>`
+  content:`<div class="empty-ranking">Esperando datos de rachas...</div>`
  },
  likes:{
   icon:"❤️",title:"TOP LIKES",
   description:"Clasificación de likes enviados.",
-  subtitle:"LIKES DEL DIRECTO",
-  content:`<div class="ranking">
-   <div class="rank-row"><span>🥇 JUGADOR 1</span><span class="score">850</span></div>
-   <div class="rank-row"><span>🥈 JUGADOR 2</span><span class="score">620</span></div>
-   <div class="rank-row"><span>🥉 JUGADOR 3</span><span class="score">410</span></div>
-  </div>`
+  subtitle:"LIKES DEL DIRECTO",content:""
  },
  wins:{
   icon:"🏆",title:"WINS",
   description:"Victorias y récords de los participantes.",
   subtitle:"VICTORIAS DE LA PARTIDA",
-  content:`<div class="ranking">
-   <div class="rank-row"><span>🥇 JUGADOR 1</span><span class="score">12 WINS</span></div>
-   <div class="rank-row"><span>🥈 JUGADOR 2</span><span class="score">8 WINS</span></div>
-   <div class="rank-row"><span>🥉 JUGADOR 3</span><span class="score">5 WINS</span></div>
-  </div>`
+  content:`<div class="empty-ranking">Esperando datos de partidas...</div>`
  },
  timer:{
   icon:"⏱️",title:"CUENTA ATRÁS",
@@ -349,21 +285,13 @@ const designs={
   icon:"⚔️",title:"VS BATTLE",
   description:"Dos participantes enfrentados.",
   subtitle:"DUELO DEL DIRECTO",
-  content:`<div class="vs-grid">
-   <div class="player"><div>👑</div><strong>JUGADOR 1</strong><b>500</b></div>
-   <div class="vs">VS</div>
-   <div class="player"><div>👑</div><strong>JUGADOR 2</strong><b>350</b></div>
-  </div>`
+  content:`<div class="vs-grid"><div class="player"><div>👑</div><strong>JUGADOR 1</strong><b>0</b></div><div class="vs">VS</div><div class="player"><div>👑</div><strong>JUGADOR 2</strong><b>0</b></div></div>`
  },
  games:{
   icon:"🎮",title:"GAME OVERLAYS",
   description:"Elementos visuales para los juegos TIK-PRO.",
   subtitle:"GAMING MODE",
-  content:`<div class="ranking">
-   <div class="rank-row"><span>🎮 JUGADOR</span><span class="score">NIVEL 5</span></div>
-   <div class="rank-row"><span>⭐ PUNTUACIÓN</span><span class="score">1250</span></div>
-   <div class="rank-row"><span>🏆 RÉCORD</span><span class="score">NUEVO</span></div>
-  </div>`
+  content:`<div class="empty-ranking">Esperando datos del juego...</div>`
  }
 };
 
@@ -404,13 +332,20 @@ function render(type){
 function applyStyle(){
  const color=$("colorInput").value;
  const secondary=$("secondaryInput").value;
+
  $("previewTitle").style.color=color;
  $("previewTitle").style.fontSize=$("sizeInput").value+"px";
  $("previewTitle").style.textShadow="0 0 15px "+color+"66";
  $("symbol").style.filter="drop-shadow(0 0 12px "+secondary+")";
- document.querySelector(".brand").style.display=$("brandInput").value==="yes"?"block":"none";
+
+ document.querySelector(".brand").style.display=
+  $("brandInput").value==="yes"?"block":"none";
+
  document.querySelector(".brand").style.color=secondary;
- document.querySelectorAll(".score").forEach(el=>el.style.color=color);
+
+ document.querySelectorAll(".score").forEach(el=>{
+  el.style.color=color;
+ });
 }
 
 function saveStyle(){
@@ -421,12 +356,15 @@ function saveStyle(){
   size:$("sizeInput").value,
   brand:$("brandInput").value
  };
+
  try{
   localStorage.setItem("tikpro_style_"+currentType,JSON.stringify(settings));
   $("previewTitle").textContent=settings.title||designs[currentType].title;
   applyStyle();
   alert("¡Estilo guardado correctamente!");
- }catch(e){alert("No se pudo guardar el estilo en este navegador.")}
+ }catch(e){
+  alert("No se pudo guardar el estilo.");
+ }
 }
 
 function resetStyle(){
@@ -447,12 +385,16 @@ async function copyOverlay(){
  try{
   await navigator.clipboard.writeText(url);
   alert("¡Enlace transparente copiado! Añádelo como fuente de navegador.");
- }catch(e){prompt("Copia este enlace:",url)}
+ }catch(e){
+  prompt("Copia este enlace:",url);
+ }
 }
 
-function openDirect(){location.href=getOverlayUrl();}
+function openDirect(){
+ location.href=getOverlayUrl();
+}
 
-/* CÁLCULO DE LOS RANKINGS */
+/* RANKINGS */
 function buildRanking(eventType){
  const grouped={};
 
@@ -462,17 +404,9 @@ function buildRanking(eventType){
   const name=String(event.username||"Usuario").trim();
   if(!name)return;
 
-  let amount=0;
-
-  if(eventType==="gift"){
-   // gift_count contiene el valor de monedas del regalo.
-   amount=Number(event.gift_count||0);
-  }
-
-  if(eventType==="like"){
-   // like_count contiene los likes nuevos de ese evento.
-   amount=Number(event.like_count||0);
-  }
+  const amount=eventType==="gift"
+   ?Number(event.gift_count||0)
+   :Number(event.like_count||0);
 
   if(!Number.isFinite(amount)||amount<=0)return;
 
@@ -486,157 +420,193 @@ function buildRanking(eventType){
 
 function rankingHTML(ranking,kind){
  const medals=["🥇","🥈","🥉"];
+
  if(!ranking.length){
-  return `<div class="empty-ranking">Esperando eventos...</div>`;
+  return `<div class="empty-ranking">Esperando eventos de esta sesión...</div>`;
  }
 
  return `<div class="ranking">
   ${ranking.map(([name,amount],index)=>`
    <div class="rank-row">
     <span>${medals[index]||("#"+(index+1))} ${escapeHTML(name)}</span>
-    <span class="score">
-     ${kind==="likes"?"❤️ ":"💎 "}
-     ${amount.toLocaleString("es-ES")}
-    </span>
+    <span class="score">${kind==="likes"?"❤️ ":"💎 "}${amount.toLocaleString("es-ES")}</span>
    </div>
   `).join("")}
  </div>`;
 }
 
 function renderCombinedRanking(){
- const likes=buildRanking("like");
- const gifter=buildRanking("gift");
-
  $("previewContent").innerHTML=`
   <div class="live-badge">● LIVE RANKING</div>
   <div class="combined-grid">
    <section class="combined-panel likes">
     <div class="panel-title">❤️ TOP LIKES</div>
     <div class="panel-subtitle">LIKES DEL DIRECTO</div>
-    ${rankingHTML(likes,"likes")}
+    ${rankingHTML(buildRanking("like"),"likes")}
    </section>
    <section class="combined-panel gifter">
     <div class="panel-title">🎁 TOP GIFTER</div>
     <div class="panel-subtitle">MONEDAS DE REGALOS</div>
-    ${rankingHTML(gifter,"gifter")}
+    ${rankingHTML(buildRanking("gift"),"gifter")}
    </section>
   </div>
  `;
  applyStyle();
 }
 
-/* ACTUALIZAR EL OVERLAY */
 function updateTikproOverlay(){
- if(!tikproEvents.length)return;
+ $("sessionInfo").textContent=activeSessionId
+  ? "SESIÓN: "+activeSessionName
+  : "SIN SESIÓN ACTIVA";
 
  if(currentType==="live"){
   renderCombinedRanking();
   return;
  }
 
- let relevant=[];
-
- if(currentType==="gifter"||currentType==="gifts"){
-  relevant=tikproEvents.filter(e=>e.event_type==="gift");
- }else if(currentType==="likes"){
-  relevant=tikproEvents.filter(e=>e.event_type==="like");
- }else{
+ if(currentType==="gifter"){
+  $("previewContent").innerHTML=rankingHTML(buildRanking("gift"),"gifter");
+  applyStyle();
   return;
  }
 
- if(!relevant.length)return;
+ if(currentType==="likes"){
+  $("previewContent").innerHTML=rankingHTML(buildRanking("like"),"likes");
+  applyStyle();
+  return;
+ }
 
- const grouped={};
+ if(currentType==="gifts"){
+  const grouped={};
 
- relevant.forEach(event=>{
-  let name;
-  let amount;
+  tikproEvents.filter(e=>e.event_type==="gift").forEach(event=>{
+   const name=String(event.gift_name||"Regalo").trim();
+   const amount=Number(event.gift_count||0);
 
-  if(currentType==="gifts"){
-   name=event.gift_name||"Regalo";
-   amount=Number(event.gift_count||1);
-  }else if(currentType==="gifter"){
-   name=event.username||"Usuario";
-   amount=Number(event.gift_count||0);
-  }else{
-   name=event.username||"Usuario";
-   amount=Number(event.like_count||0);
-  }
+   if(!Number.isFinite(amount)||amount<=0)return;
+   grouped[name]=(grouped[name]||0)+amount;
+  });
 
-  if(!Number.isFinite(amount)||amount<=0)return;
-  grouped[name]=(grouped[name]||0)+amount;
- });
+  const ranking=Object.entries(grouped)
+   .sort((a,b)=>b[1]-a[1])
+   .slice(0,10);
 
- const ranking=Object.entries(grouped)
-  .sort((a,b)=>b[1]-a[1])
-  .slice(0,10);
-
- if(!ranking.length)return;
-
- $("previewContent").innerHTML=rankingHTML(
-  ranking,
-  currentType==="likes"?"likes":"gifter"
- );
-
- applyStyle();
+  $("previewContent").innerHTML=rankingHTML(ranking,"gifter");
+  applyStyle();
+ }
 }
 
-/* LEER SUPABASE */
-async function loadTikproEvents(){
+/* SESIÓN ACTIVA */
+async function loadActiveSession(){
  if(!tikproDB)return;
+
+ const {data:session,error}=await tikproDB
+  .from("tikpro_sessions")
+  .select("id,session_name,status,started_at")
+  .eq("status","active")
+  .order("started_at",{ascending:false})
+  .limit(1)
+  .maybeSingle();
+
+ if(error){
+  console.error("Error buscando sesión:",error.message);
+  setConnectionStatus("Error buscando la sesión activa.","error");
+  return;
+ }
+
+ const newSessionId=session?.id??null;
+
+ if(String(newSessionId)===String(activeSessionId)){
+  return;
+ }
+
+ if(realtimeChannel){
+  await tikproDB.removeChannel(realtimeChannel);
+  realtimeChannel=null;
+ }
+
+ activeSessionId=newSessionId;
+ activeSessionName=session?.session_name||"";
+ tikproEvents=[];
+
+ if(!activeSessionId){
+  updateTikproOverlay();
+  setConnectionStatus("No hay ninguna sesión activa.","error");
+  return;
+ }
+
+ setConnectionStatus("Cargando sesión: "+activeSessionName+"...");
+ await loadTikproEvents();
+ connectTikproRealtime();
+}
+
+/* CARGAR EVENTOS DE LA SESIÓN */
+async function loadTikproEvents(){
+ if(!tikproDB||!activeSessionId)return;
+
+ const sessionId=activeSessionId;
 
  const {data,error}=await tikproDB
   .from("tikpro_events")
-  .select("id,event_type,username,gift_name,gift_count,like_count,created_at")
+  .select("id,session_id,event_type,username,gift_name,gift_count,like_count,created_at")
+  .eq("session_id",sessionId)
   .order("created_at",{ascending:false})
   .limit(500);
 
  if(error){
-  console.error("TIK-PRO Supabase:",error.message);
-  setConnectionStatus("Error leyendo eventos: "+error.message,"error");
+  console.error("Error leyendo eventos:",error.message);
+  setConnectionStatus("Error leyendo eventos de la sesión.","error");
   return;
  }
+
+ if(String(activeSessionId)!==String(sessionId))return;
 
  tikproEvents=(data||[]).reverse();
  updateTikproOverlay();
 
  setConnectionStatus(
-  "Conectado · "+tikproEvents.length+" eventos cargados",
+  "Conectado · "+activeSessionName+" · "+tikproEvents.length+" eventos",
   "ok"
  );
 }
 
-/* RECIBIR EVENTOS EN TIEMPO REAL */
+/* REALTIME */
 function connectTikproRealtime(){
- if(!tikproDB)return;
+ if(!tikproDB||!activeSessionId)return;
+
+ const sessionId=activeSessionId;
 
  realtimeChannel=tikproDB
-  .channel("tikpro-live-events")
+  .channel("tikpro-session-"+sessionId)
   .on("postgres_changes",{
    event:"INSERT",
    schema:"public",
-   table:"tikpro_events"
+   table:"tikpro_events",
+   filter:"session_id=eq."+sessionId
   },payload=>{
-   // Cada INSERT se añade una sola vez por su ID.
    const incoming=payload.new;
+
+   if(String(incoming.session_id)!==String(activeSessionId))return;
    if(tikproEvents.some(e=>String(e.id)===String(incoming.id)))return;
 
    tikproEvents.push(incoming);
 
-   if(tikproEvents.length>500){
-    tikproEvents.shift();
-   }
+   if(tikproEvents.length>500)tikproEvents.shift();
 
    updateTikproOverlay();
-   setConnectionStatus("Conectado · Evento nuevo recibido","ok");
+
+   setConnectionStatus(
+    "Conectado · "+activeSessionName+" · Evento nuevo recibido",
+    "ok"
+   );
   })
   .subscribe(status=>{
    console.log("TIK-PRO Realtime:",status);
 
    if(status==="SUBSCRIBED"){
-    setConnectionStatus("Conectado · Realtime activo","ok");
+    setConnectionStatus("Conectado · "+activeSessionName+" · Realtime activo","ok");
    }else if(status==="CHANNEL_ERROR"||status==="TIMED_OUT"){
-    setConnectionStatus("No se pudo conectar a Realtime. Revisa Supabase.","error");
+    setConnectionStatus("Error de Realtime. Revisa Supabase.","error");
    }
   });
 }
@@ -664,12 +634,14 @@ if(mode==="directo"){
  document.body.classList.add("live-mode");
 }
 
-if(!SUPABASE_KEY || SUPABASE_KEY.includes("PEGA_AQUI")){
+if(!SUPABASE_KEY||SUPABASE_KEY.includes("PEGA_AQUI")){
  setConnectionStatus("Falta configurar la clave publishable de Supabase.","error");
 }else if(window.supabase){
  tikproDB=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
- loadTikproEvents();
- connectTikproRealtime();
+ loadActiveSession();
+
+ // Detectar nuevas sesiones o el cierre de la actual.
+ setInterval(loadActiveSession,10000);
 }else{
  setConnectionStatus("No se pudo cargar la librería de Supabase.","error");
 }
