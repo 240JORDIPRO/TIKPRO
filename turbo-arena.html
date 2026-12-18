@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Turbo Arena</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#87ceeb;--card:rgba(255,255,255,.9);--fg:#0b2a44;--acc:#ff6b2c;--acc2:#ffb703}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--card:rgba(19,32,48,.9);--fg:#f2f7ff;--acc:#ff8a4c;--acc2:#ffc233}}
+:root[data-theme="dark"]{--card:rgba(19,32,48,.9);--fg:#f2f7ff;--acc:#ff8a4c;--acc2:#ffc233}
+html,body{height:100%;margin:0}
+,::before,*::after{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow:hidden;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+#c{position:fixed;inset:0;width:100%;height:100%;display:block}
+#hud{position:fixed;left:0;right:0;top:env(safe-area-inset-top,0px);display:flex;gap:8px;padding:10px 12px;z-index:3;pointer-events:none}
+.chip{background:var(--card);border-radius:12px;padding:6px 10px;font-size:14px;font-weight:700}
+#lb{position:fixed;left:12px;top:calc(env(safe-area-inset-top,0px) + 54px);background:var(--card);border-radius:12px;padding:6px 10px;font-size:12px;font-weight:700;line-height:1.5;z-index:3;pointer-events:none;min-width:120px}
+#feed{position:fixed;right:12px;top:calc(env(safe-area-inset-top,0px) + 54px);display:flex;flex-direction:column;gap:4px;align-items:flex-end;z-index:3;pointer-events:none;max-width:60%}
+#feed div{background:var(--card);border-radius:10px;padding:5px 9px;font-size:12px;font-weight:700}
+#cd{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;font-size:120px;font-weight:900;color:#fff;text-shadow:0 4px 18px rgba(0,0,0,.6);z-index:4;pointer-events:none}
+#ctl{position:fixed;left:0;right:0;bottom:calc(env(safe-area-inset-bottom,0px) + 10px);display:flex;flex-direction:column;gap:6px;align-items:center;z-index:4}
+.row{display:flex;gap:6px;justify-content:center;align-items:center}
+input{font:inherit;font-size:15px;padding:8px 10px;border-radius:12px;border:0;width:140px;background:var(--card);color:var(--fg)}
+button{font:inherit;font-weight:700;font-size:16px;background:linear-gradient(90deg,var(--acc),var(--acc2));color:#fff;border:0;border-radius:12px;padding:9px 12px;cursor:pointer}
+#ov{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:safe center;overflow:auto;text-align:center;background:rgba(8,20,30,.8);color:#fff;padding:24px;gap:10px;z-index:6}
+#ov h1{margin:0;font-siz
