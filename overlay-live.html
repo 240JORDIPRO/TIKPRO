@@ -8,122 +8,316 @@
 
 <style>
 *{box-sizing:border-box}
-body{margin:0;padding:6px;background:transparent;color:white;font-family:Arial,sans-serif}
-.panel{width:300px;padding:12px;border:1px solid #5548ff;border-radius:15px;background:linear-gradient(140deg,rgba(10,15,38,.96),rgba(35,15,65,.96));box-shadow:0 0 20px rgba(73,59,155,.35)}
-.brand{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
-.logo{font-size:19px;font-weight:900;letter-spacing:2px}
+
+body{
+ margin:0;
+ padding:6px;
+ background:transparent;
+ color:white;
+ font-family:Arial,sans-serif;
+}
+
+.panel{
+ width:300px;
+ padding:12px;
+ border:1px solid #5548ff;
+ border-radius:15px;
+ background:linear-gradient(140deg,rgba(10,15,38,.96),rgba(35,15,65,.96));
+ box-shadow:0 0 20px rgba(73,59,155,.35);
+}
+
+.brand{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ margin-bottom:12px;
+}
+
+.logo{
+ font-size:19px;
+ font-weight:900;
+ letter-spacing:2px;
+}
+
 .logo span{color:#00d9ff}
-.live{font-size:10px;color:#ff557d;border:1px solid #ff557d;padding:4px 7px;border-radius:20px}
+
+.live{
+ font-size:10px;
+ color:#ff557d;
+ border:1px solid #ff557d;
+ padding:4px 7px;
+ border-radius:20px;
+}
+
 .section{margin-top:11px}
-.heading{font-size:12px;font-weight:900;letter-spacing:1.3px;color:#00d9ff;margin-bottom:7px}
-.item{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 8px;margin:5px 0;border-radius:9px;background:rgba(255,255,255,.07);border:1px solid rgba(120,100,255,.2)}
-.user{font-size:12px;font-weight:bold;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.coins{flex-shrink:0;color:#ffe16a;font-size:12px;font-weight:900;background:rgba(255,190,40,.12);border:1px solid rgba(255,210,80,.35);border-radius:7px;padding:5px 7px}
-.likes{color:#ff75b5;background:rgba(255,70,150,.1);border-color:rgba(255,100,170,.3)}
-.empty{font-size:11px;color:#aaa;padding:8px}
-.status{margin-top:10px;font-size:9px;color:#9da5c9;text-align:center;overflow-wrap:anywhere}
+
+.heading{
+ font-size:12px;
+ font-weight:900;
+ letter-spacing:1.3px;
+ color:#00d9ff;
+ margin-bottom:7px;
+}
+
+.item{
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:8px;
+ padding:7px 8px;
+ margin:5px 0;
+ border-radius:9px;
+ background:rgba(255,255,255,.07);
+ border:1px solid rgba(120,100,255,.2);
+}
+
+.user{
+ font-size:12px;
+ font-weight:bold;
+ overflow:hidden;
+ text-overflow:ellipsis;
+ white-space:nowrap;
+}
+
+.coins{
+ flex-shrink:0;
+ color:#ffe16a;
+ font-size:12px;
+ font-weight:900;
+ background:rgba(255,190,40,.12);
+ border:1px solid rgba(255,210,80,.35);
+ border-radius:7px;
+ padding:5px 7px;
+}
+
+.likes{
+ color:#ff75b5;
+ background:rgba(255,70,150,.1);
+ border-color:rgba(255,100,170,.3);
+}
+
+.empty{
+ font-size:11px;
+ color:#aaa;
+ padding:8px;
+}
+
+.status{
+ margin-top:10px;
+ font-size:9px;
+ color:#9da5c9;
+ text-align:center;
+ overflow-wrap:anywhere;
+}
+
+.status.ok{color:#42ff9e}
+.status.error{color:#ff557d}
 </style>
 </head>
 
 <body>
+
 <div class="panel">
-  <div class="brand">
-    <div class="logo">TIK-<span>PRO</span></div>
-    <div class="live">● LIVE</div>
-  </div>
 
-  <div class="section">
-    <div class="heading">💎 TOP DONADORES</div>
-    <div id="gifts"><div class="empty">Cargando...</div></div>
-  </div>
+ <div class="brand">
+  <div class="logo">TIK-<span>PRO</span></div>
+  <div class="live">● LIVE</div>
+ </div>
 
-  <div class="section">
-    <div class="heading">❤️ TOP LIKES</div>
-    <div id="likes"><div class="empty">Cargando...</div></div>
+ <div class="section">
+  <div class="heading">💎 TOP DONADORES</div>
+  <div id="gifts">
+   <div class="empty">Conectando...</div>
   </div>
+ </div>
 
-  <div class="status" id="status">Conectando con TIK-PRO...</div>
+ <div class="section">
+  <div class="heading">❤️ TOP LIKES</div>
+  <div id="likes">
+   <div class="empty">Conectando...</div>
+  </div>
+ </div>
+
+ <div class="status" id="status">
+  Conectando con TIK-PRO...
+ </div>
+
 </div>
 
 <script>
-const SUPABASE_URL = "https://etyruszkrrdsqadenuxp.supabase.co";
-const SUPABASE_KEY = "sb_publishable_lOnZ7Zy8vJKjSzsAqUIkKw_q4hnUzRR";
+"use strict";
 
-// Token de la sesión DIRECTO DE PRUEBA
-const OVERLAY_TOKEN = "5bbfa505-999f-43e1-b792-04b1faa23c30";
+/* =====================================
+   CONFIGURACIÓN SUPABASE
+===================================== */
 
-let actualizando = false;
+const SUPABASE_URL =
+ "https://etyruszkrrdsqadenuxp.supabase.co";
+
+const SUPABASE_KEY =
+ "sb_publishable_lOnZ7Zy8vJKjSzsAqUIkKw_q4hnUzRR";
+
+/*
+ Token de lectura del overlay.
+ Si se regenera en Supabase, hay que
+ sustituirlo aquí por el nuevo.
+*/
+
+const OVERLAY_TOKEN =
+ "5bbfa505-999f-43e1-b792-04b1faa23c30";
+
+const FUNCTION_URL =
+ SUPABASE_URL + "/functions/v1/tikpro-events";
+
+let actualizando=false;
+
+/* =====================================
+   SEGURIDAD DE TEXTO
+===================================== */
 
 function safe(value){
-  return String(value).replace(/[&<>"']/g,c=>({
-    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
-  })[c]);
+ return String(value).replace(/[&<>"']/g,c=>({
+  "&":"&amp;",
+  "<":"&lt;",
+  ">":"&gt;",
+  '"':"&quot;",
+  "'":"&#39;"
+ })[c]);
 }
+
+/* =====================================
+   MOSTRAR RANKINGS
+===================================== */
 
 function render(datos,id,tipo){
-  const lista = Object.entries(datos || {})
-    .sort((a,b)=>b[1]-a[1])
-    .slice(0,5);
 
-  const elemento = document.getElementById(id);
+ const elemento=document.getElementById(id);
 
-  if(!lista.length){
-    elemento.innerHTML='<div class="empty">Esperando eventos...</div>';
-    return;
-  }
+ const lista=Object.entries(datos||{})
+  .sort((a,b)=>Number(b[1])-Number(a[1]))
+  .slice(0,5);
 
-  elemento.innerHTML = lista.map(([nombre,total],i)=>`
-    <div class="item">
-      <span class="user">${i+1}. ${safe(nombre)}</span>
-      <span class="coins ${tipo==="likes"?"likes":""}">
-        ${tipo==="likes"?"❤️":"💎"}
-        ${Number(total).toLocaleString("es-ES")}
-        ${tipo==="gifts"?"monedas":""}
-      </span>
-    </div>
-  `).join("");
+ if(!lista.length){
+  elemento.innerHTML=
+   '<div class="empty">Esperando eventos...</div>';
+  return;
+ }
+
+ elemento.innerHTML=lista.map(([nombre,total],i)=>`
+
+  <div class="item">
+
+   <span class="user">
+    ${i+1}. ${safe(nombre)}
+   </span>
+
+   <span class="coins ${tipo==="likes"?"likes":""}">
+    ${tipo==="likes"?"❤️":"💎"}
+    ${Number(total).toLocaleString("es-ES")}
+    ${tipo==="gifts"?"monedas":""}
+   </span>
+
+  </div>
+
+ `).join("");
 }
+
+/* =====================================
+   ESTADO DE CONEXIÓN
+===================================== */
+
+function setStatus(message,type=""){
+ const status=document.getElementById("status");
+
+ status.textContent=message;
+ status.className="status "+type;
+}
+
+/* =====================================
+   CONSULTAR OVERLAY
+===================================== */
 
 async function update(){
-  if(actualizando)return;
-  actualizando=true;
 
-  const status=document.getElementById("status");
+ if(actualizando)return;
 
-  try{
-    const url = SUPABASE_URL +
-      "/functions/v1/tikpro-events?action=overlay&token=" +
-      encodeURIComponent(OVERLAY_TOKEN);
+ actualizando=true;
 
-    const response=await fetch(url,{
-      method:"GET",
-      headers:{
-        "apikey":SUPABASE_KEY,
-        "Authorization":"Bearer "+SUPABASE_KEY
-      }
-    });
+ try{
 
-    const result=await response.json();
+  const url=
+   FUNCTION_URL+
+   "?action=overlay&token="+
+   encodeURIComponent(OVERLAY_TOKEN);
 
-    if(!response.ok || !result.success){
-      throw new Error(result.error || "No se pudo cargar el overlay");
-    }
+  const response=await fetch(url,{
+   method:"GET",
+   headers:{
+    "apikey":SUPABASE_KEY,
+    "Authorization":"Bearer "+SUPABASE_KEY,
+    "Content-Type":"application/json"
+   },
+   cache:"no-store"
+  });
 
-    render(result.gifts,"gifts","gifts");
-    render(result.likes,"likes","likes");
+  const contentType=
+   response.headers.get("content-type")||"";
 
-    status.textContent="● CONECTADO · "+result.session;
-
-  }catch(error){
-    console.error("TIK-PRO:",error);
-    status.textContent="ERROR: "+error.message;
-  }finally{
-    actualizando=false;
+  if(!contentType.includes("application/json")){
+   throw new Error(
+    "El servidor no ha devuelto una respuesta JSON."
+   );
   }
+
+  const result=await response.json();
+
+  if(!response.ok){
+   throw new Error(
+    result.error||
+    "Error del servidor: "+response.status
+   );
+  }
+
+  if(!result.success){
+   throw new Error(
+    result.error||"No se pudo cargar el ranking."
+   );
+  }
+
+  render(result.gifts,"gifts","gifts");
+  render(result.likes,"likes","likes");
+
+  setStatus(
+   "● CONECTADO · "+(result.session||"TIK-PRO LIVE"),
+   "ok"
+  );
+
+ }catch(error){
+
+  console.error("TIK-PRO OVERLAY:",error);
+
+  setStatus(
+   "ERROR: "+(error.message||"Error de conexión"),
+   "error"
+  );
+
+ }finally{
+
+  actualizando=false;
+
+ }
+
 }
 
+/* =====================================
+   INICIO Y ACTUALIZACIÓN AUTOMÁTICA
+===================================== */
+
 update();
+
 setInterval(update,3000);
+
 </script>
+
 </body>
 </html>
