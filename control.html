@@ -630,9 +630,7 @@ footer{
      maxlength="30">
    </div>
 
-   <button class="full" id="saveStreamer">
-    GUARDAR USUARIO
-   </button>
+   <button class="full" id="saveStreamer">GUARDAR USUARIO</button>
 
    <p class="info-line">
     Usuario configurado:
@@ -684,9 +682,7 @@ footer{
     </div>
    </div>
 
-   <span class="status-badge stopped" id="gameStatus">
-    DETENIDA
-   </span>
+   <span class="status-badge stopped" id="gameStatus">DETENIDA</span>
   </div>
 
   <div class="button-row">
@@ -700,8 +696,32 @@ footer{
   </p>
  </section>
 
+ <!-- NUEVO SISTEMA DE RANKING -->
  <section class="section">
-  <div class="tag">04 · EVENTOS</div>
+  <div class="tag">04 · RANKING LIVE</div>
+  <h2>🏆 CONTROL DE TU TOP</h2>
+
+  <div class="status-card">
+   <div>
+    <div class="status-title">Tu sesión de TIK-PRO</div>
+    <div class="status-description" id="rankingSession">
+     Comprobando tu cuenta y tu sesión...
+    </div>
+   </div>
+   <span class="status-badge" id="rankingBadge">CARGANDO</span>
+  </div>
+
+  <button class="danger full" id="resetRanking" disabled>
+   ↻ REINICIAR TOP LIVE
+  </button>
+
+  <p class="info-line" id="rankingMessage">
+   El reinicio conserva el historial de eventos y solo afecta al TOP de tu sesión.
+  </p>
+ </section>
+
+ <section class="section">
+  <div class="tag">05 · EVENTOS</div>
   <h2>🎁 SIMULADOR DE INTERACCIONES</h2>
 
   <p class="subtitle" style="margin-bottom:20px">
@@ -709,22 +729,17 @@ footer{
   </p>
 
   <div class="actions-grid">
-
    <button class="action-button" id="addLike">
-    <span>❤️</span>
-    ENVIAR LIKE
+    <span>❤️</span>ENVIAR LIKE
    </button>
 
    <button class="action-button secondary" id="addComment">
-    <span>💬</span>
-    ENVIAR COMENTARIO
+    <span>💬</span>ENVIAR COMENTARIO
    </button>
 
    <button class="action-button success" id="addGift">
-    <span>🎁</span>
-    ENVIAR REGALO
+    <span>🎁</span>ENVIAR REGALO
    </button>
-
   </div>
 
   <p class="info-line">
@@ -733,7 +748,7 @@ footer{
  </section>
 
  <section class="section">
-  <div class="tag">05 · AUDIENCIA</div>
+  <div class="tag">06 · AUDIENCIA</div>
   <h2>👀 ESPECTADORES DE PRUEBA</h2>
 
   <div class="field">
@@ -746,7 +761,7 @@ footer{
  </section>
 
  <section class="section">
-  <div class="tag">06 · REGISTRO</div>
+  <div class="tag">07 · REGISTRO</div>
   <h2>📡 REGISTRO DE ACTIVIDAD</h2>
 
   <div class="activity" id="activity">
@@ -762,29 +777,22 @@ footer{
  </section>
 
  <section class="section">
-  <div class="tag">07 · NAVEGACIÓN</div>
+  <div class="tag">08 · NAVEGACIÓN</div>
   <h2>🔗 ACCESOS RÁPIDOS</h2>
 
   <div class="button-row">
-   <button onclick="location.href='overlays.html'">
-    ABRIR OVERLAYS ↗
-   </button>
-
-   <button class="secondary" onclick="location.href='index.html'">
-    PÁGINA PRINCIPAL ↗
-   </button>
-
-   <button class="neutral" onclick="location.href='cuenta.html'">
-    MI CUENTA ↗
-   </button>
+   <button onclick="location.href='overlays.html'">ABRIR OVERLAYS ↗</button>
+   <button class="secondary" onclick="location.href='index.html'">PÁGINA PRINCIPAL ↗</button>
+   <button class="neutral" onclick="location.href='cuenta.html'">MI CUENTA ↗</button>
   </div>
  </section>
 
  <div class="notice">
   <strong>INFORMACIÓN DEL SISTEMA</strong><br>
-  TIK-PRO guarda la configuración en este navegador y permite comunicar el panel con los juegos que incorporen su receptor de eventos.
-  Las estadísticas y las interacciones de esta versión son simuladas.
-  Para recibir datos reales de TikTok LIVE hace falta conectar una fuente de eventos compatible y autorizada.
+  TIK-PRO guarda la configuración de este panel en el navegador.
+  El ranking LIVE se consulta mediante Supabase y se reinicia sin borrar el historial.
+  Las interacciones del simulador son de demostración.
+  Para recibir datos reales de TikTok LIVE hace falta una fuente de eventos compatible y autorizada.
  </div>
 
 </main>
@@ -794,11 +802,14 @@ footer{
  © 2026 TIK-PRO · CENTRO DE CONTROL LIVE
 </footer>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase.js"></script>
+
 <script>
 "use strict";
 
 /* =================================
-   CONFIGURACIÓN TIK-PRO
+   CONFIGURACIÓN
 ================================= */
 
 const STORAGE={
@@ -839,12 +850,11 @@ let stats={
 
 let activities=[];
 let gameState="stopped";
+let channel=null;
 
 /* =================================
    COMUNICACIÓN ENTRE PESTAÑAS
 ================================= */
-
-let channel=null;
 
 if("BroadcastChannel" in window){
  channel=new BroadcastChannel(CHANNEL_NAME);
@@ -854,23 +864,13 @@ if("BroadcastChannel" in window){
  });
 }
 
-/*
- Todas las pestañas de TIK-PRO deben usar
- el mismo origen y el mismo nombre de canal.
-*/
-
 function publishEvent(event){
- // Canal principal
  if(channel){
   channel.postMessage(event);
  }
 
- // Sistema alternativo
  try{
-  localStorage.setItem(
-   STORAGE.event,
-   JSON.stringify(event)
-  );
+  localStorage.setItem(STORAGE.event,JSON.stringify(event));
  }catch(error){
   console.warn("No se pudo guardar el evento:",error);
  }
@@ -880,24 +880,14 @@ window.addEventListener("storage",event=>{
  if(event.key!==STORAGE.event||!event.newValue)return;
 
  try{
-  const data=JSON.parse(event.newValue);
-  handleIncomingEvent(data);
+  handleIncomingEvent(JSON.parse(event.newValue));
  }catch(error){
   console.warn("Evento recibido no válido.");
  }
 });
 
-/* =================================
-   RECEPCIÓN DE EVENTOS
-================================= */
-
 function handleIncomingEvent(event){
  if(!event||!event.type)return;
-
- /*
- El panel recibe el estado que envía el juego.
- El juego deberá enviar game_status para actualizarlo.
- */
 
  if(event.type==="game_status"){
   const selectedGame=localStorage.getItem(STORAGE.game)||"NEON JUMP";
@@ -965,7 +955,7 @@ function updateDate(){
 }
 
 /* =================================
-   ESTADÍSTICAS
+   ESTADÍSTICAS LOCALES DE PRUEBA
 ================================= */
 
 function updateStats(){
@@ -988,11 +978,7 @@ function addActivity(message){
   second:"2-digit"
  });
 
- activities.unshift({
-  message:message,
-  time:time
- });
-
+ activities.unshift({message,time});
  activities=activities.slice(0,40);
 
  saveJSON(STORAGE.activity,activities);
@@ -1043,9 +1029,7 @@ function saveStreamer(){
 
  addActivity("👤 Usuario configurado: @"+username);
 
- sendEvent("profile_updated",{
-  username:username
- });
+ sendEvent("profile_updated",{username});
 }
 
 /* =================================
@@ -1064,13 +1048,9 @@ function saveGame(){
  const game=$("game").value;
 
  localStorage.setItem(STORAGE.game,game);
-
  updateGamePreview();
 
- sendEvent("game_selected",{
-  game:game
- });
-
+ sendEvent("game_selected",{game});
  addActivity("🎮 Juego seleccionado: "+game);
 }
 
@@ -1127,15 +1107,13 @@ function updateGameState(state,sendToGame=true){
   description.textContent="La partida está detenida.";
  }
 
- saveJSON(STORAGE.state,{
-  state:state,
-  time:Date.now()
- });
+ saveJSON(STORAGE.state,{state,time:Date.now()});
 
  if(sendToGame){
-  sendEvent(state==="running"?"start":state==="paused"?"pause":"reset",{
-   state:state
-  });
+  sendEvent(
+   state==="running"?"start":state==="paused"?"pause":"reset",
+   {state}
+  );
  }
 }
 
@@ -1171,10 +1149,7 @@ function addLike(){
  stats.likes++;
  updateStats();
 
- sendEvent("like",{
-  amount:1
- });
-
+ sendEvent("like",{amount:1});
  addActivity("❤️ Like de demostración enviado");
 }
 
@@ -1182,10 +1157,7 @@ function addComment(){
  stats.comments++;
  updateStats();
 
- sendEvent("comment",{
-  comment:"Comentario de prueba"
- });
-
+ sendEvent("comment",{comment:"Comentario de prueba"});
  addActivity("💬 Comentario de demostración enviado");
 }
 
@@ -1193,11 +1165,7 @@ function addGift(){
  stats.gifts++;
  updateStats();
 
- sendEvent("gift",{
-  gift:"Regalo de prueba",
-  amount:1
- });
-
+ sendEvent("gift",{gift:"Regalo de prueba",amount:1});
  addActivity("🎁 Regalo de demostración enviado");
 }
 
@@ -1216,13 +1184,128 @@ function saveViewers(){
  stats.viewers=value;
  updateStats();
 
- sendEvent("viewers_update",{
-  viewers:value
- });
-
+ sendEvent("viewers_update",{viewers:value});
  addActivity("👀 Espectadores de prueba actualizados: "+value);
 
  $("viewersInput").value="";
+}
+
+/* =================================
+   RANKING LIVE - SUPABASE
+================================= */
+
+let ownedActiveSession=null;
+
+async function loadOwnedActiveSession(){
+ const button=$("resetRanking");
+ const description=$("rankingSession");
+ const badge=$("rankingBadge");
+
+ button.disabled=true;
+ badge.textContent="CARGANDO";
+ badge.className="status-badge";
+
+ try{
+  if(!window.supabaseClient){
+   throw new Error("No se ha cargado Supabase. Comprueba supabase.js.");
+  }
+
+  const {data:userData,error:userError}=
+   await window.supabaseClient.auth.getUser();
+
+  if(userError)throw userError;
+
+  if(!userData.user){
+   throw new Error("Inicia sesión en TIK-PRO primero.");
+  }
+
+  const {data:session,error:sessionError}=
+   await window.supabaseClient
+    .from("tikpro_sessions")
+    .select("id,session_name")
+    .eq("owner_id",userData.user.id)
+    .eq("status","active")
+    .order("started_at",{ascending:false})
+    .limit(1)
+    .maybeSingle();
+
+  if(sessionError)throw sessionError;
+
+  if(!session){
+   ownedActiveSession=null;
+   description.textContent="No tienes ningún directo activo.";
+   badge.textContent="SIN SESIÓN";
+   return;
+  }
+
+  ownedActiveSession=session;
+
+  description.textContent=
+   (session.session_name||"TIK-PRO LIVE")+" · ID "+session.id;
+
+  badge.textContent="CONECTADO";
+  badge.className="status-badge running";
+
+  button.disabled=false;
+
+ }catch(error){
+  ownedActiveSession=null;
+  description.textContent=error.message||"Error de conexión.";
+  badge.textContent="ERROR";
+  button.disabled=true;
+
+  console.error("TIK-PRO ranking:",error);
+ }
+}
+
+async function resetRanking(){
+ if(!ownedActiveSession){
+  await loadOwnedActiveSession();
+ }
+
+ if(!ownedActiveSession){
+  alert("No se ha encontrado una sesión activa de tu cuenta.");
+  return;
+ }
+
+ const confirmed=confirm(
+  "¿Quieres reiniciar tu TOP LIVE?\n\n"+
+  "Las monedas y los likes volverán a cero.\n"+
+  "El historial de eventos se conservará."
+ );
+
+ if(!confirmed)return;
+
+ const button=$("resetRanking");
+ const message=$("rankingMessage");
+
+ button.disabled=true;
+ button.textContent="REINICIANDO...";
+
+ try{
+  const {data,error}=
+   await window.supabaseClient.rpc(
+    "reset_tikpro_ranking",
+    {p_session_id:ownedActiveSession.id}
+   );
+
+  if(error)throw error;
+
+  message.textContent=
+   "TOP reiniciado correctamente. Historial conservado. Último evento: "+data;
+
+  addActivity("🏆 Tu TOP LIVE ha sido reiniciado.");
+
+ }catch(error){
+  console.error("Error reiniciando TOP:",error);
+
+  message.textContent=
+   "No se pudo reiniciar el TOP: "+(error.message||"Error desconocido");
+
+ }finally{
+  button.textContent="↻ REINICIAR TOP LIVE";
+  button.disabled=!ownedActiveSession;
+ }
 }
 
 /* =================================
@@ -1238,18 +1321,12 @@ function clearActivity(){
 }
 
 function resetStats(){
- if(!confirm("¿Quieres reiniciar todas las estadísticas de prueba?"))return;
+ if(!confirm("¿Quieres reiniciar todas las estadísticas de prueba locales?"))return;
 
- stats={
-  likes:0,
-  comments:0,
-  gifts:0,
-  viewers:0
- };
-
+ stats={likes:0,comments:0,gifts:0,viewers:0};
  updateStats();
 
- addActivity("🔄 Estadísticas reiniciadas");
+ addActivity("🔄 Estadísticas locales de demostración reiniciadas.");
 }
 
 /* =================================
@@ -1318,12 +1395,15 @@ $("saveViewers").addEventListener("click",saveViewers);
 $("clearActivity").addEventListener("click",clearActivity);
 $("resetStats").addEventListener("click",resetStats);
 
+$("resetRanking").addEventListener("click",resetRanking);
+
 /* =================================
    INICIAR PANEL
 ================================= */
 
 updateDate();
 loadSettings();
+loadOwnedActiveSession();
 
 </script>
 
