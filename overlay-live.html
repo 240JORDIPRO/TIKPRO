@@ -3,114 +3,167 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>TIK-PRO LIVE OVERLAY</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TIK-PRO LIVE</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:transparent;color:white;font-family:Arial,sans-serif}
+body{
+ margin:0;padding:8px;background:transparent;
+ color:white;font-family:Arial,sans-serif;
+}
 .panel{
- width:390px;padding:18px;border:1px solid rgba(0,217,255,.55);
- border-radius:18px;
- background:linear-gradient(145deg,rgba(10,12,35,.94),rgba(35,12,65,.92));
- box-shadow:0 0 25px rgba(0,217,255,.22)
+ width:310px;padding:13px;
+ border:1px solid #5548ff;
+ border-radius:16px;
+ background:linear-gradient(140deg,rgba(10,15,38,.96),rgba(35,15,65,.96));
+ box-shadow:0 0 20px #493b9b55;
 }
-h2{margin:0 0 14px;color:#00D9FF;font-size:21px;letter-spacing:2px}
-.section{margin-bottom:20px}
+.brand{
+ display:flex;justify-content:space-between;
+ align-items:center;margin-bottom:12px;
+}
+.logo{font-size:19px;font-weight:900;letter-spacing:2px}
+.logo span{color:#00d9ff}
+.live{
+ font-size:10px;color:#ff557d;
+ border:1px solid #ff557d;
+ padding:4px 7px;border-radius:20px;
+}
+.section{margin-top:10px}
+.heading{
+ font-size:12px;font-weight:900;
+ letter-spacing:1.5px;color:#00d9ff;
+ margin-bottom:7px;
+}
 .item{
- display:flex;justify-content:space-between;align-items:center;
- padding:10px 12px;margin:7px 0;border-radius:10px;
- background:rgba(255,255,255,.08);
- border:1px solid rgba(168,85,247,.25)
+ display:flex;align-items:center;
+ justify-content:space-between;
+ gap:8px;padding:8px 9px;margin:5px 0;
+ border-radius:9px;
+ background:rgba(255,255,255,.07);
+ border:1px solid rgba(120,100,255,.2);
 }
-.name{font-weight:bold}
-.value{color:#00D9FF;font-weight:bold}
-.status{font-size:11px;color:#b9b9d0;margin-top:12px}
+.user{
+ font-size:12px;font-weight:bold;
+ overflow:hidden;text-overflow:ellipsis;
+ white-space:nowrap;
+}
+.coins{
+ flex-shrink:0;
+ color:#ffe16a;font-size:13px;
+ font-weight:900;
+ background:rgba(255,190,40,.12);
+ border:1px solid rgba(255,210,80,.35);
+ border-radius:7px;padding:5px 7px;
+}
+.likes{
+ color:#ff75b5;
+ background:rgba(255,70,150,.1);
+ border-color:rgba(255,100,170,.3);
+}
+.empty{font-size:11px;color:#aaa;padding:8px}
+.status{
+ margin-top:10px;font-size:9px;
+ color:#8c91b5;text-align:center;
+}
 </style>
 </head>
 <body>
 <div class="panel">
- <div class="section">
-  <h2>💎 TOP DONADORES</h2>
-  <div id="gifts">Cargando...</div>
+ <div class="brand">
+  <div class="logo">TIK-<span>PRO</span></div>
+  <div class="live">● LIVE</div>
  </div>
+
  <div class="section">
-  <h2>❤️ TOP LIKES</h2>
-  <div id="likes">Cargando...</div>
+  <div class="heading">💎 TOP DONADORES</div>
+  <div id="gifts"><div class="empty">Cargando...</div></div>
  </div>
+
+ <div class="section">
+  <div class="heading">❤️ TOP LIKES</div>
+  <div id="likes"><div class="empty">Cargando...</div></div>
+ </div>
+
  <div class="status" id="status">Conectando...</div>
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-const SUPABASE_URL="https://etyruszkrrdsqadenuxp.supabase.co";
-const SUPABASE_KEY="sb_publishable_lOnZ7Zy8vJKjSzsAqUIkKw_q4hnUzRR";
-const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+const URL="https://etyruszkrrdsqadenuxp.supabase.co";
+const KEY="sb_publishable_lOnZ7Zy8vJKjSzsAqUIkKw_q4hnUzRR";
+const db=window.supabase.createClient(URL,KEY);
 
-function escapeHTML(value){
- return String(value).replace(/[&<>"']/g,c=>({
- "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+function safe(v){
+ return String(v).replace(/[&<>"']/g,c=>({
+ "&":"&amp;","<":"&lt;",">":"&gt;",
+ '"':"&quot;","'":"&#39;"
  })[c]);
 }
 
-function pintar(datos,id,emoji){
- const orden=Object.entries(datos).sort((a,b)=>b[1]-a[1]).slice(0,5);
- document.getElementById(id).innerHTML=orden.length
- ?orden.map(([nombre,total],i)=>`
+function render(data,id,kind){
+ const list=Object.entries(data)
+ .sort((a,b)=>b[1]-a[1]).slice(0,5);
+
+ document.getElementById(id).innerHTML=list.length
+ ?list.map(([name,total],i)=>`
   <div class="item">
-   <span class="name">${i+1}. ${escapeHTML(nombre)}</span>
-   <span class="value">${emoji} ${total.toLocaleString("es-ES")}</span>
+   <span class="user">${i+1}. ${safe(name)}</span>
+   <span class="coins ${kind==='likes'?'likes':''}">
+    ${kind==='likes'?'❤️':'💎'} ${total.toLocaleString('es-ES')}
+    ${kind==='gifts'?' monedas':''}
+   </span>
   </div>`).join("")
- :'<div class="item">Esperando eventos...</div>';
+ :'<div class="empty">Esperando eventos...</div>';
 }
 
-async function actualizar(){
+async function update(){
  const status=document.getElementById("status");
 
- const {data:session,error:sessionError}=await db
- .from("tikpro_sessions")
- .select("id,session_name")
- .eq("status","active")
- .order("started_at",{ascending:false})
- .limit(1)
- .maybeSingle();
+ try{
+  const {data:s,error:se}=await db
+   .from("tikpro_sessions")
+   .select("id,session_name")
+   .eq("status","active")
+   .order("started_at",{ascending:false})
+   .limit(1).maybeSingle();
 
- if(sessionError||!session){
-  status.textContent="Sin sesión LIVE activa";
-  return;
- }
+  if(se||!s){
+   status.textContent="Sin sesión activa";
+   return;
+  }
 
- const {data:events,error}=await db
- .from("tikpro_events")
- .select("event_type,username,gift_coins,like_count")
- .eq("session_id",session.id);
+  const {data:events,error}=await db
+   .from("tikpro_events")
+   .select("event_type,username,gift_coins,like_count")
+   .eq("session_id",s.id);
 
- if(error){
+  if(error)throw error;
+
+  const gifts={},likes={};
+
+  events.forEach(e=>{
+   const user=e.username||"Anónimo";
+
+   if(e.event_type==="gift"){
+    gifts[user]=(gifts[user]||0)+(Number(e.gift_coins)||0);
+   }
+   if(e.event_type==="like"){
+    likes[user]=(likes[user]||0)+(Number(e.like_count)||0);
+   }
+  });
+
+  render(gifts,"gifts","gifts");
+  render(likes,"likes","likes");
+  status.textContent="● CONECTADO · "+(s.session_name||"TIK-PRO");
+
+ }catch(e){
   status.textContent="Error de conexión";
-  return;
  }
-
- const gifts={};
- const likes={};
-
- events.forEach(e=>{
-  const user=e.username||"Anónimo";
-
-  if(e.event_type==="gift"){
-   gifts[user]=(gifts[user]||0)+(Number(e.gift_coins)||0);
-  }
-
-  if(e.event_type==="like"){
-   likes[user]=(likes[user]||0)+(Number(e.like_count)||0);
-  }
- });
-
- pintar(gifts,"gifts","💎");
- pintar(likes,"likes","❤️");
- status.textContent="● CONECTADO · "+(session.session_name||"TIK-PRO LIVE");
 }
 
-actualizar();
-setInterval(actualizar,3000);
+update();
+setInterval(update,3000);
 </script>
 </body>
 </html>
